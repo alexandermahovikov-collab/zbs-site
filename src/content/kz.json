@@ -842,6 +842,10 @@
       },
       "moreButton": "Толығырақ білу",
       "applyButton": "Түйіндемені жіберу",
+      "responsibilitiesLabel": "Міндеттері",
+      "requirementsLabel": "Талаптар",
+      "conditionsLabel": "Шарттар",
+      "skillsLabel": "Негізгі дағдылар",
       "items": [
         {
           "title": "IT-жабдықтарды және бағдарламалық қамтамасыз етуді сату жөніндегі менеджер",

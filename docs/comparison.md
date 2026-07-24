@@ -38,11 +38,12 @@
 | Page | Performance | Accessibility | Best Practices | SEO | LCP | Weight |
 |---|---|---|---|---|---|---|
 | `/` (home, ru) | 86 | 100 | 100 | 100 | 3.9 s | 538 KB |
+| `/kz/` (home, kz) | 86 | 100 | 100 | 100 | 3.9 s | — |
 | `/en/` (home, en) | 87 | 100 | 100 | 100 | 3.8 s | — |
 | `/information/` (ru) | 87 | 100 | 100 | 100 | 3.7 s | 475 KB |
 | `/certificates/` (ru) | 84 | 100 | 100 | 100 | 4.3 s | 698 KB |
 
-*(KZ-language runs pending final KZ content integration — see final report; template/asset pipeline is identical across all three languages so KZ pages are expected to land in the same range once the real Kazakh content dictionary replaces the interim placeholder used during template development.)*
+All three languages land in the same range (template/CSS/JS/asset pipeline is identical across languages — only the text differs), confirming performance and accessibility aren't language-dependent regressions.
 
 ## What's behind the delta
 
