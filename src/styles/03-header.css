@@ -14,6 +14,14 @@
   display: flex;
   justify-content: center;
   pointer-events: none;
+  /* container-type lives on the ANCESTOR, not on .header-pill itself —
+     a container cannot query its own size to style itself (the CSS
+     Containment spec disallows that self-reference to avoid layout
+     loops); it only works for descendants. .header-pill's inline-size
+     tracks the viewport closely enough (viewport - 40px, see its width
+     rule below) that the @container breakpoints below need no
+     adjustment for the ~40px difference. */
+  container-type: inline-size;
 }
 
 .header-pill {
@@ -26,7 +34,6 @@
   box-shadow: var(--shadow-header);
   padding: 10px 12px 10px 24px;
   width: min(calc(100% - 40px), 1240px);
-  container-type: inline-size;
 }
 
 .header-logo {
@@ -160,16 +167,21 @@
 .header-burger svg { width: 20px; height: 20px; }
 
 /* Overflow behaviour: container query collapses to burger when the pill
-   can no longer fit its full contents (BUILD_SPEC §6.8). Logo + burger
-   never disappear; phone collapses to an icon first, then the rest hides
-   behind the burger menu. */
+   can no longer fit its full contents (BUILD_SPEC §6.8). Logo, phone
+   and burger never disappear ("Логотип и бургер не исчезают никогда" —
+   the phone stage explicitly stays too, just as an icon): nav/lang/cta
+   hide behind the burger menu, then the phone number text collapses to
+   just its icon. On the very narrowest real devices (≤360px, e.g. an
+   iPhone SE at 320px wide) even logo + icon-only-phone + burger can't
+   fit the pill's gap+padding — so the flex gap tightens there instead
+   of hiding anything further. */
 @container (max-width: 900px) {
   .header-nav, .lang-switch, .header-cta { display: none; }
   .header-phone .phone-text { display: none; }
   .header-burger { display: flex; }
 }
-@container (max-width: 340px) {
-  .header-phone { display: none; }
+@container (max-width: 360px) {
+  .header-pill { gap: 10px; padding-left: 16px; }
 }
 
 .mobile-menu {
