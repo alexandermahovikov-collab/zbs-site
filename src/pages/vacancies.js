@@ -38,7 +38,7 @@ function render(ctx) {
           <dd><div class="skill-tags">${job.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div></dd>
         </dl>
         <div style="margin-top:28px;">
-          <a class="btn btn-primary btn-block" href="mailto:${escAttr(p.intro.email)}?subject=${escAttr(job.title)}">${esc(p.applyButton)}</a>
+          <a class="btn btn-primary btn-block" href="mailto:${escAttr(p.intro.email)}?subject=${escAttr(encodeURIComponent(job.title))}">${esc(p.applyButton)}</a>
         </div>
       </div>
     </div>`;
