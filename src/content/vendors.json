@@ -1,0 +1,19 @@
+{
+  "paloalto": { "name": "Palo Alto", "officialName": "PALO ALTO NETWORK", "url": "https://www.paloaltonetworks.com/", "logo": "paloalto.svg", "mono": false },
+  "sentinelone": { "name": "SentinelOne", "officialName": "SENTINELONE", "url": "https://www.sentinelone.com/", "logo": null, "mono": false },
+  "fortinet": { "name": "Fortinet", "officialName": "FORTINET", "url": "https://www.fortinet.com/", "logo": null, "mono": false },
+  "dnssense": { "name": "DNSSense", "officialName": "DNSSENSE", "url": "https://www.dnssense.com/", "logo": "dnssense.png", "mono": false },
+  "thales": { "name": "Thales", "officialName": "THALES", "url": "https://www.thalesgroup.com/", "logo": "thales.svg", "logoColor": "thales-color.svg", "mono": true },
+  "dell": { "name": "DELL", "officialName": "DELL EMC", "url": "https://www.dell.com/", "logo": "dell.svg", "logoColor": "dell-color.svg", "mono": false },
+  "huawei": { "name": "Huawei", "officialName": "HUAWEI", "url": "https://e.huawei.com/", "logo": "huawei.svg", "logoColor": "huawei-color.svg", "mono": false },
+  "xfusion": { "name": "xFusion", "officialName": "XFUSION", "url": "https://www.xfusion.com/", "logo": "xfusion.svg", "mono": true },
+  "hpe": { "name": "HPE", "officialName": "HEWLETT PACKARD ENTERPRISE", "url": "https://www.hpe.com/", "logo": "hpe.svg", "mono": false },
+  "supermicro": { "name": "Supermicro", "officialName": "SUPERMICRO", "url": "https://www.supermicro.com/", "logo": null, "mono": false },
+  "netapp": { "name": "NetApp", "officialName": "NETAPP", "url": "https://www.netapp.com/", "logo": "netapp.svg", "mono": false },
+  "infortrend": { "name": "Infortrend", "officialName": "INFORTREND", "url": "https://www.infortrend.com/", "logo": null, "mono": false },
+  "veeam": { "name": "Veeam", "officialName": "VEEAM", "url": "https://www.veeam.com", "logo": "veeam.svg", "mono": false },
+  "commvault": { "name": "Commvault", "officialName": "COMMVAULT", "url": "https://www.commvault.com/", "logo": "commvault.svg", "mono": false },
+  "imperva": { "name": "Imperva", "officialName": "IMPERVA", "url": "https://www.imperva.com/", "logo": "imperva.svg", "mono": true },
+  "cisco": { "name": "Cisco", "officialName": "CISCO", "url": "https://www.cisco.com/", "logo": "cisco.svg", "mono": false },
+  "h3c": { "name": "H3C", "officialName": "H3C", "url": "https://www.h3c.com/", "logo": "h3c.svg", "logoColor": "h3c-color.svg", "mono": true }
+}
