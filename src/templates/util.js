@@ -61,10 +61,23 @@ function rootRel(dir) {
   return d === 0 ? './' : '../'.repeat(d);
 }
 
-/** Build a relative link from the current page dir to another lang/page. */
+/** Build a relative link from the current page dir to another lang/page.
+ *
+ * IMPORTANT: this appends `index.html` explicitly rather than stopping at
+ * the directory (trailing slash). A bare directory URL like `./information/`
+ * only resolves to that page's index.html when a real web server is doing
+ * the resolving (GitHub Pages, any HTTP server) — file:// has no such
+ * resolution at all, so clicking a directory-style link while browsing
+ * dist/index.html directly from disk shows a blank page / native
+ * directory listing instead of the site. Since BUILD_SPEC requires the
+ * whole site to be click-through-navigable via file://, every internal
+ * <a href> must point at the file directly. This does not affect SEO:
+ * canonicalUrl() below (used for <link rel=canonical>, hreflang, sitemap,
+ * JSON-LD — everything search engines see) is a separate function that
+ * still produces the clean directory-style absolute URL. */
 function linkTo(fromDir, lang, pageKey) {
   const target = urlDir(lang, pageKey);
-  return rootRel(fromDir) + target.slice(1);
+  return rootRel(fromDir) + target.slice(1) + 'index.html';
 }
 
 /** Relative path to the shared assets/ directory from the current page dir. */

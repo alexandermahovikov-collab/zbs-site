@@ -13,7 +13,11 @@ function render(dictByLang) {
   // are shown together since this file has no single language context.
   const blocks = ['ru', 'kz', 'en'].map((lang, i) => {
     const p = dictByLang[lang].pages.notfound;
-    const home = lang === 'ru' ? './' : `./${lang}/`;
+    // Explicit index.html, not a bare directory — same file:// reasoning
+    // as linkTo() in templates/util.js (this page doesn't use linkTo
+    // itself since it has no single-language ctx, but the underlying
+    // constraint is identical).
+    const home = lang === 'ru' ? './index.html' : `./${lang}/index.html`;
     const heading = i === 0 ? `<h1>${esc(p.title)}</h1>` : `<h2>${esc(p.title)}</h2>`;
     return `<div class="notfound-block">
         ${heading}

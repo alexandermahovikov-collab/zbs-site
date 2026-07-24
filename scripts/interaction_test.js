@@ -134,10 +134,10 @@ function check(label, cond) {
     await page.goto(`${BASE}/servers/`, { waitUntil: 'load' });
     await page.locator('.lang-switch a[hreflang="kz"]').click();
     await page.waitForLoadState('load');
-    check('lang switch RU->KZ lands on /kz/servers/', page.url().endsWith('/kz/servers/'));
+    check('lang switch RU->KZ lands on /kz/servers/', page.url().endsWith('/kz/servers/index.html'));
     await page.locator('.lang-switch a[hreflang="en"]').click();
     await page.waitForLoadState('load');
-    check('lang switch KZ->EN lands on /en/servers/', page.url().endsWith('/en/servers/'));
+    check('lang switch KZ->EN lands on /en/servers/', page.url().endsWith('/en/servers/index.html'));
     await page.close();
   }
 
