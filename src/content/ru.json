@@ -837,6 +837,10 @@
       },
       "moreButton": "Узнать больше",
       "applyButton": "Отправить резюме",
+      "responsibilitiesLabel": "Обязанности",
+      "requirementsLabel": "Требования",
+      "conditionsLabel": "Условия",
+      "skillsLabel": "Ключевые навыки",
       "items": [
         {
           "title": "Менеджер по продажам IT-оборудования и ПО",

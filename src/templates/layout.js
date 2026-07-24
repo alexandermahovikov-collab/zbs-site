@@ -1,0 +1,88 @@
+'use strict';
+const { esc, escAttr, urlDir, linkTo, assetsRel, canonicalUrl, LANGS } = require('./util');
+
+const CSP = [
+  "default-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "script-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests"
+].join('; ');
+
+const HREFLANG_CODE = { ru: 'ru', kz: 'kk', en: 'en' };
+
+/**
+ * Render the full HTML document shell for a page.
+ * @param {Object} opts
+ * @param {string} opts.lang
+ * @param {string} opts.pageKey
+ * @param {{title:string, description:string}} opts.seo
+ * @param {string} opts.bodyHtml - pre-rendered <body> inner content (header/main/footer/dialogs)
+ * @param {string} [opts.ogImage] - relative path from assets root, defaults to og-image.png
+ * @param {Object} [opts.jsonLd] - array of JSON-LD objects to embed
+ * @param {boolean} [opts.noindex]
+ */
+function renderPage(opts) {
+  const { lang, pageKey, seo, bodyHtml, jsonLd } = opts;
+  const dir = urlDir(lang, pageKey);
+  const assets = assetsRel(dir);
+  const canonical = canonicalUrl(lang, pageKey);
+
+  const alternates = LANGS.map((l) => {
+    return `<link rel="alternate" hreflang="${HREFLANG_CODE[l]}" href="${escAttr(canonicalUrl(l, pageKey))}">`;
+  }).join('\n    ');
+  const xDefault = `<link rel="alternate" hreflang="x-default" href="${escAttr(canonicalUrl('ru', pageKey))}">`;
+
+  const ogImagePath = `${assets}og/og-image.png`;
+  const faviconBase = `${assets}favicon`;
+
+  const jsonLdScripts = (jsonLd || [])
+    .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
+    .join('\n    ');
+
+  return `<!doctype html>
+<html lang="${escAttr(opts.htmlLang || lang)}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${escAttr(CSP)}">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>${esc(seo.title)}</title>
+<meta name="description" content="${escAttr(seo.description)}">
+${opts.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow">'}
+<link rel="canonical" href="${escAttr(canonical)}">
+    ${alternates}
+    ${xDefault}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zerde Business Solutions">
+<meta property="og:title" content="${escAttr(seo.title)}">
+<meta property="og:description" content="${escAttr(seo.description)}">
+<meta property="og:url" content="${escAttr(canonical)}">
+<meta property="og:image" content="${escAttr(ogImagePath)}">
+<meta property="og:locale" content="${escAttr(HREFLANG_CODE[lang])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escAttr(seo.title)}">
+<meta name="twitter:description" content="${escAttr(seo.description)}">
+<meta name="twitter:image" content="${escAttr(ogImagePath)}">
+<link rel="icon" href="${escAttr(faviconBase)}/favicon.ico" sizes="any">
+<link rel="icon" href="${escAttr(faviconBase)}/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${escAttr(faviconBase)}/apple-touch-icon.png">
+<link rel="manifest" href="${escAttr(assets)}site.webmanifest">
+<link rel="stylesheet" href="${escAttr(assets)}css/site.css">
+    ${jsonLdScripts}
+</head>
+<body>
+<a class="skip-link" href="#main">${lang === 'ru' ? 'Перейти к содержимому' : lang === 'kz' ? 'Мазмұнға өту' : 'Skip to content'}</a>
+${bodyHtml}
+<script src="${escAttr(assets)}js/site.js" defer></script>
+</body>
+</html>`;
+}
+
+module.exports = { renderPage, CSP };

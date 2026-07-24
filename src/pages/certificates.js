@@ -1,0 +1,60 @@
+'use strict';
+const { esc, escAttr } = require('../templates/util');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, breadcrumbHero, ICONS } = require('../templates/components');
+const { breadcrumbJsonLd } = require('./service');
+
+function render(ctx) {
+  const p = ctx.dict.pages.certificates;
+
+  const galleryData = p.items.map((it) => ({
+    src: `${ctx.assets}certificates/full/${it.file.replace('.jpg', '.webp')}`,
+    alt: it.name,
+    caption: `${it.name} — ${it.caption}`
+  }));
+
+  const cards = p.items.map((it, idx) => `<button type="button" class="thumb-card reveal" data-gallery-index="${idx}">
+        <img src="${escAttr(ctx.assets)}certificates/thumbs/${escAttr(it.file.replace('.jpg', '.webp'))}" alt="${escAttr(it.name)} — ${escAttr(it.caption)}" loading="lazy" width="220" height="293">
+        <div class="thumb-card-title">${esc(it.name)}</div>
+        <div class="thumb-card-caption">${esc(it.caption)}</div>
+      </button>`).join('\n      ');
+
+  const body = `${renderHeader(ctx)}
+  <main id="main">
+    <section class="hero hero--inner">
+      <div class="hero-wave-layer" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        ${breadcrumbHero(ctx, p.hero)}
+        <h1>${esc(p.hero.title)}</h1>
+      </div>
+    </section>
+
+    <div class="wave-transition is-white">
+      <section class="section bg-white">
+        <div class="container" data-gallery='${escAttr(JSON.stringify(galleryData))}' data-gallery-target="cert-lightbox">
+          <div class="grid grid--4 reveal-stagger">
+            ${cards}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    ${renderCtaFormBlock(ctx)}
+  </main>
+  ${renderFooter(ctx)}
+  ${renderRequestModal(ctx)}
+  ${renderLightbox('cert-lightbox')}`;
+
+  return { body, jsonLd: [breadcrumbJsonLd(ctx, p.hero.breadcrumb)] };
+}
+
+function renderLightbox(id) {
+  return `<div class="lightbox-overlay" id="${id}" role="dialog" aria-modal="true">
+    <button class="dialog-close lightbox-close" type="button" data-modal-close aria-label="Close">${ICONS.close}</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous">${ICONS.chevLeft}</button>
+    <img class="lightbox-image" src="" alt="">
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next">${ICONS.chevRight}</button>
+    <div class="lightbox-caption"></div>
+  </div>`;
+}
+
+module.exports = { render, renderLightbox };

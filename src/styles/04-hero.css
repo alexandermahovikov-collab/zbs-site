@@ -1,0 +1,188 @@
+/* ============================================================
+   Hero sections — dark navy, rotating wave texture, breadcrumb hero,
+   wave transition into the white content section.
+   ============================================================ */
+
+.hero {
+  position: relative;
+  background: var(--grad-hero);
+  color: var(--c-on-dark-strong);
+  overflow: hidden;
+  padding-top: 180px;
+  padding-bottom: 160px;
+}
+.hero--inner { padding-top: 160px; padding-bottom: 110px; }
+
+.hero-wave-layer {
+  position: absolute;
+  inset: -30%;
+  background: url('../patterns/wave_texture.png') center / 60% repeat;
+  background-image: image-set(url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
+  background-position: center;
+  background-size: 60%;
+  background-repeat: repeat;
+  opacity: .35;
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: none;
+  animation: hero-rotate 90s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave-layer { animation: none; }
+}
+@keyframes hero-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--fs-small);
+  color: rgba(255,255,255,.55);
+  margin-bottom: 28px;
+}
+.hero-breadcrumb a { color: rgba(255,255,255,.55); transition: color var(--dur-link) ease-in-out; }
+.hero-breadcrumb a:hover { color: #fff; }
+.hero-breadcrumb .sep { opacity: .5; }
+.hero-breadcrumb .current { color: rgba(255,255,255,.85); }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.hero-kicker {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--c-blue-soft);
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: 500;
+  max-width: 16ch;
+}
+.hero h1 mark {
+  background: none;
+  color: var(--c-yellow);
+}
+
+.hero-lead {
+  border-left: 1px solid var(--c-border-dark);
+  padding-left: 32px;
+  padding-top: 6px;
+}
+@media (max-width: 900px) {
+  .hero-lead { border-left: none; padding-left: 0; }
+}
+.hero-lead p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255,255,255,.78);
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  margin-top: 22px;
+  max-width: 46ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255,255,255,.78);
+}
+
+.hero-actions { margin-top: 34px; }
+
+.hero-badges {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-badge {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+.hero-badge img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-radius: 20px;
+  z-index: 2;
+}
+.hero-scroll-cue::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px; height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #fff;
+  animation: scroll-blink .7s ease infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue::before { animation: none; }
+}
+@keyframes scroll-blink {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: .3; transform: translateY(10px); }
+}
+
+/* Wave transition: the section right after a dark hero gets a big
+   rounded top edge that overlaps the hero, matching the original's
+   dark→white curve. */
+.wave-transition {
+  position: relative;
+  margin-top: calc(var(--r-wave) * -2);
+  border-radius: var(--r-wave) var(--r-wave) 0 0;
+  background: var(--c-bg-light);
+  z-index: 3;
+}
+.wave-transition.is-white { background: var(--c-card); }
+
+/* Dark sections elsewhere (CTA panels, testimonials) reuse the static
+   wave texture without rotation. */
+.section-dark-texture {
+  position: relative;
+  overflow: hidden;
+}
+.section-dark-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../patterns/wave_texture.png') center / cover no-repeat;
+  background-image: image-set(url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .18;
+  pointer-events: none;
+}
+.section-dark-texture > * { position: relative; z-index: 1; }

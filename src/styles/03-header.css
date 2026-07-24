@@ -1,0 +1,223 @@
+/* ============================================================
+   Header — floating white "pill", dropdowns, mobile hamburger
+   ============================================================ */
+
+.header-spacer { height: 96px; }
+@media (max-width: 900px) { .header-spacer { height: 84px; } }
+
+.site-header {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.header-pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: #fff;
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-header);
+  padding: 10px 12px 10px 24px;
+  width: min(calc(100% - 40px), 1240px);
+  container-type: inline-size;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.header-logo img { height: 30px; width: auto; }
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nav-item { position: relative; }
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--r-pill);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--c-navy);
+  white-space: nowrap;
+  transition: background-color var(--dur-hover) ease-in-out, color var(--dur-hover) ease-in-out;
+}
+.nav-link:hover, .nav-item.is-open .nav-link { background: var(--c-bg-light); }
+.nav-link .chev { width: 10px; height: 10px; transition: transform .2s ease; }
+.nav-item.is-open .nav-link .chev { transform: rotate(180deg); }
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 300px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card-hover);
+  padding: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s linear .2s;
+}
+.nav-item.is-open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s linear 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown { transition: none; }
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--c-navy);
+  transition: background-color var(--dur-hover) ease-in-out;
+}
+.nav-dropdown a:hover, .nav-dropdown a:focus-visible { background: var(--c-bg-light); }
+
+.header-phone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-navy);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.header-phone img { width: 26px; height: 26px; border-radius: 50%; }
+.header-phone .phone-text { white-space: nowrap; }
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lang-switch a {
+  padding: 6px 8px;
+  border-radius: var(--r-pill);
+  color: var(--c-text-soft);
+  transition: background-color var(--dur-hover), color var(--dur-hover);
+}
+.lang-switch a.is-active { color: var(--c-navy); background: var(--c-bg-light); }
+.lang-switch a:hover { color: var(--c-navy); }
+
+.header-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border-radius: var(--r-pill);
+  background: var(--c-navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--dur-hover) ease-in-out, color var(--dur-hover) ease-in-out, transform var(--dur-hover) ease-in-out;
+}
+.header-cta:hover {
+  background: var(--c-yellow);
+  color: var(--c-navy);
+}
+
+.header-burger {
+  display: none;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-bg-light);
+  border: none;
+  align-items: center;
+  justify-content: center;
+}
+.header-burger svg { width: 20px; height: 20px; }
+
+/* Overflow behaviour: container query collapses to burger when the pill
+   can no longer fit its full contents (BUILD_SPEC §6.8). Logo + burger
+   never disappear; phone collapses to an icon first, then the rest hides
+   behind the burger menu. */
+@container (max-width: 900px) {
+  .header-nav, .lang-switch, .header-cta { display: none; }
+  .header-phone .phone-text { display: none; }
+  .header-burger { display: flex; }
+}
+@container (max-width: 340px) {
+  .header-phone { display: none; }
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: var(--c-navy);
+  background: var(--grad-dark);
+  color: #fff;
+  padding: 24px;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility 0s linear .25s;
+}
+.mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .25s ease, visibility 0s linear 0s;
+}
+.mobile-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.mobile-menu-close {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  border: none;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.mobile-nav { display: flex; flex-direction: column; gap: 4px; font-size: 22px; }
+.mobile-nav a, .mobile-nav .mobile-group-label {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--c-border-dark);
+}
+.mobile-sub { padding-left: 16px; display: flex; flex-direction: column; font-size: 17px; opacity: .85; }
+.mobile-sub a { border-bottom: 1px solid rgba(255,255,255,.1); padding: 10px 4px; }
+.mobile-menu-bottom { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+.mobile-lang { display: flex; gap: 8px; }
+.mobile-lang a { padding: 8px 16px; border-radius: var(--r-pill); border: 1px solid var(--c-border-dark); font-size: 14px; font-weight: 600; }
+.mobile-lang a.is-active { background: #fff; color: var(--c-navy); }
+.mobile-cta {
+  display: inline-flex; justify-content: center; align-items: center;
+  padding: 16px; border-radius: var(--r-pill);
+  background: var(--c-yellow); color: var(--c-navy); font-weight: 600; font-size: 16px;
+}
+body.mobile-menu-active { overflow: hidden; }
