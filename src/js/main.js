@@ -20,6 +20,19 @@
      Header: dropdown menus + mobile burger menu
      --------------------------------------------------------- */
   function initHeader() {
+    // MOTION_SPEC §4: dropdowns "open on hover". The parent nav-link also
+    // carries a real, working href (e.g. "Услуги и продукты" -> the first
+    // service page) — on a hover-capable pointer, hover alone opens/closes
+    // the panel and a click should just navigate normally. On a
+    // hover-incapable pointer (touch), there is no hover event at all, so
+    // the first tap opens the panel (and does NOT navigate) and a second
+    // tap on the same link navigates through. Mixing "click always
+    // toggles" with "hover always opens" (the previous approach) meant a
+    // mouse click fired hover-open then click-toggle-closed in the same
+    // gesture, silently breaking navigation for every desktop user — fixed
+    // by branching on matchMedia('(hover: hover)') instead of handling
+    // every input the same way.
+    var hoverCapable = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var dropdownItems = document.querySelectorAll('[data-dropdown]');
     dropdownItems.forEach(function (item) {
       var link = item.querySelector('.nav-link');
@@ -32,15 +45,20 @@
         item.classList.remove('is-open');
         link.setAttribute('aria-expanded', 'false');
       }
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (item.classList.contains('is-open')) close(); else {
-          dropdownItems.forEach(function (i) { if (i !== item) i.classList.remove('is-open'); });
-          open();
-        }
-      });
-      item.addEventListener('mouseenter', open);
-      item.addEventListener('mouseleave', close);
+      if (hoverCapable) {
+        item.addEventListener('mouseenter', open);
+        item.addEventListener('mouseleave', close);
+        link.addEventListener('focus', open);
+      } else {
+        link.addEventListener('click', function (e) {
+          if (!item.classList.contains('is-open')) {
+            e.preventDefault();
+            dropdownItems.forEach(function (i) { if (i !== item) i.classList.remove('is-open'); });
+            open();
+          }
+          // else: already open, let this tap navigate normally.
+        });
+      }
       item.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { close(); link.focus(); }
       });

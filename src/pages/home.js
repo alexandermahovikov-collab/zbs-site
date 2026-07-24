@@ -192,14 +192,22 @@ function render(ctx) {
 }
 
 function jsonLdOrganization(ctx) {
+  const { canonicalUrl, SITE_BASE } = require('../templates/util');
   const site = ctx.dict.site;
+  const f = ctx.dict.footer;
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Zerde Business Solutions',
-    url: ctx.href ? undefined : undefined,
+    alternateName: 'ZBS',
+    url: canonicalUrl(ctx.lang, 'home'),
+    // Absolute URL (Google's structured-data guidance prefers fully-
+    // qualified image URLs) — assets/ always sits at the site root
+    // regardless of the current page's language subfolder.
+    logo: `${SITE_BASE}/assets/brand/zerde_logo_color.svg`,
     telephone: site.phone,
     email: site.email,
+    sameAs: f.social.map((s) => s.href),
     address: [
       { '@type': 'PostalAddress', streetAddress: 'пр. Назарбаева 103, 7 этаж', addressLocality: 'Алматы', addressCountry: 'KZ' },
       { '@type': 'PostalAddress', streetAddress: 'проспект Мәңгілік Ел, здание 11/1, н.п. 601', addressLocality: 'Астана', addressCountry: 'KZ' }
