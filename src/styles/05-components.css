@@ -241,7 +241,12 @@
 .partners-strip .logo-text { color: rgba(255,255,255,.85); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
 
 /* Portfolio cards (vendor grid with modal) */
-.portfolio-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--card-gap); }
+/* auto-fit (not a fixed 5-col split): information/servers pages have 5
+   portfolio cards and fill the row nicely either way, but storage/backup
+   only have 2 — a fixed 5-column grid would strand them at 1/5 width
+   each with a large empty gap. auto-fit lets 2-3 cards grow to fill the
+   row at a sane max width instead. */
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--card-gap); }
 .portfolio-card {
   background: var(--c-bg-light);
   border: 1px solid var(--c-border);
