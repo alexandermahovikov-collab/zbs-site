@@ -75,7 +75,7 @@
 .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 24px; }
 .consent-row input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--c-blue); flex: 0 0 auto; }
 .consent-row label { font-size: 13px; color: var(--c-text-soft); line-height: 1.5; }
-.consent-row a { color: var(--c-blue); text-decoration: underline; }
+.consent-row a { color: var(--c-blue-deep); text-decoration: underline; }
 
 .form-success { display: none; text-align: center; padding: 20px 0; }
 .form-success.is-visible { display: block; }

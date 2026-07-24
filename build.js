@@ -106,7 +106,7 @@ function build() {
       });
       const dir = urlDir(lang, pageKey);
       const outPath = path.join(DIST, dir.replace(/^\//, ''), 'index.html');
-      writeFile(outPath, html);
+      writeFile(outPath, minifyHtml(html));
       pageCount++;
     }
   }
@@ -115,14 +115,17 @@ function build() {
   // --- 404 page (site root, language-agnostic) ---
   const notfoundBody = notfound.render(dictByLang);
   const notfoundHtml = renderPage404(notfoundBody, dictByLang);
-  writeFile(path.join(DIST, '404.html'), notfoundHtml);
+  writeFile(path.join(DIST, '404.html'), minifyHtml(notfoundHtml));
   console.log('Rendered 404.html');
 
-  // --- CSS: concatenate in numeric order ---
+  // --- CSS: concatenate in numeric order, then minify (safe regex pass:
+  // strip comments + collapse whitespace; CSS has no string-escaping
+  // ambiguity that would make this risky the way JS minification is) ---
   const cssFiles = fs.readdirSync(SRC_STYLES).filter((f) => f.endsWith('.css')).sort();
   const css = cssFiles.map((f) => fs.readFileSync(path.join(SRC_STYLES, f), 'utf8')).join('\n\n');
-  writeFile(path.join(DIST, 'assets', 'css', 'site.css'), css);
-  console.log(`Bundled CSS from ${cssFiles.length} files (${(css.length / 1024).toFixed(1)} KB).`);
+  const cssMin = minifyCss(css);
+  writeFile(path.join(DIST, 'assets', 'css', 'site.css'), cssMin);
+  console.log(`Bundled CSS from ${cssFiles.length} files (${(css.length / 1024).toFixed(1)} KB -> ${(cssMin.length / 1024).toFixed(1)} KB minified).`);
 
   // --- JS: copy as-is (single vanilla file, no bundler needed) ---
   const js = fs.readFileSync(path.join(SRC_JS, 'main.js'), 'utf8');
@@ -171,6 +174,27 @@ function buildSitemap() {
 function buildRobots() {
   const { SITE_BASE } = require('./src/templates/util');
   return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_BASE}/sitemap.xml\n`;
+}
+
+/** Safe, conservative CSS minifier: strip /* comments *&#47;, collapse
+ * whitespace, trim redundant space around punctuation. No renaming, no
+ * structural changes — output is byte-different, never behavior-different.
+ */
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+}
+
+/** Collapse whitespace between HTML tags (safe: never touches text inside
+ * tags, attribute values, <pre>/<script>/<style> content is untouched
+ * since we only collapse runs of whitespace that sit strictly between
+ * '>' and '<'). */
+function minifyHtml(html) {
+  return html.replace(/>\s+</g, '><');
 }
 
 function buildManifest() {

@@ -81,6 +81,16 @@ ${opts.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <link rel="icon" href="${escAttr(faviconBase)}/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${escAttr(faviconBase)}/apple-touch-icon.png">
 <link rel="manifest" href="${escAttr(assets)}site.webmanifest">
+<!-- Font <link rel=preload> was tried and reverted: per the Fetch spec
+     the "font" destination is always requested in CORS mode, so a
+     preload WITHOUT crossorigin gets cached under a different key than
+     the actual @font-face fetch and downloads the font TWICE — but
+     ADDING crossorigin makes the preload fail outright under file://
+     (CORS requires http/https; file:// is a "null" origin). Since
+     BUILD_SPEC requires dist/ to work via file://, and there's no
+     attribute combination that's correct in both contexts, the font is
+     simply not preloaded — @font-face + font-display:swap already keeps
+     text visible immediately with the fallback font. -->
 <link rel="stylesheet" href="${escAttr(assets)}css/site.css">
     ${jsonLdScripts}
 </head>

@@ -20,7 +20,15 @@ function activePage(ctx, key) {
 }
 
 function renderSectionLabel(ctx, text, iconFile) {
-  const icon = iconFile ? `<img src="${escAttr(ctx.assets)}icons/${escAttr(iconFile)}" alt="" loading="lazy" width="28" height="28">` : '';
+  // These GIFs are purely decorative (section-label markers) and not
+  // needed for first paint, so they're loaded via IntersectionObserver
+  // (src set only once the label nears the viewport) rather than eagerly
+  // — the biggest single lever for first-screen byte weight on a page
+  // with 5-7 of these per view. <noscript> keeps them visible with JS off.
+  const url = iconFile ? `${escAttr(ctx.assets)}icons/${escAttr(iconFile)}` : '';
+  const icon = iconFile
+    ? `<img class="lazy-gif" data-src="${url}" alt="" width="28" height="28"><noscript><img src="${url}" alt="" width="28" height="28"></noscript>`
+    : '';
   return `<div class="section-label">${icon}<span>${esc(text)}</span></div>`;
 }
 
@@ -75,9 +83,9 @@ function renderHeader(ctx) {
           <li class="nav-item"><a class="nav-link"${activePage(ctx, 'contacts')} href="${escAttr(ctx.href('contacts'))}">${esc(nav.contacts)}</a></li>
         </ul>
       </nav>
-      <a class="header-phone" href="${escAttr(site.phoneHref)}">
+      <a class="header-phone" href="${escAttr(site.phoneHref)}" aria-label="${escAttr(site.phone)}">
         <img src="${escAttr(ctx.assets)}icons/icon_phone_call.gif" alt="" width="26" height="26">
-        <span class="phone-text">${esc(site.phone)}</span>
+        <span class="phone-text" aria-hidden="true">${esc(site.phone)}</span>
       </a>
       <div class="lang-switch" aria-label="Language">
           ${langLinks}
@@ -91,7 +99,7 @@ function renderHeader(ctx) {
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-top">
       <a class="header-logo" href="${escAttr(ctx.href('home'))}">
-        <img src="${escAttr(ctx.assets)}brand/zerde_logo_white.svg" alt="${escAttr(ctx.dict.site.name)}" width="120" height="30">
+        <img src="${escAttr(ctx.assets)}brand/zerde_logo_white.svg" alt="${escAttr(ctx.dict.site.name)}" width="120" height="30" loading="lazy">
       </a>
       <button class="mobile-menu-close" type="button" aria-label="Close menu">${ICONS.close}</button>
     </div>
@@ -135,7 +143,7 @@ function renderFooter(ctx) {
   return `<footer class="site-footer section-dark-texture">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="${escAttr(ctx.assets)}brand/zerde_logo_white.svg" alt="${escAttr(site.name)}" width="140" height="32">
+        <img src="${escAttr(ctx.assets)}brand/zerde_logo_white.svg" alt="${escAttr(site.name)}" width="140" height="32" loading="lazy">
         <p class="footer-tagline">${esc(f.tagline)}</p>
         <div class="footer-social">
         ${social}

@@ -107,6 +107,44 @@
   }
 
   /* ---------------------------------------------------------
+     Lazy-load decorative images: section-label GIFs and service-card /
+     hero pattern art (data-src / data-srcset -> real attributes once
+     near viewport). Purely a byte-weight optimization — none of this
+     content is needed for first paint. <noscript> in the markup (GIFs)
+     and the plain <img src> the <picture> already falls back to (no-JS
+     browsers just download the fallback eagerly, which is correct
+     progressive degradation) cover the no-JS case.
+     --------------------------------------------------------- */
+  function initLazyMedia() {
+    var targets = document.querySelectorAll('img.lazy-gif[data-src], img.lazy-img[data-src]');
+    if (!targets.length) return;
+    function load(img) {
+      var picture = img.closest('picture');
+      if (picture) {
+        picture.querySelectorAll('source[data-srcset]').forEach(function (source) {
+          source.srcset = source.getAttribute('data-srcset');
+          source.removeAttribute('data-srcset');
+        });
+      }
+      img.src = img.getAttribute('data-src');
+      img.removeAttribute('data-src');
+    }
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(load);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          load(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '300px 0px' });
+    targets.forEach(function (img) { io.observe(img); });
+  }
+
+  /* ---------------------------------------------------------
      Count-up stat numbers
      --------------------------------------------------------- */
   function initCounters() {
@@ -358,6 +396,7 @@
   function init() {
     initHeader();
     initMotion();
+    initLazyMedia();
     initCounters();
     initDialogs();
     initPhoneMasks();

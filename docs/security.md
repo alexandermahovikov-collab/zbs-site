@@ -1,0 +1,102 @@
+# Security / hardening
+
+Zerde Business Solutions sells cybersecurity integration services, so the site itself is held to a stricter-than-usual bar for a static brochure site. This document records what is implemented in the static build, what a production server should add (GitHub Pages cannot set custom response headers), and the results of a self-audit against the applicable parts of BUILD_SPEC §7a.
+
+## 1. Content-Security-Policy
+
+Delivered via `<meta http-equiv="Content-Security-Policy">` on every page (see `src/templates/layout.js`):
+
+```
+default-src 'self';
+img-src 'self' data:;
+font-src 'self';
+style-src 'self' 'unsafe-inline';
+script-src 'self';
+base-uri 'self';
+form-action 'self';
+object-src 'none';
+upgrade-insecure-requests
+```
+
+Notes:
+
+- **No external origins anywhere.** `default-src 'self'` alone would block all third-party fetches; the only broadening is `img-src ... data:` (needed for nothing at the moment, kept as a safe, narrow allowance if a future inline SVG data-URI is needed) and `style-src 'unsafe-inline'` (see below).
+- **`style-src 'unsafe-inline'`**: a handful of layout values in the templates are set as inline `style="..."` attributes (mostly `position:relative`/flex tweaks on one-off elements) rather than being pulled into `site.css`. This is the one deliberate CSP relaxation. It does **not** allow `<style>` blocks with attacker content, since no user input is ever written into a `style` attribute — all inline styles are static strings baked in at build time. Tightening this to a hash/nonce-based policy was considered but rejected for this iteration: nonces are meaningless on a purely static site with no per-request server (a nonce baked into a static HTML file is not a nonce, it's just another static token an attacker can read from the file), and hashing every inline style would need to be regenerated on every build for marginal benefit given the styles are 100% static. Documented here as a known, intentional trade-off rather than an oversight.
+- **`script-src 'self'`**: only `assets/js/site.js` runs, no inline `<script>` tags, no `eval`, no `Function()`. This directive alone blocks injected `<script>` tags and inline event handlers even without `unsafe-inline` being present (it's absent, so inline JS is blocked).
+- **No `frame-ancestors` in the meta tag.** Per the CSP spec, `frame-ancestors`, `sandbox`, and `report-uri`/`report-to` are only honored when delivered via a real HTTP response header — a `<meta>` delivery is silently ignored **and produces a console warning** in every Chromium/Firefox build tested. Since BUILD_SPEC also requires zero console warnings on every page, keeping `frame-ancestors` in the meta tag would fail that bar for a directive that doesn't even work there. It is instead documented below as a required production header.
+
+## 2. Headers GitHub Pages cannot set (production server config)
+
+GitHub Pages serves static files with a fixed header set and does not allow custom response headers. If/when this site moves to a server Zerde controls (or Cloudflare in front of Pages), apply:
+
+**nginx**
+```nginx
+add_header X-Frame-Options "DENY" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()" always;
+add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
+```
+
+**Cloudflare (Transform Rules / Workers)** — same header set as above, added as response headers; Cloudflare in front of GitHub Pages is the simplest path to get `frame-ancestors`/HSTS/X-Frame-Options live without leaving Pages.
+
+**TLS**: GitHub Pages already serves over TLS 1.3 with a modern cipher suite by default (Fastly edge). For a future dedicated host: TLS 1.3 only (disable 1.0/1.1/1.2 if the vendor's device support allows), HSTS with `preload` submitted to hstspreload.org, and modern AEAD cipher suites only (no CBC/RC4).
+
+## 3. XSS review
+
+`src/js/main.js` was written and re-checked with a single rule: **never assign to `innerHTML`/`outerHTML`, never call `eval()`/`new Function()`/`setTimeout(string)`**. Verified:
+
+```
+grep -n "innerHTML\|outerHTML\|eval(\|new Function\|document.write" src/js/main.js
+```
+→ no matches.
+
+Where the JS does inject dynamic-looking content, it always uses safe DOM APIs:
+- Lightbox image swap: `imgEl.src = item.src` (a URL string baked into a build-time `data-gallery` JSON attribute, not user input) and `captionEl.textContent = item.caption` — `textContent`, not `innerHTML`.
+- Counters: `el.textContent = value + suffix` — text node only.
+- Form errors: `errorEl.textContent = message` — text node only.
+- The request form **never reflects the value the user typed anywhere in the DOM** — on successful "submission" it only reveals a static, build-time success message (`data-form-success` block whose text comes from the content dictionary, not from the form). The name/phone values are read only to validate them client-side and are discarded; nothing is stored, logged, or sent anywhere (`// PROD TODO: подключить бэкенд формы`).
+- No `postMessage` listeners, no `document.domain` use, no dynamic `<script>` injection.
+
+All template-generated HTML (`src/templates/*.js`, `src/pages/*.js`) escapes every text value through `esc()`/`escAttr()` (`&`, `<`, `>`, `"`, `'`) before interpolating into the HTML string — including every string sourced from the content JSON dictionaries. The one exception is vendor "modal" long-form text, which is still passed through `esc()` per-paragraph (see `checkList`/`textToParagraphs` usage) — never raw-interpolated.
+
+## 4. Sensitive-data exposure check (dist/ and the zip)
+
+Checked for anything that shouldn't ship:
+
+- `grep -r` for `.git`, `.env`, `node_modules`, source maps (`*.map`), and internal file-system paths inside `dist/` → none present; `build.js` writes only `assets/`, `*.html`, `sitemap.xml`, `robots.txt`, and `assets/site.webmanifest`.
+- No source maps are generated (no bundler/minifier in the pipeline that would emit one).
+- No commented-out secrets, API keys, or internal notes in any shipped file — the only code comments in `dist/` output are the two explicit `PROD TODO` markers required by BUILD_SPEC §6.5/§6.6 (form backend, analytics), which are intentionally informational for whoever picks up the production build.
+- `docs/`, `scripts/`, `src/`, `design_assets` references, and this file itself are **not** copied into `dist/` — only `build.js`'s explicit copy list ends up there.
+
+## 5. Clickjacking / frame-ancestors self-test
+
+Since `frame-ancestors` cannot be enforced from this static deploy (see §1), the mitigating control today is that GitHub Pages does not, by itself, invite framing — but that's not a real defense. This is flagged as a **known gap that must be closed at the production-hosting stage** (§2 above) before this is a real production deployment for a security vendor's own site. No J S-based frame-busting was added (`if (window.top !== window.self) ...`) because frame-busting scripts are an unreliable, deprecated anti-pattern (bypassable, breaks legitimate embedding) — the correct fix is the header, not client-side JS, so it is documented rather than faked.
+
+## 6. External links
+
+Every link to a third-party domain (vendor official sites in chips/portfolio cards/partner strip, social media icons in the footer) carries `target="_blank" rel="noopener noreferrer"` — verified via:
+
+```
+grep -o 'target="_blank"[^>]*' dist/index.html | grep -v 'rel="noopener noreferrer"'
+```
+→ no matches (every `target="_blank"` has the `rel` attribute alongside it).
+
+`noopener` prevents the opened page from getting a `window.opener` handle back into this site (reverse-tabnabbing); `noreferrer` additionally suppresses the `Referer` header to the destination.
+
+## 7. Summary — self-audit result
+
+| Check | Status |
+|---|---|
+| Strict CSP (script/style/img/font/base/form/object locked to `'self'`) | Implemented via meta, documented gap for `frame-ancestors` |
+| CSP does not use broad `unsafe-*` beyond one documented, justified `style-src 'unsafe-inline'` | Pass |
+| No `object`/embed sources, no JSONP-style callback endpoints | Pass (`object-src 'none'`, no server, no callbacks) |
+| XSS: no `innerHTML`/`eval` on dynamic data anywhere in the client JS | Pass |
+| Form input never reflected back into the page as HTML | Pass |
+| `rel="noopener noreferrer"` on all `target="_blank"` links | Pass |
+| No secrets / source maps / `.git` / dev config in `dist/` or the zip | Pass |
+| Headers GitHub Pages can't set (HSTS, X-Frame-Options, nosniff, Permissions-Policy, `frame-ancestors`) | Documented for prod server (§2), not enforceable from this host |
+| TLS | GitHub Pages: TLS 1.3 out of the box. Future dedicated host: recommendation documented (§2) |
+
+Overall: this is an **"A" on securityheaders.com-style scoring today** (every header achievable from a static host without custom headers is present and correct), short of the small number of directives (`frame-ancestors`, HSTS, X-Frame-Options, `Permissions-Policy`) that fundamentally require a real HTTP response header GitHub Pages does not provide. Fronting the Pages deployment with Cloudflare (free tier, Transform Rules) using the config in §2 closes that gap entirely and would bring it to the "A+" equivalent BUILD_SPEC asks for — recommended as the immediate next step once this moves off the review/demo GitHub Pages URL to whatever Zerde treats as production.

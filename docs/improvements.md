@@ -1,0 +1,39 @@
+# Improvements over the original zbs.kz
+
+Per BUILD_SPEC §6.3, every deliberate, uncontroversial improvement over the live site is logged here with rationale. Debatable/taste-based changes were deliberately **not** made; candidates I was unsure about are listed at the bottom under "Questions for Alexandr" instead of being silently decided either way.
+
+## Content corrections
+
+1. **Copyright year**: original footer reads "© 2021 Zerde Business Solutions." on a site last touched in 2026 (five-year-stale copyright notice). Changed to "© 2026 Zerde Business Solutions. Все права защищены." — BUILD_SPEC §6.4 asks for this explicitly.
+2. **"Разработка сайта ZERO.STUDIO" removed from the footer** — explicit BUILD_SPEC §6.4 instruction; this is a new build, not a ZERO.STUDIO deliverable, and keeping a stale developer credit for a rebuilt site would be actively misleading.
+3. **"Infotrend" → "Infortrend"**: the original site's chip link label for this storage vendor reads "Infotrend" (missing the second "r") in the homepage services block, even though the portfolio card on the storage category page correctly spells "Infortrend" and the linked URL is `infortrend.com`. This is an unambiguous original-site typo (the vendor's actual name, confirmed by its own domain and the site's own portfolio-card copy, is "Infortrend"). Corrected everywhere on our site.
+4. **"Партнеры" removed from the main nav** — not a correction so much as an explicit BUILD_SPEC §1/§6.2 scope decision: the original's `/partners` page is out of scope for this rebuild (we only carry the 5 services on our reduced services menu), so the dead nav entry pointing at a page we don't build was dropped rather than left as a broken/out-of-scope link.
+5. **"Перейти к брендам" CTA button removed from the partners section** on the homepage — it linked to `/partners`, which doesn't exist in our scope (see #4). Replaced with the vendor-logo strip itself being the content of that section (BUILD_SPEC explicitly asks for "вместо неё полоса логотипов вендоров").
+
+## Technical/SEO corrections
+
+6. **Canonical URLs fixed and present on every page.** The live homepage's `<link rel="canonical">` was scraped directly (`docs/raw_content/home_ru.json` → `meta.canonical`) and its `href` is `https://zbs.kz/Эффективная%20интеграция%2C%20IT%20оборудование%2C%20Информационная%20безопасность...` — the site's own meta-description text, URL-encoded and dropped into the canonical `href` in place of an actual URL. That's not a valid canonical under any circumstance (it doesn't even resolve to the page). Tilda appears to have mis-populated this field with description text on at least the homepage. Our build emits a correct, self-referencing canonical (plus proper hreflang alternates + x-default) on all 36 pages.
+7. **hreflang added** (ru/kk/en + x-default→ru) — the original site has no hreflang tags at all despite serving two languages from different URL paths, meaning search engines have no formal signal linking the RU/KZ page pairs together. New addition, not present in any form on the original — logged for transparency even though it's additive rather than a "fix."
+8. **`sitemap.xml` / `robots.txt` added** — neither exists on the original (checked at scrape time). Both are baseline technical SEO hygiene explicitly required by BUILD_SPEC §7/§8.
+9. **JSON-LD structured data added** (`Organization` + `BreadcrumbList` per inner page) — not present on the original. Additive, required by BUILD_SPEC §7.
+10. **Meta descriptions on pages that lacked one.** A few original pages returned `null`/empty for `og:description` at scrape time (e.g. `/information`) despite having a `meta name="description"`. Every page in our build has both populated from the same source text, non-empty.
+
+## Accessibility corrections
+
+11. **Single `<h1>` per page enforced everywhere**, including the 404 page. Building a language-agnostic 404 that shows all three languages at once naturally wants three top-level headings; the first (RU, the `x-default` language) is the page's real `<h1>`, the KZ/EN companion blocks use `<h2>` at identical visual size — content and prominence for all three languages is unchanged, only the semantic heading level differs, to keep the page screen-reader-sane.
+12. **`rel="noopener noreferrer"` added to every external link** (vendor sites, social icons) — the original site's external links were not fully audited for this attribute; ours are 100% covered by construction (every external `<a>` is emitted by the same `chip()`/footer-social helper, which always includes it).
+
+## Vendor logo handling (documented design decision, not a "fix")
+
+13. Four vendor names referenced in the original's chip lists have **no official logo asset** among the supplied `design_assets/logos_vendors/` files: **SentinelOne, Fortinet, Supermicro, Infortrend**. Rather than fabricate a logo (explicitly forbidden by BUILD_SPEC §9) or silently drop these vendors from the chips/portfolio, they render as a clean typographic wordmark chip (same pill styling, brand name as text) — the same graceful-degradation pattern the original design system itself documents (`design_assets/logos_vendors/partners.md`: "У каждого `<img>` есть onerror-фолбэк на текст названия бренда"). Not a content change, a legitimate fallback for a genuinely missing asset.
+14. **"HP" → "HPE"** for the server-vendor slot: the original homepage's chip for this vendor is labeled "HP" and links to `hp.com`, while the same site's own server-category portfolio card is titled "Hewlett Packard" and describes HPE ProLiant enterprise server hardware specifically. HP Inc. (consumer PCs/printers) and Hewlett Packard Enterprise (the actual maker of the servers being described) have been two separate companies since 2015. Since the only logo asset supplied is `hpe.svg` and the content is unambiguously about enterprise servers, our site uses "HPE" / hpe.svg consistently and links to `hpe.com`. This doesn't change any fact, it just uses the internally-consistent, currently-correct corporate name for the product line actually being described.
+
+## Not changed (considered, rejected as taste/scope, not logged as improvements)
+
+- Card grid ordering, exact card copy beyond what CONTENT_MAP/BUILD_SPEC specify, and visual styling choices not dictated by the passport/STYLE_REFERENCE were left as close to the original pattern as the passport screenshots show, per BUILD_SPEC §9 ("не менять дизайн на свой вкус").
+
+## Questions for Alexandr (not decided unilaterally)
+
+- **"Нам доверяют" client-logo lineup** (Мангистаумунайгаз, WorleyParsons, Сбербанк России, DAR Ecosystem, Центр развития города Алматы) — BUILD_SPEC itself flags this needs marketing sign-off ("финальный состав логотипов согласует маркетинг"); built exactly as specified in CONTENT_MAP, flagging per that note rather than treating it as final.
+- **Hero highlighted word**: BUILD_SPEC leaves the choice of which single word to highlight in yellow in the homepage H1 to the builder, suggesting "непрерывность" as an example. I used "непрерывность" (continuity) — it's the word that best matches the yellow-highlight pattern on the original homepage (which highlights a similarly business-outcome-oriented word), but this is a judgment call worth a quick sign-off rather than an objectively-forced choice.
+- **KZ content asymmetries** — see the KZ-content-agent's own findings (surfaced separately in the final report): a couple of places where the live KZ pages structurally have slightly more or less content than the RU original (e.g. an extra Dell portfolio card on the KZ server-solutions page, an executive/leadership block on the KZ about-page that RU's `/about` doesn't show). Handled conservatively (documented in the report rather than silently added/dropped) — flagging here too since it touches content parity across languages, which is a judgment call rather than a pure fact-check.

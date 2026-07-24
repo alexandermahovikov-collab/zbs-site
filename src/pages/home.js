@@ -13,9 +13,17 @@ function render(ctx) {
 
   const whyItems = p.whyUs.items.map((i) => `<li><span class="check-icon">${ICONS.check}</span><span>${esc(i)}</span></li>`).join('\n        ');
 
-  const trustLogos = p.trust.logos.map((l) => `<div class="trust-logo reveal">
-        <img src="${escAttr(ctx.assets)}logos_clients/${escAttr(l.file)}" alt="${escAttr(l.name)}" loading="lazy">
-      </div>`).join('\n      ');
+  const trustLogos = p.trust.logos.map((l) => {
+    const pngUrl = `${ctx.assets}logos_clients/${l.file}`;
+    const webpUrl = `${ctx.assets}logos_clients/${l.file.replace('.png', '.webp')}`;
+    return `<div class="trust-logo reveal">
+        <picture>
+          <source data-srcset="${escAttr(webpUrl)}" type="image/webp">
+          <img class="lazy-img" data-src="${escAttr(pngUrl)}" alt="${escAttr(l.name)}" width="160" height="80">
+        </picture>
+        <noscript><img src="${escAttr(pngUrl)}" alt="${escAttr(l.name)}" width="160" height="80"></noscript>
+      </div>`;
+  }).join('\n      ');
 
   const serviceCards = p.services.cards.map((card) => {
     const chips = card.chips.map((vk) => chip(ctx, vk)).join('\n            ');
@@ -25,12 +33,18 @@ function render(ctx) {
     // vendor-chip <a> links (external), and HTML forbids nesting <a> inside
     // <a> (browsers silently split/corrupt the DOM if you do). The card
     // title and the arrow are each their own link to the service page.
+    // Decorative card art only — deferred via JS (IntersectionObserver,
+    // see initLazyMedia in site.js) since it contributes nothing to first
+    // paint; <noscript> covers browsers with JS disabled.
     const webpPattern = card.pattern.replace('.png', '.webp');
+    const pngUrl = `${ctx.assets}patterns/${card.pattern}`;
+    const webpUrl = `${ctx.assets}patterns/${webpPattern}`;
     return `<div class="service-card${accentClass} reveal">
         <picture>
-          <source srcset="${escAttr(ctx.assets)}patterns/${escAttr(webpPattern)}" type="image/webp">
-          <img class="service-card-pattern" src="${escAttr(ctx.assets)}patterns/${escAttr(card.pattern)}" alt="" loading="lazy" width="260" height="260">
+          <source data-srcset="${escAttr(webpUrl)}" type="image/webp">
+          <img class="service-card-pattern lazy-img" data-src="${escAttr(pngUrl)}" alt="" width="260" height="260">
         </picture>
+        <noscript><img class="service-card-pattern" src="${escAttr(pngUrl)}" alt="" width="260" height="260"></noscript>
         <div class="service-card-top">
           <h3><a class="service-card-link" href="${escAttr(ctx.href(card.key))}">${esc(card.title)}</a></h3>
           ${desc}

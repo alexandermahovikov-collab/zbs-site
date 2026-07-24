@@ -10,6 +10,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const sharp = require('sharp');
 
 const SRC = '/Users/alexandrmakhovikov/Claude Workspace/Cowork/Projects/zbs.kz/design_assets';
@@ -31,13 +32,22 @@ function copy(from, to) {
 async function main() {
   console.log('== prepare_assets ==');
 
-  // --- Fonts (as-is, already woff) ---
+  // --- Fonts: keep WOFF as the guaranteed-compatible fallback, and emit a
+  // losslessly-recompressed WOFF2 (same glyph outlines/hinting/tables,
+  // ~24% smaller container) as the primary source (BUILD_SPEC only
+  // supplied .woff; WOFF2 here is a pure re-container, not a different
+  // font). ---
   ensureDir(path.join(OUT, 'fonts'));
   for (const f of fs.readdirSync(path.join(SRC, 'fonts'))) {
     if (!f.endsWith('.woff')) continue;
     copy(path.join(SRC, 'fonts', f), path.join(OUT, 'fonts', f));
   }
-  console.log('Fonts copied.');
+  try {
+    execFileSync('python3', [path.join(__dirname, 'woff_to_woff2.py'), path.join(OUT, 'fonts')], { stdio: 'inherit' });
+  } catch (err) {
+    console.warn('  WOFF2 generation skipped (fontTools not available):', err.message);
+  }
+  console.log('Fonts copied (+ woff2 where available).');
 
   // --- Brand logos ---
   ensureDir(path.join(OUT, 'brand'));
@@ -45,13 +55,28 @@ async function main() {
   copy(path.join(SRC, 'zerde_logo_white.svg'), path.join(OUT, 'brand', 'zerde_logo_white.svg'));
   console.log('Brand logos copied.');
 
-  // --- Icons (GIF, as-is) ---
+  // --- Icons: animated GIFs, used ONLY as tiny (26-28px) section-label
+  // markers, but supplied at 400px-wide/40-80-frame source resolution
+  // (150-300KB each x 7 = ~1.5MB just for decorative labels). Re-encoded
+  // at a resolution that still looks crisp at 2x/3x display density —
+  // same animation, same frames, same content, just not 15x oversized.
   ensureDir(path.join(OUT, 'icons'));
   for (const f of fs.readdirSync(path.join(SRC, 'icons'))) {
     if (!f.endsWith('.gif')) continue;
-    copy(path.join(SRC, 'icons', f), path.join(OUT, 'icons', f));
+    const srcPath = path.join(SRC, 'icons', f);
+    const outPath = path.join(OUT, 'icons', f);
+    try {
+      const img = sharp(srcPath, { animated: true }).resize({ width: 64, height: 64, fit: 'inside' });
+      const buf = await img.gif({ colours: 48, effort: 7 }).toBuffer();
+      if (fs.existsSync(outPath)) fs.rmSync(outPath, { force: true });
+      fs.writeFileSync(outPath, buf);
+      fs.chmodSync(outPath, 0o644);
+    } catch (err) {
+      console.warn(`  icon resize failed for ${f}, falling back to original copy: ${err.message}`);
+      copy(srcPath, outPath);
+    }
   }
-  console.log('Icons copied.');
+  console.log('Icons resized to display resolution (64px) + copied.');
 
   // --- Vendor logos (svg/png, as-is; skip partners.md) ---
   ensureDir(path.join(OUT, 'logos_vendors'));
@@ -61,13 +86,24 @@ async function main() {
   }
   console.log('Vendor logos copied.');
 
-  // --- Client logos (only the canonical client_*.png set referenced by ru.json) ---
+  // --- Client logos (only the canonical client_*.png set referenced by
+  // ru.json). Displayed at max-height:48px but supplied up to 917x916 —
+  // resize to a sane 2x/3x-retina display size and emit a WebP primary
+  // with the resized PNG kept as the <picture> fallback. ---
   ensureDir(path.join(OUT, 'logos_clients'));
   const clientFiles = ['client_mmg.png', 'client_worley.png', 'client_sberbank.png', 'client_dar.png', 'client_almaty_dc.png'];
   for (const f of clientFiles) {
-    copy(path.join(SRC, 'logos_clients', f), path.join(OUT, 'logos_clients', f));
+    const srcPath = path.join(SRC, 'logos_clients', f);
+    const pngOut = path.join(OUT, 'logos_clients', f);
+    const webpOut = path.join(OUT, 'logos_clients', f.replace('.png', '.webp'));
+    const resized = sharp(srcPath).resize({ height: 160, withoutEnlargement: true });
+    const resizedBuf = await resized.png({ compressionLevel: 9 }).toBuffer();
+    if (fs.existsSync(pngOut)) fs.rmSync(pngOut, { force: true });
+    fs.writeFileSync(pngOut, resizedBuf);
+    fs.chmodSync(pngOut, 0o644);
+    await sharp(srcPath).resize({ height: 160, withoutEnlargement: true }).webp({ quality: 88 }).toFile(webpOut);
   }
-  console.log('Client logos copied.');
+  console.log('Client logos resized (160px) + webp variants generated.');
 
   // --- Patterns (keep PNG as fallback, emit WebP as primary for perf) ---
   ensureDir(path.join(OUT, 'patterns'));
@@ -79,8 +115,8 @@ async function main() {
     // background, so a smaller raster is visually indistinguishable but
     // much lighter — this is the main first-screen weight contributor.
     await sharp(path.join(SRC, 'patterns', f))
-      .resize({ width: isWave ? 480 : 900, withoutEnlargement: true })
-      .webp({ quality: isWave ? 42 : 80 })
+      .resize({ width: isWave ? 360 : 900, withoutEnlargement: true })
+      .webp({ quality: isWave ? 35 : 80 })
       .toFile(path.join(OUT, 'patterns', f.replace('.png', '.webp')));
   }
   console.log('Patterns copied + webp variants generated.');
