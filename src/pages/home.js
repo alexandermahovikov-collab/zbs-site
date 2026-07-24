@@ -21,23 +21,27 @@ function render(ctx) {
     const chips = card.chips.map((vk) => chip(ctx, vk)).join('\n            ');
     const accentClass = card.accent ? ' card-accent' : '';
     const desc = card.description ? `<p class="service-card-desc">${esc(card.description)}</p>` : '';
+    // NOTE: this card is a <div>, not an <a> — it holds several independent
+    // vendor-chip <a> links (external), and HTML forbids nesting <a> inside
+    // <a> (browsers silently split/corrupt the DOM if you do). The card
+    // title and the arrow are each their own link to the service page.
     const webpPattern = card.pattern.replace('.png', '.webp');
-    return `<a class="service-card${accentClass} reveal" href="${escAttr(ctx.href(card.key))}">
+    return `<div class="service-card${accentClass} reveal">
         <picture>
           <source srcset="${escAttr(ctx.assets)}patterns/${escAttr(webpPattern)}" type="image/webp">
           <img class="service-card-pattern" src="${escAttr(ctx.assets)}patterns/${escAttr(card.pattern)}" alt="" loading="lazy" width="260" height="260">
         </picture>
         <div class="service-card-top">
-          <h3>${esc(card.title)}</h3>
+          <h3><a class="service-card-link" href="${escAttr(ctx.href(card.key))}">${esc(card.title)}</a></h3>
           ${desc}
           <div class="service-card-chips">
             ${chips}
           </div>
         </div>
         <div class="service-card-bottom">
-          <span class="card-arrow">${ICONS.arrow}</span>
+          <a class="card-arrow" href="${escAttr(ctx.href(card.key))}" aria-hidden="true" tabindex="-1">${ICONS.arrow}</a>
         </div>
-      </a>`;
+      </div>`;
   }).join('\n      ');
 
   const partnerLogos = p.partners.logos.map((vk) => {

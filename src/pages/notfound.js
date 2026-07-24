@@ -8,11 +8,15 @@ const { esc, escAttr } = require('../templates/util');
  * links to each language's home page directly (root, /kz/, /en/).
  */
 function render(dictByLang) {
-  const blocks = ['ru', 'kz', 'en'].map((lang) => {
+  // Exactly one <h1> on the page (a11y requirement, BUILD_SPEC §7): the
+  // primary RU block is the h1, KZ/EN companion blocks use h2 — all three
+  // are shown together since this file has no single language context.
+  const blocks = ['ru', 'kz', 'en'].map((lang, i) => {
     const p = dictByLang[lang].pages.notfound;
     const home = lang === 'ru' ? './' : `./${lang}/`;
+    const heading = i === 0 ? `<h1>${esc(p.title)}</h1>` : `<h2>${esc(p.title)}</h2>`;
     return `<div class="notfound-block">
-        <h1>${esc(p.title)}</h1>
+        ${heading}
         <p>${esc(p.text)}</p>
         <a class="btn btn-yellow" href="${escAttr(home)}">${esc(p.button)}</a>
       </div>`;

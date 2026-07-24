@@ -1,13 +1,20 @@
 'use strict';
 const { esc, escAttr, urlDir, linkTo, assetsRel, canonicalUrl, LANGS } = require('./util');
 
+// NOTE: `frame-ancestors` (and `sandbox`, `report-uri`) are intentionally
+// OMITTED here — per the CSP spec these directives are only honored when
+// delivered via a real HTTP response header, never via <meta>. Browsers
+// print a console warning and ignore the directive if it's included in a
+// meta CSP, which would violate the "zero console warnings" bar (BUILD_SPEC
+// §9). `frame-ancestors 'none'` is instead documented in docs/security.md
+// as a required production server header (GitHub Pages cannot set custom
+// response headers, so it can't be enforced from this static deploy).
 const CSP = [
   "default-src 'self'",
   "img-src 'self' data:",
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self'",
-  "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",

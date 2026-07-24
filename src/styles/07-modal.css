@@ -152,7 +152,7 @@
   overflow: hidden;
 }
 .notfound-blocks { display: flex; flex-direction: column; gap: 40px; position: relative; z-index: 1; max-width: 480px; }
-.notfound-block h1 { color: #fff; font-size: 32px; margin-bottom: 10px; }
+.notfound-block h1, .notfound-block h2 { color: #fff; font-size: 32px; margin-bottom: 10px; }
 .notfound-block p { color: rgba(255,255,255,.65); margin-bottom: 22px; }
 .notfound-logo { margin-bottom: 40px; }
 .notfound-logo img { height: 34px; margin: 0 auto; }
