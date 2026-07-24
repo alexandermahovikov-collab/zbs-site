@@ -55,6 +55,9 @@ function renderPage(opts) {
   return `<!doctype html>
 <html lang="${escAttr(opts.htmlLang || lang)}">
 <head>
+<!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters
+     (Yandex.Metrica or otherwise) are wired into this build by design
+     (BUILD_SPEC §6.6) — nothing to opt out of, nothing tracking visitors. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${escAttr(CSP)}">
