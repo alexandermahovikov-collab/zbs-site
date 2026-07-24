@@ -1,6 +1,6 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, breadcrumbHero, ICONS } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, breadcrumbHero, ICONS } = require('../templates/components');
 const { breadcrumbJsonLd } = require('./service');
 
 function render(ctx) {
@@ -31,6 +31,7 @@ function render(ctx) {
     <div class="wave-transition is-white">
       <section class="section bg-white">
         <div class="container" data-gallery='${escAttr(JSON.stringify(galleryData))}' data-gallery-target="cert-lightbox">
+          ${renderSectionLabel(ctx, p.hero.title, 'icon_certificates.gif')}
           <div class="grid grid--4 reveal-stagger">
             ${cards}
           </div>
