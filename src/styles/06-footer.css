@@ -35,8 +35,14 @@
   transition: background-color var(--dur-hover) ease-in-out, border-color var(--dur-hover) ease-in-out;
 }
 .footer-social a:hover { background: var(--c-yellow); border-color: var(--c-yellow); }
-.footer-social a:hover svg { stroke: var(--c-navy); fill: var(--c-navy); }
-.footer-social svg { width: 16px; height: 16px; stroke: #fff; fill: #fff; }
+.footer-social a:hover svg { color: var(--c-navy); }
+/* `color`, not `fill`/`stroke` directly — the icon markup uses
+   fill/stroke="currentColor" on its own shapes (see ICONS in
+   components.js), so setting `color` here lets both solid-fill icons
+   (LinkedIn/Facebook) and stroke-outline icons (Instagram) resolve to
+   the same color without one rule accidentally overriding the other
+   icon's `fill="none"`. */
+.footer-social svg { width: 16px; height: 16px; color: #fff; }
 
 .footer-col-title {
   font-size: 12px;

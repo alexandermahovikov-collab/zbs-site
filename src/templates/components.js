@@ -10,9 +10,15 @@ const ICONS = {
   burger: '<svg viewBox="0 0 20 20" fill="none"><path d="M3 6H17M3 10H17M3 14H17" stroke="#122E56" stroke-width="1.6" stroke-linecap="round"/></svg>',
   chevLeft: '<svg viewBox="0 0 20 20" fill="none"><path d="M12.5 4L6.5 10L12.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   chevRight: '<svg viewBox="0 0 20 20" fill="none"><path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  linkedin: '<svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.8c0-1.62-.03-3.7-2.26-3.7-2.26 0-2.6 1.77-2.6 3.6V23h-4V8.5z"/></svg>',
-  instagram: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1"/></svg>',
-  facebook: '<svg viewBox="0 0 24 24"><path d="M15 8.5h2.5V4.8h-2.7C11.8 4.8 10 6.6 10 9.4v2.1H7.5v3.7H10V23h3.8v-7.8h2.9l.5-3.7h-3.4V9.6c0-.8.4-1.1 1.2-1.1z"/></svg>'
+  // NOTE: every shape below carries its own explicit fill/stroke="currentColor"
+  // (never relying on inheriting a blanket CSS `fill`) — a generic
+  // `svg { fill: #fff }` rule previously cascaded onto Instagram's
+  // stroke-only rect/circle (which had no fill of their own), silently
+  // filling them solid white and turning the outline icon into a blob.
+  // `currentColor` + setting CSS `color` on the wrapper is the fix.
+  linkedin: '<svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.8c0-1.62-.03-3.7-2.26-3.7-2.26 0-2.6 1.77-2.6 3.6V23h-4V8.5z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M15 8.5h2.5V4.8h-2.7C11.8 4.8 10 6.6 10 9.4v2.1H7.5v3.7H10V23h3.8v-7.8h2.9l.5-3.7h-3.4V9.6c0-.8.4-1.1 1.2-1.1z"/></svg>'
 };
 
 function activePage(ctx, key) {
