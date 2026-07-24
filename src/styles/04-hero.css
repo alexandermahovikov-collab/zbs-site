@@ -167,6 +167,19 @@
 }
 .wave-transition.is-white { background: var(--c-card); }
 
+/* Homepage-only refinement (STYLE_REFERENCE: "вогнутая волна по центру
+   на главной" — a concave dip at the center, specifically on the
+   homepage; the passport screenshots confirm inner pages use the plain
+   uniform rounded-corner cap above, no center dip). An elliptical mask
+   "bites" a small notch out of the top-center so the dark hero shows
+   through there, matching the reference's silhouette. */
+.wave-transition--dip {
+  mask-image: radial-gradient(ellipse 110px 34px at 50% -4px, transparent 97%, #000 100%);
+  mask-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 110px 34px at 50% -4px, transparent 97%, #000 100%);
+  -webkit-mask-repeat: no-repeat;
+}
+
 /* Dark sections elsewhere (CTA panels, testimonials) reuse the static
    wave texture without rotation. */
 .section-dark-texture {

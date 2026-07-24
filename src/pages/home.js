@@ -93,7 +93,7 @@ function render(ctx) {
       <div class="hero-scroll-cue" aria-hidden="true"></div>
     </section>
 
-    <div class="wave-transition is-white">
+    <div class="wave-transition is-white wave-transition--dip">
       <section class="section">
         <div class="container">
           ${renderSectionLabel(ctx, p.stats.sectionLabel, 'icon_about.gif')}
