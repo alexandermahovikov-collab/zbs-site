@@ -128,6 +128,16 @@
   background: none;
   color: var(--c-yellow);
 }
+/* n6 (review round 2): inner-page heroes render smaller than the
+   homepage hero on the live original — see the --fs-h1-inner/
+   --lh-h1-inner token comment in 01-tokens.css for the measurements
+   and the two pages (vacancies, policy) intentionally left out of
+   this. Same specificity as `.hero h1` above; wins on source order,
+   applies only where the extra `.hero--inner` class is present. */
+.hero--inner h1 {
+  font-size: var(--fs-h1-inner);
+  line-height: var(--lh-h1-inner);
+}
 
 .hero-lead {
   border-left: 1px solid var(--c-border-dark);

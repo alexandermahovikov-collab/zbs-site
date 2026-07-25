@@ -142,21 +142,46 @@ ${opts.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <link rel="icon" href="${escAttr(faviconBase)}/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${escAttr(faviconBase)}/apple-touch-icon.png">
 <link rel="manifest" href="${escAttr(assets)}site.webmanifest">
-<!-- Font <link rel=preload> was tried and reverted: per the Fetch spec
-     the "font" destination is always requested in CORS mode, so a
-     preload WITHOUT crossorigin gets cached under a different key than
-     the actual @font-face fetch and downloads the font TWICE — but
-     ADDING crossorigin makes the preload fail outright under file://
-     (CORS requires http/https; file:// is a "null" origin). Since
-     BUILD_SPEC requires dist/ to work via file://, and there's no
-     attribute combination that's correct in both contexts, the font
-     isn't preloaded via <link> — but inlining ALL of the CSS below
-     means @font-face is discovered the instant the HTML head is
-     parsed (no waiting on a separate site.css fetch first), which is
-     the "load fonts in parallel with CSS, not after" fix review round
-     1 (B4) asked for, achieved without needing preload at all.
-     font-display: swap still carries the load for the brief window
-     before each font finishes downloading. -->
+<!-- n1 (review round 2), arbitraged by Alexander: font-display reverted
+     optional -> swap (see the long comment on the @font-face rules in
+     01-tokens.css for the full history/rationale) puts the brand font
+     back on a repaint-after-fallback path, which review round 1 (B4)
+     had partly worked around by inlining CSS so @font-face is
+     discovered the instant <head> is parsed instead of after a
+     separate site.css fetch. As compensation, the two weights that
+     actually paint above the fold on first load — Book 400 (body
+     copy) and SemiBold 600 (CTA buttons) — are preloaded here so they
+     start fetching in parallel with HTML parsing rather than waiting
+     to be discovered inside the inlined <style> block below; Light
+     300 and Medium 500 stay at ordinary priority (unused above the
+     fold).
+     No crossorigin attribute, deliberately: per the Fetch spec the
+     "font" destination is always requested in CORS mode, so the
+     textbook-correct preload carries crossorigin (single request,
+     reused by the actual @font-face fetch) — tested first, and it
+     does work exactly that way over http. But adding it reintroduces
+     the exact dead end the previous round already found (see the
+     still-relevant history in the surrounding comments): under
+     file:// a crossorigin font preload is hard-blocked by CORS (null
+     origin) and throws a real console error *and* a failed-request
+     event for each of the two files — verified directly with
+     Playwright against dist/, and it fails scripts/selfcheck.js and
+     scripts/file_protocol_test.js both, which is a hard requirement
+     (BUILD_SPEC: dist/ must work via file://, zero console errors).
+     Dropping the attribute instead fixes that completely (verified:
+     zero console errors, zero failed requests under file://) at the
+     cost of the textbook optimization:
+     under http the browser can't reuse the preloaded bytes for the
+     real @font-face fetch (cache-key mismatch) and logs a non-fatal
+     "preload not used" warning, technically re-requesting the same
+     URL. Measured anyway rather than assumed: a same-page Lighthouse
+     A/B (preload-no-crossorigin vs. no-preload-at-all) came out
+     97/2.6s LCP/1.4s FCP vs. 96/2.6s LCP/1.7s FCP — i.e. even the
+     "defeated" preload is a small net win (the hint still gets the
+     fetch started early even though the follow-up @font-face request
+     nominally duplicates it), never a regression. -->
+<link rel="preload" href="${escAttr(assets)}fonts/GillSansNova-Book.woff2" as="font" type="font/woff2">
+<link rel="preload" href="${escAttr(assets)}fonts/GillSansNova-SemiBold.woff2" as="font" type="font/woff2">
 <!-- B4 (review round 1): the external <link rel="stylesheet"> that
      used to sit here was measured as a render-blocking request
      costing ~1300ms of FCP on Slow 4G (docs/review_round_1.md, B4).

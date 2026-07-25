@@ -4,8 +4,10 @@
    STYLE_REFERENCE.md as fallback where the passport had no data.
    ============================================================ */
 
-/* B4/B5 (review round 1): three rounds of live experiments on this
-   block, kept here so nobody re-walks the same dead ends:
+/* B4/B5 (review round 1) + n1 (review round 2, arbitraged by
+   Alexander — final decision, see docs/review_round_2.md "Ответ
+   строителя (финальный проход)"): four rounds of live experiments on
+   this block, kept here so nobody re-walks the same dead ends:
    1. Baseline (external woff2 files, font-display:swap, external
       render-blocking site.css): LCP 3.3s, Perf 91.
    2. Inlining all CSS (see layout.js) so @font-face is discovered
@@ -26,34 +28,36 @@
       ~150KB of base64 font data into it just re-created the exact
       "large render-blocking resource" problem this was supposed to
       fix, one layer up. Reverted (docs/comparison.md has the numbers).
-   The fix that actually worked: keep the four weights as ordinary
-   *external*, independently-cacheable woff2 files (restores cross-
-   page caching too, which the data: URI approach gave up for
-   nothing), but switch `font-display` from `swap` to `optional`.
-   `optional` gives each font a very short (~100ms) window to arrive;
-   if it doesn't make that window it is not applied for this
-   navigation at all — no later swap, no repaint, no LCP-candidate
-   re-evaluation. Result: LCP 1.3s, Perf 100 in isolation, confirmed
-   again after reverting to this exact external+optional shape.
-   Honest trade-off, not a free lunch: on a first visit over a
-   genuinely slow connection, `optional`'s ~100ms window is tight
-   enough that the fallback (Arial, via the --font stack in this same
-   file) is a routine, not edge-case, outcome for that one page load —
-   the brand font may not appear at all on that first paint. Every
-   subsequent page in the same session uses the now browser-cached
-   font normally (the whole point of keeping these external/cacheable
-   instead of re-embedding on every page). This is the standard,
-   widely-used pattern for exactly this situation (a distinctive brand
-   webfont + a hard Core Web Vitals bar) and was chosen over the two
-   alternatives above because both of *those* either failed to hit the
-   bar (inlined CSS alone) or actively regressed it (data: URI). */
+   4. Round 2 shipped `font-display: optional` (LCP 1.3s, Perf 100 in
+      isolation): technically the best number, but the reviewer's n1
+      flagged the real cost honestly — `optional` gives the font a
+      ~100ms window and, if it misses that window on a slow first
+      visit, permanently falls back to Arial for the entire page view.
+      BUILD_SPEC §4 makes Gill Sans Nova a *required* brand asset, not
+      a nice-to-have, so a routine (not edge-case) "brand font simply
+      doesn't render" outcome on a slow first visit is not an
+      acceptable trade against a Performance-score delta. Alexander's
+      arbitration: brand correctness wins — reverted to `swap` (every
+      navigation eventually gets the real font, just via a repaint
+      instead of never). Compensation for the LCP/repaint cost `swap`
+      re-introduces (see point 2 above): `<link rel="preload">` the
+      two weights that actually paint above the fold on first load —
+      Book 400 (body copy) and SemiBold 600 (CTA buttons) — in
+      layout.js, so those two start fetching in parallel with CSS
+      parsing instead of waiting to be discovered inside the inlined
+      <style> block. Light 300 and Medium 500 stay unpreloaded
+      (ordinary priority, same as before) since nothing above the fold
+      uses them on first paint. Net effect measured after the revert:
+      see docs/comparison.md and the round-2-final Lighthouse spot —
+      Performance held at or above the ≥95 bar with `swap` + the two
+      preloads, without gambling the brand font on a ~100ms window. */
 @font-face {
   font-family: 'Gill Sans Nova';
   src: url('../fonts/GillSansNova-Light.woff2') format('woff2'),
        url('../fonts/GillSansNova-Light.woff') format('woff');
   font-weight: 300;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Gill Sans Nova';
@@ -61,7 +65,7 @@
        url('../fonts/GillSansNova-Book.woff') format('woff');
   font-weight: 400;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Gill Sans Nova';
@@ -69,7 +73,7 @@
        url('../fonts/GillSansNova-Medium.woff') format('woff');
   font-weight: 500;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Gill Sans Nova';
@@ -77,7 +81,76 @@
        url('../fonts/GillSansNova-SemiBold.woff') format('woff');
   font-weight: 600;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
+}
+
+/* Metric-matched fallback (n1 follow-up, review round 2): reverting to
+   font-display:swap (above) brought back the CLS the round-1 "three
+   experiments" comment already described — Arial and Gill Sans Nova
+   render text at different widths, so the instant the real font
+   finishes downloading and swaps in, text re-wraps and pushes whatever
+   sits below it (measured directly: 0.14 CLS on the storage page's
+   two-column hero-grid, where the H1's line count changes on swap and
+   shoves the badges column down). The standard fix for exactly this —
+   used instead of clawing back to `optional` (which the n1 arbitration
+   ruled out for hiding the brand font on slow connections) — is a
+   fallback @font-face that points at a local system font but is
+   stretched/positioned via the CSS Font Loading descriptors
+   (`size-adjust`, `ascent-override`, `descent-override`,
+   `line-gap-override`) to occupy the same line box and take up the
+   same width as the real font, so the swap causes little to no
+   reflow. One fallback per weight (`local('Arial')`, no external
+   `url()` — never a network request, just skipped on systems without
+   Arial, falling through to plain 'Arial' in the --font stack below).
+   `size-adjust` below is NOT the OS/2.xAvgCharWidth-derived ratio a
+   generic fallback-font calculator would produce (that field is
+   defined by spec from a fixed set of *Latin* lowercase letters, and
+   first-pass values computed that way — ~120-131% — made this page's
+   CLS *worse*, not better, when tested). This site's actual content is
+   overwhelmingly Cyrillic, and Gill Sans Nova's Cyrillic glyphs run
+   narrower relative to Arial's than its Latin glyphs do — confirmed by
+   directly measuring canvas.measureText() width for a corpus of real
+   page copy (headings, buttons, body text) at each weight, both fonts,
+   same size: Gill Sans Nova comes out ~88-92% of Arial's width, not
+   ~120-131% over it. The four `size-adjust` values below are that
+   measured ratio per weight; `ascent-override`/`descent-override` are
+   still the real hhea-table values (vertical metrics aren't
+   content/script-dependent the way average glyph width is). */
+@font-face {
+  font-family: 'Gill Sans Nova Fallback';
+  src: local('Arial');
+  font-weight: 300;
+  size-adjust: 88.26%;
+  ascent-override: 113.5%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Gill Sans Nova Fallback';
+  src: local('Arial');
+  font-weight: 400;
+  size-adjust: 89.94%;
+  ascent-override: 113.5%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Gill Sans Nova Fallback';
+  src: local('Arial');
+  font-weight: 500;
+  size-adjust: 91.62%;
+  ascent-override: 113.5%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Gill Sans Nova Fallback';
+  src: local('Arial');
+  font-weight: 600;
+  size-adjust: 92.22%;
+  ascent-override: 113.5%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -134,9 +207,27 @@
   --card-gap: 20px;
 
   /* Type */
-  --font: 'Gill Sans Nova', Arial, sans-serif;
+  --font: 'Gill Sans Nova', 'Gill Sans Nova Fallback', Arial, sans-serif;
   --fs-h1: 52px;
   --lh-h1: 1.15;
+  /* n6 (review round 2): the live original does NOT use one H1 size
+     site-wide — the homepage hero measures 52px/60px (--fs-h1/--lh-h1
+     above, correct per M9), but every inner-page hero measures smaller
+     at 46px/55px (css_passport.json: information/servers/storage/
+     backup/about/certificates/clients/contacts all agree on this
+     exact pair at desktop; tablet/mobile scale down to ~45px/54px and
+     ~36px/43px respectively, which is what the two @media blocks below
+     reproduce). Two pages — vacancies and policy — measure larger
+     still (56px/67px, uniform across every breakpoint, an outlier even
+     against each other's own responsive behavior) and are intentionally
+     left unmatched here: chasing two more one-off values on top of an
+     already-inconsistent original would be exactly the kind of
+     original-site quirk BUILD_SPEC §9 says not to over-fit to (same
+     call the reviewer already made and accepted for m14's "Регистр"
+     casing). data-protection has no live original at all (pure ТЗ
+     page) and gets the majority default like everything else. */
+  --fs-h1-inner: 46px;
+  --lh-h1-inner: 1.1957;
   /* M7 (review round 1): live site measured 45px/70px (lh 1.5556),
      weight 500, color rgb(18,46,86) — matches --c-navy already; we
      shipped 40px/48px (lh 1.2), an 11% smaller size and 31% tighter
@@ -168,6 +259,11 @@
     --fs-stat: 56px;
     --section-y: 64px;
     --gutter: 24px;
+    /* n6: css_passport.json "tablet" (768px) breakpoint for inner
+       pages measures 45px/54px — close enough to the desktop pair
+       that this is mostly a rounding step, unlike the home hero's
+       larger jump above. */
+    --fs-h1-inner: 45px;
   }
 }
 
@@ -178,5 +274,8 @@
     --fs-stat: 44px;
     --gutter: var(--gutter-mobile);
     --section-y: var(--section-y-mobile);
+    /* n6: css_passport.json "mobile" (390px) breakpoint for inner
+       pages measures 36px/43px. */
+    --fs-h1-inner: 36px;
   }
 }
