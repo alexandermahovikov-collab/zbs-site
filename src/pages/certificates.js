@@ -12,8 +12,18 @@ function render(ctx) {
     caption: `${it.name} — ${it.caption}`
   }));
 
+  // Review round 2, "дешёвые ходы" (lcp-discovery-insight): the
+  // first thumbnail is the actual LCP element on this page (largest
+  // above-the-fold content — the h1 sits in the dark hero above it and
+  // isn't the LCP candidate). Lighthouse flagged it as
+  // `priorityHinted:false, eagerlyLoaded:false` — shipped under the
+  // same `loading="lazy"` as every other card in the grid, which is
+  // right for cards 2+ (below the fold / later in the grid) but wrong
+  // for the very first one. Textbook fix: only the first card skips
+  // `loading="lazy"` and gets `fetchpriority="high"`; every other card
+  // is unchanged.
   const cards = p.items.map((it, idx) => `<button type="button" class="thumb-card reveal" data-gallery-index="${idx}">
-        <img src="${escAttr(ctx.assets)}certificates/thumbs/${escAttr(it.file.replace('.jpg', '.webp'))}" alt="${escAttr(it.name)} — ${escAttr(it.caption)}" loading="lazy" width="220" height="293">
+        <img src="${escAttr(ctx.assets)}certificates/thumbs/${escAttr(it.file.replace('.jpg', '.webp'))}" alt="${escAttr(it.name)} — ${escAttr(it.caption)}"${idx === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} width="220" height="293">
         <div class="thumb-card-title">${esc(it.name)}</div>
         <div class="thumb-card-caption">${esc(it.caption)}</div>
       </button>`).join('\n      ');
