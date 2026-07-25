@@ -13,9 +13,35 @@
 }
 .hero--inner { padding-top: 160px; padding-bottom: 110px; }
 
+/* B5 (review round 1): this used to be sized with `inset: -30%`, which
+   resolves against `.hero`'s own (content-driven) padding box — so
+   any reflow of the hero's height (the review's specific trigger:
+   font-display:swap replacing the fallback font with Gill Sans Nova,
+   which has different line-wrapping/line-height and can change how
+   many lines the H1/lead text take) dragged this layer's box along
+   with it, registering as layout shift even though nothing about the
+   *texture* actually changed. Fixed by sizing and positioning it
+   using only viewport units and the element's own box (via
+   `transform`, which is computed from the element's post-layout size,
+   never from the parent) — `left: 50%` is the one offset kept in
+   percentage form, but that resolves against `.hero`'s WIDTH, which
+   is viewport/container-driven and does not change on font swap, only
+   HEIGHT does. 200vmax keeps the same "oversized square that never
+   exposes a corner while rotating" property the old 1.6x-of-hero
+   sizing had, just computed from a stable basis instead of an
+   unstable one.
+   Rotation is also now scoped to `.hero .hero-wave-layer` (below)
+   rather than applying unconditionally — MOTION_SPEC §4a specifies
+   rotation only for hero/header, "статична" (static) everywhere else
+   (CTA panels, results sections, etc. reuse this same class for their
+   texture layer, but must not spin). */
 .hero-wave-layer {
   position: absolute;
-  inset: -30%;
+  top: 0;
+  left: 50%;
+  width: 200vmax;
+  height: 200vmax;
+  transform: translate(-50%, -35%);
   background: url('../patterns/wave_texture.png') center / 60% repeat;
   background-image: image-set(url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
   background-position: center;
@@ -23,16 +49,18 @@
   background-repeat: repeat;
   opacity: .35;
   transform-origin: center center;
-  will-change: transform;
   pointer-events: none;
+}
+.hero .hero-wave-layer {
+  will-change: transform;
   animation: hero-rotate 90s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-wave-layer { animation: none; }
+  .hero .hero-wave-layer { animation: none; }
 }
 @keyframes hero-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from { transform: translate(-50%, -35%) rotate(0deg); }
+  to { transform: translate(-50%, -35%) rotate(360deg); }
 }
 
 .hero-inner {
@@ -77,7 +105,24 @@
   font-size: var(--fs-h1);
   line-height: var(--lh-h1);
   font-weight: 500;
-  max-width: 16ch;
+  /* B2 (review round 1): 16ch measured 240-416px (29-61% of the
+     viewport) against the live site's ~55-63% of its content column
+     (842px of 1332px at 1440 desktop, measured directly on zbs.kz) —
+     the old cap folded the homepage headline into 9-10 lines and
+     inflated hero height to 1226px vs. the original's ~900px. 32ch
+     approximates the live proportion (≈832px at 52px font-size) for
+     the homepage/data-protection hero, which has no side column; on
+     service-page heroes (.hero-grid) the 1.3fr grid column is already
+     narrower than 32ch, so this max-width simply never binds there —
+     one rule correctly serves both layouts. At the mobile font-size
+     (30px) 32ch is wider than the whole mobile container, so it also
+     stops constraining anything on narrow viewports (previously 16ch
+     forced the mobile H1 into a 240px-wide, 61%-of-viewport column).
+     letter-spacing: normal restores the live site's un-tracked
+     headline (minor m6 — live measured "normal", we had -0.52px from
+     the global heading rule in 02-base.css). */
+  max-width: 32ch;
+  letter-spacing: normal;
 }
 .hero h1 mark {
   background: none;
@@ -164,6 +209,15 @@
   border-radius: var(--r-wave) var(--r-wave) 0 0;
   background: var(--c-bg-light);
   z-index: 3;
+  /* B1 (review round 1): on every inner page the immediate child is an
+     opaque <section class="section bg-white"> with its own square
+     corners (0 border-radius) painting a solid rectangle over the
+     parent's rounded top — the rounded corners were only ever visible
+     on the homepage, where the child section happens to have a
+     transparent background. `overflow: hidden` clips the child to the
+     parent's rounded box on every page, restoring the wave silhouette
+     everywhere instead of relying on the child staying transparent. */
+  overflow: hidden;
 }
 .wave-transition.is-white { background: var(--c-card); }
 

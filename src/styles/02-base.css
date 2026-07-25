@@ -13,12 +13,23 @@ body {
   font-family: var(--font);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  font-weight: 400;
+  /* M7 (review round 1): the live site's dominant body-copy style,
+     measured directly (histogram of every leaf text node > 60 chars on
+     the homepage) is 16px/20px/weight 300 — we shipped 16px/25.6px
+     (lh 1.6)/weight 400, a 28% taller line box and one weight class
+     heavier than the original. --lh-body/this font-weight now match
+     the live paspport. */
+  font-weight: 300;
   color: var(--c-text);
   background: var(--c-bg-light);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  /* Defensive wrap for long unbreakable words (Kazakh compounds in
+     particular) so a single long token can never force a flex/grid
+     ancestor wider than its container — belt-and-suspenders alongside
+     the grid minmax(0,1fr) fixes for B3/M11. */
+  overflow-wrap: break-word;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -34,13 +45,25 @@ h1, h2, h3, h4 {
   margin: 0;
   font-weight: 500;
   color: var(--c-navy);
-  letter-spacing: -0.01em;
+  /* m6 (review round 1): live site measured letter-spacing "normal" on
+     both h1 and h2; -0.01em (=-0.52px at 52px) had no basis in the
+     passport and was visibly tighter-tracked than the original. */
+  letter-spacing: normal;
+  overflow-wrap: break-word;
 }
 h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 500; }
 h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 500; }
 h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
 
 .on-dark h1, .on-dark h2, .on-dark h3, .on-dark { color: var(--c-on-dark-strong); }
+
+/* M12 (review round 1): a couple of spots used <h3> immediately under
+   <h1> with no intervening <h2> purely to get a smaller visual size,
+   which fails the "no skipped heading level" a11y check. This class
+   lets the *semantic* level be corrected (h3 -> h2) while keeping the
+   original, intentionally-smaller visual size — heading level and
+   visual size are independent concerns. */
+.heading--h3-size { font-size: var(--fs-h3); line-height: var(--lh-h3); }
 
 /* Visually-hidden but accessible */
 .visually-hidden {
@@ -115,18 +138,31 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
 .grid {
   display: grid;
   gap: var(--card-gap);
+  /* m5 (review round 1): grid items default to align-items:stretch per
+     spec anyway, but making it explicit removes any doubt and matches
+     the review's literal suggested fix — every card in the same row
+     (the accent-blue service card included) fills that row's full
+     height instead of sitting at its own natural content height. */
+  align-items: stretch;
 }
-.grid--2 { grid-template-columns: repeat(2, 1fr); }
-.grid--3 { grid-template-columns: repeat(3, 1fr); }
-.grid--4 { grid-template-columns: repeat(4, 1fr); }
-.grid--5 { grid-template-columns: repeat(5, 1fr); }
-.grid--6 { grid-template-columns: repeat(6, 1fr); }
+/* minmax(0, 1fr) rather than a bare 1fr on every track: a plain `1fr`
+   track defaults to minmax(auto, 1fr), so it never shrinks below its
+   content's min-content width — the exact bug behind B3/M11 (review
+   round 1). Long unbreakable Kazakh compound words in KZ-language
+   cards are a realistic way to trip this even where a fixed English/
+   Russian string would have wrapped fine, so the safety net is applied
+   across the board, not just on the two grids the review sampled. */
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 
 @media (max-width: 1080px) {
-  .grid--4, .grid--5, .grid--6 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4, .grid--5, .grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .grid--3, .grid--4, .grid--5, .grid--6 { grid-template-columns: repeat(2, 1fr); }
+  .grid--3, .grid--4, .grid--5, .grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   .grid--2, .grid--3, .grid--4, .grid--5, .grid--6 { grid-template-columns: 1fr; }

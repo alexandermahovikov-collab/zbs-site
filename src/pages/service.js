@@ -9,7 +9,7 @@ function render(ctx) {
   const badges = p.hero.partnerBadges.map((vk) => {
     const v = ctx.vendors[vk];
     if (!v) return '';
-    return `<div class="hero-badge" title="${escAttr(v.name)}">${v.logo ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" loading="lazy">` : `<span style="font-size:11px;font-weight:700;color:var(--c-navy);">${esc(v.name)}</span>`}</div>`;
+    return `<div class="hero-badge" title="${escAttr(v.name)}">${v.logo ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy">` : `<span class="hero-badge-fallback-text">${esc(v.name)}</span>`}</div>`;
   }).join('\n        ');
 
   const solutionCards = p.solutions.cards.map((c) => {
@@ -25,17 +25,24 @@ function render(ctx) {
   const portfolioCards = p.portfolio.items.map((item, idx) => {
     const v = ctx.vendors[item.vendor];
     const logoInner = v && v.logo
-      ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(item.name)}" loading="lazy">`
+      ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(item.name)}" width="${v.w}" height="${v.h}" loading="lazy">`
       : `<span class="logo-text">${esc(item.name)}</span>`;
     const modalId = `vendor-modal-${ctx.pageKey}-${idx}`;
     const trigger = item.modal
-      ? `<button type="button" class="btn btn-outline" data-modal-target="${escAttr(modalId)}" style="margin-top:auto;">${esc(p.portfolio.moreButton)}</button>`
+      ? `<button type="button" class="btn btn-outline u-mt-auto" data-modal-target="${escAttr(modalId)}">${esc(p.portfolio.moreButton)}</button>`
       : '';
+    // M1 (review round 1): the original's category pages (servers/
+    // storage/backup) never show a caption under the portfolio-card
+    // name — only /information does. We had invented captions
+    // ("Серверное оборудование" etc.) for every card on every page;
+    // caption is now optional per item so category pages can omit it
+    // (see the content-dictionary fix in src/content/*.json).
+    const caption = item.caption ? `<div class="portfolio-caption">${esc(item.caption)}</div>` : '';
     return `<div class="portfolio-card reveal">
         <div class="portfolio-logo">${logoInner}</div>
         <div>
           <div class="portfolio-name">${esc(item.name)}</div>
-          <div class="portfolio-caption">${esc(item.caption)}</div>
+          ${caption}
         </div>
         ${trigger}
       </div>`;
@@ -45,14 +52,14 @@ function render(ctx) {
     if (!item.modal) return '';
     const v = ctx.vendors[item.vendor];
     const modalId = `vendor-modal-${ctx.pageKey}-${idx}`;
-    const logoImg = v && v.logo ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(item.name)}">` : '';
+    const logoImg = v && v.logo ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(item.name)}" width="${v.w}" height="${v.h}">` : '';
     const paragraphs = item.modal.split('\n\n').map((para) => `<p>${esc(para)}</p>`).join('\n');
     return `<div class="dialog-overlay" id="${escAttr(modalId)}" role="dialog" aria-modal="true" aria-labelledby="${escAttr(modalId)}-title">
       <div class="dialog dialog--wide">
         <button class="dialog-close" type="button" data-modal-close aria-label="Close">${ICONS.close}</button>
         <div class="vendor-modal-header">
           ${logoImg}
-          <h2 class="dialog-title" id="${escAttr(modalId)}-title" style="margin:0;font-size:22px;">${esc(item.name)}</h2>
+          <h2 class="dialog-title dialog-title--sm" id="${escAttr(modalId)}-title">${esc(item.name)}</h2>
         </div>
         <div class="vendor-modal-body">${paragraphs}</div>
       </div>
@@ -87,7 +94,7 @@ function render(ctx) {
         <div class="container">
           ${renderSectionLabel(ctx, p.solutions.sectionLabel, 'icon_services.gif')}
           <h2 class="reveal">${esc(p.solutions.title)}</h2>
-          <div class="grid grid--2 reveal-stagger" style="margin-top:36px;">
+          <div class="grid grid--2 reveal-stagger u-mt-36">
             ${solutionCards}
           </div>
         </div>
@@ -98,7 +105,7 @@ function render(ctx) {
       <div class="container">
         ${renderSectionLabel(ctx, p.portfolio.sectionLabel, 'icon_partners.gif')}
         <h2 class="reveal">${esc(p.portfolio.title)}</h2>
-        <div class="portfolio-grid reveal-stagger" style="margin-top:32px;">
+        <div class="portfolio-grid reveal-stagger u-mt-32">
           ${portfolioCards}
         </div>
       </div>
@@ -107,8 +114,8 @@ function render(ctx) {
     <section class="section bg-white">
       <div class="container">
         <div class="cta-inline reveal">
-          <div class="hero-wave-layer" aria-hidden="true" style="opacity:.15;"></div>
-          <div style="position:relative;z-index:1;">
+          <div class="hero-wave-layer hero-wave-layer--faint" aria-hidden="true"></div>
+          <div class="stack-above-decor">
             <h2>${esc(p.cta.title)}</h2>
             <p>${esc(p.cta.text)}</p>
             <a class="btn btn-primary" href="#request-modal" data-modal-target="request-modal">${esc(p.cta.button)}</a>
@@ -119,8 +126,8 @@ function render(ctx) {
 
     <section class="section bg-light">
       <div class="container">
-        <h2 class="reveal" style="max-width:26ch;">${esc(p.expertise.title)}</h2>
-        <ul class="check-list" style="max-width:820px;margin-top:28px;">
+        <h2 class="reveal u-mw-26ch">${esc(p.expertise.title)}</h2>
+        <ul class="check-list u-mw-820 u-mt-28">
         ${expertiseItems}
         </ul>
       </div>

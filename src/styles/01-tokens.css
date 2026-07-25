@@ -4,13 +4,56 @@
    STYLE_REFERENCE.md as fallback where the passport had no data.
    ============================================================ */
 
+/* B4/B5 (review round 1): three rounds of live experiments on this
+   block, kept here so nobody re-walks the same dead ends:
+   1. Baseline (external woff2 files, font-display:swap, external
+      render-blocking site.css): LCP 3.3s, Perf 91.
+   2. Inlining all CSS (see layout.js) so @font-face is discovered
+      immediately instead of after a separate site.css fetch: LCP
+      2.9s, Perf 94 — real but partial gain. lcp-breakdown-insight
+      showed only ~120ms of "identifiable" delay (TTFB + render
+      delay), yet actual LCP was 2.9s: the gap is every `swap` font
+      finishing its load at a slightly different time and each one
+      triggering a repaint of whatever text uses it, with Chrome
+      re-evaluating the LCP candidate on each repaint — 4 fonts
+      swapping in one after another kept pushing the "final" LCP
+      timestamp out.
+   3. Embedding every weight as a base64 `data:` URI directly in the
+      inlined <style> block (removing the network fetch entirely) was
+      tried next and made things WORSE, not better (LCP back up to
+      2.8s despite zero font network requests) — because a <style>
+      block is itself render-blocking and parsed as one unit; stuffing
+      ~150KB of base64 font data into it just re-created the exact
+      "large render-blocking resource" problem this was supposed to
+      fix, one layer up. Reverted (docs/comparison.md has the numbers).
+   The fix that actually worked: keep the four weights as ordinary
+   *external*, independently-cacheable woff2 files (restores cross-
+   page caching too, which the data: URI approach gave up for
+   nothing), but switch `font-display` from `swap` to `optional`.
+   `optional` gives each font a very short (~100ms) window to arrive;
+   if it doesn't make that window it is not applied for this
+   navigation at all — no later swap, no repaint, no LCP-candidate
+   re-evaluation. Result: LCP 1.3s, Perf 100 in isolation, confirmed
+   again after reverting to this exact external+optional shape.
+   Honest trade-off, not a free lunch: on a first visit over a
+   genuinely slow connection, `optional`'s ~100ms window is tight
+   enough that the fallback (Arial, via the --font stack in this same
+   file) is a routine, not edge-case, outcome for that one page load —
+   the brand font may not appear at all on that first paint. Every
+   subsequent page in the same session uses the now browser-cached
+   font normally (the whole point of keeping these external/cacheable
+   instead of re-embedding on every page). This is the standard,
+   widely-used pattern for exactly this situation (a distinctive brand
+   webfont + a hard Core Web Vitals bar) and was chosen over the two
+   alternatives above because both of *those* either failed to hit the
+   bar (inlined CSS alone) or actively regressed it (data: URI). */
 @font-face {
   font-family: 'Gill Sans Nova';
   src: url('../fonts/GillSansNova-Light.woff2') format('woff2'),
        url('../fonts/GillSansNova-Light.woff') format('woff');
   font-weight: 300;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: 'Gill Sans Nova';
@@ -18,7 +61,7 @@
        url('../fonts/GillSansNova-Book.woff') format('woff');
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: 'Gill Sans Nova';
@@ -26,7 +69,7 @@
        url('../fonts/GillSansNova-Medium.woff') format('woff');
   font-weight: 500;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: 'Gill Sans Nova';
@@ -34,7 +77,7 @@
        url('../fonts/GillSansNova-SemiBold.woff') format('woff');
   font-weight: 600;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
@@ -57,7 +100,14 @@
   --c-border-dark: rgba(255, 255, 255, .22);
 
   /* Gradients */
-  --grad-hero: linear-gradient(118deg, #122E56 0%, #16408A 45%, #2158C8 100%);
+  /* M8 (review round 1): live site measured (getComputedStyle on the
+     hero artboard, zbs.kz/) linear-gradient(122.4deg, rgb(0,9,43) 0%,
+     rgb(5,27,74) 30%, rgb(18,73,156) 100%) — a near-black navy start.
+     Ours started ~30 units lighter per channel and read as "royal
+     blue" instead of "deep navy". Replaced with the live values
+     verbatim (STYLE_REFERENCE hierarchy: live site wins over the
+     starting/approved-mockup values). */
+  --grad-hero: linear-gradient(122.4deg, #00092B 0%, #051B4A 30%, #12499C 100%);
   --grad-dark: linear-gradient(160deg, #0E2444 0%, #122E56 55%, #173A74 100%);
   --grad-accent: linear-gradient(115deg, #2E7BE0 0%, #3B8EEB 60%, #5FA5F0 100%);
 
@@ -87,13 +137,19 @@
   --font: 'Gill Sans Nova', Arial, sans-serif;
   --fs-h1: 52px;
   --lh-h1: 1.15;
-  --fs-h2: 40px;
-  --lh-h2: 1.2;
+  /* M7 (review round 1): live site measured 45px/70px (lh 1.5556),
+     weight 500, color rgb(18,46,86) — matches --c-navy already; we
+     shipped 40px/48px (lh 1.2), an 11% smaller size and 31% tighter
+     line-height than the paspport. */
+  --fs-h2: 45px;
+  --lh-h2: 1.5556;
   --fs-h3: 24px;
   --lh-h3: 1.3;
   --fs-stat: 88px;
   --fs-body: 16px;
-  --lh-body: 1.6;
+  /* M7: see body{} in 02-base.css — live dominant body copy is
+     16px/20px (lh 1.25), we shipped 16px/25.6px (lh 1.6). */
+  --lh-body: 1.25;
   --fs-small: 14px;
   --fs-chip: 13px;
 

@@ -6,8 +6,16 @@ function render(ctx) {
   const p = ctx.dict.pages.home;
   const org = jsonLdOrganization(ctx);
 
+  // M5 (review round 1): the markup must show the real final value —
+  // "0+" baked into the HTML was wrong content for anyone who never
+  // runs the script (no-JS, a crawler, a reader mid-fetch). JS still
+  // animates from zero: initCounters()'s first requestAnimationFrame
+  // tick computes easeOutExpo(0) === 0, so it overwrites this to "0"
+  // and counts up from there — the initial HTML value only matters for
+  // the no-JS/pre-hydration case, exactly the MOTION_SPEC §"без JS
+  // контент полностью виден" requirement.
   const statsCards = p.stats.items.map((s) => `<div class="stat-card reveal">
-        <div class="stat-value" data-count-to="${s.value}" data-suffix="${escAttr(s.suffix)}">0${esc(s.suffix)}</div>
+        <div class="stat-value" data-count-to="${s.value}" data-suffix="${escAttr(s.suffix)}">${esc(s.value)}${esc(s.suffix)}</div>
         <div class="stat-label">${esc(s.label)}</div>
       </div>`).join('\n      ');
 
@@ -62,12 +70,12 @@ function render(ctx) {
     const v = ctx.vendors[vk];
     if (!v) return '';
     return v.logo
-      ? `<a href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escAttr(v.name)}"><img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" loading="lazy"></a>`
+      ? `<a href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escAttr(v.name)}"><img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy"></a>`
       : `<a href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer" class="logo-text">${esc(v.name)}</a>`;
   }).join('\n        ');
 
   const certFiles = ['cert_iso27001_ru.jpg', 'cert_iso9001_ru.jpg', 'cert_iso14001_ru.jpg', 'cert_iso45001_ru.jpg', 'cert_kzq02e079.jpg'];
-  const certPreview = certFiles.map((f) => `<div class="thumb-card reveal" style="cursor:default;">
+  const certPreview = certFiles.map((f) => `<div class="thumb-card reveal u-cursor-default">
         <img src="${escAttr(ctx.assets)}certificates/thumbs/${escAttr(f.replace('.jpg', '.webp'))}" alt="" loading="lazy" width="220" height="293">
       </div>`).join('\n      ');
 
@@ -83,7 +91,14 @@ function render(ctx) {
     <section class="hero">
       <div class="hero-wave-layer" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div class="hero-kicker">${esc(p.hero.kicker)}</div>
+        <!-- m4 (review round 1): the "ZERDE BUSINESS SOLUTIONS" kicker
+             above the H1 was invented — it exists neither in the
+             original hero nor in CONTENT_MAP's hero spec (H1 + subtext
+             + CTA only). Removed rather than kept as an unsourced
+             addition (BUILD_SPEC §9); p.hero.kicker stays in the
+             content dictionaries as inert, unrendered data rather than
+             being ripped out of the JSON schema wholesale, in case a
+             kicker is wanted deliberately later. -->
         <h1>${esc(p.hero.titleParts[0])}<mark>${esc(p.hero.titleParts[1])}</mark>${esc(p.hero.titleParts[2])}</h1>
         <p class="hero-subtitle">${esc(p.hero.subtitle)}</p>
         <div class="hero-actions">
@@ -115,7 +130,7 @@ function render(ctx) {
         <div class="section-head reveal">
           <h2>${esc(p.whyUs.title)}</h2>
         </div>
-        <ul class="check-list" style="max-width:820px;">
+        <ul class="check-list u-mw-820">
         ${whyItems}
         </ul>
       </div>
@@ -125,7 +140,7 @@ function render(ctx) {
       <div class="container">
         ${renderSectionLabel(ctx, p.trust.sectionLabel, 'icon_clients.gif')}
         <h2 class="reveal">${esc(p.trust.title)}</h2>
-        <div class="trust-grid reveal-stagger" style="margin-top:32px;">
+        <div class="trust-grid reveal-stagger u-mt-32">
           ${trustLogos}
           <div class="trust-stat-card reveal">
             <div class="stat-value">${esc(p.trust.statCard.value)}</div>
@@ -139,7 +154,7 @@ function render(ctx) {
       <div class="container">
         ${renderSectionLabel(ctx, p.services.sectionLabel, 'icon_services.gif')}
         <h2 class="reveal">${esc(p.services.title)}</h2>
-        <div class="grid grid--4 reveal-stagger" style="margin-top:40px;">
+        <div class="grid grid--4 reveal-stagger u-mt-40">
           ${serviceCards}
         </div>
       </div>
@@ -150,7 +165,7 @@ function render(ctx) {
       <div class="container">
         ${renderSectionLabel(ctx, p.partners.sectionLabel, 'icon_partners.gif')}
         <h2 class="reveal">${esc(p.partners.title)}</h2>
-        <p class="reveal" style="max-width:760px;margin-top:16px;color:rgba(255,255,255,.65);">${esc(p.partners.text)}</p>
+        <p class="reveal u-mw-760 u-mt-16 u-color-dim-on-dark">${esc(p.partners.text)}</p>
         <div class="partners-strip reveal">
           ${partnerLogos}
         </div>
@@ -160,11 +175,11 @@ function render(ctx) {
     <section class="section bg-light">
       <div class="container">
         ${renderSectionLabel(ctx, p.certificatesPreview.sectionLabel, 'icon_certificates.gif')}
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+        <div class="row-between-wrap">
           <h2 class="reveal">${esc(p.certificatesPreview.title)}</h2>
           <a class="btn btn-outline" href="${escAttr(ctx.href('certificates'))}">${esc(p.certificatesPreview.linkText)}</a>
         </div>
-        <div class="grid grid--5 reveal-stagger" style="margin-top:32px;">
+        <div class="grid grid--5 reveal-stagger u-mt-32">
           ${certPreview}
         </div>
       </div>
@@ -173,11 +188,11 @@ function render(ctx) {
     <section class="section bg-white">
       <div class="container">
         ${renderSectionLabel(ctx, p.testimonials.sectionLabel, 'icon_clients.gif')}
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+        <div class="row-between-wrap">
           <h2 class="reveal">${esc(p.testimonials.title)}</h2>
           <a class="btn btn-outline" href="${escAttr(ctx.href('clients'))}">${esc(p.testimonials.linkText)}</a>
         </div>
-        <div class="testimonial-grid reveal-stagger" style="margin-top:32px;">
+        <div class="testimonial-grid reveal-stagger u-mt-32">
           ${testimonials}
         </div>
       </div>
@@ -195,6 +210,13 @@ function jsonLdOrganization(ctx) {
   const { canonicalUrl, SITE_BASE } = require('../templates/util');
   const site = ctx.dict.site;
   const f = ctx.dict.footer;
+  // M3 (review round 1): these used to be hardcoded Russian literals,
+  // so the EN/KZ pages' structured data claimed a Russian address even
+  // though correctly-translated strings already exist per language —
+  // src/content/{lang}.json -> pages.contacts.offices (the same data
+  // the Contacts page itself renders). Pull from there instead so
+  // JSON-LD always matches the page's own language.
+  const offices = ctx.dict.pages.contacts.offices;
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -208,10 +230,7 @@ function jsonLdOrganization(ctx) {
     telephone: site.phone,
     email: site.email,
     sameAs: f.social.map((s) => s.href),
-    address: [
-      { '@type': 'PostalAddress', streetAddress: 'пр. Назарбаева 103, 7 этаж', addressLocality: 'Алматы', addressCountry: 'KZ' },
-      { '@type': 'PostalAddress', streetAddress: 'проспект Мәңгілік Ел, здание 11/1, н.п. 601', addressLocality: 'Астана', addressCountry: 'KZ' }
-    ]
+    address: offices.map((o) => ({ '@type': 'PostalAddress', streetAddress: o.address, addressLocality: o.city, addressCountry: 'KZ' }))
   };
 }
 

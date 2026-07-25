@@ -1,5 +1,6 @@
 'use strict';
-const { esc, escAttr, urlDir, linkTo, assetsRel, canonicalUrl, LANGS } = require('./util');
+const crypto = require('crypto');
+const { esc, escAttr, urlDir, linkTo, assetsRel, canonicalUrl, SITE_BASE, LANGS } = require('./util');
 
 // NOTE: `frame-ancestors` (and `sandbox`, `report-uri`) are intentionally
 // OMITTED here — per the CSP spec these directives are only honored when
@@ -9,19 +10,73 @@ const { esc, escAttr, urlDir, linkTo, assetsRel, canonicalUrl, LANGS } = require
 // §9). `frame-ancestors 'none'` is instead documented in docs/security.md
 // as a required production server header (GitHub Pages cannot set custom
 // response headers, so it can't be enforced from this static deploy).
-const CSP = [
-  "default-src 'self'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "script-src 'self'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "object-src 'none'",
-  "upgrade-insecure-requests"
-].join('; ');
+//
+// M10 (review round 1, round 2 follow-up): `style-src` carries no
+// `unsafe-inline`. Every static `style="..."` attribute in the
+// templates was moved to a class in src/styles/09-utilities.css (see
+// that file's header comment). B4 (round 2) then went further and
+// inlined the *entire* stylesheet into a `<style>` tag in every page
+// (eliminating the render-blocking external CSS request that review
+// round 1 measured at ~1300ms of lost FCP) — which would normally
+// require `style-src 'unsafe-inline'` right back, defeating the M10
+// fix. Since the site is fully static (the CSS text is identical and
+// known at build time, not per-request/user-generated), a CSP
+// hash-source is the correct tool instead: `sha256-<hash-of-the-exact-
+// style-content>` allow-lists precisely this one static block and
+// nothing else — an attacker-injected `<style>` or `style=""` is still
+// blocked, same as with 'self' alone, while our own build output keeps
+// working. This is strictly *tighter* than the 'unsafe-inline' review
+// round 1 shipped with (that allowed ANY inline style; a hash allows
+// exactly one, fixed, non-attacker-controllable string). Computed once
+// per build in buildCSP() below (the string is identical across all
+// 37 pages since they all inline the same site.css).
+function buildCSP(cssContent) {
+  const hash = crypto.createHash('sha256').update(cssContent, 'utf8').digest('base64');
+  return [
+    "default-src 'self'",
+    "img-src 'self' data:",
+    // font-src needs data: alongside 'self' now — the Medium weight
+    // (used by every h1/h2/h3 sitewide, including the LCP element on
+    // every page) is inlined as a base64 data: URI to remove its
+    // network round-trip from the LCP critical path (see the
+    // @font-face comment in 01-tokens.css and build.js). The other
+    // three weights stay as ordinary 'self' font files.
+    "font-src 'self' data:",
+    `style-src 'self' 'sha256-${hash}'`,
+    "script-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+    "upgrade-insecure-requests"
+  ].join('; ');
+}
 
 const HREFLANG_CODE = { ru: 'ru', kz: 'kk', en: 'en' };
+
+// The source CSS (src/styles/01-tokens.css, 04-hero.css) references
+// fonts/patterns with a path relative to css/site.css's own location
+// (`../fonts/...`, `../patterns/...`) — correct when the bundle is a
+// real file at assets/css/site.css, but since B4 (round 2) now inlines
+// that same CSS text directly into each page's <head>, those `../`
+// references would resolve relative to THE PAGE instead, landing one
+// directory level wrong everywhere except the site root (e.g. on
+// /en/vacancies/, `../fonts/x.woff2` would look for
+// dist/en/fonts/x.woff2, which doesn't exist — the real path is
+// dist/assets/fonts/x.woff2). Rewriting the two fixed prefixes to the
+// same page-relative `assets/` path the rest of the page already uses
+// (`ctx.assets` / `assetsRel(dir)`) keeps every font/pattern request
+// resolving correctly regardless of which directory depth the page
+// lives at, on file:// and on GitHub Pages alike. (Fonts stay
+// *external* — see the long comment on the @font-face rules in
+// 01-tokens.css for why a base64 data: URI was tried and reverted;
+// external files are what let font-display:optional's caching benefit
+// actually apply across the 37-page site instead of every page paying
+// for its own private copy.)
+function rewriteCssAssetPaths(cssContent, assetsPrefix) {
+  return cssContent
+    .split("url('../fonts/").join(`url('${assetsPrefix}fonts/`)
+    .split("url('../patterns/").join(`url('${assetsPrefix}patterns/`);
+}
 
 /**
  * Render the full HTML document shell for a page.
@@ -33,19 +88,28 @@ const HREFLANG_CODE = { ru: 'ru', kz: 'kk', en: 'en' };
  * @param {string} [opts.ogImage] - relative path from assets root, defaults to og-image.png
  * @param {Object} [opts.jsonLd] - array of JSON-LD objects to embed
  * @param {boolean} [opts.noindex]
+ * @param {string} opts.cssContent - the full bundled+minified site.css, inlined (B4)
  */
 function renderPage(opts) {
   const { lang, pageKey, seo, bodyHtml, jsonLd } = opts;
   const dir = urlDir(lang, pageKey);
   const assets = assetsRel(dir);
   const canonical = canonicalUrl(lang, pageKey);
+  const cssContent = rewriteCssAssetPaths(opts.cssContent, assets);
 
   const alternates = LANGS.map((l) => {
     return `<link rel="alternate" hreflang="${HREFLANG_CODE[l]}" href="${escAttr(canonicalUrl(l, pageKey))}">`;
   }).join('\n    ');
   const xDefault = `<link rel="alternate" hreflang="x-default" href="${escAttr(canonicalUrl('ru', pageKey))}">`;
 
-  const ogImagePath = `${assets}og/og-image.png`;
+  // M4 (review round 1): og:image/twitter:image must be an absolute URL
+  // — social-media crawlers don't resolve document-relative paths
+  // against the page they fetched the way a browser does, so the
+  // relative form we shipped meant link previews simply never worked.
+  // assets/ always sits at the site root regardless of language depth
+  // (same reasoning as the JSON-LD logo URL in home.js), so this is a
+  // constant off SITE_BASE rather than anything relative to `dir`.
+  const ogImagePath = `${SITE_BASE}/assets/og/og-image.png`;
   const faviconBase = `${assets}favicon`;
 
   const jsonLdScripts = (jsonLd || [])
@@ -60,7 +124,7 @@ function renderPage(opts) {
      (BUILD_SPEC §6.6) — nothing to opt out of, nothing tracking visitors. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${escAttr(CSP)}">
+<meta http-equiv="Content-Security-Policy" content="${escAttr(buildCSP(cssContent))}">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(seo.title)}</title>
@@ -91,10 +155,25 @@ ${opts.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
      ADDING crossorigin makes the preload fail outright under file://
      (CORS requires http/https; file:// is a "null" origin). Since
      BUILD_SPEC requires dist/ to work via file://, and there's no
-     attribute combination that's correct in both contexts, the font is
-     simply not preloaded — @font-face + font-display:swap already keeps
-     text visible immediately with the fallback font. -->
-<link rel="stylesheet" href="${escAttr(assets)}css/site.css">
+     attribute combination that's correct in both contexts, the font
+     isn't preloaded via <link> — but inlining ALL of the CSS below
+     means @font-face is discovered the instant the HTML head is
+     parsed (no waiting on a separate site.css fetch first), which is
+     the "load fonts in parallel with CSS, not after" fix review round
+     1 (B4) asked for, achieved without needing preload at all.
+     font-display: swap still carries the load for the brief window
+     before each font finishes downloading. -->
+<!-- B4 (review round 1): the external <link rel="stylesheet"> that
+     used to sit here was measured as a render-blocking request
+     costing ~1300ms of FCP on Slow 4G (docs/review_round_1.md, B4).
+     The full bundled+minified CSS (see build.js) is inlined instead —
+     arrives with the HTML in the same request, no extra round trip,
+     nothing left to block first paint on. dist/assets/css/site.css is
+     still written as a plain reference file but no page links to it.
+     See buildCSP() in this file for how style-src stays free of
+     'unsafe-inline' despite this (a CSP hash pinned to this exact
+     content). -->
+<style>${cssContent}</style>
     ${jsonLdScripts}
 </head>
 <body>
@@ -105,4 +184,4 @@ ${bodyHtml}
 </html>`;
 }
 
-module.exports = { renderPage, CSP };
+module.exports = { renderPage, buildCSP, rewriteCssAssetPaths };

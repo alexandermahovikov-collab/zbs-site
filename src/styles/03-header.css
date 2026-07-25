@@ -221,7 +221,13 @@
   padding: 14px 4px;
   border-bottom: 1px solid var(--c-border-dark);
 }
-.mobile-sub { padding-left: 16px; display: flex; flex-direction: column; font-size: 17px; opacity: .85; }
+/* M10 (review round 1): default-hidden via a plain class instead of an
+   inline style="display:none" attribute (removed for the CSP
+   style-src tightening — see 09-utilities.css's header comment); JS
+   (initHeader() in main.js) now toggles the .is-open modifier instead
+   of writing to .style.display directly. */
+.mobile-sub { padding-left: 16px; display: none; flex-direction: column; font-size: 17px; opacity: .85; }
+.mobile-sub.is-open { display: flex; }
 .mobile-sub a { border-bottom: 1px solid rgba(255,255,255,.1); padding: 10px 4px; }
 .mobile-menu-bottom { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
 .mobile-lang { display: flex; gap: 8px; }

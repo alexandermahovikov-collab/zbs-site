@@ -15,20 +15,56 @@
     "services": {
       "label": "Services & Products",
       "items": [
-        { "key": "information", "label": "Information Security", "href": "information/" },
-        { "key": "servers", "label": "Server Solutions", "href": "servers/" },
-        { "key": "storage", "label": "Data Storage Systems", "href": "storage/" },
-        { "key": "backup", "label": "Backup Systems", "href": "backup/" },
-        { "key": "dataprotection", "label": "Corporate Data Protection", "href": "data-protection/" }
+        {
+          "key": "information",
+          "label": "Information Security",
+          "href": "information/"
+        },
+        {
+          "key": "servers",
+          "label": "Server Solutions",
+          "href": "servers/"
+        },
+        {
+          "key": "storage",
+          "label": "Data Storage Systems",
+          "href": "storage/"
+        },
+        {
+          "key": "backup",
+          "label": "Backup Systems",
+          "href": "backup/"
+        },
+        {
+          "key": "dataprotection",
+          "label": "Corporate Data Protection",
+          "href": "data-protection/"
+        }
       ]
     },
     "about": {
       "label": "About Us",
       "items": [
-        { "key": "about", "label": "About the Company", "href": "about/" },
-        { "key": "certificates", "label": "Certificates", "href": "certificates/" },
-        { "key": "clients", "label": "Clients", "href": "clients/" },
-        { "key": "vacancies", "label": "Careers", "href": "vacancies/" }
+        {
+          "key": "about",
+          "label": "About the Company",
+          "href": "about/"
+        },
+        {
+          "key": "certificates",
+          "label": "Certificates",
+          "href": "certificates/"
+        },
+        {
+          "key": "clients",
+          "label": "Clients",
+          "href": "clients/"
+        },
+        {
+          "key": "vacancies",
+          "label": "Careers",
+          "href": "vacancies/"
+        }
       ]
     },
     "contacts": "Contacts",
@@ -45,22 +81,58 @@
     "menuTitle": "MENU",
     "contactsTitle": "CONTACTS",
     "menu": [
-      { "label": "Home", "href": "" },
-      { "label": "Products & Services", "href": "information/" },
-      { "label": "Certificates", "href": "certificates/" },
-      { "label": "About the Company", "href": "about/" },
-      { "label": "Clients", "href": "clients/" },
-      { "label": "Contacts", "href": "contacts/" },
-      { "label": "Careers", "href": "vacancies/" }
+      {
+        "label": "Home",
+        "href": ""
+      },
+      {
+        "label": "Products & Services",
+        "href": "information/"
+      },
+      {
+        "label": "Certificates",
+        "href": "certificates/"
+      },
+      {
+        "label": "About the Company",
+        "href": "about/"
+      },
+      {
+        "label": "Clients",
+        "href": "clients/"
+      },
+      {
+        "label": "Contacts",
+        "href": "contacts/"
+      },
+      {
+        "label": "Careers",
+        "href": "vacancies/"
+      }
     ],
     "addresses": [
-      { "city": "Head office in Almaty:", "text": "Nazarbayev Ave 103, 7th floor" },
-      { "city": "Office in Astana:", "text": "Mangilik El Ave 11/1, office 601, Yesil district" }
+      {
+        "city": "Head office in Almaty:",
+        "text": "Nazarbayev Ave 103, 7th floor"
+      },
+      {
+        "city": "Office in Astana:",
+        "text": "Mangilik El Ave 11/1, office 601, Yesil district"
+      }
     ],
     "social": [
-      { "name": "LinkedIn", "href": "https://www.linkedin.com/company/zerde-business-solutions/?viewAsMember=true" },
-      { "name": "Instagram", "href": "https://www.instagram.com/zerdebusinesssolutions?igsh=MjhkMTN0eGc1bTU5&utm_source=qr" },
-      { "name": "Facebook", "href": "https://www.facebook.com/profile.php?id=61557672911027" }
+      {
+        "name": "LinkedIn",
+        "href": "https://www.linkedin.com/company/zerde-business-solutions/?viewAsMember=true"
+      },
+      {
+        "name": "Instagram",
+        "href": "https://www.instagram.com/zerdebusinesssolutions?igsh=MjhkMTN0eGc1bTU5&utm_source=qr"
+      },
+      {
+        "name": "Facebook",
+        "href": "https://www.facebook.com/profile.php?id=61557672911027"
+      }
     ],
     "policyLinkText": "Privacy Policy",
     "copyright": "© 2026 Zerde Business Solutions. All rights reserved."
@@ -103,9 +175,21 @@
         "sectionLabel": "About the Company",
         "title": "By the Numbers",
         "items": [
-          { "value": 25, "suffix": "+", "label": "years of experience" },
-          { "value": 1000, "suffix": "+", "label": "successfully completed projects" },
-          { "value": 25, "suffix": "+", "label": "partnerships with leading global IT vendors" }
+          {
+            "value": 25,
+            "suffix": "+",
+            "label": "years of experience"
+          },
+          {
+            "value": 1000,
+            "suffix": "+",
+            "label": "successfully completed projects"
+          },
+          {
+            "value": 25,
+            "suffix": "+",
+            "label": "partnerships with leading global IT vendors"
+          }
         ]
       },
       "whyUs": {
@@ -123,13 +207,36 @@
         "sectionLabel": "Clients",
         "title": "Trusted By",
         "logos": [
-          { "key": "mmg", "name": "Mangistaumunaigas", "file": "client_mmg.png" },
-          { "key": "worley", "name": "WorleyParsons", "file": "client_worley.png" },
-          { "key": "sberbank", "name": "Sberbank", "file": "client_sberbank.png" },
-          { "key": "dar", "name": "DAR Ecosystem", "file": "client_dar.png" },
-          { "key": "almaty_dc", "name": "Almaty Development Center", "file": "client_almaty_dc.png" }
+          {
+            "key": "mmg",
+            "name": "Mangistaumunaigas",
+            "file": "client_mmg.png"
+          },
+          {
+            "key": "worley",
+            "name": "WorleyParsons",
+            "file": "client_worley.png"
+          },
+          {
+            "key": "sberbank",
+            "name": "Sberbank Russia",
+            "file": "client_sberbank.png"
+          },
+          {
+            "key": "dar",
+            "name": "DAR Ecosystem",
+            "file": "client_dar.png"
+          },
+          {
+            "key": "almaty_dc",
+            "name": "Almaty Development Center",
+            "file": "client_almaty_dc.png"
+          }
         ],
-        "statCard": { "value": "1000+", "label": "completed projects" }
+        "statCard": {
+          "value": "1000+",
+          "label": "completed projects"
+        }
       },
       "services": {
         "sectionLabel": "Services",
@@ -142,7 +249,13 @@
             "description": "We help organizations protect data, ensure the uninterrupted operation of digital services, and meet regulatory requirements.",
             "href": "information/",
             "pattern": "pattern_sphere.png",
-            "chips": ["paloalto", "sentinelone", "fortinet", "dnssense", "thales"]
+            "chips": [
+              "paloalto",
+              "sentinelone",
+              "fortinet",
+              "dnssense",
+              "thales"
+            ]
           },
           {
             "key": "servers",
@@ -151,7 +264,13 @@
             "description": null,
             "href": "servers/",
             "pattern": "pattern_rose.png",
-            "chips": ["dell", "huawei", "xfusion", "hpe", "supermicro"]
+            "chips": [
+              "dell",
+              "huawei",
+              "xfusion",
+              "hp",
+              "supermicro"
+            ]
           },
           {
             "key": "storage",
@@ -160,7 +279,11 @@
             "description": null,
             "href": "storage/",
             "pattern": "pattern_spiral.png",
-            "chips": ["dell", "huawei", "infortrend"]
+            "chips": [
+              "dell",
+              "huawei",
+              "infortrend"
+            ]
           },
           {
             "key": "backup",
@@ -169,7 +292,10 @@
             "description": null,
             "href": "backup/",
             "pattern": "pattern_pyramid.png",
-            "chips": ["veeam", "commvault"]
+            "chips": [
+              "veeam",
+              "commvault"
+            ]
           },
           {
             "key": "dataprotection",
@@ -178,7 +304,10 @@
             "description": null,
             "href": "data-protection/",
             "pattern": "pattern_sphere.png",
-            "chips": ["thales", "imperva"]
+            "chips": [
+              "thales",
+              "imperva"
+            ]
           }
         ]
       },
@@ -186,7 +315,20 @@
         "sectionLabel": "Partners",
         "title": "We Partner with Renowned International Equipment Manufacturers",
         "text": "Platinum, Gold, and Silver Partner of renowned international manufacturers of telecommunications equipment, software, and information technology and information security solutions.",
-        "logos": ["huawei", "paloalto", "thales", "cisco", "dell", "hpe", "netapp", "veeam", "commvault", "xfusion", "h3c", "imperva"]
+        "logos": [
+          "huawei",
+          "paloalto",
+          "thales",
+          "cisco",
+          "dell",
+          "hpe",
+          "netapp",
+          "veeam",
+          "commvault",
+          "xfusion",
+          "h3c",
+          "imperva"
+        ]
       },
       "certificatesPreview": {
         "sectionLabel": "Certificates",
@@ -220,7 +362,7 @@
             "letterFile": "letter_mangistaumunaygas.jpg"
           },
           {
-            "name": "Sberbank",
+            "name": "Sberbank Russia",
             "org": "Joint Stock Company",
             "excerpt": "Zerde Business Solutions has been our supplier of telecommunications and IT equipment for 5 years. During this time, Zerde Business Solutions has demonstrated its ability to fully...",
             "linkText": "Read Full Testimonial",
@@ -229,17 +371,26 @@
         ]
       }
     },
-
     "information": {
       "seo": {
         "title": "Information Security — Zerde Business Solutions",
         "description": "We design, implement, and support information security solutions for banks, the public sector, and large enterprises."
       },
       "hero": {
-        "breadcrumb": ["Home", "Products & Services", "Information Security"],
+        "breadcrumb": [
+          "Home",
+          "Products & Services",
+          "Information Security"
+        ],
         "h1": "Comprehensive Business Protection Against Modern Cyber Threats",
         "subtitle": "We design, implement, and support information security solutions for banks, the public sector, and large enterprises.",
-        "partnerBadges": ["paloalto", "sentinelone", "fortinet", "dnssense", "thales"]
+        "partnerBadges": [
+          "paloalto",
+          "sentinelone",
+          "fortinet",
+          "dnssense",
+          "thales"
+        ]
       },
       "solutions": {
         "sectionLabel": "Services",
@@ -301,7 +452,7 @@
             "vendor": "paloalto",
             "name": "PALO ALTO NETWORK",
             "caption": "Network Security Devices",
-            "modal": "Palo Alto Networks™ is a leader in the network security market and the creator of next-generation firewalls. Full visibility and control of all applications and content on the network by user — rather than by IP address or port — at speeds of up to 200 Gbps without loss of performance, is its key advantage over competing solutions."
+            "modal": "Palo Alto Networks™ is a leader in the network security market and the creator of next-generation firewalls. Its key advantage over competing solutions is full visibility and control of all applications and content on the network by user — rather than by IP address or port — at speeds of up to 200 Gbps without any loss of performance."
           },
           {
             "vendor": "sentinelone",
@@ -319,13 +470,13 @@
             "vendor": "dnssense",
             "name": "DNSSENSE",
             "caption": "Network Security Devices",
-            "modal": "DNSSense is a comprehensive software solution designed with a focus on protecting your network infrastructure at the DNS level. This innovative product is built to deliver unmatched security by blocking malicious domains, preventing phishing attacks, and enabling effective access management.\n\nKey capabilities:\n1. Blocking malicious domains: DNSSense uses advanced DNS traffic analysis techniques to detect and block access to known malicious domains. This helps prevent the download of malware, adware, and other threats that could damage your network and data.\n2. Phishing protection: our product actively monitors network traffic and analyzes DNS queries to identify and block phishing attempts. This includes blocking access to fake websites that may try to intercept your credentials and confidential information.\n3. Access management: DNSSense provides flexible access management capabilities, allowing you to configure access rules for specific domains or site categories. You can easily tailor network traffic filters to your corporate security policies or your network's individual needs.\n4. Reporting and monitoring: we provide detailed reports on network activity, including data on blocked domains, attempts to access malicious resources, and other security-related events. This helps you stay informed about the current situation and take prompt action when threats are detected.\n5. Ease of deployment and use: our solution is designed with simplicity of deployment and operation in mind. We provide an intuitive management interface that makes it easy to configure and administer the system without the need for specialized knowledge or skills."
+            "modal": "DNSSense: Your Trusted Shield in the World of Digital Security\n\nDNSSense is a comprehensive software solution designed with a focus on protecting your network infrastructure at the DNS level. This innovative product is built to deliver unmatched security by blocking malicious domains, preventing phishing attacks, and enabling effective access management.\n\nKey capabilities:\n1. Blocking malicious domains: DNSSense uses advanced DNS traffic analysis techniques to detect and block access to known malicious domains. This helps prevent the download of malware, adware, and other threats that could damage your network and data.\n2. Phishing protection: our product actively monitors network traffic and analyzes DNS queries to identify and block phishing attempts. This includes blocking access to fake websites that may try to intercept your credentials and confidential information.\n3. Access management: DNSSense provides flexible access management capabilities, allowing you to configure access rules for specific domains or site categories. You can easily tailor network traffic filters to your corporate security policies or your network's individual needs.\n4. Reporting and monitoring: we provide detailed reports on network activity, including data on blocked domains, attempts to access malicious resources, and other security-related events. This helps you stay informed about the current situation and take prompt action when threats are detected.\n5. Ease of deployment and use: our solution is designed with simplicity of deployment and operation in mind. We provide an intuitive management interface that makes it easy to configure and administer the system without the need for specialized knowledge or skills."
           },
           {
             "vendor": "thales",
             "name": "THALES",
             "caption": "Network Security Devices",
-            "modal": "Thales develops advanced cybersecurity solutions, offering comprehensive protection systems for government institutions, critical infrastructure, and commercial organizations.\n\nThese solutions include:\n— protection of financial operations and transactions;\n— security for digital payments and banking services;\n— prevention of cyberspace threats.\n\nThales helps banks and financial institutions protect their infrastructure and customer data using advanced encryption, authentication, and access management technologies.\n\nIn Kazakhstan, the authorized body for personal data protection has significantly strengthened oversight of compliance with personal data protection legislation. When auditing operators of databases containing citizens' personal data, the authorized body requires that restricted-access personal data be protected, during storage and transmission, using cryptographic information protection tools certified to Kazakhstan standard ST RK 1073-2007, security class three or higher.\n\nWhat does this mean for business? Non-compliance with regulatory requirements in Kazakhstan means that a company is not meeting the state-mandated norms and rules governing its activities. This can lead to a range of negative consequences:\n— financial sanctions: fines, penalties, and additional charges;\n— restricted operations: suspension of licenses, blocked operations, or a ban on providing services;\n— reputational risk: loss of trust from clients, partners, and investors;\n— legal liability: litigation and possible criminal proceedings against company management.\n\nIn recent years, companies in Kazakhstan have been actively fined for violating security requirements: in 2024, several major companies suffered personal data breaches. This clearly demonstrates that even market leaders are not immune to mistakes in data handling. Fines in 2024 totaled over 2 million tenge. Personal data breaches are becoming more than just a news headline — they result in losses running into the millions. All companies in Kazakhstan that store and process personal data undergo regular audits.\n\nHow can a company avoid fines and protect its business? By using state-certified solutions for encrypting personal data. At the same time, it is important to account for the related challenges:\n— reduced performance: encrypting large volumes of data is often accompanied by increased server load, which can negatively affect the speed of business operations;\n— encryption in transit and at rest: implementing end-to-end protection is not simple — it requires accounting for numerous points where information enters and leaves the system, ensuring secure communication channels, and maintaining reliable key storage;\n— risk of losing cryptographic keys: generating, storing, and rotating cryptographic keys is one of the most challenging aspects; if keys are compromised or lost, encryption loses its purpose.\n\nCipherTrust Data Security Platform. To overcome these challenges and ensure full compliance with legal requirements, the optimal choice is a specialized solution — the CipherTrust Data Security Platform. This is an integrated suite of tools for data encryption and centralized key management that protects data throughout its entire lifecycle without significantly impacting business processes.\n\nThe CipherTrust Data Security Platform is certified and satisfies the requirements of ST RK 1073-2007 (including the use of domestic cryptographic algorithms and protection tools). In addition, the platform addresses the typical technical challenges of deploying and operating solutions of this class:\n— transparent, continuous encryption: data protection is implemented at the file level, persistently and invisibly to users; data remains encrypted across all environments — physical servers, virtual machines, and cloud storage — preventing unauthorized access;\n— fast, seamless deployment: the platform integrates easily into existing infrastructure, deployment does not require stopping services, and users and applications continue to operate as usual;\n— compatibility: the solution is compatible with a wide range of customer infrastructures;\n— high availability and reliability: the platform ensures uninterrupted system operation, and built-in mechanisms simplify key management, guaranteeing data availability for authorized users;\n— minimal performance impact: optimized encryption has a negligible effect on the speed of databases and applications;\n— flexibility and scalability: CipherTrust supports a variety of operating systems, databases, and cloud platforms, and scales with data growth and load without compromising the level of security."
+            "modal": "Thales develops advanced cybersecurity solutions, offering comprehensive protection systems for government institutions, critical infrastructure, and commercial organizations.\n\nThese solutions include:\n— protection of financial operations and transactions;\n— security for digital payments and banking services;\n— prevention of cyberspace threats.\n\nThales helps banks and financial institutions protect their infrastructure and customer data using advanced encryption, authentication, and access management technologies.\n\nIn Kazakhstan, starting last year, the authorized body for personal data protection has significantly strengthened oversight of compliance with personal data protection legislation. When auditing operators of databases containing citizens' personal data, the authorized body now requires that restricted-access personal data be protected, during storage and transmission, using cryptographic information protection tools certified to Kazakhstan standard ST RK 1073-2007, security class three or higher. What does this mean for business?\n\nNon-compliance with regulatory requirements in Kazakhstan means that a company is not meeting the state-mandated norms and rules governing its activities. This can lead to a range of negative consequences, such as:\n— financial sanctions: fines, penalties, and additional charges;\n— restricted operations: suspension of licenses, blocked operations, or a ban on providing services;\n— reputational risk: loss of trust from clients, partners, and investors;\n— legal liability: litigation and possible criminal proceedings against company management.\n\nIn recent years, companies in Kazakhstan have been actively fined for violating security requirements: in 2024, several major companies suffered personal data breaches. This clearly demonstrates that even market leaders are not immune to mistakes in data handling. Fines in 2024 totaled over 2 million tenge. Personal data breaches are becoming more than just a news headline (i.e., a reputational risk) — they also result in losses running into the millions. All companies in Kazakhstan that store and process personal data undergo regular audits.\n\nHow can a company avoid fines and protect its business? By using state-certified solutions for encrypting personal data.\n— reduced performance: encrypting large volumes of data is often accompanied by increased server load, which can negatively affect the speed of business operations;\n— encryption in transit and at rest: implementing end-to-end protection is not simple — it requires accounting for numerous points where information enters and leaves the system, ensuring secure communication channels, and maintaining reliable key storage;\n— risk of losing cryptographic keys: generating, storing, and rotating cryptographic keys is one of the most challenging aspects. If keys are compromised or lost, encryption loses its purpose.\n\nCipherTrust Data Security Platform\n\nTo overcome these challenges and ensure full compliance with legal requirements, the optimal choice is a specialized solution — the CipherTrust Data Security Platform. This is an integrated suite of tools for data encryption and centralized key management that protects data throughout its entire lifecycle without significantly impacting business processes.\n\nThe CipherTrust Data Security Platform is certified and satisfies the requirements of ST RK 1073-2007 (including the use of domestic cryptographic algorithms and protection tools). In addition, it addresses the typical technical challenges of deploying and operating solutions of this class:\n— transparent, continuous encryption: data protection is implemented at the file level, persistently and invisibly to users. Data remains encrypted across all environments — physical servers, virtual machines, and cloud storage — preventing unauthorized access;\n— fast, seamless deployment: the platform integrates easily into existing infrastructure. Deployment does not require stopping services, and users and applications continue to operate as usual;\n— compatibility: the solution is compatible with a wide range of customer infrastructures — you can check compatibility with your OS via the link;\n— high availability and reliability: the platform ensures uninterrupted system operation. Encryption creates no \"bottlenecks\", and built-in mechanisms simplify key management, guaranteeing data availability for authorized users;\n— minimal performance impact: optimized encryption has a negligible effect on the speed of databases and applications. After deployment, users notice no additional delays, so security comes at no cost to efficiency;\n— flexibility and scalability: CipherTrust supports a variety of operating systems, databases, and cloud platforms. The solution scales with data growth and load without compromising the level of security."
           }
         ]
       },
@@ -346,18 +497,27 @@
         ]
       }
     },
-
     "servers": {
       "seo": {
         "title": "Server Solutions — Zerde Business Solutions",
         "description": "We design, supply, and implement enterprise-grade server solutions for a resilient IT infrastructure supporting mission-critical business processes."
       },
       "hero": {
-        "breadcrumb": ["Home", "Products & Services", "Server Solutions"],
+        "breadcrumb": [
+          "Home",
+          "Products & Services",
+          "Server Solutions"
+        ],
         "h1": "Server Solutions for a Stable and Scalable IT Infrastructure",
         "subtitle": "Modern business depends on the uninterrupted operation of information systems, applications, and data. A reliable server infrastructure delivers high performance, fault tolerance, and readiness for further company growth.",
         "leadExtra": "ZBS designs, supplies, and implements enterprise-grade server solutions, helping organizations build a resilient IT infrastructure for mission-critical business processes.",
-        "partnerBadges": ["huawei", "hpe", "dell", "xfusion", "h3c"]
+        "partnerBadges": [
+          "huawei",
+          "hpe",
+          "dell",
+          "xfusion",
+          "h3c"
+        ]
       },
       "solutions": {
         "sectionLabel": "Services",
@@ -418,13 +578,9 @@
           {
             "vendor": "hpe",
             "name": "HEWLETT PACKARD",
-            "caption": "Server Hardware",
+            "caption": null,
             "modal": "HPE offers a wide range of server solutions in tower and rack form factors for various workloads. Within this product lineup, it is easy to select a system for even the most demanding tasks.\n\nKey features of HPE ProLiant hardware:\n— increased operational efficiency through a high degree of automation of routine operations;\n— high performance and energy efficiency;\n— expanded system administration and monitoring capabilities;\n— excellent scalability and ease of deployment;\n— exceptional reliability across all devices offered.\n\nHPE ProLiant servers are state-of-the-art models built on the latest generation of processors and enhanced memory. Compared to previous-generation systems, the new servers deliver greater computing power, increasing overall performance. The new models also feature updated modular HPE Smart Array controllers, enabling more efficient operation of the disk subsystem.\n\nHPE SmartCache technology, which uses one or more solid-state drives as cache memory, increases the efficiency of data operations. So-called \"hot\" data is placed on faster SSDs, increasing its availability. Solid-state drives can be combined into RAID arrays, providing secure data caching.\n\nThe new generation of servers supports non-volatile NVDIMM memory, reducing the number of errors caused by unexpected power loss. NVMe solid-state drives connect directly to the PCIe bus, delivering maximum performance for random-access operations."
-          },
-          { "vendor": "huawei", "name": "HUAWEI", "caption": "Server Hardware", "modal": null },
-          { "vendor": "dell", "name": "DELL", "caption": "Server Hardware", "modal": null },
-          { "vendor": "xfusion", "name": "XFUSION", "caption": "Server Hardware", "modal": null },
-          { "vendor": "h3c", "name": "H3C", "caption": "Server Hardware", "modal": null }
+          }
         ]
       },
       "cta": {
@@ -443,18 +599,25 @@
         ]
       }
     },
-
     "storage": {
       "seo": {
         "title": "Data Storage Systems — Zerde Business Solutions",
         "description": "We design and implement data storage systems (DSS): secure, stable, and scalable information storage with fast recovery."
       },
       "hero": {
-        "breadcrumb": ["Home", "Products & Services", "Data Storage Systems"],
+        "breadcrumb": [
+          "Home",
+          "Products & Services",
+          "Data Storage Systems"
+        ],
         "h1": "Data Storage Systems (DSS) for Reliable and Secure Information Management",
         "subtitle": "Modern businesses work with constantly growing volumes of data, and its loss can halt mission-critical processes, cause financial losses, and create reputational risks. Threats do not come only from cyberattacks — data can also be lost due to human error, administrative mistakes, equipment failures, or force majeure events.",
         "leadExtra": "A reliable data storage system (DSS) provides secure, stable, and scalable information storage, along with fast recovery and uninterrupted access to data under any conditions.",
-        "partnerBadges": ["netapp", "hpe", "huawei"]
+        "partnerBadges": [
+          "netapp",
+          "hpe",
+          "huawei"
+        ]
       },
       "solutions": {
         "sectionLabel": "Services",
@@ -537,14 +700,14 @@
           {
             "vendor": "dell",
             "name": "DELL EMC",
-            "caption": "Data Storage Systems",
+            "caption": null,
             "modal": "Dell EMC storage systems deliver high efficiency and performance, combining fast operation with flexible scalability. Built on high-performance Intel Xeon processors, Dell EMC storage systems are a fast and reliable data storage solution. Dell hardware guarantees a high level of protection for the information stored on its media, providing a modern infrastructure where data storage meets the latest requirements, and fault tolerance makes it possible to use the device in the most demanding environments.\n\nKey advantages of Dell EMC storage systems:\n— the Dell Compellent management console allows all processes to be controlled from a single center;\n— excellent scalability options;\n— a multi-layered information protection system that prevents both data loss and unauthorized access — the owner can choose from several security modules;\n— support for a large number of flash drives;\n— stacking capability: combining multiple storage systems for maximum data mobility;\n— support for disaster recovery functions;\n— built-in deduplication and compression mechanisms."
           },
           {
             "vendor": "infortrend",
             "name": "INFORTREND",
-            "caption": "Data Storage Systems",
-            "modal": "Infortrend is a leading manufacturer of high-tech data storage systems. Infortrend network storage devices are high-performance solutions suitable for any enterprise. The company has extensive experience in the design and manufacturing of every aspect of data storage systems, both at the hardware level and in software.\n\nInfortrend products integrate into virtually any modern IT infrastructure thanks to compatibility with popular storage protocols, including Fibre Channel, SAS, iSCSI, FCoE, and InfiniBand.\n\nInfortrend solutions stand out for their architectural flexibility, enhanced fault tolerance, and extensive functionality. They deliver high reliability, robust security, and stable operation, and the wide product range makes it possible to select a storage system that meets the customer's needs.\n\nInfortrend's key products include:\n— unified flash arrays;\n— NAS and SAN in a single storage system with SSD/HDD support and two active controllers (EonStor GS);\n— NAS and SAN in a single storage system with Nearline-SAS and SSD/HDD support and a single controller (EonStor GSe);\n— rack-mount and desktop NAS and SAN in a single storage system with SATA support;\n— hybrid SAN/DAS storage systems with two active controllers (EonStor DS);\n— EonServ server storage;\n— JBOD storage;\n— EonOne and SANWatch software."
+            "caption": null,
+            "modal": "Infortrend is a leading manufacturer of high-tech data storage systems. Infortrend network storage devices are high-performance solutions suitable for any enterprise. The company has extensive experience in the design and manufacturing of every aspect of data storage systems, both at the hardware level and in software.\n\nInfortrend products integrate into virtually any modern IT infrastructure thanks to compatibility with popular storage protocols, including Fibre Channel, SAS, iSCSI, FCoE, and InfiniBand.\n\nInfortrend solutions stand out for their architectural flexibility, enhanced fault tolerance, and extensive functionality. They deliver high reliability, robust security, and stable operation, and the wide product range makes it possible to select a storage system that meets your needs.\n\nInfortrend's key products include:\n— unified flash arrays;\n— NAS and SAN in a single storage system with SSD/HDD support and two active controllers (EonStor GS);\n— NAS and SAN in a single storage system with Nearline-SAS and SSD/HDD support and a single controller (EonStor GSe);\n— rack-mount and desktop NAS and SAN in a single storage system with SATA support;\n— hybrid SAN/DAS storage systems with two active controllers (EonStor DS);\n— EonServ server storage;\n— JBOD storage;\n— EonOne and SANWatch software."
           }
         ]
       },
@@ -564,18 +727,24 @@
         ]
       }
     },
-
     "backup": {
       "seo": {
         "title": "Backup Systems — Zerde Business Solutions",
         "description": "We implement world-class backup and recovery (Backup & Recovery) systems to protect data and ensure business process continuity."
       },
       "hero": {
-        "breadcrumb": ["Home", "Products & Services", "Backup Systems"],
+        "breadcrumb": [
+          "Home",
+          "Products & Services",
+          "Backup Systems"
+        ],
         "h1": "Reliable Protection of Corporate Data and Business Process Continuity",
         "subtitle": "Data loss is one of the most critical risks for any organization. It can halt business processes, cause financial losses, and lead to serious reputational consequences.",
         "leadExtra": "Modern backup and recovery (Backup & Recovery) systems provide reliable data protection, enabling fast recovery in the event of any failure or incident. We offer world-class solutions for protecting, storing, and recovering corporate data.",
-        "partnerBadges": ["veeam", "commvault"]
+        "partnerBadges": [
+          "veeam",
+          "commvault"
+        ]
       },
       "solutions": {
         "sectionLabel": "Services",
@@ -636,13 +805,13 @@
           {
             "vendor": "veeam",
             "name": "VEEAM",
-            "caption": "Backup",
+            "caption": null,
             "modal": "Veeam builds simple, flexible, and reliable solutions. For more than a decade, Veeam has delivered industry-leading capabilities and world-class support. Organizations that use the Veeam Cloud Data Management Platform operate more efficiently, solve business challenges faster, and deliver new digital services.\n\nVeeam backup and recovery products:\n\nVeeam Availability Suite — a single solution for backing up your data regardless of its location. Intuitive management of backups and data through a single console. Choice of storage and cloud without being tied to a specific vendor. Use your data as you see fit to protect and accelerate your business growth.\n\nVeeam Backup & Replication — the industry's leading backup and replication solution. Simple, reliable, and flexible. Built to protect data across cloud, virtual, and physical environments. Hardware-agnostic and compatible with cloud technologies."
           },
           {
             "vendor": "commvault",
             "name": "COMMVAULT",
-            "caption": "Backup",
+            "caption": null,
             "modal": "Commvault Complete Backup & Recovery includes everything needed to perform backup, recovery, and archiving operations, generate operational reports, and manage hardware snapshots — all in a single comprehensive solution.\n\nAs your company grows and your needs expand, you can:\n— simplify disaster recovery, development and testing, and workload migration through automation and orchestration (Commvault Orchestrate);\n— extract insights from your data for better data management and business outcomes (Commvault Activate);\n— bring the cost efficiency and scalability of the cloud on-premises using a software-defined, scale-out architecture (Commvault HyperScale technology)."
           }
         ]
@@ -663,17 +832,25 @@
         ]
       }
     },
-
     "dataprotection": {
       "seo": {
         "title": "Corporate Data Protection — Zerde Business Solutions",
         "description": "Enterprise- and public-sector-grade data protection: encryption, database security, HSM, transaction protection, and key management."
       },
       "hero": {
-        "breadcrumb": ["Home", "Products & Services", "Corporate Data Protection"],
+        "breadcrumb": [
+          "Home",
+          "Products & Services",
+          "Corporate Data Protection"
+        ],
         "h1": "Enterprise- and Public-Sector-Grade Data Protection",
         "subtitle": "We deliver projects for organizations with heightened information security requirements, where control, regulatory compliance, and IT environment resilience are critical.",
-        "bullets": ["Financial institutions", "Government bodies", "Large corporate systems", "Critical infrastructure"]
+        "bullets": [
+          "Financial institutions",
+          "Government bodies",
+          "Large corporate systems",
+          "Critical infrastructure"
+        ]
       },
       "risks": {
         "title": "Consequences of Delayed Implementation of Information System Protection Measures",
@@ -692,27 +869,60 @@
         "title": "A Comprehensive System for Protecting Information Assets",
         "subtitle": "A multi-layered information security architecture",
         "cards": [
-          { "title": "Data Encryption", "description": "Transparent encryption of corporate data (TDE) and information protection at the storage level." },
-          { "title": "Database Protection", "description": "Access control and protection of corporate databases against unauthorized actions." },
-          { "title": "HSM Solutions", "description": "Hardware security modules for protecting cryptographic operations and keys." },
-          { "title": "Transaction Protection", "description": "Security for payment and financial systems." },
-          { "title": "Key Management", "description": "Centralized management of the cryptographic key lifecycle." }
+          {
+            "title": "Data Encryption",
+            "description": "Transparent encryption of corporate data (TDE) and information protection at the storage level."
+          },
+          {
+            "title": "Database Protection",
+            "description": "Access control and protection of corporate databases against unauthorized actions."
+          },
+          {
+            "title": "HSM Solutions",
+            "description": "Hardware security modules for protecting cryptographic operations and keys."
+          },
+          {
+            "title": "Transaction Protection",
+            "description": "Security for payment and financial systems."
+          },
+          {
+            "title": "Key Management",
+            "description": "Centralized management of the cryptographic key lifecycle."
+          }
         ]
       },
       "partners": {
         "title": "Technology Partners",
         "cards": [
-          { "vendor": "thales", "description": "Cryptographic protection, HSM, key management, and data protection for enterprise and government levels." },
-          { "vendor": "imperva", "description": "Protection of applications, databases, and the perimeter against modern cyber threats." }
+          {
+            "vendor": "thales",
+            "description": "Cryptographic protection, HSM, key management, and data protection for enterprise and government levels."
+          },
+          {
+            "vendor": "imperva",
+            "description": "Protection of applications, databases, and the perimeter against modern cyber threats."
+          }
         ]
       },
       "whyUs": {
         "title": "Why Zerde Business Solutions",
         "cards": [
-          { "title": "Expertise in Critical Infrastructure", "description": "Projects for the financial sector and government organizations." },
-          { "title": "Gold Partner Status", "description": "Direct access to the technologies and methodologies of global vendors." },
-          { "title": "Certified Team", "description": "Engineers with proven expertise in information security and cryptography." },
-          { "title": "Real-World Deployments", "description": "Hands-on experience building secure infrastructures and data protection systems." }
+          {
+            "title": "Expertise in Critical Infrastructure",
+            "description": "Projects for the financial sector and government organizations."
+          },
+          {
+            "title": "Gold Partner Status",
+            "description": "Direct access to the technologies and methodologies of global vendors."
+          },
+          {
+            "title": "Certified Team",
+            "description": "Engineers with proven expertise in information security and cryptography."
+          },
+          {
+            "title": "Real-World Deployments",
+            "description": "Hands-on experience building secure infrastructures and data protection systems."
+          }
         ]
       },
       "results": {
@@ -725,22 +935,18 @@
           "A higher level of information security",
           "Resilience against cyber threats and internal incidents"
         ]
-      },
-      "cta": {
-        "sectionLabel": "Consultation",
-        "title": "Need Enterprise-Grade Data Protection?",
-        "text": "Get advice from our experts on protecting corporate data and critical infrastructure.",
-        "button": "Get a Consultation"
       }
     },
-
     "about": {
       "seo": {
         "title": "About the Company — Zerde Business Solutions",
         "description": "We are a young, dynamically growing company that began active operations in 2016."
       },
       "hero": {
-        "breadcrumb": ["Home", "About the Company"],
+        "breadcrumb": [
+          "Home",
+          "About the Company"
+        ],
         "h1": "We Are Pleased to Present a Brief History of Our Company",
         "intro": "We are a dynamic and energetic company that began its journey in 2016 and has been growing rapidly ever since. Our success is built on the extensive experience of our management team and highly qualified specialists. We are proud to have become a reliable provider of comprehensive IT solutions and equipment for businesses in the Kazakhstan market."
       },
@@ -759,70 +965,152 @@
         "sectionLabel": "History",
         "title": "Our Journey",
         "items": [
-          { "date": "1996", "text": "The company began active operations, transformed from TRANSWORKS Ltd., which had 19 years of market experience." },
-          { "date": "December 14, 2016", "text": "Following an independent audit, our company was included in the list of potential suppliers of JSC Samruk-Kazyna National Welfare Fund." },
-          { "date": "November 2018", "text": "According to the National Business Rating, our company was awarded the title \"LEADER OF THE YEAR 2018.\"" },
-          { "date": "March 10, 2021", "text": "We obtained Kazakhstani ISO conformity certificates for assembly and installation services, service support, and the sale of personal computers, servers, communication and peripheral IT equipment, software, and other products." },
-          { "date": "May 2021", "text": "The company successfully completed international ISO certification with the Russian Register Certification Association: ISO 9001:2015 — Quality Management System; ISO 14001:2015 — Environmental Management System; ISO 45001:2018 — Occupational Health and Safety Management System." },
-          { "date": "November 2021", "text": "In 2021, our company completed information security certification for the first time: ISO/IEC 27001:2013 — Information Security Management System." },
-          { "date": "May 2023", "text": "The annual scheduled audit was successfully completed — the information security and service management systems remain effective, in force, and compliant with the audit criteria." },
-          { "date": "June 21, 2023", "text": "Our company obtained Kazakhstani ISO conformity certificates for assembly services, service support, and the sale of personal computers, servers, communication and peripheral IT equipment, and software." }
+          {
+            "date": "1996",
+            "text": "The company began active operations, transformed from TRANSWORKS Ltd., which had 19 years of market experience."
+          },
+          {
+            "date": "December 14, 2016",
+            "text": "Following an independent audit, our company was included in the list of potential suppliers of JSC Samruk-Kazyna National Welfare Fund."
+          },
+          {
+            "date": "November 2018",
+            "text": "According to the National Business Rating, our company was awarded the title \"LEADER OF THE YEAR 2018.\""
+          },
+          {
+            "date": "March 10, 2021",
+            "text": "We obtained Kazakhstani ISO conformity certificates for assembly and installation services, service support, and the sale of personal computers, servers, communication and peripheral IT equipment, software, and other products."
+          },
+          {
+            "date": "May 2021",
+            "text": "The company successfully completed international ISO certification with the Russian Register Certification Association: ISO 9001:2015 — Quality Management System; ISO 14001:2015 — Environmental Management System; ISO 45001:2018 — Occupational Health and Safety Management System."
+          },
+          {
+            "date": "November 2021",
+            "text": "In 2021, our company completed information security certification for the first time: ISO/IEC 27001:2013 — Information Security Management System."
+          },
+          {
+            "date": "May 2023",
+            "text": "The annual scheduled audit was successfully completed — the information security and service management systems remain effective, in force, and compliant with the audit criteria."
+          },
+          {
+            "date": "June 21, 2023",
+            "text": "Our company obtained Kazakhstani ISO conformity certificates for assembly services, service support, and the sale of personal computers, servers, communication and peripheral IT equipment, and software."
+          }
         ]
       }
     },
-
     "certificates": {
       "seo": {
         "title": "Certificates — Zerde Business Solutions",
         "description": "Conformity certificates and international ISO certifications held by Zerde Business Solutions."
       },
       "hero": {
-        "breadcrumb": ["Home", "Certificates"],
+        "breadcrumb": [
+          "Home",
+          "Certificates"
+        ],
         "title": "Our Certificates"
       },
       "items": [
-        { "file": "cert_iso27001_ru.jpg", "name": "ISO/IEC 27001:2013", "caption": "Information Security Management System (RU)" },
-        { "file": "cert_iso27001_en.jpg", "name": "ISO/IEC 27001:2013", "caption": "Information Security Management System (EN)" },
-        { "file": "cert_iso27001_kz.jpg", "name": "ISO/IEC 27001:2013", "caption": "Information Security Management System (KZ)" },
-        { "file": "cert_iso9001_ru.jpg", "name": "ISO 9001:2015", "caption": "Quality Management System" },
-        { "file": "cert_iso14001_ru.jpg", "name": "ISO 14001:2015", "caption": "Environmental Management System" },
-        { "file": "cert_iso45001_ru.jpg", "name": "ISO 45001:2018", "caption": "Occupational Health and Safety Management System" },
-        { "file": "cert_kzq02e079.jpg", "name": "ST-KZ", "caption": "ST-KZ Certificate of Conformity" }
+        {
+          "file": "cert_iso27001_ru.jpg",
+          "name": "ISO/IEC 27001:2013",
+          "caption": "Information Security Management System (RU)"
+        },
+        {
+          "file": "cert_iso27001_en.jpg",
+          "name": "ISO/IEC 27001:2013",
+          "caption": "Information Security Management System (EN)"
+        },
+        {
+          "file": "cert_iso27001_kz.jpg",
+          "name": "ISO/IEC 27001:2013",
+          "caption": "Information Security Management System (KZ)"
+        },
+        {
+          "file": "cert_iso9001_ru.jpg",
+          "name": "ISO 9001:2015",
+          "caption": "Quality Management System"
+        },
+        {
+          "file": "cert_iso14001_ru.jpg",
+          "name": "ISO 14001:2015",
+          "caption": "Environmental Management System"
+        },
+        {
+          "file": "cert_iso45001_ru.jpg",
+          "name": "ISO 45001:2018",
+          "caption": "Occupational Health and Safety Management System"
+        },
+        {
+          "file": "cert_kzq02e079.jpg",
+          "name": "ST-KZ",
+          "caption": "ST-KZ Certificate of Conformity"
+        }
       ]
     },
-
     "clients": {
       "seo": {
         "title": "Clients — Zerde Business Solutions",
         "description": "Major, notable, and landmark projects delivered by the Zerde Business Solutions team. Letters of appreciation from our partners."
       },
       "hero": {
-        "breadcrumb": ["Home", "Clients"],
+        "breadcrumb": [
+          "Home",
+          "Clients"
+        ],
         "title": "Our Clients",
         "subtitle": "Our team has already delivered major, notable, and landmark projects."
       },
       "letters": {
         "title": "Letters of Appreciation",
         "items": [
-          { "file": "letter_russky_registr.jpg", "org": "Russian Register Certification Association" },
-          { "file": "letter_worleyparsons_2016.jpg", "org": "WorleyParsons Kazakhstan (2016)" },
-          { "file": "letter_worleyparsons_2006.jpg", "org": "WorleyParsons Kazakhstan (2006)" },
-          { "file": "letter_dar_ecosystem.jpg", "org": "DAR Ecosystem" },
-          { "file": "letter_mangistaumunaygas.jpg", "org": "JSC Mangistaumunaigas" },
-          { "file": "letter_almaty_dc.jpg", "org": "JSC Almaty Development Center" },
-          { "file": "letter_sberbank.jpg", "org": "Sberbank Russia" },
-          { "file": "letter_abris.jpg", "org": "ABRIS Distribution Kazakhstan" }
+          {
+            "file": "letter_russky_registr.jpg",
+            "org": "Russian Register Certification Association"
+          },
+          {
+            "file": "letter_worleyparsons_2016.jpg",
+            "org": "WorleyParsons Kazakhstan (2016)"
+          },
+          {
+            "file": "letter_worleyparsons_2006.jpg",
+            "org": "WorleyParsons Kazakhstan (2006)"
+          },
+          {
+            "file": "letter_dar_ecosystem.jpg",
+            "org": "DAR Ecosystem"
+          },
+          {
+            "file": "letter_mangistaumunaygas.jpg",
+            "org": "JSC Mangistaumunaigas"
+          },
+          {
+            "file": "letter_almaty_dc.jpg",
+            "org": "JSC Almaty Development Center"
+          },
+          {
+            "file": "letter_sberbank.jpg",
+            "org": "Sberbank Russia"
+          },
+          {
+            "file": "letter_abris.jpg",
+            "org": "ABRIS Distribution Kazakhstan"
+          }
         ]
       }
     },
-
     "vacancies": {
       "seo": {
         "title": "Careers — Zerde Business Solutions",
         "description": "Open positions at Zerde Business Solutions. We attract the best experts and talented professionals."
       },
       "hero": {
-        "breadcrumb": ["Home", "Careers"],
+        "breadcrumb": [
+          "Home",
+          "Careers"
+        ],
         "title": "Careers",
         "subtitle": "We attract the best experts and talented professionals by creating comfortable working conditions for them."
       },
@@ -831,9 +1119,21 @@
         "text": "Send your resume to:",
         "email": "o.medyntseva@zbs.kz",
         "whoTitle": "Who We're Looking For",
-        "who": ["Talented and ambitious people", "Team players", "Responsible and energetic people", "Creative, out-of-the-box thinkers"],
+        "who": [
+          "Talented and ambitious people",
+          "Team players",
+          "Responsible and energetic people",
+          "Creative, out-of-the-box thinkers"
+        ],
         "offerTitle": "What We Offer",
-        "offer": ["We set ambitious goals", "We provide opportunities for self-fulfillment", "We value ideas and solve problems together", "We offer competitive salaries", "Comfortable working conditions", "We maintain a vibrant corporate culture"]
+        "offer": [
+          "We set ambitious goals",
+          "We provide opportunities for self-fulfillment",
+          "We value ideas and solve problems together",
+          "We offer competitive salaries",
+          "Comfortable working conditions",
+          "We maintain a vibrant corporate culture"
+        ]
       },
       "moreButton": "Learn More",
       "applyButton": "Send Resume",
@@ -873,14 +1173,25 @@
             "Stable salary + sales bonuses",
             "Career growth opportunities"
           ],
-          "skills": ["Communication skills", "Results-oriented mindset", "Responsibility", "Determination", "Client sourcing and acquisition", "Active sales", "Sales planning", "Customer focus", "Sales skills", "Willingness to learn"]
+          "skills": [
+            "Communication skills",
+            "Results-oriented mindset",
+            "Responsibility",
+            "Determination",
+            "Client sourcing and acquisition",
+            "Active sales",
+            "Sales planning",
+            "Customer focus",
+            "Sales skills",
+            "Willingness to learn"
+          ]
         },
         {
           "title": "IT Equipment, Software, and Services Sales Manager / Account Manager",
           "city": "Astana",
           "experience": "3–6 years",
           "employment": "Full-time, full day.",
-          "education": null,
+          "education": "Higher education",
           "responsibilities": [
             "Finding new clients and working with customers in the government and quasi-government sector in Astana"
           ],
@@ -899,7 +1210,15 @@
             "Probationary period — three months",
             "Compensation during the probationary period discussed at the interview"
           ],
-          "skills": ["Responsibility", "Communication skills", "Client sourcing and acquisition", "Active sales", "Customer focus", "Sales skills", "Sales planning"]
+          "skills": [
+            "Responsibility",
+            "Communication skills",
+            "Client sourcing and acquisition",
+            "Active sales",
+            "Customer focus",
+            "Sales skills",
+            "Sales planning"
+          ]
         },
         {
           "title": "Video Surveillance Systems Design Engineer",
@@ -935,37 +1254,63 @@
             "Certification costs covered",
             "Salary discussed at the interview"
           ],
-          "skills": ["AutoCAD", "Design", "Video surveillance systems", "Low-voltage systems", "Developing technical specifications", "Information gathering and analysis", "Cost estimation", "Stability", "Attention to detail and the ability to work with large amounts of information", "Analytical skills", "Ability to multitask", "Communication skills and stress resilience"]
+          "skills": [
+            "AutoCAD",
+            "Design",
+            "Video surveillance systems",
+            "Low-voltage systems",
+            "Developing technical specifications",
+            "Information gathering and analysis",
+            "Cost estimation",
+            "Stability",
+            "Attention to detail and the ability to work with large amounts of information",
+            "Analytical skills",
+            "Ability to multitask",
+            "Communication skills and stress resilience"
+          ]
         }
       ]
     },
-
     "contacts": {
       "seo": {
         "title": "Contacts — Zerde Business Solutions",
         "description": "Contact details for Zerde Business Solutions: office addresses in Almaty and Astana, phone number, email, and business hours."
       },
       "hero": {
-        "breadcrumb": ["Home", "Contacts"],
+        "breadcrumb": [
+          "Home",
+          "Contacts"
+        ],
         "title": "Contacts",
-        "hours": ["Mon — Fri: 09:00 AM – 06:00 PM", "Sat — Sun: Closed"]
+        "hours": [
+          "Mon — Fri: 09:00 AM – 06:00 PM",
+          "Sat — Sun: Closed"
+        ]
       },
       "addressLabel": "Address:",
       "phoneLabel": "Phone Number:",
       "emailLabel": "Email:",
       "offices": [
-        { "city": "Almaty", "address": "Nazarbayev Ave 103, 7th floor" },
-        { "city": "Astana", "address": "Mangilik El Ave 11/1, office 601, Yesil district" }
+        {
+          "city": "Almaty",
+          "address": "Nazarbayev Ave 103, 7th floor"
+        },
+        {
+          "city": "Astana",
+          "address": "Mangilik El Ave 11/1, office 601, Yesil district"
+        }
       ]
     },
-
     "policy": {
       "seo": {
         "title": "Privacy Policy — Zerde Business Solutions",
         "description": "Policy on the processing of personal data of zbs.kz website users."
       },
       "hero": {
-        "breadcrumb": ["Home", "Privacy Policy"],
+        "breadcrumb": [
+          "Home",
+          "Privacy Policy"
+        ],
         "title": "Policy on the Processing of Personal Data"
       },
       "intro": "This Privacy Policy for personal data (hereinafter — the Privacy Policy) applies to all information that Zerde Business Solutions LLP may obtain about the User while using the website https://www.zbs.kz/.",
@@ -1061,9 +1406,11 @@
         }
       ]
     },
-
     "notfound": {
-      "seo": { "title": "Page Not Found — Zerde Business Solutions", "description": "Page not found." },
+      "seo": {
+        "title": "Page Not Found — Zerde Business Solutions",
+        "description": "Page not found."
+      },
       "title": "Page Not Found",
       "text": "The page may have been moved or no longer exists.",
       "button": "Back to Home"

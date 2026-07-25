@@ -43,13 +43,20 @@ function render(ctx) {
   </main>
   ${renderFooter(ctx)}
   ${renderRequestModal(ctx)}
-  ${renderLightbox('cert-lightbox')}`;
+  ${renderLightbox('cert-lightbox', ctx)}`;
 
   return { body, jsonLd: [breadcrumbJsonLd(ctx, p.hero.breadcrumb)] };
 }
 
-function renderLightbox(id) {
-  return `<div class="lightbox-overlay" id="${id}" role="dialog" aria-modal="true">
+// m8 (review round 1): role="dialog" aria-modal="true" with no
+// accessible name — screen readers announced it as an unnamed dialog.
+// aria-label is derived per-language the same way layout.js's skip-link
+// text is (a UI-chrome string with no natural home in the per-page
+// content dictionaries).
+const LIGHTBOX_LABEL = { ru: 'Просмотр изображения', kz: 'Суретті қарау', en: 'Image viewer' };
+function renderLightbox(id, ctx) {
+  const label = LIGHTBOX_LABEL[ctx.lang] || LIGHTBOX_LABEL.ru;
+  return `<div class="lightbox-overlay" id="${id}" role="dialog" aria-modal="true" aria-label="${escAttr(label)}">
     <button class="dialog-close lightbox-close" type="button" data-modal-close aria-label="Close">${ICONS.close}</button>
     <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous">${ICONS.chevLeft}</button>
     <img class="lightbox-image" src="" alt="">

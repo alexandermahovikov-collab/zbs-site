@@ -17,14 +17,14 @@ function render(ctx) {
       <div class="hero-wave-layer" aria-hidden="true"></div>
       <div class="container hero-inner">
         ${breadcrumbHero(ctx, p.hero)}
-        <h1 style="max-width:24ch;">${esc(p.hero.title)}</h1>
+        <h1 class="u-mw-24ch">${esc(p.hero.title)}</h1>
       </div>
     </section>
 
     <div class="wave-transition is-white">
       <section class="section bg-white">
-        <div class="container" style="max-width:900px;">
-          <p class="reveal" style="color:var(--c-text-soft);margin-bottom:12px;">${esc(p.intro)}</p>
+        <div class="container u-mw-900">
+          <p class="reveal u-color-soft u-mb-12">${esc(p.intro)}</p>
           ${sections}
         </div>
       </section>

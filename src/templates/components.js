@@ -72,7 +72,7 @@ function renderHeader(ctx) {
         <img src="${escAttr(ctx.assets)}brand/zerde_logo_color.svg" alt="${escAttr(ctx.dict.site.name)}" width="120" height="30">
       </a>
       <nav class="header-nav" aria-label="Primary">
-        <ul style="display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;">
+        <ul class="nav-list-inline">
           <li class="nav-item"><a class="nav-link"${isRuHome ? ' aria-current="page"' : ''} href="${escAttr(ctx.href('home'))}">${esc(nav.home)}</a></li>
           <li class="nav-item" data-dropdown>
             <a class="nav-link" href="${escAttr(ctx.href('information'))}" aria-expanded="false" aria-haspopup="true"${servicesActive ? ' aria-current="page"' : ''}>${esc(nav.services.label)} ${ICONS.chevron}</a>
@@ -111,18 +111,18 @@ function renderHeader(ctx) {
     </div>
     <nav class="mobile-nav" aria-label="Mobile">
       <a href="${escAttr(ctx.href('home'))}">${esc(nav.home)}</a>
-      <button class="mobile-group-label mobile-group-toggle" type="button" aria-expanded="false" style="background:none;border:none;color:#fff;text-align:left;width:100%;font:inherit;">${esc(nav.services.label)}</button>
-      <div class="mobile-sub" style="display:none;">
+      <button class="mobile-group-label mobile-group-toggle btn-reset-block" type="button" aria-expanded="false">${esc(nav.services.label)}</button>
+      <div class="mobile-sub">
         ${nav.services.items.map((i) => `<a href="${escAttr(ctx.href(i.key))}">${esc(i.label)}</a>`).join('\n        ')}
       </div>
-      <button class="mobile-group-label mobile-group-toggle" type="button" aria-expanded="false" style="background:none;border:none;color:#fff;text-align:left;width:100%;font:inherit;">${esc(nav.about.label)}</button>
-      <div class="mobile-sub" style="display:none;">
+      <button class="mobile-group-label mobile-group-toggle btn-reset-block" type="button" aria-expanded="false">${esc(nav.about.label)}</button>
+      <div class="mobile-sub">
         ${nav.about.items.map((i) => `<a href="${escAttr(ctx.href(i.key))}">${esc(i.label)}</a>`).join('\n        ')}
       </div>
       <a href="${escAttr(ctx.href('contacts'))}">${esc(nav.contacts)}</a>
     </nav>
     <div class="mobile-menu-bottom">
-      <a class="header-phone" style="color:#fff;" href="${escAttr(site.phoneHref)}">
+      <a class="header-phone u-color-white" href="${escAttr(site.phoneHref)}">
         <img src="${escAttr(ctx.assets)}icons/icon_phone_call.gif" alt="" width="26" height="26"> ${esc(site.phone)}
       </a>
       <div class="mobile-lang">
@@ -257,6 +257,28 @@ function renderInlineRequestForm(ctx, idSuffix) {
     </div>`;
 }
 
+// m10 (review round 1): the original's CTA-with-form panel carries a
+// decorative 3D illustration in its top-right corner; ours had none.
+// We don't have the original's exact "papers/brochure" asset (§4/§9:
+// use only the shipped design_assets patterns, never invent new art),
+// so this reuses pattern_spiral — the one card pattern that otherwise
+// only appears once (storage) — as the closest available "3D
+// illustration in a blue accent panel" per STYLE_REFERENCE's
+// card-pattern role. Same lazy-load + <noscript> treatment as every
+// other decorative pattern on the site. Shared helper so both
+// renderCtaFormBlock (the common bottom-of-page panel) and the
+// Contacts page's own inline .cta-panel (which renders its own form
+// heading instead of the shared one) get the same decoration.
+function ctaPanelPattern(ctx) {
+  const pngUrl = `${ctx.assets}patterns/pattern_spiral.png`;
+  const webpUrl = `${ctx.assets}patterns/pattern_spiral.webp`;
+  return `<picture>
+          <source data-srcset="${escAttr(webpUrl)}" type="image/webp">
+          <img class="cta-panel-pattern lazy-img" data-src="${escAttr(pngUrl)}" alt="" width="220" height="220">
+        </picture>
+        <noscript><img class="cta-panel-pattern" src="${escAttr(pngUrl)}" alt="" width="220" height="220"></noscript>`;
+}
+
 function renderCtaFormBlock(ctx) {
   const c = ctx.dict.ctaBlock;
   return `<section class="section bg-dark section-dark-texture">
@@ -264,6 +286,7 @@ function renderCtaFormBlock(ctx) {
     <div class="container reveal">
       ${renderSectionLabel(ctx, c.sectionLabel, 'icon_form.gif')}
       <div class="cta-panel">
+        ${ctaPanelPattern(ctx)}
         <div class="cta-panel-grid">
           <h2>${esc(c.title)}</h2>
           <div>${renderInlineRequestForm(ctx, 'main')}</div>
@@ -277,8 +300,15 @@ function chip(ctx, vendorKey, label) {
   const v = ctx.vendors[vendorKey];
   if (!v) return `<span class="chip chip--text">${esc(label || vendorKey)}</span>`;
   const useLogo = v.logo;
+  // m2 (review round 1): every vendor logo <img> in the CONTENT_MAP
+  // asset list has a real intrinsic size on file (src/content/
+  // vendors.json's w/h, read off the actual shipped asset) — width/
+  // height attributes let the browser compute an aspect-ratio and
+  // reserve the correct box before the image loads, even though the
+  // CSS only fixes one axis (`.chip img{height:14px;width:auto}`) and
+  // every vendor's logo has a different aspect ratio.
   const inner = useLogo
-    ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" loading="lazy">`
+    ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy">`
     : `<span>${esc(v.name)}</span>`;
   const monoClass = v.mono && useLogo ? ' chip--mono-dark' : (!useLogo ? ' chip--text' : '');
   return `<a class="chip${monoClass}" href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
@@ -310,6 +340,7 @@ module.exports = {
   renderRequestModal,
   renderInlineRequestForm,
   renderCtaFormBlock,
+  ctaPanelPattern,
   chip,
   breadcrumbHero,
   checkList,

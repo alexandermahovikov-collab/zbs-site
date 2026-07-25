@@ -34,7 +34,7 @@ function render(ctx) {
         <div class="container">
           ${renderSectionLabel(ctx, p.letters.title, 'icon_clients.gif')}
           <h2 class="reveal">${esc(p.letters.title)}</h2>
-          <div class="grid grid--4 reveal-stagger" style="margin-top:32px;" data-gallery='${escAttr(JSON.stringify(galleryData))}' data-gallery-target="letters-lightbox">
+          <div class="grid grid--4 reveal-stagger u-mt-32" data-gallery='${escAttr(JSON.stringify(galleryData))}' data-gallery-target="letters-lightbox">
             ${cards}
           </div>
         </div>
@@ -45,7 +45,7 @@ function render(ctx) {
   </main>
   ${renderFooter(ctx)}
   ${renderRequestModal(ctx)}
-  ${renderLightbox('letters-lightbox')}`;
+  ${renderLightbox('letters-lightbox', ctx)}`;
 
   return { body, jsonLd: [breadcrumbJsonLd(ctx, p.hero.breadcrumb)] };
 }

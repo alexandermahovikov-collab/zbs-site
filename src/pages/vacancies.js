@@ -37,7 +37,7 @@ function render(ctx) {
           <dt>${esc(ctx.dict.pages.vacancies.skillsLabel || 'Ключевые навыки')}</dt>
           <dd><div class="skill-tags">${job.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div></dd>
         </dl>
-        <div style="margin-top:28px;">
+        <div class="u-mt-28">
           <a class="btn btn-primary btn-block" href="mailto:${escAttr(p.intro.email)}?subject=${escAttr(encodeURIComponent(job.title))}">${esc(p.applyButton)}</a>
         </div>
       </div>
@@ -68,9 +68,13 @@ function render(ctx) {
               ${checkList(p.intro.offer)}
             </div>
           </div>
-          <div class="reveal" style="margin-top:40px;text-align:center;">
-            <h3>${esc(p.intro.title)}</h3>
-            <p style="color:var(--c-text-soft);margin:10px 0 20px;">${esc(p.intro.text)} <a href="mailto:${escAttr(p.intro.email)}" style="color:var(--c-blue);font-weight:600;">${esc(p.intro.email)}</a></p>
+          <div class="reveal u-mt-40 u-text-center">
+            <!-- M12 (review round 1): was <h3> directly under <h1> with
+                 no <h2> in between; heading--h3-size keeps the same
+                 small visual size on the correct semantic level (the
+                 CTA-form-block heading further down is also <h2>). -->
+            <h2 class="heading--h3-size">${esc(p.intro.title)}</h2>
+            <p class="vacancies-intro-text">${esc(p.intro.text)} <a href="mailto:${escAttr(p.intro.email)}" class="link-accent">${esc(p.intro.email)}</a></p>
           </div>
         </div>
       </section>

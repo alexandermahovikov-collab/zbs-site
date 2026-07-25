@@ -62,6 +62,15 @@
       item.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { close(); link.focus(); }
       });
+      // m7 (review round 1): dropdowns opened on focus (keyboard) but
+      // never closed on focusout, so tabbing past the group left the
+      // panel open indefinitely. Close once focus actually leaves the
+      // whole group (relatedTarget is null when focus leaves the
+      // document entirely, e.g. tabbing to the browser chrome — treat
+      // that as "left" too).
+      item.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget || !item.contains(e.relatedTarget)) close();
+      });
     });
     document.addEventListener('click', function (e) {
       dropdownItems.forEach(function (item) {
@@ -77,11 +86,21 @@
         mobileMenu.classList.add('is-open');
         document.body.classList.add('mobile-menu-active');
         burger.setAttribute('aria-expanded', 'true');
+        // M18 (review round 1): opening the panel never moved focus
+        // into it and there was no focus trap, so a keyboard user kept
+        // tabbing through the (visually hidden-behind-overlay) page
+        // content instead of the menu. Move focus to the first
+        // focusable element in the panel and trap Tab/Escape inside it,
+        // same as the dialog system below.
+        var focusable = mobileMenu.querySelector('input, button, a, [tabindex]');
+        if (focusable) focusable.focus();
+        trapFocus(mobileMenu, closeMobile);
       }
       function closeMobile() {
         mobileMenu.classList.remove('is-open');
         document.body.classList.remove('mobile-menu-active');
         burger.setAttribute('aria-expanded', 'false');
+        burger.focus();
       }
       burger.addEventListener('click', openMobile);
       if (mobileClose) mobileClose.addEventListener('click', closeMobile);
@@ -95,9 +114,13 @@
         t.addEventListener('click', function () {
           var sub = t.nextElementSibling;
           if (!sub) return;
-          var isOpen = sub.style.display !== 'none';
-          sub.style.display = isOpen ? 'none' : 'flex';
-          t.setAttribute('aria-expanded', String(!isOpen));
+          // M10 (review round 1): toggle a class instead of writing to
+          // .style.display — the default-hidden state moved from an
+          // inline style="display:none" attribute to a plain CSS rule
+          // (.mobile-sub{display:none}) as part of removing every
+          // static inline style so style-src can drop 'unsafe-inline'.
+          var isOpen = sub.classList.toggle('is-open');
+          t.setAttribute('aria-expanded', String(isOpen));
         });
       });
     }
@@ -122,6 +145,33 @@
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    // m9 (review round 1): a very fast programmatic scroll (large jumps
+    // in a few animation frames, as opposed to a real user's smoother
+    // scroll) can step a `.reveal` element's bounding box past the
+    // viewport between two IntersectionObserver callback frames without
+    // ever reporting an intersecting entry for it — the element is then
+    // stuck at opacity:0 forever. A throttled scroll listener acts as a
+    // backstop: whenever the page is scrolled, force-check any
+    // still-hidden `.reveal` elements against the current viewport and
+    // reveal them directly. Cheap (bails out immediately once nothing
+    // is left to check) and never fires for a normal scroll, since the
+    // primary IntersectionObserver already catches those.
+    var pendingCheck = false;
+    function sweepReveals() {
+      pendingCheck = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) el.classList.add('is-visible');
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (pendingCheck) return;
+      pendingCheck = true;
+      requestAnimationFrame(sweepReveals);
+    }, { passive: true });
+    window.addEventListener('scrollend', function () { requestAnimationFrame(sweepReveals); });
   }
 
   /* ---------------------------------------------------------
@@ -212,7 +262,7 @@
     document.body.classList.add('mobile-menu-active');
     var focusable = dialogOverlay.querySelector('input, button, a, [tabindex]');
     if (focusable) focusable.focus();
-    trapFocus(dialogOverlay);
+    trapFocus(dialogOverlay, function () { closeDialog(dialogOverlay); });
   }
 
   function closeDialog(dialogOverlay) {
@@ -222,10 +272,21 @@
     if (lastFocusedEl) lastFocusedEl.focus();
   }
 
-  function trapFocus(container) {
-    container.addEventListener('keydown', function handler(e) {
+  // M17 (review round 1): trapFocus used to add a brand-new 'keydown'
+  // listener to the container on every single openDialog() call and
+  // never removed it, so after N open/close cycles N stacked handlers
+  // all fired on every keystroke. A container only ever needs the trap
+  // wired up once (it's ambient behaviour: "while this container is
+  // open, keep focus inside it") — the __focusTrapped guard makes this
+  // idempotent, and onEscape is now a parameter so both the dialog
+  // system and the mobile menu (M18, which has its own close function)
+  // can reuse the same trap instead of hardcoding closeDialog().
+  function trapFocus(container, onEscape) {
+    if (container.__focusTrapped) return;
+    container.__focusTrapped = true;
+    container.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        closeDialog(container);
+        if (onEscape) onEscape();
         return;
       }
       if (e.key !== 'Tab') return;

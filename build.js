@@ -21,7 +21,7 @@ const SRC_JS = path.join(ROOT, 'src', 'js');
 const ASSETS_SRC = path.join(ROOT, 'assets');
 
 const { LANGS, PAGE_SLUGS, urlDir, canonicalUrl } = require('./src/templates/util');
-const { renderPage } = require('./src/templates/layout');
+const { renderPage, buildCSP, rewriteCssAssetPaths } = require('./src/templates/layout');
 const { makeCtx } = require('./src/templates/context');
 
 const home = require('./src/pages/home');
@@ -87,6 +87,21 @@ function build() {
   };
   const vendors = readJson(path.join(SRC_CONTENT, 'vendors.json'));
 
+  // --- CSS: concatenate in numeric order, then minify (safe regex pass:
+  // strip comments + collapse whitespace; CSS has no string-escaping
+  // ambiguity that would make this risky the way JS minification is).
+  // B4 (review round 1): bundled BEFORE page rendering (moved up from
+  // its old spot after the page loop) because every page now inlines
+  // this exact string into a <style> tag instead of linking an
+  // external stylesheet — see renderPage()'s cssContent param below.
+  // site.css is still written to dist/ as a plain reference artifact
+  // (useful for a quick diff/lint), but no HTML page links to it. ---
+  const cssFiles = fs.readdirSync(SRC_STYLES).filter((f) => f.endsWith('.css')).sort();
+  const css = cssFiles.map((f) => fs.readFileSync(path.join(SRC_STYLES, f), 'utf8')).join('\n\n');
+  const cssMin = minifyCss(css);
+  writeFile(path.join(DIST, 'assets', 'css', 'site.css'), cssMin);
+  console.log(`Bundled CSS from ${cssFiles.length} files (${(css.length / 1024).toFixed(1)} KB -> ${(cssMin.length / 1024).toFixed(1)} KB minified).`);
+
   // --- Render pages ---
   let pageCount = 0;
   for (const lang of LANGS) {
@@ -102,7 +117,8 @@ function build() {
         pageKey,
         seo,
         bodyHtml: body,
-        jsonLd
+        jsonLd,
+        cssContent: cssMin
       });
       const dir = urlDir(lang, pageKey);
       const outPath = path.join(DIST, dir.replace(/^\//, ''), 'index.html');
@@ -114,18 +130,9 @@ function build() {
 
   // --- 404 page (site root, language-agnostic) ---
   const notfoundBody = notfound.render(dictByLang);
-  const notfoundHtml = renderPage404(notfoundBody, dictByLang);
+  const notfoundHtml = renderPage404(notfoundBody, dictByLang, cssMin);
   writeFile(path.join(DIST, '404.html'), minifyHtml(notfoundHtml));
   console.log('Rendered 404.html');
-
-  // --- CSS: concatenate in numeric order, then minify (safe regex pass:
-  // strip comments + collapse whitespace; CSS has no string-escaping
-  // ambiguity that would make this risky the way JS minification is) ---
-  const cssFiles = fs.readdirSync(SRC_STYLES).filter((f) => f.endsWith('.css')).sort();
-  const css = cssFiles.map((f) => fs.readFileSync(path.join(SRC_STYLES, f), 'utf8')).join('\n\n');
-  const cssMin = minifyCss(css);
-  writeFile(path.join(DIST, 'assets', 'css', 'site.css'), cssMin);
-  console.log(`Bundled CSS from ${cssFiles.length} files (${(css.length / 1024).toFixed(1)} KB -> ${(cssMin.length / 1024).toFixed(1)} KB minified).`);
 
   // --- JS: copy as-is (single vanilla file, no bundler needed) ---
   const js = fs.readFileSync(path.join(SRC_JS, 'main.js'), 'utf8');
@@ -212,19 +219,31 @@ function buildManifest() {
   }, null, 2);
 }
 
-function renderPage404(bodyHtml, dictByLang) {
+function renderPage404(bodyHtml, dictByLang, cssContent) {
   // Minimal standalone shell (root-level, no lang subfolder assumptions).
   const seoTitles = ['ru', 'kz', 'en'].map((l) => dictByLang[l].pages.notfound.seo.title).join(' / ');
+  // m1 (review round 1): the 404 page had no <meta name="description">
+  // at all, which is what dragged its Lighthouse SEO score down to 58
+  // (the page is intentionally noindex,nofollow, so this doesn't
+  // affect indexing — it's purely an audit-cleanliness / genuinely
+  // helpful-for-anyone-who-lands-here fix). One combined RU/KZ/EN
+  // description, same reasoning as the combined <title> above.
+  const seoDescriptions = ['ru', 'kz', 'en'].map((l) => dictByLang[l].pages.notfound.seo.description).join(' / ');
+  // 404.html lives at the dist/ root, same depth as the homepage, so
+  // its asset prefix is './assets/' — same rewrite as renderPage()
+  // needs (see rewriteCssAssetPaths's doc comment in layout.js).
+  const pageCss = rewriteCssAssetPaths(cssContent, './assets/');
   return `<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="${buildCSP(pageCss).replace(/"/g, '&quot;')}">
 <title>404 — ${seoTitles}</title>
+<meta name="description" content="${seoDescriptions.replace(/"/g, '&quot;')}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="./assets/favicon/favicon.ico" sizes="any">
-<link rel="stylesheet" href="./assets/css/site.css">
+<style>${pageCss}</style>
 </head>
 <body>
 ${bodyHtml}

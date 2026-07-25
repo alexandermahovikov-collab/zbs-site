@@ -7,7 +7,7 @@ function render(ctx) {
   const p = ctx.dict.pages.about;
 
   const valueCards = p.values.items.map((v) => `<div class="value-card reveal">
-        <span class="check-icon" style="flex:0 0 auto;">${ICONS.check}</span>
+        <span class="check-icon u-flex-shrink-0">${ICONS.check}</span>
         <span>${esc(v)}</span>
       </div>`).join('\n      ');
 
@@ -46,7 +46,7 @@ function render(ctx) {
       <div class="container">
         ${renderSectionLabel(ctx, p.timeline.sectionLabel, 'icon_about.gif')}
         <h2 class="reveal">${esc(p.timeline.title)}</h2>
-        <div class="timeline reveal-stagger" style="margin-top:24px;background:var(--c-card);border-radius:var(--r-card-lg);padding:8px 32px;box-shadow:var(--shadow-card);">
+        <div class="timeline reveal-stagger timeline-card">
           ${timelineItems}
         </div>
       </div>

@@ -1,6 +1,6 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderSectionLabel, breadcrumbHero, renderInlineRequestForm } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderSectionLabel, breadcrumbHero, renderInlineRequestForm, ctaPanelPattern } = require('../templates/components');
 const { breadcrumbJsonLd } = require('./service');
 
 function render(ctx) {
@@ -8,8 +8,13 @@ function render(ctx) {
   const site = ctx.dict.site;
   const m = ctx.dict.modal;
 
+  // M12 (review round 1): was <h3> directly under the page's <h1> with
+  // no <h2> in between (heading-order skip); <h2 class="heading--h3-size">
+  // keeps the same small visual size while fixing the semantic level —
+  // the later CTA heading ("Оставьте заявку") is also an <h2>, so both
+  // now sit as siblings under <h1>, which is valid nesting.
   const officeCards = p.offices.map((o) => `<div class="contact-card reveal">
-        <h3>${esc(o.city)}</h3>
+        <h2 class="heading--h3-size">${esc(o.city)}</h2>
         <div class="contact-field">
           <div class="contact-field-label">${esc(p.addressLabel)}</div>
           <div>${esc(o.address)}</div>
@@ -23,7 +28,7 @@ function render(ctx) {
       <div class="container hero-inner">
         ${breadcrumbHero(ctx, p.hero)}
         <h1>${esc(p.hero.title)}</h1>
-        <div class="hero-lead" style="border:none;padding:0;">
+        <div class="hero-lead u-border-none-p0">
           <div class="contact-hours">
             ${p.hero.hours.map((h) => `<div>${esc(h)}</div>`).join('\n            ')}
           </div>
@@ -37,7 +42,7 @@ function render(ctx) {
           <div class="contact-grid reveal-stagger">
             ${officeCards}
           </div>
-          <div class="grid grid--2" style="margin-top:20px;">
+          <div class="grid grid--2 u-mt-20">
             <div class="contact-card reveal">
               <div class="contact-field">
                 <div class="contact-field-label">${esc(p.phoneLabel)}</div>
@@ -60,6 +65,7 @@ function render(ctx) {
       <div class="container reveal">
         ${renderSectionLabel(ctx, ctx.dict.ctaBlock.sectionLabel, 'icon_form.gif')}
         <div class="cta-panel">
+          ${ctaPanelPattern(ctx)}
           <div class="cta-panel-grid">
             <h2>${esc(m.title)}</h2>
             <div>${renderInlineRequestForm(ctx, 'contacts')}</div>

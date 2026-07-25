@@ -24,7 +24,7 @@ function render(dictByLang) {
         <p>${esc(p.text)}</p>
         <a class="btn btn-yellow" href="${escAttr(home)}">${esc(p.button)}</a>
       </div>`;
-  }).join('\n      <hr style="border:none;border-top:1px solid var(--c-border-dark);width:80px;margin:0 auto;">\n      ');
+  }).join('\n      <hr class="notfound-rule">\n      ');
 
   const body = `<main class="notfound-page">
     <div class="hero-wave-layer" aria-hidden="true"></div>
