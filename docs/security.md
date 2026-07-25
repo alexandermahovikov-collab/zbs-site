@@ -101,3 +101,34 @@ grep -o 'target="_blank"[^>]*' dist/index.html | grep -v 'rel="noopener noreferr
 | TLS | GitHub Pages: TLS 1.3 out of the box. Future dedicated host: recommendation documented (§2) |
 
 Overall: this is an **"A" on securityheaders.com-style scoring today** (every header achievable from a static host without custom headers is present and correct), short of the small number of directives (`frame-ancestors`, HSTS, X-Frame-Options, `Permissions-Policy`) that fundamentally require a real HTTP response header GitHub Pages does not provide. Fronting the Pages deployment with Cloudflare (free tier, Transform Rules) using the config in §2 closes that gap entirely and would bring it to the "A+" equivalent BUILD_SPEC asks for — recommended as the immediate next step once this moves off the review/demo GitHub Pages URL to whatever Zerde treats as production.
+
+## 8. Предпубликационная проверка (финальный проход, 2026-07-25)
+
+Перед подготовкой `zbs_site_prototype.zip` и репозитория к публикации — отдельный прогон именно по вопросу «ничего лишнего/секретного не утечёт наружу». Оркестратор публикацию не делает (только я готовлю), поэтому здесь фиксирую результат, а не действие.
+
+**1. `.gitignore` закрывает то, что должен:**
+```
+node_modules/
+.DS_Store
+*.log
+npm-debug.log*
+.env
+*.zip
+```
+`*.zip` добавлен в рамках этого прохода (правило задачи — архив прототипа не коммитить). Проверено: `git ls-files | grep node_modules` → пусто (node_modules никогда не попадал в индекс); `find . -name ".env*"` (вне node_modules) → ничего не найдено — секретов на уровне переменных окружения в репозитории нет и не было.
+
+**2. Grep по типовым паттернам секретов** (`token`, `secret`, `key`, `password`, `ghp_`, `api_`) по всему репозиторию (кроме `node_modules/`, `.git/`):
+- Широкий грep по этим словам как подстрокам даёт только шум — `token`/`tokens` встречается исключительно как термин **CSS design tokens** (`01-tokens.css`, слой в `CLAUDE.md`) и **JS-лексер токены** (комментарии к `minifyJs()` в `build.js`, n7). Ни один реальный секрет под эти слова не подворачивается.
+- Прицельный grep по формам, которыми реальный секрет действительно выглядит — `ghp_[20+ символов]`, `sk-[20+]`, `AKIA[16 символов]` (AWS), `api_key: "..."`, `password: "..."`, `secret: "..."` (с реальным значением после `:`/`=`) — **ноль совпадений** во всём репозитории.
+- Результат: секретов, токенов и паролей в репозитории нет — ни закоммиченных, ни в рабочем дереве.
+
+**3. `dist/` не содержит служебных/внутренних файлов:**
+- `find dist -name ".*"` → пусто (ни `.git`, ни любых dotfile-артефактов).
+- `find dist -iname "*.map"` → пусто (в пайплайне нет бандлера/минификатора, который порождал бы sourcemap — ни у CSS/HTML-минификации в `build.js`, ни у нового `minifyJs()`, все три — однопроходные конвертеры текста, не транспайлеры).
+- `find dist -iname "*.md"` → пусто — `docs/`, `scripts/`, `src/`, ссылки на `design_assets` в `dist/` не копируются; `build.js`'s явный список копирования — единственный источник того, что попадает в `dist/`.
+- Разбивка `dist/` по расширениям файлов: `html, gif, ico, js, png, svg, txt, webmanifest, webp, woff, woff2, xml` — ровно ожидаемый набор для статического сайта, никаких посторонних типов.
+- Единственные комментарии внутри `dist/*.html` — рабочие пометки самого билда (`PROD TODO`, ссылки на номера m/n-правок review) — по построению не содержат секретов (это статические строки шаблонов, а не данные окружения).
+
+**4. Свежий `npm audit --omit=dev`** (после добавления `terser`-независимого пути для n7 — минификатор JS написан руками, никакой новой зависимости не добавлено): **0 vulnerabilities**. Совпадает с §4 выше; вывод не изменился с прошлой проверки.
+
+**Итог: репозиторий и `dist/` чисты для публикации.** Единственное, что осознанно не публикуется — `zbs_site_prototype.zip` (см. `.gitignore`) и содержимое `node_modules/` (dev-only тулинг, никогда не коммитился).

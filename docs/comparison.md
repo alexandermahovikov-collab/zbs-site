@@ -2,6 +2,19 @@
 
 **Round 2 rewrite (M14/M15).** Review round 1 found the round-1 version of this document optimistic and incomplete: it claimed Performance "84-87" against a measured 75-90 across all pages, claimed "Accessibility/Best Practices/SEO 100" as a blanket property when 6 pages actually scored a11y 98, never mentioned `404.html` at all (SEO 58 there), and only measured 5 of 36 pages, skewed toward the best performers. This version measures **all 37 files** (36 pages + `404.html`) and reports honest min/median/max, not a cherry-picked sample.
 
+**Update — финальный проход (2026-07-25, после round 2 review).** `font-display` was arbitraged back `optional` → `swap` (n1, `docs/review_round_2.md`), which changes the exact numbers in the "All 37 pages" sweep below — that table was captured under `optional` and was **not** re-run in full for the final pass (out of scope for what was a targeted spot-check, not a new full sweep — see `docs/review_round_2.md`'s "Ответ строителя (финальный проход)" for why). What **was** re-verified after the revert: a 6-page spot-check (home ×3 languages, both certificates pages, `/storage/` — the page that most exposed a font-swap CLS regression the revert reintroduced, since fixed via a metric-matched fallback font, see `01-tokens.css`) on the fully final build (swap + preload + compressed images + minified JS):
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| `/` | 98 | 100 | 100 | 100 | 2.3s | 0 |
+| `/kz/` | 98 | 100 | 100 | 100 | 2.3s | 0 |
+| `/en/` | 97 | 100 | 100 | 100 | 2.6s | 0.005 |
+| `/en/certificates/` | 97 | 100 | 100 | 100 | 2.5s | 0 |
+| `/kz/certificates/` | 97 | 100 | 100 | 100 | 2.6s | 0 |
+| `/storage/` | 98 | 100 | 100 | 100 | 2.3s | 0.002 |
+
+Performance ≥95 holds on all six (min 97, matching round 2's own min); CLS stayed at four-decimal-place-good (max 0.005) despite the swap revert, because of the fallback-font fix. Certificates page weight dropped from the 527-528 KB this document's full sweep shows below to **337-338 KB** (thumbnail/texture compression, n5 + the "дешёвые ходы" image work — see `review_round_2.md`). A full 37-page re-sweep of this exact final configuration is recommended as part of the post-deploy GitHub Pages measurement in the new methodology section below, rather than duplicating it locally twice.
+
 ## Methodology
 
 - Tool: **Lighthouse** (`npx lighthouse`, CLI), one tool for both sides.
@@ -15,25 +28,27 @@
 
 | Metric | **Our site** (ru, localhost) | **zbs.kz** (live) | Delta |
 |---|---|---|---|
-| Performance | **98** | 56 | +42 |
+| Performance | **98** | 50 | +48 |
 | Accessibility | **100** | 89 | +11 |
 | Best Practices | **100** | 77 | +23 |
 | SEO | **100** | 92 | +8 |
-| LCP | **2.33 s** | 15.0 s | 6.4x faster |
+| LCP | **2.33 s** | 14.3 s | 6.1x faster |
 | CLS | **~0** | 0 | live homepage happens to also be 0 today; see the full-site CLS row below for the real comparison (round 1 found CLS 0.21-0.26 on 3 of our pages, now fixed — see B5 below) |
-| Total page weight | **260 KB** | 3,651 KB | 14x lighter |
-| Network requests | **21** | 104 | 5x fewer |
+| Total page weight | **260 KB** | 3,652 KB | 14x lighter |
+| Network requests | **21** | 105 | 5x fewer |
+
+*Live-site figures re-measured 2026-07-25 (final pass) at the same URL Lighthouse config as our side — `docs/lighthouse` round-2 evidence had 56/15.0s/104 requests two measurements earlier the same day; the ~6-point/0.7s/1-request spread between the two live runs is normal simulate-mode + real-network variance on a third-party server we don't control, not a methodology change. Raw JSON: not committed (see "Screenshots / raw data" below on why), re-run any time via the command at the bottom of this document against `https://zbs.kz/`.*
 
 ## Headline comparison — Information Security page
 
 | Metric | **Our site** (`/information/`) | **zbs.kz** (`/information`) | Delta |
 |---|---|---|---|
-| Performance | **96** | 62 | +34 |
+| Performance | **96** | 61 | +35 |
 | Accessibility | **100** | 83 | +17 |
 | Best Practices | **100** | 77 | +23 |
 | SEO | **100** | 92 | +8 |
-| LCP | **2.63 s** | 9.0 s | 3.4x faster |
-| Total page weight | **240 KB** | 1,978 KB | 8.2x lighter |
+| LCP | **2.63 s** | 9.4 s | 3.6x faster |
+| Total page weight | **240 KB** | 1,977 KB | 8.2x lighter |
 | Network requests | **18** | 88 | 4.9x fewer |
 
 ## All 37 pages (round 2, full sweep — M14)
@@ -113,11 +128,42 @@ What was tried, in order, each measured before moving to the next:
 
 1. Render-blocking CSS elimination alone (inlining, no font changes): Performance 91->94, LCP 3.3s->2.9s. Real gain, LCP still short.
 2. Every font weight inlined as base64 `data:` URIs (removing the network round-trip entirely): **made LCP worse, not better** (back to 2.8-2.9s) — a `<style>` block is itself render-blocking and parsed as one unit, so stuffing ~150 KB of base64 font data into it re-created the exact "large render-blocking resource" problem one layer up. Reverted.
-3. Font subsetting (63% smaller) + `gifsicle`-optimized icons + a smaller wave texture + `font-display: optional` (external, cacheable font files, but no later swap/repaint to chase): **Performance 94-98, LCP down to 2.3-2.9s** — the combination that shipped.
+3. Font subsetting (63% smaller) + `gifsicle`-optimized icons + a smaller wave texture + `font-display: optional` (external, cacheable font files, but no later swap/repaint to chase): **Performance 94-98, LCP down to 2.3-2.9s** — the combination round 2 shipped.
 
-The honest trade-off in the shipped combination: `font-display: optional` gives each font a very short (~100ms) window to arrive before the browser commits to the fallback (Arial, via the `--font` stack) for that page load, no later swap. Under Lighthouse's Slow-4G simulation, even a subsetted ~28-31 KB font routinely misses that window — which is exactly why LCP improved (no swap-triggered repaint to wait for), but it means on a genuinely slow first-visit connection, the brand font may not render on that first paint. Every subsequent page in the same session uses the by-then-cached font normally (fonts stayed external specifically to preserve this — an all-inlined approach would have given up cross-page caching for a result that measured worse anyway, per point 2 above).
+The honest trade-off in that round-2 combination: `font-display: optional` gives each font a very short (~100ms) window to arrive before the browser commits to the fallback (Arial, via the `--font` stack) for that page load, no later swap. Under Lighthouse's Slow-4G simulation, even a subsetted ~28-31 KB font routinely misses that window — which is exactly why LCP improved (no swap-triggered repaint to wait for), but it means on a genuinely slow first-visit connection, the brand font may not render on that first paint. Every subsequent page in the same session uses the by-then-cached font normally (fonts stayed external specifically to preserve this — an all-inlined approach would have given up cross-page caching for a result that measured worse anyway, per point 2 above).
+
+**Superseded by the final pass (n1, `docs/review_round_2.md`):** Alexander's arbitration prioritized the brand-font guarantee over this Performance margin — `font-display` is `swap` again as of the final build, with a two-weight `<link rel="preload">` as compensation (see the update note at the top of this document and `01-tokens.css`'s font-face comments for the full reasoning, including the metric-matched-fallback fix the revert required). Point 3 above is kept here as an accurate record of what round 2 measured and shipped at the time, not the current state.
 
 Total remaining first-screen critical-path weight is dominated by content that's above-the-fold and brand-required by BUILD_SPEC itself: 4 webfont files (~118 KB total, though `optional` means not all of them gate LCP), the wave texture (~42 KB, present in the hero of every single page), and the page's own HTML/CSS. Getting materially under 1.5s from here would mean one of: (a) shipping fewer font weights sitewide (a typographic richness cut), (b) a visibly lower-fidelity hero texture, or (c) reconsidering whether Lighthouse's Slow-4G *simulate* profile — which models a materially worse connection than most real visitors have, and doesn't benefit from GitHub Pages' actual HTTP/2 + Brotli + edge caching the way a real visit would — is the right lab target for a visually-branded site at all. None of these were done unilaterally; flagged in the final report as a question rather than decided silently.
+
+## Methodology B — оба сайта на реальном хостинге (после деплоя)
+
+Everything above compares our site served **locally** (`node scripts/serve.js`, gzip-enabled to approximate what GitHub Pages does) against the live `zbs.kz`. Review round 2's Lighthouse section flagged the real caveat with that approach directly: our local numbers hold Performance ≥95 by a margin of only 0-2 points, and that whole margin is riding on the local dev server's gzip — if the actual GitHub Pages deploy compresses, caches, or round-trips differently than `scripts/serve.js` models, the number could move. The acceptance measurement BUILD_SPEC's checklist F calls for has to happen against the **actual deployed URL**, not a local approximation of it — this section is that methodology, prepared now so it's a five-minute fill-in-the-table job once the deploy lands, not a redesign.
+
+**Target URL for our site:** `https://alexandermahovikov-collab.github.io/zbs-site/` (per BUILD_SPEC §8's deploy target; canonical-URL question from round 1 — `alexandermahovikov-collab.github.io` vs `zbs.kz` — is still one of the open "Вопросы Александру" in `docs/review_round_2.md`, unaffected by this methodology).
+
+**Method (identical tooling/config on both sides, only the target URL changes from `http://localhost:8123/` to the live Pages URL):**
+
+```
+CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  npx lighthouse <URL> --form-factor=mobile --screenEmulation.mobile=true \
+  --throttling-method=simulate --chrome-flags="--headless=new --no-sandbox" \
+  --output=json --output-path=<report>.json
+```
+
+Same pages as the headline comparisons above (home + `/information/`, all 3 languages where relevant), plus a re-run of the full 37-page sweep table for our side (the one further up in this document) against the live URL instead of `localhost:8123`, so the "min/median/max across all 37 pages" claim is backed by the real deploy, not an approximation of it. `zbs.kz` side re-measured the same day for an apples-to-apples timestamp (live-site performance drifts day to day — see the variance note under the Homepage headline table above).
+
+**Table structure** (all Lighthouse categories + the metrics BUILD_SPEC §7 gates on + weight/requests, one row per page/language once real data lands):
+
+| Page | Perf | A11y | BP | SEO | LCP | FCP | CLS | TBT | Weight | Requests |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `/` (our site, GitHub Pages) | *замер после деплоя* | | | | | | | | | |
+| `/` (zbs.kz, live) | *замер после деплоя* | | | | | | | | | |
+| `/information/` (our site, GitHub Pages) | *замер после деплоя* | | | | | | | | | |
+| `/information` (zbs.kz, live) | *замер после деплоя* | | | | | | | | | |
+| ... (full 37-page sweep, our site only) | *замер после деплоя* | | | | | | | | | |
+
+**Замер будет выполнен после деплоя на `https://alexandermahovikov-collab.github.io/zbs-site/`** (деплоем занимается оркестратор отдельно — вне рамок этого прохода, см. ограничения в задании строителю). До тех пор акцептация по чеклисту F опирается на локальный замер выше с явно обозначенной оговоркой про gzip.
 
 ## Screenshots / raw data
 
