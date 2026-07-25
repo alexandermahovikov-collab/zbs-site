@@ -94,13 +94,15 @@ function build() {
   // its old spot after the page loop) because every page now inlines
   // this exact string into a <style> tag instead of linking an
   // external stylesheet — see renderPage()'s cssContent param below.
-  // site.css is still written to dist/ as a plain reference artifact
-  // (useful for a quick diff/lint), but no HTML page links to it. ---
+  // n3 (review round 2): this used to also be written to dist/assets/
+  // css/site.css as a "plain reference artifact" — but nothing links
+  // to it (every page inlines its own copy), so it was just 33-36KB of
+  // dead weight riding along in dist/ and in the zip for no reader
+  // other than a human doing `diff`. Kept in memory only; not written.
   const cssFiles = fs.readdirSync(SRC_STYLES).filter((f) => f.endsWith('.css')).sort();
   const css = cssFiles.map((f) => fs.readFileSync(path.join(SRC_STYLES, f), 'utf8')).join('\n\n');
   const cssMin = minifyCss(css);
-  writeFile(path.join(DIST, 'assets', 'css', 'site.css'), cssMin);
-  console.log(`Bundled CSS from ${cssFiles.length} files (${(css.length / 1024).toFixed(1)} KB -> ${(cssMin.length / 1024).toFixed(1)} KB minified).`);
+  console.log(`Bundled CSS from ${cssFiles.length} files (${(css.length / 1024).toFixed(1)} KB -> ${(cssMin.length / 1024).toFixed(1)} KB minified, inlined per-page, not written standalone).`);
 
   // --- Render pages ---
   let pageCount = 0;
@@ -134,10 +136,24 @@ function build() {
   writeFile(path.join(DIST, '404.html'), minifyHtml(notfoundHtml));
   console.log('Rendered 404.html');
 
-  // --- JS: copy as-is (single vanilla file, no bundler needed) ---
+  // --- JS: minify (n7, review round 2 — unminified-javascript audit,
+  // ~3 KiB). No bundler/dependency added for this (single vanilla
+  // file, and CLAUDE.md's п.3 arbitration boundary keeps this pass
+  // off the network beyond reading live sites) — see minifyJs() below
+  // for the safety approach. ---
   const js = fs.readFileSync(path.join(SRC_JS, 'main.js'), 'utf8');
-  writeFile(path.join(DIST, 'assets', 'js', 'site.js'), js);
-  console.log(`Copied JS (${(js.length / 1024).toFixed(1)} KB).`);
+  const jsMin = minifyJs(js);
+  // Safety net for the hand-written minifier above: confirm the output
+  // is still syntactically valid JS before it ships (catches a
+  // tokenizer mistake as a loud build failure instead of a silent
+  // broken site.js). Doesn't execute the code, just parses it.
+  try {
+    new (require('vm').Script)(jsMin, { filename: 'dist/assets/js/site.js (minified)' });
+  } catch (err) {
+    throw new Error(`minifyJs() produced invalid JS — aborting build: ${err.message}`);
+  }
+  writeFile(path.join(DIST, 'assets', 'js', 'site.js'), jsMin);
+  console.log(`Copied + minified JS (${(js.length / 1024).toFixed(1)} KB -> ${(jsMin.length / 1024).toFixed(1)} KB, syntax-checked).`);
 
   // --- Static assets (fonts, patterns, icons, logos, certificates, letters, brand, favicons, og) ---
   if (fs.existsSync(ASSETS_SRC)) {
@@ -202,6 +218,114 @@ function minifyCss(css) {
  * '>' and '<'). */
 function minifyHtml(html) {
   return html.replace(/>\s+</g, '><');
+}
+
+/** Conservative JS minifier (n7, review round 2): no bundler/dependency
+ * pulled in for this (see build() comment above the call site) — a
+ * small hand-written tokenizer instead, deliberately far more
+ * cautious than the CSS one above because JS has real ambiguity a
+ * regex pass can't safely resolve (is `/` division or a regex
+ * literal? does a comment marker sit inside a string?). This walks
+ * the source exactly once, character by character, tracking which of
+ * four states it's in — string ('...'/"..."), regex literal (/.../),
+ * comment (//... or /*...*​/), or plain code — and only ever touches
+ * bytes in the "plain code" state:
+ *   - strings and regex literals are copied through completely
+ *     verbatim (escapes and all), never scanned for whitespace/
+ *     comment-looking content, so a URL or escape sequence inside a
+ *     string can never be misread as a comment;
+ *   - comments are dropped entirely;
+ *   - runs of whitespace in code are collapsed to a single space (or
+ *     a single '\n' if the run contained a newline, which preserves
+ *     every statement boundary ASI could ever depend on — this never
+ *     joins two tokens that need a separator, it only ever shortens
+ *     the separator down to one character).
+ * A last pass drops now-blank lines (left behind by removed
+ * comment-only lines) and trims residual line edges. No renaming, no
+ * statement restructuring — output is behavior-identical, just
+ * leaner. Whether `/` opens a regex is decided the standard way (by
+ * what significant character came right before it): after a value
+ * (identifier, number, `)`, `]`, a closing quote) `/` is division;
+ * otherwise it opens a regex. Verified by hand against every regex
+ * literal and the one division in src/js/main.js, and re-checked
+ * after every edit by running the built dist/assets/js/site.js
+ * through Node's own parser (see the build-time syntax self-check
+ * right after this function is called, further down). */
+function minifyJs(src) {
+  const VALUE_END = /[)\]\w$'"]/;
+  let out = '';
+  let i = 0;
+  const n = src.length;
+  let prevSig = '';
+
+  while (i < n) {
+    const c = src[i];
+    const c2 = i + 1 < n ? src[i + 1] : '';
+
+    // Line comment.
+    if (c === '/' && c2 === '/') {
+      while (i < n && src[i] !== '\n') i++;
+      continue;
+    }
+    // Block comment.
+    if (c === '/' && c2 === '*') {
+      i += 2;
+      while (i < n && !(src[i] === '*' && src[i + 1] === '/')) i++;
+      i += 2;
+      continue;
+    }
+    // String literal — copied verbatim, untouched.
+    if (c === '\'' || c === '"') {
+      const quote = c;
+      out += c; i++;
+      while (i < n && src[i] !== quote) {
+        if (src[i] === '\\' && i + 1 < n) { out += src[i] + src[i + 1]; i += 2; continue; }
+        out += src[i]; i++;
+      }
+      if (i < n) { out += src[i]; i++; }
+      prevSig = quote;
+      continue;
+    }
+    // Possible regex literal — copied verbatim, untouched, only if the
+    // division heuristic says '/' isn't division here.
+    if (c === '/' && !VALUE_END.test(prevSig)) {
+      let j = i + 1;
+      let inClass = false;
+      let body = c;
+      let closed = false;
+      while (j < n && src[j] !== '\n') {
+        if (src[j] === '\\' && j + 1 < n) { body += src[j] + src[j + 1]; j += 2; continue; }
+        if (src[j] === '[') inClass = true;
+        else if (src[j] === ']') inClass = false;
+        else if (src[j] === '/' && !inClass) { body += '/'; j++; closed = true; break; }
+        body += src[j]; j++;
+      }
+      if (closed) {
+        while (j < n && /[a-z]/i.test(src[j])) { body += src[j]; j++; }
+        out += body;
+        i = j;
+        prevSig = '/';
+        continue;
+      }
+      // Not actually a regex (no closing '/' before end of line) —
+      // fall through and treat '/' as a plain character.
+    }
+    // Whitespace run -> single space, or single '\n' if it spanned one.
+    if (c === ' ' || c === '\t' || c === '\r' || c === '\n') {
+      let hasNewline = false;
+      while (i < n && (src[i] === ' ' || src[i] === '\t' || src[i] === '\r' || src[i] === '\n')) {
+        if (src[i] === '\n') hasNewline = true;
+        i++;
+      }
+      out += hasNewline ? '\n' : ' ';
+      continue;
+    }
+    out += c;
+    prevSig = c;
+    i++;
+  }
+
+  return out.split('\n').map((line) => line.trim()).filter((line) => line.length > 0).join('\n');
 }
 
 function buildManifest() {
