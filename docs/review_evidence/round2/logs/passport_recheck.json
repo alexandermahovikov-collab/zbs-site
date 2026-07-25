@@ -1,0 +1,316 @@
+{
+  "https://zbs.kz/": {
+    "h1": {
+      "text": "Системная Интеграция и Инновационные IT Решен",
+      "fontFamily": "ZerdeBusinessSolutions, Arial, sans-serif",
+      "fontSize": "52px",
+      "fontWeight": "500",
+      "lineHeight": "60px",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "0px",
+      "w": 842,
+      "h": 144,
+      "x": 54,
+      "y": 154,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "h2": {
+      "text": "Наши продукты и услуги",
+      "fontFamily": "ZerdeBusinessSolutions, Arial, sans-serif",
+      "fontSize": "45px",
+      "fontWeight": "500",
+      "lineHeight": "70px",
+      "color": "rgb(18, 46, 86)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "0px",
+      "w": 587,
+      "h": 84,
+      "x": 54,
+      "y": 979,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "bodyTextHistogram": [
+      [
+        "16px/20px/300",
+        4
+      ],
+      [
+        "15px/20px/400",
+        3
+      ],
+      [
+        "18px/27.9px/300",
+        1
+      ]
+    ],
+    "bodySample": {
+      "text": "Платиновый, Золотой, Серебряный Партнер извес",
+      "fontFamily": "ZerdeBusinessSolutions, Arial, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "300",
+      "lineHeight": "20px",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "0px",
+      "w": 637,
+      "h": 72,
+      "x": 54,
+      "y": 2978,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "cta": {
+      "text": "To main content           Все услуги   Информ",
+      "fontFamily": "Times",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "color": "rgb(0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "0px",
+      "w": 1440,
+      "h": 7230,
+      "x": 0,
+      "y": 0,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "headerFixed": [],
+    "pageBg": "rgba(0, 0, 0, 0)",
+    "htmlBg": "rgba(0, 0, 0, 0)",
+    "hero": {
+      "text": "Системная Интеграция и Инновационные IT Решен",
+      "fontFamily": "Times",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "color": "rgb(0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "0px",
+      "w": 1440,
+      "h": 900,
+      "x": 0,
+      "y": 0,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "containerWidths": [
+      [
+        "1440",
+        68
+      ],
+      [
+        "967",
+        4
+      ],
+      [
+        "809",
+        2
+      ],
+      [
+        "838",
+        2
+      ],
+      [
+        "1272",
+        2
+      ],
+      [
+        "1332",
+        2
+      ]
+    ],
+    "yellowInH1": [
+      {
+        "t": "Инновационные",
+        "color": "rgb(239, 221, 57)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  },
+  "http://localhost:8400/": {
+    "h1": {
+      "text": "Создаем надежную цифровую инфраструктуру, защ",
+      "fontFamily": "\"Gill Sans Nova\", Arial, sans-serif",
+      "fontSize": "52px",
+      "fontWeight": "500",
+      "lineHeight": "59.8px",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "0px",
+      "w": 925,
+      "h": 299,
+      "x": 152,
+      "y": 276,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "h2": {
+      "text": "Мы в цифрах",
+      "fontFamily": "\"Gill Sans Nova\", Arial, sans-serif",
+      "fontSize": "45px",
+      "fontWeight": "500",
+      "lineHeight": "70.002px",
+      "color": "rgb(18, 46, 86)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "0px",
+      "w": 1022,
+      "h": 63,
+      "x": 209,
+      "y": 1007,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "bodyTextHistogram": [
+      [
+        "14.5px/18.125px/300",
+        5
+      ],
+      [
+        "16px/20px/300",
+        3
+      ],
+      [
+        "17px/27.2px/300",
+        1
+      ]
+    ],
+    "bodySample": {
+      "text": "Настоящим ТОО \"УорлиПарсонс Казахстан\" выража",
+      "fontFamily": "\"Gill Sans Nova\", Arial, sans-serif",
+      "fontSize": "14.5px",
+      "fontWeight": "300",
+      "lineHeight": "18.125px",
+      "color": "rgb(85, 99, 122)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "0px",
+      "w": 195,
+      "h": 163,
+      "x": 478,
+      "y": 8024,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "cta": {
+      "text": "ГлавнаяУслуги и продукты Информационная безоп",
+      "fontFamily": "\"Gill Sans Nova\", Arial, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "300",
+      "lineHeight": "20px",
+      "color": "rgb(27, 39, 51)",
+      "background": "rgb(255, 255, 255)",
+      "backgroundImage": "none",
+      "borderRadius": "999px",
+      "boxShadow": "rgba(18, 46, 86, 0.14) 0px 12px 40px 0px",
+      "padding": "10px 12px 10px 24px",
+      "w": 1240,
+      "h": 62,
+      "x": 100,
+      "y": 20,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "headerFixed": [
+      {
+        "text": "ГлавнаяУслуги и продукты Информационная безоп",
+        "fontFamily": "\"Gill Sans Nova\", Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "300",
+        "lineHeight": "20px",
+        "color": "rgb(27, 39, 51)",
+        "background": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "padding": "0px",
+        "w": 1440,
+        "h": 62,
+        "x": 0,
+        "y": 20,
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      }
+    ],
+    "pageBg": "rgb(244, 247, 251)",
+    "htmlBg": "rgba(0, 0, 0, 0)",
+    "hero": {
+      "text": "Создаем надежную цифровую инфраструктуру, защ",
+      "fontFamily": "\"Gill Sans Nova\", Arial, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "300",
+      "lineHeight": "20px",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "padding": "180px 0px 160px",
+      "w": 1440,
+      "h": 882,
+      "x": 0,
+      "y": 96,
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "containerWidths": [
+      [
+        "1440",
+        13
+      ],
+      [
+        "1240",
+        10
+      ],
+      [
+        "1136",
+        5
+      ],
+      [
+        "1022",
+        2
+      ],
+      [
+        "922",
+        1
+      ],
+      [
+        "1116",
+        1
+      ]
+    ],
+    "yellowInH1": [
+      {
+        "t": "непрерывность",
+        "color": "rgb(239, 221, 57)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  }
+}
