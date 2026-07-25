@@ -10,7 +10,7 @@ Delivered via `<meta http-equiv="Content-Security-Policy">` on every page (see `
 default-src 'self';
 img-src 'self' data:;
 font-src 'self';
-style-src 'self' 'unsafe-inline';
+style-src 'self';
 script-src 'self';
 base-uri 'self';
 form-action 'self';
@@ -20,8 +20,8 @@ upgrade-insecure-requests
 
 Notes:
 
-- **No external origins anywhere.** `default-src 'self'` alone would block all third-party fetches; the only broadening is `img-src ... data:` (needed for nothing at the moment, kept as a safe, narrow allowance if a future inline SVG data-URI is needed) and `style-src 'unsafe-inline'` (see below).
-- **`style-src 'unsafe-inline'`**: a handful of layout values in the templates are set as inline `style="..."` attributes (mostly `position:relative`/flex tweaks on one-off elements) rather than being pulled into `site.css`. This is the one deliberate CSP relaxation. It does **not** allow `<style>` blocks with attacker content, since no user input is ever written into a `style` attribute — all inline styles are static strings baked in at build time. Tightening this to a hash/nonce-based policy was considered but rejected for this iteration: nonces are meaningless on a purely static site with no per-request server (a nonce baked into a static HTML file is not a nonce, it's just another static token an attacker can read from the file), and hashing every inline style would need to be regenerated on every build for marginal benefit given the styles are 100% static. Documented here as a known, intentional trade-off rather than an oversight.
+- **No external origins anywhere.** `default-src 'self'` alone would block all third-party fetches; the only broadening is `img-src ... data:` (needed for nothing at the moment, kept as a safe, narrow allowance if a future inline SVG data-URI is needed).
+- **`style-src 'self'`, no `unsafe-inline` (tightened in review round 2, M10)**: round 1 shipped with `style-src 'self' 'unsafe-inline'` to cover ~40 static `style="..."` attributes scattered across the templates (one-off spacing/max-width/color tweaks). Review round 1 correctly pointed out that on a security vendor's own site, "we could remove it but didn't bother" is exactly the gap between an A and an A+ — so every one of those 40 declarations was moved into a named utility class in `src/styles/09-utilities.css` (loaded last in the CSS bundle so a single-purpose class reliably wins the cascade), and the directive was tightened. This wasn't a nonce/hash exercise (still correctly rejected — a nonce baked into a static file isn't a nonce) — it was simply moving static values from `style=""` to `class=""`, something that's always possible for values that don't depend on runtime data (which none of them did). Runtime JS (`src/js/main.js`) still uses `element.style.property = value` in a couple of places (the mobile nav-group toggle now uses `classList.toggle()` instead, but e.g. the request form's error-state styling is class-driven too) — none of that goes through the CSSOM in a way `style-src` restricts; the directive only governs `style` *attributes* parsed from markup and `<style>` elements, not individual property assignment via the CSSOM API.
 - **`script-src 'self'`**: only `assets/js/site.js` runs, no inline `<script>` tags, no `eval`, no `Function()`. This directive alone blocks injected `<script>` tags and inline event handlers even without `unsafe-inline` being present (it's absent, so inline JS is blocked).
 - **No `frame-ancestors` in the meta tag.** Per the CSP spec, `frame-ancestors`, `sandbox`, and `report-uri`/`report-to` are only honored when delivered via a real HTTP response header — a `<meta>` delivery is silently ignored **and produces a console warning** in every Chromium/Firefox build tested. Since BUILD_SPEC also requires zero console warnings on every page, keeping `frame-ancestors` in the meta tag would fail that bar for a directive that doesn't even work there. It is instead documented below as a required production header.
 
@@ -36,7 +36,7 @@ add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()" always;
 add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
-add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
+add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
 ```
 
 **Cloudflare (Transform Rules / Workers)** — same header set as above, added as response headers; Cloudflare in front of GitHub Pages is the simplest path to get `frame-ancestors`/HSTS/X-Frame-Options live without leaving Pages.
@@ -90,7 +90,7 @@ grep -o 'target="_blank"[^>]*' dist/index.html | grep -v 'rel="noopener noreferr
 | Check | Status |
 |---|---|
 | Strict CSP (script/style/img/font/base/form/object locked to `'self'`) | Implemented via meta, documented gap for `frame-ancestors` |
-| CSP does not use broad `unsafe-*` beyond one documented, justified `style-src 'unsafe-inline'` | Pass |
+| CSP uses **zero** `unsafe-*` keywords (round 2: `style-src 'unsafe-inline'` removed, M10) | Pass |
 | No `object`/embed sources, no JSONP-style callback endpoints | Pass (`object-src 'none'`, no server, no callbacks) |
 | XSS: no `innerHTML`/`eval` on dynamic data anywhere in the client JS | Pass |
 | Form input never reflected back into the page as HTML | Pass |
