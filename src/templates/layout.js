@@ -35,13 +35,7 @@ function buildCSP(cssContent) {
   return [
     "default-src 'self'",
     "img-src 'self' data:",
-    // font-src needs data: alongside 'self' now — the Medium weight
-    // (used by every h1/h2/h3 sitewide, including the LCP element on
-    // every page) is inlined as a base64 data: URI to remove its
-    // network round-trip from the LCP critical path (see the
-    // @font-face comment in 01-tokens.css and build.js). The other
-    // three weights stay as ordinary 'self' font files.
-    "font-src 'self' data:",
+    "font-src 'self'",
     `style-src 'self' 'sha256-${hash}'`,
     "script-src 'self'",
     "base-uri 'self'",
