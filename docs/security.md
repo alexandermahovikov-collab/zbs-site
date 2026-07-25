@@ -69,6 +69,7 @@ Checked for anything that shouldn't ship:
 - No source maps are generated (no bundler/minifier in the pipeline that would emit one).
 - No commented-out secrets, API keys, or internal notes in any shipped file — the only code comments in `dist/` output are the two explicit `PROD TODO` markers required by BUILD_SPEC §6.5/§6.6 (form backend, analytics), which are intentionally informational for whoever picks up the production build.
 - `docs/`, `scripts/`, `src/`, `design_assets` references, and this file itself are **not** copied into `dist/` — only `build.js`'s explicit copy list ends up there.
+- `npm audit --omit=dev` (production dependencies only) → **0 vulnerabilities**. `npm audit` (including devDependencies) reports 17 in transitive dependencies of `gifsicle` (round 2's icon-optimization tool, `scripts/prepare_assets.js` only — a ReDoS in a version-string regex and a bounds check in a UUID helper, both several layers deep in `gifsicle`'s own tooling). None of this ships: `node_modules/` is never copied into `dist/` (previous bullet), and none of it runs at request time on the deployed site — it's a build-time-only CLI dependency, same category as the already-accepted Playwright dev-dependency (BUILD_SPEC §9 explicitly allows dev-only tooling deps).
 
 ## 5. Clickjacking / frame-ancestors self-test
 
