@@ -89,8 +89,24 @@ async function main() {
   //     a further ~45-50% on top of the resize. Falls back to the
   //     un-gifsicled (still resized) buffer if gifsicle fails for any
   //     reason, so a broken toolchain never blocks the whole pipeline.
+  // n5-adjacent (review round 2, "дешёвые ходы" — image-delivery-
+  // insight asked for another ~7KB off the phone icon on top of the
+  // round-2 gifsicle pass). Measured directly rather than guessed: the
+  // source GIF only has 15 colours to begin with (gifsicle says so),
+  // so neither a bigger `--lossy` value nor a `colours` ceiling above
+  // 15 changes anything — size only moves with resolution and with
+  // dropping colours *below* the source's 15. 52px (exact 2x-retina
+  // for the 26px display size) -> 44px (~1.7x) is a barely-perceptible
+  // softening for a small circular header icon; combined with clamping
+  // the palette to 10 colours (still well above visible banding for
+  // this simple animation) it took the final file from 9.55KB to
+  // 7.29KB — about 2.3KB short of the audit's 7KB estimate, which
+  // would need either dropping the animation or going small/flat
+  // enough to visibly degrade it, out of proportion for a decorative
+  // header icon.
   ensureDir(path.join(OUT, 'icons'));
-  const ICON_TARGET_PX = { icon_phone_call: 52 };
+  const ICON_TARGET_PX = { icon_phone_call: 44 };
+  const ICON_COLOURS = { icon_phone_call: 10 };
   const ICON_DEFAULT_PX = 56;
   let iconBytesBefore = 0, iconBytesAfter = 0;
   for (const f of fs.readdirSync(path.join(SRC, 'icons'))) {
@@ -99,6 +115,7 @@ async function main() {
     const outPath = path.join(OUT, 'icons', f);
     const key = f.replace(/\.gif$/, '');
     const targetPx = ICON_TARGET_PX[key] || ICON_DEFAULT_PX;
+    const colours = ICON_COLOURS[key] || 48;
     try {
       const resized = await sharp(srcPath, { animated: true })
         .resize({ width: targetPx, height: targetPx, fit: 'inside' })
@@ -109,7 +126,9 @@ async function main() {
         const tmpIn = outPath + '.tmp-in.gif';
         const tmpOut = outPath + '.tmp-out.gif';
         fs.writeFileSync(tmpIn, resized);
-        execFileSync(gifsiclePath, ['-O3', '--lossy=60', tmpIn, '-o', tmpOut], { stdio: 'pipe' });
+        const gifsicleArgs = ['-O3', '--lossy=60'];
+        if (ICON_COLOURS[key]) gifsicleArgs.push('--colors', String(colours));
+        execFileSync(gifsiclePath, [...gifsicleArgs, tmpIn, '-o', tmpOut], { stdio: 'pipe' });
         final = fs.readFileSync(tmpOut);
         fs.rmSync(tmpIn, { force: true });
         fs.rmSync(tmpOut, { force: true });
@@ -181,8 +200,23 @@ async function main() {
   ensureDir(path.join(OUT, 'patterns'));
   for (const f of fs.readdirSync(path.join(SRC, 'patterns'))) {
     if (!f.endsWith('.png')) continue;
-    copy(path.join(SRC, 'patterns', f), path.join(OUT, 'patterns', f));
     const isWave = f === 'wave_texture.png';
+    if (isWave) {
+      // n5 (review round 2): the PNG fallback rode along at the
+      // source's native 1407x1435 (648KB) even though the WebP primary
+      // (below) is 220px wide — modern browsers always take the WebP
+      // via image-set() so this file only ever loads as a genuine
+      // fallback (no-WebP-support browser), but it was still 648KB
+      // sitting in dist/ and in the zip for no visual benefit at that
+      // resolution. Resized to the same width as the WebP so the
+      // fallback is a fallback in format only, not in size.
+      await sharp(path.join(SRC, 'patterns', f))
+        .resize({ width: 220, withoutEnlargement: true })
+        .png({ compressionLevel: 9 })
+        .toFile(path.join(OUT, 'patterns', f));
+    } else {
+      copy(path.join(SRC, 'patterns', f), path.join(OUT, 'patterns', f));
+    }
     // The wave texture is used as a low-opacity (.15-.35) tiled/rotated
     // background, so a smaller raster is visually indistinguishable but
     // much lighter — this is the main first-screen weight contributor,
@@ -190,24 +224,37 @@ async function main() {
     // CTA panel), competing for bandwidth against the webfonts on the
     // same critical path (B4/B5, review round 1/2). effort:6 squeezes
     // meaningfully more out of the same quality/size than the sharp
-    // default effort did (280px/q35/effort6 measured ~40KB vs the
-    // previous 360px/q35/default-effort ~75KB — quality has almost no
-    // effect on this particular image, size does, so width was
-    // trimmed instead of quality).
+    // default effort did (quality has almost no effect on this
+    // particular image, size does, so width is the lever, not
+    // quality). image-delivery-insight (review round 2) asked for
+    // another ~27KB off this specific resource: re-measured at several
+    // widths (quality barely moved the needle again, confirming the
+    // round-1/2 finding still holds) and landed on 220px/q32 — ~25KB,
+    // down from the previous 280px/q35's ~40KB.
     await sharp(path.join(SRC, 'patterns', f))
-      .resize({ width: isWave ? 280 : 900, withoutEnlargement: true })
-      .webp({ quality: isWave ? 35 : 80, effort: 6 })
+      .resize({ width: isWave ? 220 : 900, withoutEnlargement: true })
+      .webp({ quality: isWave ? 32 : 80, effort: 6 })
       .toFile(path.join(OUT, 'patterns', f.replace('.png', '.webp')));
   }
   console.log('Patterns copied + webp variants generated.');
 
-  // --- Certificates: thumbs (webp, ~440w) + full (webp, ~1400w) ---
+  // --- Certificates: thumbs (webp, ~320w) + full (webp, ~1400w) ---
+  // n/image-delivery-insight (review round 2): thumbs display at
+  // 220x293 (see the width/height attrs in src/pages/certificates.js
+  // and home.js) — the previous 440w/q78 pass shipped a near-3x-retina
+  // raster at 43-51KB each. Re-measured against the audit's own 8-24KB
+  // per-thumbnail estimate: 320w (~1.45x, still comfortably sharp on a
+  // 2x display given the source photos are high-resolution scans) at
+  // q62/effort6 lands every one of the 7 certificates inside that
+  // exact range (10.6-23.8KB), ~160KB saved across the set. `full`
+  // (the lightbox/full-size images, opened on demand, not part of any
+  // page's initial weight) is untouched — not what the audit flagged.
   ensureDir(path.join(OUT, 'certificates', 'thumbs'));
   ensureDir(path.join(OUT, 'certificates', 'full'));
   for (const f of fs.readdirSync(path.join(SRC, 'certificates'))) {
     if (!f.endsWith('.jpg')) continue;
     const base = f.replace('.jpg', '.webp');
-    await sharp(path.join(SRC, 'certificates', f)).rotate().resize({ width: 440 }).webp({ quality: 78 })
+    await sharp(path.join(SRC, 'certificates', f)).rotate().resize({ width: 320 }).webp({ quality: 62, effort: 6 })
       .toFile(path.join(OUT, 'certificates', 'thumbs', base));
     await sharp(path.join(SRC, 'certificates', f)).rotate().resize({ width: 1400 }).webp({ quality: 85 })
       .toFile(path.join(OUT, 'certificates', 'full', base));
