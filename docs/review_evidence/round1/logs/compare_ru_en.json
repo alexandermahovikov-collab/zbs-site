@@ -1,0 +1,884 @@
+{
+  "generatedAt": "2026-07-24T23:37:19.056Z",
+  "ruPath": "src/content/ru.json",
+  "enPath": "src/content/en.json",
+  "summary": {
+    "missingOrEmptyCount": 0,
+    "arrayMismatchCount": 0,
+    "identicalLeafCount": 174
+  },
+  "missing": [],
+  "arrayMismatch": [],
+  "identical": [
+    {
+      "key": "dir",
+      "value": "ltr",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "site.name",
+      "value": "Zerde Business Solutions",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "site.shortName",
+      "value": "ZBS",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "site.phone",
+      "value": "+7 (727) 313-27-20",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "site.phoneHref",
+      "value": "tel:+77273132720",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "site.email",
+      "value": "info@zbs.kz",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "nav.services.items[0].key",
+      "value": "information",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[0].href",
+      "value": "information/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[1].key",
+      "value": "servers",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[1].href",
+      "value": "servers/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[2].key",
+      "value": "storage",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[2].href",
+      "value": "storage/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[3].key",
+      "value": "backup",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[3].href",
+      "value": "backup/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[4].key",
+      "value": "dataprotection",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.services.items[4].href",
+      "value": "data-protection/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.about.items[0].key",
+      "value": "about",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.about.items[0].href",
+      "value": "about/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.about.items[1].key",
+      "value": "certificates",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.about.items[1].href",
+      "value": "certificates/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.about.items[2].key",
+      "value": "clients",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.about.items[2].href",
+      "value": "clients/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.about.items[3].key",
+      "value": "vacancies",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "nav.about.items[3].href",
+      "value": "vacancies/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.menu[1].href",
+      "value": "information/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.menu[2].href",
+      "value": "certificates/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.menu[3].href",
+      "value": "about/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.menu[4].href",
+      "value": "clients/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.menu[5].href",
+      "value": "contacts/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.menu[6].href",
+      "value": "vacancies/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.social[0].name",
+      "value": "LinkedIn",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.social[0].href",
+      "value": "https://www.linkedin.com/company/zerde-business-solutions/?viewAsMember=true",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "footer.social[1].name",
+      "value": "Instagram",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.social[1].href",
+      "value": "https://www.instagram.com/zerdebusinesssolutions?igsh=MjhkMTN0eGc1bTU5&utm_source=qr",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "footer.social[2].name",
+      "value": "Facebook",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "footer.social[2].href",
+      "value": "https://www.facebook.com/profile.php?id=61557672911027",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "modal.phonePlaceholder",
+      "value": "+7",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "pages.home.hero.kicker",
+      "value": "Zerde Business Solutions",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.stats.items[0].suffix",
+      "value": "+",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "pages.home.stats.items[1].suffix",
+      "value": "+",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "pages.home.stats.items[2].suffix",
+      "value": "+",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "pages.home.trust.logos[0].key",
+      "value": "mmg",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.trust.logos[0].file",
+      "value": "client_mmg.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.trust.logos[1].key",
+      "value": "worley",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.trust.logos[1].name",
+      "value": "WorleyParsons",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.trust.logos[1].file",
+      "value": "client_worley.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.trust.logos[2].key",
+      "value": "sberbank",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.trust.logos[2].file",
+      "value": "client_sberbank.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.trust.logos[3].key",
+      "value": "dar",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.trust.logos[3].name",
+      "value": "DAR Ecosystem",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.trust.logos[3].file",
+      "value": "client_dar.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.trust.logos[4].key",
+      "value": "almaty_dc",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.trust.logos[4].file",
+      "value": "client_almaty_dc.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.trust.statCard.value",
+      "value": "1000+",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "pages.home.services.cards[0].key",
+      "value": "information",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[0].href",
+      "value": "information/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[0].pattern",
+      "value": "pattern_sphere.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.services.cards[0].chips[0]",
+      "value": "paloalto",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[0].chips[1]",
+      "value": "sentinelone",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[0].chips[2]",
+      "value": "fortinet",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[0].chips[3]",
+      "value": "dnssense",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[0].chips[4]",
+      "value": "thales",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[1].key",
+      "value": "servers",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[1].href",
+      "value": "servers/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[1].pattern",
+      "value": "pattern_rose.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.services.cards[1].chips[0]",
+      "value": "dell",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[1].chips[1]",
+      "value": "huawei",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[1].chips[2]",
+      "value": "xfusion",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[1].chips[3]",
+      "value": "hpe",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[1].chips[4]",
+      "value": "supermicro",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[2].key",
+      "value": "storage",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[2].href",
+      "value": "storage/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[2].pattern",
+      "value": "pattern_spiral.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.services.cards[2].chips[0]",
+      "value": "dell",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[2].chips[1]",
+      "value": "huawei",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[2].chips[2]",
+      "value": "infortrend",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[3].key",
+      "value": "backup",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[3].href",
+      "value": "backup/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[3].pattern",
+      "value": "pattern_pyramid.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.services.cards[3].chips[0]",
+      "value": "veeam",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[3].chips[1]",
+      "value": "commvault",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[4].key",
+      "value": "dataprotection",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[4].href",
+      "value": "data-protection/",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[4].pattern",
+      "value": "pattern_sphere.png",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.services.cards[4].chips[0]",
+      "value": "thales",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.services.cards[4].chips[1]",
+      "value": "imperva",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[0]",
+      "value": "huawei",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[1]",
+      "value": "paloalto",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[2]",
+      "value": "thales",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[3]",
+      "value": "cisco",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[4]",
+      "value": "dell",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[5]",
+      "value": "hpe",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[6]",
+      "value": "netapp",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[7]",
+      "value": "veeam",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[8]",
+      "value": "commvault",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[9]",
+      "value": "xfusion",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[10]",
+      "value": "h3c",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.partners.logos[11]",
+      "value": "imperva",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.testimonials.items[0].letterFile",
+      "value": "letter_russky_registr.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.testimonials.items[1].name",
+      "value": "WorleyParsons",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.testimonials.items[1].org",
+      "value": "resources & energy",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.home.testimonials.items[1].letterFile",
+      "value": "letter_worleyparsons_2016.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.testimonials.items[2].letterFile",
+      "value": "letter_mangistaumunaygas.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.home.testimonials.items[3].letterFile",
+      "value": "letter_sberbank.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.information.hero.partnerBadges[0]",
+      "value": "paloalto",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.hero.partnerBadges[1]",
+      "value": "sentinelone",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.hero.partnerBadges[2]",
+      "value": "fortinet",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.hero.partnerBadges[3]",
+      "value": "dnssense",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.hero.partnerBadges[4]",
+      "value": "thales",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[0].vendor",
+      "value": "paloalto",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[0].name",
+      "value": "PALO ALTO NETWORK",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[1].vendor",
+      "value": "sentinelone",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[1].name",
+      "value": "SENTINELONE",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[2].vendor",
+      "value": "fortinet",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[2].name",
+      "value": "FORTINET",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[3].vendor",
+      "value": "dnssense",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[3].name",
+      "value": "DNSSENSE",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[4].vendor",
+      "value": "thales",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.information.portfolio.items[4].name",
+      "value": "THALES",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.hero.partnerBadges[0]",
+      "value": "huawei",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.hero.partnerBadges[1]",
+      "value": "hpe",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.hero.partnerBadges[2]",
+      "value": "dell",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.hero.partnerBadges[3]",
+      "value": "xfusion",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.hero.partnerBadges[4]",
+      "value": "h3c",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[0].vendor",
+      "value": "hpe",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[0].name",
+      "value": "HEWLETT PACKARD",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[1].vendor",
+      "value": "huawei",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[1].name",
+      "value": "HUAWEI",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[2].vendor",
+      "value": "dell",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[2].name",
+      "value": "DELL",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[3].vendor",
+      "value": "xfusion",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[3].name",
+      "value": "XFUSION",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[4].vendor",
+      "value": "h3c",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.servers.portfolio.items[4].name",
+      "value": "H3C",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.storage.hero.partnerBadges[0]",
+      "value": "netapp",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.storage.hero.partnerBadges[1]",
+      "value": "hpe",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.storage.hero.partnerBadges[2]",
+      "value": "huawei",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.storage.portfolio.items[0].vendor",
+      "value": "dell",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.storage.portfolio.items[0].name",
+      "value": "DELL EMC",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.storage.portfolio.items[1].vendor",
+      "value": "infortrend",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.storage.portfolio.items[1].name",
+      "value": "INFORTREND",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.backup.hero.partnerBadges[0]",
+      "value": "veeam",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.backup.hero.partnerBadges[1]",
+      "value": "commvault",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.backup.portfolio.items[0].vendor",
+      "value": "veeam",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.backup.portfolio.items[0].name",
+      "value": "VEEAM",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.backup.portfolio.items[1].vendor",
+      "value": "commvault",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.backup.portfolio.items[1].name",
+      "value": "COMMVAULT",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.dataprotection.partners.cards[0].vendor",
+      "value": "thales",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.dataprotection.partners.cards[1].vendor",
+      "value": "imperva",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.certificates.items[0].file",
+      "value": "cert_iso27001_ru.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[0].name",
+      "value": "ISO/IEC 27001:2013",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[1].file",
+      "value": "cert_iso27001_en.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[1].name",
+      "value": "ISO/IEC 27001:2013",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[1].caption",
+      "value": "Information Security Management System (EN)",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[2].file",
+      "value": "cert_iso27001_kz.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[2].name",
+      "value": "ISO/IEC 27001:2013",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[3].file",
+      "value": "cert_iso9001_ru.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[3].name",
+      "value": "ISO 9001:2015",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[4].file",
+      "value": "cert_iso14001_ru.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[4].name",
+      "value": "ISO 14001:2015",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[5].file",
+      "value": "cert_iso45001_ru.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[5].name",
+      "value": "ISO 45001:2018",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.certificates.items[6].file",
+      "value": "cert_kzq02e079.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.clients.letters.items[0].file",
+      "value": "letter_russky_registr.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.clients.letters.items[1].file",
+      "value": "letter_worleyparsons_2016.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.clients.letters.items[2].file",
+      "value": "letter_worleyparsons_2006.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.clients.letters.items[3].file",
+      "value": "letter_dar_ecosystem.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.clients.letters.items[4].file",
+      "value": "letter_mangistaumunaygas.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.clients.letters.items[5].file",
+      "value": "letter_almaty_dc.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.clients.letters.items[6].file",
+      "value": "letter_sberbank.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.clients.letters.items[7].file",
+      "value": "letter_abris.jpg",
+      "classification": "SUSPECT: identical EN==RU for a sentence-like Latin string — verify not a copy-paste artifact"
+    },
+    {
+      "key": "pages.vacancies.intro.email",
+      "value": "o.medyntseva@zbs.kz",
+      "classification": "legitimate: URL/email/phone/numeric"
+    },
+    {
+      "key": "pages.vacancies.items[2].skillTag",
+      "value": "AutoCAD",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    },
+    {
+      "key": "pages.vacancies.items[2].skills[0]",
+      "value": "AutoCAD",
+      "classification": "likely legitimate: short proper-noun/brand/code (needs human confirm)"
+    }
+  ]
+}

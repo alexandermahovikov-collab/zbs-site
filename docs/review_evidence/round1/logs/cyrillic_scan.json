@@ -1,0 +1,155 @@
+{
+  "en_json": [],
+  "dist_en_html": [
+    {
+      "file": "dist/en/about/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/backup/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/certificates/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/clients/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/contacts/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/data-protection/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/index.html",
+      "line": 12,
+      "cyrillicTokens": [
+        "пр",
+        "Назарбаева",
+        "этаж",
+        "Алматы",
+        "проспект",
+        "Мәңгілік",
+        "Ел",
+        "здание",
+        "н",
+        "п",
+        "Астана"
+      ],
+      "context": "text visible immediately with the fallback font. --><link rel=\"stylesheet\" href=\"../assets/css/site.css\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Zerde Business Solutions\",\"alternateName\":\"ZBS\",\"url\":\"https://alexandermahovikov-collab.github."
+    },
+    {
+      "file": "dist/en/information/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/policy/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/servers/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/storage/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    },
+    {
+      "file": "dist/en/vacancies/index.html",
+      "line": 1,
+      "cyrillicTokens": [
+        "аналитика",
+        "по",
+        "решению",
+        "заказчика"
+      ],
+      "context": "<!doctype html><html lang=\"en\"><head><!-- PROD TODO: аналитика — по решению заказчика. No analytics/counters"
+    }
+  ]
+}

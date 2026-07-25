@@ -1,0 +1,1112 @@
+{
+  "summary": {
+    "no-description": 1,
+    "no-aria-expanded": 1,
+    "no-jsonld": 1,
+    "og-image-relative": 36,
+    "img-no-dims": 181
+  },
+  "brokenLinks": [],
+  "findings": [
+    {
+      "kind": "no-description",
+      "file": "404.html",
+      "detail": ""
+    },
+    {
+      "kind": "no-aria-expanded",
+      "file": "404.html",
+      "detail": ""
+    },
+    {
+      "kind": "no-jsonld",
+      "file": "404.html",
+      "detail": ""
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "about/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "backup/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "backup/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "backup/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "backup/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/veeam.svg\" alt=\"VEEAM\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "backup/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/commvault.svg\" alt=\"COMMVAULT\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "backup/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/veeam.svg\" alt=\"VEEAM\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "backup/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/commvault.svg\" alt=\"COMMVAULT\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "certificates/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "certificates/index.html",
+      "detail": "<img class=\"lightbox-image\" src=\"\" alt=\"\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "clients/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "clients/index.html",
+      "detail": "<img class=\"lightbox-image\" src=\"\" alt=\"\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "contacts/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "data-protection/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "data-protection/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\" style=\"height:32px;max-width:160px;object-fit:contain;margin-bottom:16px;\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "data-protection/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\" style=\"height:32px;max-width:160px;object-fit:contain;margin-bottom:16px;\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/about/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/backup/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/veeam.svg\" alt=\"VEEAM\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/commvault.svg\" alt=\"COMMVAULT\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/veeam.svg\" alt=\"VEEAM\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/commvault.svg\" alt=\"COMMVAULT\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/certificates/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/certificates/index.html",
+      "detail": "<img class=\"lightbox-image\" src=\"\" alt=\"\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/clients/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/clients/index.html",
+      "detail": "<img class=\"lightbox-image\" src=\"\" alt=\"\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/contacts/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/data-protection/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/data-protection/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\" style=\"height:32px;max-width:160px;object-fit:contain;margin-bottom:16px;\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/data-protection/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\" style=\"height:32px;max-width:160px;object-fit:contain;margin-bottom:16px;\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dnssense.png\" alt=\"DNSSense\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/cisco.svg\" alt=\"Cisco\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/netapp.svg\" alt=\"NetApp\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/information/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dnssense.png\" alt=\"DNSSense\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/paloalto.svg\" alt=\"PALO ALTO NETWORK\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dnssense.png\" alt=\"DNSSENSE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/thales.svg\" alt=\"THALES\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/paloalto.svg\" alt=\"PALO ALTO NETWORK\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dnssense.png\" alt=\"DNSSENSE\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/thales.svg\" alt=\"THALES\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/policy/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/servers/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/hpe.svg\" alt=\"HEWLETT PACKARD\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/huawei.svg\" alt=\"HUAWEI\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/xfusion.svg\" alt=\"XFUSION\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/hpe.svg\" alt=\"HEWLETT PACKARD\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/storage/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/netapp.svg\" alt=\"NetApp\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL EMC\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "en/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL EMC\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "en/vacancies/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "index.html",
+      "detail": "./assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/dnssense.png\" alt=\"DNSSense\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/cisco.svg\" alt=\"Cisco\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/netapp.svg\" alt=\"NetApp\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "index.html",
+      "detail": "<img src=\"./assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "information/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dnssense.png\" alt=\"DNSSense\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/paloalto.svg\" alt=\"PALO ALTO NETWORK\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dnssense.png\" alt=\"DNSSENSE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"THALES\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/paloalto.svg\" alt=\"PALO ALTO NETWORK\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dnssense.png\" alt=\"DNSSENSE\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "information/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"THALES\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/about/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/backup/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/veeam.svg\" alt=\"VEEAM\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/commvault.svg\" alt=\"COMMVAULT\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/veeam.svg\" alt=\"VEEAM\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/backup/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/commvault.svg\" alt=\"COMMVAULT\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/certificates/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/certificates/index.html",
+      "detail": "<img class=\"lightbox-image\" src=\"\" alt=\"\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/clients/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/clients/index.html",
+      "detail": "<img class=\"lightbox-image\" src=\"\" alt=\"\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/contacts/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/data-protection/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/data-protection/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\" style=\"height:32px;max-width:160px;object-fit:contain;margin-bottom:16px;\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/data-protection/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\" style=\"height:32px;max-width:160px;object-fit:contain;margin-bottom:16px;\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dnssense.png\" alt=\"DNSSense\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/cisco.svg\" alt=\"Cisco\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/netapp.svg\" alt=\"NetApp\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/veeam.svg\" alt=\"Veeam\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/commvault.svg\" alt=\"Commvault\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/imperva.svg\" alt=\"Imperva\" loading=\"lazy\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/information/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/paloalto.svg\" alt=\"Palo Alto\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dnssense.png\" alt=\"DNSSense\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/thales.svg\" alt=\"Thales\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/paloalto.svg\" alt=\"PALO ALTO NETWORK\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dnssense.png\" alt=\"DNSSENSE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/thales.svg\" alt=\"THALES\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/paloalto.svg\" alt=\"PALO ALTO NETWORK\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dnssense.png\" alt=\"DNSSENSE\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/information/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/thales.svg\" alt=\"THALES\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/policy/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/servers/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/hpe.svg\" alt=\"HEWLETT PACKARD\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/huawei.svg\" alt=\"HUAWEI\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/xfusion.svg\" alt=\"XFUSION\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/hpe.svg\" alt=\"HEWLETT PACKARD\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/servers/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/storage/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/netapp.svg\" alt=\"NetApp\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL EMC\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "kz/storage/index.html",
+      "detail": "<img src=\"../../assets/logos_vendors/dell.svg\" alt=\"DELL EMC\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "kz/vacancies/index.html",
+      "detail": "../../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "policy/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "servers/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/xfusion.svg\" alt=\"xFusion\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/hpe.svg\" alt=\"HEWLETT PACKARD\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"HUAWEI\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/xfusion.svg\" alt=\"XFUSION\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/h3c.svg\" alt=\"H3C\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "servers/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/hpe.svg\" alt=\"HEWLETT PACKARD\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "storage/index.html",
+      "detail": "../assets/og/og-image.png"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "storage/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/netapp.svg\" alt=\"NetApp\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "storage/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/hpe.svg\" alt=\"HPE\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "storage/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/huawei.svg\" alt=\"Huawei\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "storage/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL EMC\" loading=\"lazy\">"
+    },
+    {
+      "kind": "img-no-dims",
+      "file": "storage/index.html",
+      "detail": "<img src=\"../assets/logos_vendors/dell.svg\" alt=\"DELL EMC\">"
+    },
+    {
+      "kind": "og-image-relative",
+      "file": "vacancies/index.html",
+      "detail": "../assets/og/og-image.png"
+    }
+  ]
+}
