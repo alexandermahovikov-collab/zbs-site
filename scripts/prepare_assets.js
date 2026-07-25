@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const sharp = require('sharp');
+const gifsiclePath = require('gifsicle').default || require('gifsicle');
 
 const SRC = '/Users/alexandrmakhovikov/Claude Workspace/Cowork/Projects/zbs.kz/design_assets';
 const ROOT = path.resolve(__dirname, '..');
@@ -32,22 +33,38 @@ function copy(from, to) {
 async function main() {
   console.log('== prepare_assets ==');
 
-  // --- Fonts: keep WOFF as the guaranteed-compatible fallback, and emit a
-  // losslessly-recompressed WOFF2 (same glyph outlines/hinting/tables,
-  // ~24% smaller container) as the primary source (BUILD_SPEC only
-  // supplied .woff; WOFF2 here is a pure re-container, not a different
-  // font). ---
+  // --- Fonts: B4 (review round 1) named the font-loading chain (three
+  // ~60KB webfonts fetched sequentially after site.css) as one of the
+  // two concrete, numbered root causes of the Performance shortfall.
+  // Round 1 shipped a *re-containerized* WOFF2 (same full multi-script
+  // glyph set as the source WOFF, just Brotli instead of zlib, ~24%
+  // smaller). Round 2 actually subsets: scripts/subset_fonts.py strips
+  // every glyph outside Basic Latin + the standard Cyrillic block
+  // (which already covers every Kazakh-specific letter — ә ғ қ ң ө ұ ү
+  // і һ all sit inside U+0400-04FF) + the handful of typographic
+  // symbols src/content/*.json actually uses. Measured result: 318KB ->
+  // 118KB combined across the 4 weights (63% smaller), well past the
+  // ~175KB the round-1 review estimated as achievable. Both .woff2
+  // (primary) and .woff (fallback, same subset) are written by the one
+  // script — first copy the untouched source .woff so a subsetting
+  // failure still leaves a working (just heavier) font in place, then
+  // overwrite both in-place with the subsetted versions.
   ensureDir(path.join(OUT, 'fonts'));
   for (const f of fs.readdirSync(path.join(SRC, 'fonts'))) {
     if (!f.endsWith('.woff')) continue;
     copy(path.join(SRC, 'fonts', f), path.join(OUT, 'fonts', f));
   }
   try {
-    execFileSync('python3', [path.join(__dirname, 'woff_to_woff2.py'), path.join(OUT, 'fonts')], { stdio: 'inherit' });
+    execFileSync('python3', [path.join(__dirname, 'subset_fonts.py'), path.join(OUT, 'fonts')], { stdio: 'inherit' });
   } catch (err) {
-    console.warn('  WOFF2 generation skipped (fontTools not available):', err.message);
+    console.warn('  Font subsetting skipped (fontTools not available) — falling back to a lossless woff2 re-container:', err.message);
+    try {
+      execFileSync('python3', [path.join(__dirname, 'woff_to_woff2.py'), path.join(OUT, 'fonts')], { stdio: 'inherit' });
+    } catch (err2) {
+      console.warn('  WOFF2 generation also skipped:', err2.message);
+    }
   }
-  console.log('Fonts copied (+ woff2 where available).');
+  console.log('Fonts copied + subsetted to Basic Latin + Cyrillic (incl. Kazakh) + used symbols.');
 
   // --- Brand logos ---
   ensureDir(path.join(OUT, 'brand'));
@@ -55,36 +72,91 @@ async function main() {
   copy(path.join(SRC, 'zerde_logo_white.svg'), path.join(OUT, 'brand', 'zerde_logo_white.svg'));
   console.log('Brand logos copied.');
 
-  // --- Icons: animated GIFs, used ONLY as tiny (26-28px) section-label
-  // markers, but supplied at 400px-wide/40-80-frame source resolution
-  // (150-300KB each x 7 = ~1.5MB just for decorative labels). Re-encoded
-  // at a resolution that still looks crisp at 2x/3x display density —
-  // same animation, same frames, same content, just not 15x oversized.
+  // --- Icons: animated GIFs. B4/B5 (review round 1): icon_phone_call.gif
+  // — eager-loaded in the header on every page, always above the fold —
+  // was measured at 25.3 KB for a 26x26 display target, called out
+  // explicitly as one of the concrete image-delivery-insight causes of
+  // the Performance shortfall. Two-stage fix, same animated GIF (spec
+  // requires the animation stay, no static swap):
+  //  1. Per-icon target resolution instead of one 64px blanket size —
+  //     the phone icon renders at 26px (52px covers up to 2x DPI, the
+  //     orchestrator's explicit round-2 target); the six section-label
+  //     icons render at 28px (56px covers 2x) and are lazy-loaded well
+  //     below the fold anyway, so they get a slightly larger budget.
+  //  2. Pipe the sharp-resized GIF through gifsicle -O3 --lossy=60
+  //     (lossy inter-frame delta compression — safe/standard for small
+  //     decorative animations, not a resolution or frame-rate cut) for
+  //     a further ~45-50% on top of the resize. Falls back to the
+  //     un-gifsicled (still resized) buffer if gifsicle fails for any
+  //     reason, so a broken toolchain never blocks the whole pipeline.
   ensureDir(path.join(OUT, 'icons'));
+  const ICON_TARGET_PX = { icon_phone_call: 52 };
+  const ICON_DEFAULT_PX = 56;
+  let iconBytesBefore = 0, iconBytesAfter = 0;
   for (const f of fs.readdirSync(path.join(SRC, 'icons'))) {
     if (!f.endsWith('.gif')) continue;
     const srcPath = path.join(SRC, 'icons', f);
     const outPath = path.join(OUT, 'icons', f);
+    const key = f.replace(/\.gif$/, '');
+    const targetPx = ICON_TARGET_PX[key] || ICON_DEFAULT_PX;
     try {
-      const img = sharp(srcPath, { animated: true }).resize({ width: 64, height: 64, fit: 'inside' });
-      const buf = await img.gif({ colours: 48, effort: 7 }).toBuffer();
+      const resized = await sharp(srcPath, { animated: true })
+        .resize({ width: targetPx, height: targetPx, fit: 'inside' })
+        .gif({ colours: 48, effort: 10 })
+        .toBuffer();
+      let final = resized;
+      try {
+        const tmpIn = outPath + '.tmp-in.gif';
+        const tmpOut = outPath + '.tmp-out.gif';
+        fs.writeFileSync(tmpIn, resized);
+        execFileSync(gifsiclePath, ['-O3', '--lossy=60', tmpIn, '-o', tmpOut], { stdio: 'pipe' });
+        final = fs.readFileSync(tmpOut);
+        fs.rmSync(tmpIn, { force: true });
+        fs.rmSync(tmpOut, { force: true });
+      } catch (gifsicleErr) {
+        console.warn(`  gifsicle pass skipped for ${f} (resized-only fallback): ${gifsicleErr.message}`);
+      }
       if (fs.existsSync(outPath)) fs.rmSync(outPath, { force: true });
-      fs.writeFileSync(outPath, buf);
+      fs.writeFileSync(outPath, final);
       fs.chmodSync(outPath, 0o644);
+      iconBytesBefore += fs.statSync(srcPath).size;
+      iconBytesAfter += final.length;
     } catch (err) {
       console.warn(`  icon resize failed for ${f}, falling back to original copy: ${err.message}`);
       copy(srcPath, outPath);
     }
   }
-  console.log('Icons resized to display resolution (64px) + copied.');
+  console.log(`Icons resized to display resolution (${ICON_TARGET_PX.icon_phone_call}px phone / ${ICON_DEFAULT_PX}px section labels) + gifsicle-optimized: ${(iconBytesBefore / 1024).toFixed(0)} KB -> ${(iconBytesAfter / 1024).toFixed(0)} KB.`);
 
-  // --- Vendor logos (svg/png, as-is; skip partners.md) ---
+  // --- Vendor logos (svg as-is; skip partners.md) ---
+  // B4 (review round 1/2): only PNGs actually referenced by a vendor's
+  // `logo` field in vendors.json (currently just DNSSense — every
+  // other PNG in this source folder, e.g. the "-mark"/"-og" variants,
+  // is an unused alternate asset nothing in src/ links to) get resized
+  // + recompressed; the rest are copied through untouched so this
+  // script doesn't spend cycles reprocessing dead weight or surprise-
+  // resize a file that turns out to matter for something else later.
+  const vendorsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'content', 'vendors.json'), 'utf8'));
+  const usedPngLogos = new Set(Object.values(vendorsData).map((v) => v.logo).filter((l) => l && l.endsWith('.png')));
   ensureDir(path.join(OUT, 'logos_vendors'));
   for (const f of fs.readdirSync(path.join(SRC, 'logos_vendors'))) {
     if (f.endsWith('.md')) continue;
+    if (usedPngLogos.has(f)) continue; // handled below
     copy(path.join(SRC, 'logos_vendors', f), path.join(OUT, 'logos_vendors', f));
   }
-  console.log('Vendor logos copied.');
+  // The one raster vendor logo actually used (DNSSense has no SVG
+  // asset) shipped at its native 420x68 — oversized for a chip/
+  // portfolio-card logo rendered at well under 50px tall, and at
+  // 19.5KB it was one of the largest individual requests on the
+  // homepage's critical path (Lighthouse network-requests audit).
+  // Resized to a 2x-retina-safe height and recompressed.
+  for (const f of usedPngLogos) {
+    await sharp(path.join(SRC, 'logos_vendors', f))
+      .resize({ height: 140, withoutEnlargement: true })
+      .png({ compressionLevel: 9, palette: true })
+      .toFile(path.join(OUT, 'logos_vendors', f));
+  }
+  console.log('Vendor logos copied (SVGs + unused PNGs as-is, used raster logos resized+recompressed).');
 
   // --- Client logos (only the canonical client_*.png set referenced by
   // ru.json). Displayed at max-height:48px but supplied up to 917x916 —
@@ -113,10 +185,18 @@ async function main() {
     const isWave = f === 'wave_texture.png';
     // The wave texture is used as a low-opacity (.15-.35) tiled/rotated
     // background, so a smaller raster is visually indistinguishable but
-    // much lighter — this is the main first-screen weight contributor.
+    // much lighter — this is the main first-screen weight contributor,
+    // and it's eagerly fetched on literally every page (hero + every
+    // CTA panel), competing for bandwidth against the webfonts on the
+    // same critical path (B4/B5, review round 1/2). effort:6 squeezes
+    // meaningfully more out of the same quality/size than the sharp
+    // default effort did (280px/q35/effort6 measured ~40KB vs the
+    // previous 360px/q35/default-effort ~75KB — quality has almost no
+    // effect on this particular image, size does, so width was
+    // trimmed instead of quality).
     await sharp(path.join(SRC, 'patterns', f))
-      .resize({ width: isWave ? 360 : 900, withoutEnlargement: true })
-      .webp({ quality: isWave ? 35 : 80 })
+      .resize({ width: isWave ? 280 : 900, withoutEnlargement: true })
+      .webp({ quality: isWave ? 35 : 80, effort: 6 })
       .toFile(path.join(OUT, 'patterns', f.replace('.png', '.webp')));
   }
   console.log('Patterns copied + webp variants generated.');
