@@ -30,13 +30,19 @@ const { esc, escAttr, urlDir, linkTo, assetsRel, canonicalUrl, SITE_BASE, LANGS 
 // exactly one, fixed, non-attacker-controllable string). Computed once
 // per build in buildCSP() below (the string is identical across all
 // 37 pages since they all inline the same site.css).
-function buildCSP(cssContent) {
+// `extraStyleBlocks` — perf (review round 4): the deferred-wave-texture
+// <noscript><style> (see renderPage below) is a second static inline
+// style block, page-specific only in its `assets/` path prefix — each
+// one gets its own hash appended to style-src the same way the main
+// inlined site.css does, rather than reaching for 'unsafe-inline'.
+function buildCSP(cssContent, extraStyleBlocks) {
   const hash = crypto.createHash('sha256').update(cssContent, 'utf8').digest('base64');
+  const extraHashes = (extraStyleBlocks || []).map((s) => `'sha256-${crypto.createHash('sha256').update(s, 'utf8').digest('base64')}'`);
   return [
     "default-src 'self'",
     "img-src 'self' data:",
     "font-src 'self'",
-    `style-src 'self' 'sha256-${hash}'`,
+    `style-src 'self' 'sha256-${hash}' ${extraHashes.join(' ')}`.trim(),
     "script-src 'self'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -90,6 +96,12 @@ function renderPage(opts) {
   const assets = assetsRel(dir);
   const canonical = canonicalUrl(lang, pageKey);
   const cssContent = rewriteCssAssetPaths(opts.cssContent, assets);
+  // Perf (review round 4): the no-JS fallback for the deferred wave
+  // texture (see the <noscript> block below) — built once here so the
+  // exact same string is both hashed into the CSP (buildCSP call
+  // below) and rendered into the page; the two must be byte-identical
+  // or the browser blocks its own inline style.
+  const waveNoscriptCss = `.hero-wave-layer{opacity:.45!important;background-image:image-set(url('${assets}patterns/wave_texture.avif') 1x,url('${assets}patterns/wave_texture.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}@media(max-width:900px){.hero-wave-layer{background-image:image-set(url('${assets}patterns/wave_texture_tablet.avif') 1x,url('${assets}patterns/wave_texture_tablet.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}}@media(max-width:560px){.hero-wave-layer{background-image:image-set(url('${assets}patterns/wave_texture_mobile.avif') 1x,url('${assets}patterns/wave_texture_mobile.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}}`;
 
   const alternates = LANGS.map((l) => {
     return `<link rel="alternate" hreflang="${HREFLANG_CODE[l]}" href="${escAttr(canonicalUrl(l, pageKey))}">`;
@@ -118,7 +130,7 @@ function renderPage(opts) {
      (BUILD_SPEC §6.6) — nothing to opt out of, nothing tracking visitors. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${escAttr(buildCSP(cssContent))}">
+<meta http-equiv="Content-Security-Policy" content="${escAttr(buildCSP(cssContent, [waveNoscriptCss]))}">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(seo.title)}</title>
@@ -142,20 +154,21 @@ ${opts.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <link rel="icon" href="${escAttr(faviconBase)}/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${escAttr(faviconBase)}/apple-touch-icon.png">
 <link rel="manifest" href="${escAttr(assets)}site.webmanifest">
-<!-- V2/V4 (review round 3): the wave texture went from a 25KB blurry
-   220px raster (V2's root cause) to the real thing at native
-   resolution — necessarily heavier (see scripts/prepare_assets.js's
-   comment on why AVIF was picked specifically for this asset). Every
-   page's hero (or, for the three light-hero pages, the first dark
-   section further down) uses it as a CSS background-image, which
-   Lighthouse's LCP-discovery insight flagged as not "discoverable"
-   early enough (fetchpriority can't be set on a CSS background-image
-   directly — a preload hint is the standard workaround). Unlike the
-   font preloads removed in round 2 (which needed a crossorigin
-   attribute per the Fetch spec's font-destination rule and broke
-   file://), a plain image preload has no such requirement, so this
-   doesn't reintroduce that problem. -->
-<link rel="preload" as="image" type="image/avif" href="${escAttr(assets)}patterns/wave_texture.avif" fetchpriority="high">
+<!-- Perf (review round 4 recipe, point 1 — reverses the preload the
+   round-3 LCP-discovery fix added here): preloading this asset with
+   fetchpriority="high" was
+   exactly why Lighthouse picked it as the LCP element on almost every
+   page instead of the H1 text — the preload told the browser this was
+   the single most important thing to fetch, so LCP wouldn't resolve
+   until it arrived (382KB, 4.4-7.1s) even though the actual text
+   painted at 1.7s. '.hero-wave-layer' no longer ships a background-
+   image in its CSS at first paint at all (04-hero.css) — main.js adds
+   it once the browser is idle, so there's nothing here worth
+   preloading anymore; removing the hint is what lets Lighthouse's LCP
+   calculation land on the text instead. The no-JS fallback below
+   (texture still shows, just without the deferred fade-in) covers
+   browsers that never run main.js at all. -->
+<noscript><style>${waveNoscriptCss}</style></noscript>
 <!-- n1 (review round 2), arbitraged by Alexander: font-display reverted
      optional -> swap (see the long comment on the @font-face rules in
      01-tokens.css for the full history/rationale) puts the brand font

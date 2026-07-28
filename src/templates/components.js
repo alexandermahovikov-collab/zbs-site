@@ -174,15 +174,15 @@ function renderFooter(ctx) {
         </div>
       </div>
       <div>
-        <div class="footer-col-title">${esc(f.servicesTitle)}</div>
-        <div class="footer-links">
-        ${serviceLinks}
-        </div>
-      </div>
-      <div>
         <div class="footer-col-title">${esc(f.menuTitle)}</div>
         <div class="footer-links footer-links--menu">
         ${menuLinks}
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">${esc(f.servicesTitle)}</div>
+        <div class="footer-links">
+        ${serviceLinks}
         </div>
       </div>
       <div>
@@ -297,17 +297,44 @@ function ctaPanelPattern(ctx) {
         <noscript><img class="cta-panel-pattern" src="${escAttr(pngUrl)}" alt="" width="815" height="636"></noscript>`;
 }
 
+// R4-3 (review round 4, major): five separate drifts from the live
+// original in this one block, all fixed here together
+// (docs/review_evidence/round4/crops/ORIG_home_cta.png vs.
+// OURS_home_cta.png):
+//  1. Title was all-white — the original colors "коммерческое" (and
+//     each language's equivalent word) yellow, same twoToneParts
+//     pattern used elsewhere (V33) — see ctaBlock.titleParts.
+//  2. `.cta-panel h2`'s `max-width:18ch` was too narrow (wrapped the
+//     RU title into 5 short lines with ~3/4 of the panel empty) —
+//     widened in 05-components.css so it wraps the same 3 lines as
+//     the original.
+//  3. The "ФОРМА ЗАЯВКИ" section-label used to sit OUTSIDE
+//     `.cta-panel`, floating on the dark texture behind it — the
+//     original has it inside the panel, top-left. Moved inside
+//     `.cta-panel-grid` here (the `.cta-panel .section-label` dark-on-
+//     blue color rule already existed in 02-base.css but had nothing
+//     to target until now).
+//  4. The brochure illustration was clipped by `.cta-panel`'s
+//     `overflow:hidden` (needed to round the gradient's own corners,
+//     but also ate the part of the brochure meant to poke out above
+//     the top edge) — see the overflow fix in 05-components.css.
+//  5. The whole section sat on the dark wave-texture background; the
+//     original places this panel on a plain WHITE section on every
+//     page. Section classes changed from `bg-dark section-dark-
+//     texture` to `bg-white`, and the section's own decorative
+//     `.hero-wave-layer` (a second, separate texture from the
+//     brochure pattern) is dropped along with it.
 function renderCtaFormBlock(ctx, idAttr) {
   const c = ctx.dict.ctaBlock;
   const id = idAttr ? ` id="${escAttr(idAttr)}"` : '';
-  return `<section class="section bg-dark section-dark-texture"${id}>
-    <div class="hero-wave-layer" aria-hidden="true"></div>
+  const title = c.titleParts ? twoToneParts(c.titleParts) : esc(c.title);
+  return `<section class="section bg-white"${id}>
     <div class="container reveal">
-      ${renderSectionLabel(ctx, c.sectionLabel, 'icon_form.gif')}
       <div class="cta-panel">
         ${ctaPanelPattern(ctx)}
         <div class="cta-panel-grid">
-          <h2>${esc(c.title)}</h2>
+          ${renderSectionLabel(ctx, c.sectionLabel, 'icon_form.gif')}
+          <h2>${title}</h2>
           <div>${renderInlineRequestForm(ctx, 'main')}</div>
         </div>
       </div>
@@ -315,22 +342,21 @@ function renderCtaFormBlock(ctx, idAttr) {
   </section>`;
 }
 
+// V7 (review round 4, major — round 3's V7 fix went the wrong
+// direction): the live original's vendor chips are ALL one type —
+// plain light-gray text pills, no vendor logos at all
+// (docs/review_evidence/round4/crops/ORIG_home_services.png). Round 3
+// had chips render each vendor's logo when one existed, which produced
+// three visibly different chip styles in the same card (white
+// logo-chip / dark mono-logo-chip / plain text-chip) — the opposite of
+// "unify". Simplified to always render the vendor's name as plain
+// text; `.chip`'s single style (05-components.css) now covers every
+// case, light/mono/text modifier classes removed as dead code.
 function chip(ctx, vendorKey, label) {
   const v = ctx.vendors[vendorKey];
-  if (!v) return `<span class="chip chip--text">${esc(label || vendorKey)}</span>`;
-  const useLogo = v.logo;
-  // m2 (review round 1): every vendor logo <img> in the CONTENT_MAP
-  // asset list has a real intrinsic size on file (src/content/
-  // vendors.json's w/h, read off the actual shipped asset) — width/
-  // height attributes let the browser compute an aspect-ratio and
-  // reserve the correct box before the image loads, even though the
-  // CSS only fixes one axis (`.chip img{height:14px;width:auto}`) and
-  // every vendor's logo has a different aspect ratio.
-  const inner = useLogo
-    ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy">`
-    : `<span>${esc(v.name)}</span>`;
-  const monoClass = v.mono && useLogo ? ' chip--mono-dark' : (!useLogo ? ' chip--text' : '');
-  return `<a class="chip${monoClass}" href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+  const text = v ? v.name : (label || vendorKey);
+  if (!v) return `<span class="chip">${esc(text)}</span>`;
+  return `<a class="chip" href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
 }
 
 // V29 (review round 3, major): /clients and /certificates (and, per a
