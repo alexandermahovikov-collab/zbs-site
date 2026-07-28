@@ -45,16 +45,37 @@ function render(ctx) {
       ? `<img class="value-icon lazy-gif" data-src="${escAttr(url)}" alt="" width="28" height="28"><noscript><img class="value-icon" src="${escAttr(url)}" alt="" width="28" height="28"></noscript>`
       : `<img class="value-icon" src="${escAttr(url)}" alt="" width="28" height="28" loading="lazy">`;
     return `<div class="value-card-dark reveal">
-        <span class="u-flex-shrink-0">${icon}</span>
+        <span class="value-icon-badge u-flex-shrink-0">${icon}</span>
         <span>${esc(v)}</span>
       </div>`;
   }).join('\n      ');
 
-  const timelineItems = p.timeline.items.map((t) => `<div class="timeline-item-dark reveal">
-        <span class="timeline-dot" aria-hidden="true"></span>
+  // R4-11/V15 (review round 4 mini-round): the original marks each
+  // timeline entry with a white ~56px medallion holding a small icon —
+  // ours had empty 18-24px dots. The first 4 of our 8 entries share
+  // their exact dates with the live original (1996 / 14 дек 2016 /
+  // ноябрь 2018 / 10 марта 2021), so those 4 medallions were cropped
+  // directly from the live page (sanctioned live-asset sourcing,
+  // ORCHESTRATION/A4 — see docs/improvements.md), circle-masked to
+  // assets/icons/timeline_{1996,2016,2018,iso}.png. Our remaining 4
+  // entries (May/Nov 2021, May/Jun 2023) are additional milestones the
+  // live carousel doesn't expose within reach (drag-scroll, not a
+  // native scrollable element — see the round-4 mini-round session
+  // notes) — rather than fabricate a specific look-alike badge for
+  // content we can't verify against a real source, they share one
+  // plain, original (not traced from any brand) checkmark-medallion
+  // that matches the same "certification milestone" theme every one of
+  // those 4 entries' own text is actually about.
+  const TIMELINE_ICON_FILES = ['timeline_1996.png', 'timeline_2016.png', 'timeline_2018.png', 'timeline_iso.png'];
+  const timelineItems = p.timeline.items.map((t, i) => {
+    const file = TIMELINE_ICON_FILES[i] || 'timeline_cert.svg';
+    const url = `${ctx.assets}icons/${file}`;
+    return `<div class="timeline-item-dark reveal">
+        <span class="timeline-dot" aria-hidden="true"><img src="${escAttr(url)}" alt="" width="56" height="56" loading="lazy"></span>
         <div class="timeline-date">${esc(t.date)}</div>
         <div class="timeline-text">${esc(t.text)}</div>
-      </div>`).join('\n      ');
+      </div>`;
+  }).join('\n      ');
 
   const body = `${renderHeader(ctx)}
   <main id="main">

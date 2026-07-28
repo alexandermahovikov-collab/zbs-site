@@ -465,21 +465,34 @@
    disconnected blocks — .value-card-dark/.timeline-dark reuse the
    .stat-card "translucent chip on dark" treatment already established
    elsewhere on the site instead of white/light card chrome. */
-.values-grid-dark { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+/* R4-11 (review round 4 mini-round): cards measured 176x169 against
+   the live original's ~225-230px square cards (docs/review_evidence/
+   round4/crops/ORIG_about_values.png) — padding/font-size bumped up
+   and the icon now sits in its own rounded badge (the original frames
+   each icon in a slightly-distinct square, not bare on the card
+   background) rather than floating unboxed. */
+.values-grid-dark { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 1080px) { .values-grid-dark { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .values-grid-dark { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .value-card-dark {
   background: rgba(255,255,255,.06);
   border: 1px solid var(--c-border-dark);
   border-radius: var(--r-card);
-  padding: 22px 18px;
-  font-size: 14.5px;
-  line-height: 1.4;
+  padding: 28px 24px;
+  min-height: 220px;
+  font-size: 15.5px;
+  line-height: 1.5;
   color: rgba(255,255,255,.85);
-  display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
+  display: flex; flex-direction: column; gap: 18px; align-items: flex-start;
 }
 .value-card-dark .check-icon { background: var(--c-blue); }
-.value-icon { width: 28px; height: 28px; object-fit: contain; }
+.value-icon-badge {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: rgba(0,0,0,.22);
+  display: flex; align-items: center; justify-content: center;
+}
+.value-icon { width: 26px; height: 26px; object-fit: contain; }
 
 /* V14: "Meet our team" link + circular arrow, under the hero intro. */
 .about-team-link {
@@ -514,7 +527,7 @@
   flex: 0 0 220px;
   scroll-snap-align: start;
   position: relative;
-  padding-top: 28px;
+  padding-top: 76px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -522,23 +535,30 @@
 .timeline-item-dark::before {
   content: '';
   position: absolute;
-  top: 9px;
+  top: 28px;
   left: 0;
   right: -36px;
   border-top: 2px dashed rgba(255,255,255,.25);
 }
 .timeline-item-dark:last-child::before { right: 0; }
-/* Round-3 live fact-check: markers are white circles (60px desktop,
-   ~50-61px tablet/mobile), not a small blue dot. */
+/* R4-11/V15 (review round 4 mini-round): the documented live fact-check
+   below already said 56-60px medallions — the CSS just never matched
+   it (shipped 24px/20px, empty). Fixed to the documented size, plus an
+   actual icon image now fills it (see about.js) instead of a plain
+   dot; `overflow:hidden` on a circle clips the (square, cropped-from-
+   live-screenshot) source image to the circle cleanly. */
 .timeline-dot {
   position: absolute;
-  top: -3px;
-  left: -3px;
-  width: 24px; height: 24px;
+  top: 0;
+  left: 0;
+  width: 56px; height: 56px;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 0 2px rgba(255,255,255,.25);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
 }
+.timeline-dot img { width: 100%; height: 100%; object-fit: cover; }
 .timeline-item-dark .timeline-date { font-weight: 600; color: #fff; font-size: 15px; }
 .timeline-item-dark .timeline-text { color: rgba(255,255,255,.65); font-size: 13.5px; line-height: 1.5; }
 /* Live fact-check correction: tablet (768) is NOT a 3-column grid —
@@ -548,7 +568,9 @@
    assumption to match. */
 @media (max-width: 900px) {
   .timeline-scroll-hint { display: block; }
-  .timeline-dot { width: 20px; height: 20px; }
+  .timeline-item-dark { padding-top: 68px; }
+  .timeline-item-dark::before { top: 24px; }
+  .timeline-dot { width: 48px; height: 48px; }
 }
 
 /* Vacancies */
