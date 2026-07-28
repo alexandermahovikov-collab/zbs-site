@@ -202,39 +202,58 @@ async function main() {
     if (!f.endsWith('.png')) continue;
     const isWave = f === 'wave_texture.png';
     if (isWave) {
-      // n5 (review round 2): the PNG fallback rode along at the
-      // source's native 1407x1435 (648KB) even though the WebP primary
-      // (below) is 220px wide — modern browsers always take the WebP
-      // via image-set() so this file only ever loads as a genuine
-      // fallback (no-WebP-support browser), but it was still 648KB
-      // sitting in dist/ and in the zip for no visual benefit at that
-      // resolution. Resized to the same width as the WebP so the
-      // fallback is a fallback in format only, not in size.
+      // V2 (review round 3, blocker — reverts n5/round 2): rounds 1-2
+      // repeatedly asked to "compress this smaller" without ever
+      // reopening the result next to its on-screen output size. By the
+      // final pass the source (1407x1435, 634KB) had been shrunk to
+      // 220x224/25KB — but the CSS displays it at up to ~1728px wide
+      // (60% of the .hero-wave-layer's 200vmax box at a 1440 viewport,
+      // more at wider ones), a 7.9x+ upscale of a already-blurry raster.
+      // The review's own conclusion (docs/review_round_3.md, V2 "Моя
+      // вина" + the addendum's "для V2 выгрузка не нужна"): the source
+      // asset is already the right resolution for its on-screen size
+      // (displays ~1:1 to 1.2:1 against its 1407px source once the CSS
+      // background-size is also fixed to stop scaling past that, see
+      // .hero-wave-layer in 04-hero.css) — the fix is to STOP
+      // re-compressing it down, not to source a new asset. PNG
+      // fallback now keeps the source's native resolution (only
+      // recompressed losslessly, not resized) so a no-WebP browser
+      // gets the same real texture, not a blurry stand-in.
       await sharp(path.join(SRC, 'patterns', f))
-        .resize({ width: 220, withoutEnlargement: true })
         .png({ compressionLevel: 9 })
         .toFile(path.join(OUT, 'patterns', f));
     } else {
       copy(path.join(SRC, 'patterns', f), path.join(OUT, 'patterns', f));
     }
-    // The wave texture is used as a low-opacity (.15-.35) tiled/rotated
-    // background, so a smaller raster is visually indistinguishable but
-    // much lighter — this is the main first-screen weight contributor,
-    // and it's eagerly fetched on literally every page (hero + every
-    // CTA panel), competing for bandwidth against the webfonts on the
-    // same critical path (B4/B5, review round 1/2). effort:6 squeezes
-    // meaningfully more out of the same quality/size than the sharp
-    // default effort did (quality has almost no effect on this
-    // particular image, size does, so width is the lever, not
-    // quality). image-delivery-insight (review round 2) asked for
-    // another ~27KB off this specific resource: re-measured at several
-    // widths (quality barely moved the needle again, confirming the
-    // round-1/2 finding still holds) and landed on 220px/q32 — ~25KB,
-    // down from the previous 280px/q35's ~40KB.
+    // Non-wave card patterns (sphere/rose/pyramid/spiral) keep the
+    // existing 900px/q80 treatment below — those are small corner
+    // decorations on white cards, genuinely fine at that size. The
+    // wave texture is excluded from that resize (isWave branch above
+    // handles it) and gets its own width/quality below.
     await sharp(path.join(SRC, 'patterns', f))
-      .resize({ width: isWave ? 220 : 900, withoutEnlargement: true })
-      .webp({ quality: isWave ? 32 : 80, effort: 6 })
+      .resize({ width: isWave ? undefined : 900, withoutEnlargement: true })
+      .webp({ quality: isWave ? 78 : 80, effort: 6 })
       .toFile(path.join(OUT, 'patterns', f.replace('.png', '.webp')));
+    if (isWave) {
+      // AVIF primary (V2/V4, review round 3): this asset turned out to
+      // be a genuinely expensive one to compress well — it's an 8-bit
+      // *paletted* PNG (sharp metadata: isPalette:true) with fine
+      // dithered concentric linework, and lossy WebP's DCT-style coding
+      // handles that dithering noise badly (quality has almost no
+      // effect on size — measured 55-80 at the same width all land
+      // within ~10% of each other, ~650-750KB at native 1407px res).
+      // AVIF's coding tools handle this specific content far better in
+      // practice (measured: same 1407px width, quality 45 -> 382KB,
+      // visually clean at that quality — see the scratchpad comparison
+      // referenced in the round-3 build notes) — roughly half the
+      // WebP-at-equivalent-quality size. Listed first in the
+      // `image-set()` in 04-hero.css so AVIF-capable browsers (the
+      // large majority as of 2026) get it; WebP above and the PNG
+      // fallback are the safety net for the browsers that don't.
+      await sharp(path.join(SRC, 'patterns', f))
+        .avif({ quality: 45, effort: 5 })
+        .toFile(path.join(OUT, 'patterns', f.replace('.png', '.avif')));
+    }
   }
   console.log('Patterns copied + webp variants generated.');
 
@@ -260,6 +279,36 @@ async function main() {
       .toFile(path.join(OUT, 'certificates', 'full', base));
   }
   console.log('Certificates optimized (thumbs + full, webp).');
+
+  // V18 (review round 3, blocker): the live /certificates page shows
+  // 16 tiles / 11 unique documents; design_assets/certificates/ only
+  // ever had 7 of them. The missing 9 were sourced live (sanctioned,
+  // ORCHESTRATION/A4 — see docs/improvements.md) into this repo-local
+  // staging folder (NOT design_assets, which stays read-only/
+  // untouched) — same thumb/full treatment as the original 7, just
+  // read from a second source directory.
+  const CERT_EXTRA = path.join(ROOT, 'assets', 'certificates_extra');
+  if (fs.existsSync(CERT_EXTRA)) {
+    for (const f of fs.readdirSync(CERT_EXTRA)) {
+      if (!f.endsWith('.jpg')) continue;
+      const base = f.replace('.jpg', '.webp');
+      await sharp(path.join(CERT_EXTRA, f)).rotate().resize({ width: 320 }).webp({ quality: 62, effort: 6 })
+        .toFile(path.join(OUT, 'certificates', 'thumbs', base));
+      await sharp(path.join(CERT_EXTRA, f)).rotate().resize({ width: 1400 }).webp({ quality: 85 })
+        .toFile(path.join(OUT, 'certificates', 'full', base));
+    }
+    console.log('Certificates (round-3 export, certificates_extra/) optimized (thumbs + full, webp).');
+  }
+  // NOTE: certificates_extra/ is the *only* copy of these 9 raw source
+  // JPGs (unlike everything else prepare_assets reads, it did not come
+  // from design_assets/, which is the stable read-only source of truth
+  // for the rest of the pipeline — this one was a live-site export
+  // straight into the repo). Deleting it here would mean the next
+  // prepare_assets run permanently loses the ability to regenerate
+  // certificates/thumbs+full for these 9 documents. It's excluded from
+  // the dist/ copy instead (see build.js's ASSET_COPY_EXCLUDE), so it
+  // stays available as a source without shipping its ~4.5MB raw weight
+  // in every deploy/zip.
 
   // --- Letters: thumbs + full ---
   ensureDir(path.join(OUT, 'letters', 'thumbs'));

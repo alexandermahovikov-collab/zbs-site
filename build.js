@@ -58,13 +58,21 @@ function rmrf(p) {
   if (fs.existsSync(p)) fs.rmSync(p, { recursive: true, force: true });
 }
 
-function copyDir(from, to) {
+// certificates_extra/ (see scripts/prepare_assets.js) is a source-only
+// staging directory — raw, unoptimized exports that prepare_assets.js
+// reads and turns into assets/certificates/{thumbs,full}/*.webp (what
+// certificates.js actually references). Nothing in dist/ ever links to
+// it directly, so shipping it would just be ~4.5MB of dead weight in
+// every deploy and in the distribution zip.
+const ASSET_COPY_EXCLUDE = new Set(['certificates_extra']);
+function copyDir(from, to, isRoot) {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     if (entry.name === '.DS_Store') continue;
+    if (isRoot && ASSET_COPY_EXCLUDE.has(entry.name)) continue;
     const fromPath = path.join(from, entry.name);
     const toPath = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(fromPath, toPath);
+    if (entry.isDirectory()) copyDir(fromPath, toPath, false);
     else fs.copyFileSync(fromPath, toPath);
   }
 }
@@ -157,7 +165,7 @@ function build() {
 
   // --- Static assets (fonts, patterns, icons, logos, certificates, letters, brand, favicons, og) ---
   if (fs.existsSync(ASSETS_SRC)) {
-    copyDir(ASSETS_SRC, path.join(DIST, 'assets'));
+    copyDir(ASSETS_SRC, path.join(DIST, 'assets'), true);
     console.log('Copied assets/.');
   } else {
     console.warn('WARNING: assets/ not found — run scripts/prepare_assets.js first.');
@@ -174,6 +182,17 @@ function build() {
   // --- site.webmanifest ---
   writeFile(path.join(DIST, 'assets', 'site.webmanifest'), buildManifest());
   console.log('Wrote site.webmanifest');
+
+  // --- .nojekyll (GitHub Pages deploy marker) ---
+  // Round-3 fix: this file was previously added by hand directly into
+  // dist/ (8562e68) rather than generated here — since `node build.js`
+  // wipes and regenerates dist/ from scratch on every run (per
+  // CLAUDE.md), it was silently deleted by every subsequent build and
+  // had to be re-added by hand each time, or (worse) simply forgotten
+  // before a deploy. Writing it here means it survives every build
+  // automatically.
+  writeFile(path.join(DIST, '.nojekyll'), '');
+  console.log('Wrote .nojekyll');
 
   console.log('== build complete ==');
 }

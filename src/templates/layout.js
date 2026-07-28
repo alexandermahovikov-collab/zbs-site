@@ -142,6 +142,20 @@ ${opts.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <link rel="icon" href="${escAttr(faviconBase)}/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${escAttr(faviconBase)}/apple-touch-icon.png">
 <link rel="manifest" href="${escAttr(assets)}site.webmanifest">
+<!-- V2/V4 (review round 3): the wave texture went from a 25KB blurry
+   220px raster (V2's root cause) to the real thing at native
+   resolution — necessarily heavier (see scripts/prepare_assets.js's
+   comment on why AVIF was picked specifically for this asset). Every
+   page's hero (or, for the three light-hero pages, the first dark
+   section further down) uses it as a CSS background-image, which
+   Lighthouse's LCP-discovery insight flagged as not "discoverable"
+   early enough (fetchpriority can't be set on a CSS background-image
+   directly — a preload hint is the standard workaround). Unlike the
+   font preloads removed in round 2 (which needed a crossorigin
+   attribute per the Fetch spec's font-destination rule and broke
+   file://), a plain image preload has no such requirement, so this
+   doesn't reintroduce that problem. -->
+<link rel="preload" as="image" type="image/avif" href="${escAttr(assets)}patterns/wave_texture.avif" fetchpriority="high">
 <!-- n1 (review round 2), arbitraged by Alexander: font-display reverted
      optional -> swap (see the long comment on the @font-face rules in
      01-tokens.css for the full history/rationale) puts the brand font

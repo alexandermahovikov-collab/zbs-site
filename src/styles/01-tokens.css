@@ -205,6 +205,10 @@
   --section-y: 96px;
   --section-y-mobile: 56px;
   --card-gap: 20px;
+  /* V26 (review round 3): must always match .header-spacer's own
+     height (03-header.css) — see the .hero/.section-page-head
+     margin-pull comment in 04-hero.css for why. */
+  --header-clearance: 96px;
 
   /* Type */
   --font: 'Gill Sans Nova', 'Gill Sans Nova Fallback', Arial, sans-serif;
@@ -259,6 +263,7 @@
     --fs-stat: 56px;
     --section-y: 64px;
     --gutter: 24px;
+    --header-clearance: 84px;
     /* n6: css_passport.json "tablet" (768px) breakpoint for inner
        pages measures 45px/54px — close enough to the desktop pair
        that this is mostly a rounding step, unlike the home hero's

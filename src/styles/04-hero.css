@@ -3,15 +3,29 @@
    wave transition into the white content section.
    ============================================================ */
 
+/* V26 (review round 3, major): `.header-spacer` (in normal flow, right
+   before this section) is transparent and only reserves 96px of space
+   for the fixed header pill to float over — it does not paint
+   anything itself. That left a 96px strip at the very top of every
+   page showing the plain `body` background (light gray) instead of
+   this section's own dark navy, which is what the original does (navy
+   runs flush to the true viewport top, with the white pill floating
+   over it). Pulling the section up by exactly the spacer's height
+   (negative margin) and adding that same amount back as padding keeps
+   every bit of content at its previous visual position while letting
+   the section's own background paint that top strip instead of
+   leaving it to `body`. `.section-page-head` (light-hero pages, see
+   V29) gets the identical treatment further down this file. */
 .hero {
   position: relative;
   background: var(--grad-hero);
   color: var(--c-on-dark-strong);
   overflow: hidden;
-  padding-top: 180px;
+  margin-top: calc(-1 * var(--header-clearance));
+  padding-top: calc(180px + var(--header-clearance));
   padding-bottom: 160px;
 }
-.hero--inner { padding-top: 160px; padding-bottom: 110px; }
+.hero--inner { padding-top: calc(160px + var(--header-clearance)); padding-bottom: 110px; }
 
 /* B5 (review round 1): this used to be sized with `inset: -30%`, which
    resolves against `.hero`'s own (content-driven) padding box — so
@@ -35,6 +49,30 @@
    rotation only for hero/header, "статична" (static) everywhere else
    (CTA panels, results sections, etc. reuse this same class for their
    texture layer, but must not spin). */
+/* V2/V4 (review round 3): the layer box itself stays sized in vmax
+   (needed so it never exposes a corner while rotating in the hero —
+   see the B5 comment above), but the BACKGROUND IMAGE inside it used
+   to be sized as a percentage of that vmax box (60%), so its on-screen
+   size scaled with viewport diagonal instead of viewport width — at
+   wide viewports this pushed the display size well past the source
+   asset's native 1407px, upscaling a already-shrunk 220px raster by
+   7.9x+ (the V2 root cause; the raster itself is fixed in
+   scripts/prepare_assets.js, no longer shrunk below source res). Fixed
+   here by decoupling the *image* size from the *layer* size: sized in
+   viewport-width terms and capped near the source's native width, so
+   it never meaningfully upscales regardless of layer/viewport size.
+   The review's own live measurement (docs/review_round_3.md addendum):
+   the original renders this exact asset at ~1445x1460 on a 1440
+   viewport — essentially 1:1 with its 1407x1435 source — which is
+   what `min(1500px, 100vw)` reproduces (1440px at a 1440 viewport,
+   capped at 1500px beyond that, i.e. a max 1.07x upscale). `no-repeat`
+   (was `repeat`, tiling a single large illustration into a repeating
+   pattern, which is not what the original does) + a brighter opacity
+   (.45, was .35 — V4: once the texture is an actual sharp image again
+   instead of a blurred 7.9x-upscaled smear, less opacity is needed to
+   read as "washed out"; .45 was visually matched against the
+   reference screenshots in docs/review_evidence/round3/crops/
+   CMP_hero_stacked.png rather than picked blind). */
 .hero-wave-layer {
   position: absolute;
   top: 0;
@@ -42,12 +80,12 @@
   width: 200vmax;
   height: 200vmax;
   transform: translate(-50%, -35%);
-  background: url('../patterns/wave_texture.png') center / 60% repeat;
-  background-image: image-set(url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
+  background: url('../patterns/wave_texture.png') center / min(1500px, 100vw) no-repeat;
+  background-image: image-set(url('../patterns/wave_texture.avif') 1x, url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
   background-position: center;
-  background-size: 60%;
-  background-repeat: repeat;
-  opacity: .35;
+  background-size: min(1500px, 100vw);
+  background-repeat: no-repeat;
+  opacity: .45;
   transform-origin: center center;
   pointer-events: none;
 }
@@ -80,6 +118,40 @@
 .hero-breadcrumb a:hover { color: #fff; }
 .hero-breadcrumb .sep { opacity: .5; }
 .hero-breadcrumb .current { color: rgba(255,255,255,.85); }
+
+/* V29: light page-head variant (contacts/certificates/clients) — see
+   renderLightPageHead() in components.js. Round-3 live fact-check:
+   certificates' hero is pure white 288px tall; clients' is #F4F7FB
+   (--c-bg-light), also 288px, with the intro paragraph sitting to the
+   RIGHT of the H1 (two-column, like .hero-grid) rather than stacked
+   underneath — --section-page-head--gray + .section-page-head-grid
+   below reproduce both. Contacts (no intro passed) stays a simple
+   stacked white block, which is what its own live layout shows. */
+.section-page-head {
+  margin-top: calc(-1 * var(--header-clearance));
+  padding: calc(64px + var(--header-clearance)) 0 40px;
+  min-height: calc(288px + var(--header-clearance));
+  display: flex;
+  align-items: center;
+  background: var(--c-card);
+}
+.section-page-head--gray { background: var(--c-bg-light); }
+.section-page-head > .container { width: 100%; }
+.section-page-head-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: end;
+}
+@media (max-width: 900px) { .section-page-head-grid { grid-template-columns: 1fr; gap: 16px; } }
+.section-page-head .hero-breadcrumb { color: var(--c-text-soft); margin-bottom: 20px; }
+.section-page-head .hero-breadcrumb a { color: var(--c-text-soft); }
+.section-page-head .hero-breadcrumb a:hover { color: var(--c-navy); }
+.section-page-head .hero-breadcrumb .sep { opacity: .6; }
+.section-page-head .hero-breadcrumb .current { color: var(--c-navy); }
+.section-page-head h1 { color: var(--c-navy); font-size: var(--fs-h1-inner); line-height: var(--lh-h1-inner); }
+.section-page-head-intro { max-width: 46ch; color: var(--c-text-soft); font-size: 16px; line-height: 1.6; margin-bottom: 4px; }
+@media (max-width: 900px) { .section-page-head-intro { margin-top: 4px; } }
 
 .hero-grid {
   display: grid;
@@ -154,12 +226,18 @@
   margin-bottom: 16px;
 }
 
+/* V5 (review round 3): live measurement — the original's homepage
+   intro is 16px, full-opacity white, ~586px wide (vs our 391px at
+   17px/rgba(255,255,255,.78), a visibly narrower and dimmer column).
+   max-width switched from a ch-unit (which computes off font-size, so
+   it silently shrank when the font-size was a step off) to a literal
+   px figure matching the live measurement. */
 .hero-subtitle {
   margin-top: 22px;
-  max-width: 46ch;
-  font-size: 17px;
+  max-width: 586px;
+  font-size: 16px;
   line-height: 1.6;
-  color: rgba(255,255,255,.78);
+  color: #fff;
 }
 
 .hero-actions { margin-top: 34px; }
@@ -179,6 +257,10 @@
   box-shadow: 0 8px 20px rgba(0,0,0,.18);
 }
 .hero-badge img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* V20: dark-badge fallback for mono/white-only vendor logos with no
+   color variant (currently just xFusion) — see the badges mapping in
+   service.js. */
+.hero-badge--dark { background: var(--c-navy); }
 
 .hero-scroll-cue {
   position: absolute;
@@ -255,11 +337,31 @@
   position: absolute;
   inset: 0;
   background: url('../patterns/wave_texture.png') center / cover no-repeat;
-  background-image: image-set(url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
+  background-image: image-set(url('../patterns/wave_texture.avif') 1x, url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  opacity: .18;
+  /* V4: bumped from .18 — with the real (not 220px-blurred) texture
+     underneath, this reads correctly at a slightly higher opacity
+     without needing a gradient-color change (see the review's own
+     diagnosis: perceived darkness was mostly the missing texture, not
+     the gradient math). */
+  opacity: .22;
   pointer-events: none;
 }
 .section-dark-texture > * { position: relative; z-index: 1; }
+/* V1 (review round 3, blocker): the rule above and `.hero-wave-layer {
+   position: absolute }` (top of this file) have EQUAL specificity
+   (0,1,0 each) — CTA/partners/contacts/data-protection sections nest
+   a `.hero-wave-layer` div directly inside `.section-dark-texture`
+   (see home.js/components.js/contacts.js/dataprotection.js), so the
+   rule above, being declared later in the file, was winning and
+   flipping the texture layer from `absolute` back into normal flow.
+   At 200vmax the layer is ~2880px square, so falling into flow
+   inflated every one of those sections by +2880px — ~121000px of
+   injected empty space sitewide (root cause identified in
+   docs/review_round_3.md, V1). This rule is more specific (0,2,0) and
+   restores `absolute` regardless of declaration order, so the layer
+   goes back to being clipped by the section's own `overflow: hidden`
+   instead of pushing the section's height out. */
+.section-dark-texture > .hero-wave-layer { position: absolute; }
