@@ -213,6 +213,36 @@
   }
 
   /* ---------------------------------------------------------
+     Decorative hero wave texture — deferred load (perf, review round 4
+     recipe point 1). `.hero-wave-layer` ships with no background-image
+     in its CSS at first paint (04-hero.css) so there's nothing for the
+     browser to treat as an LCP candidate there — `.hero`'s own
+     gradient background is what's actually visible instantly, and the
+     H1 text becomes the real LCP element. Once the browser has idle
+     time (or, lacking that API, a short timeout), `.is-loaded` is
+     added, which is what actually pulls in the image-set() background
+     and fades it in via the opacity transition already on the class.
+     Every `.hero-wave-layer` on the page gets it — hero, the faint
+     inline-CTA copy on service pages, all of them share the one
+     mechanism. <noscript> in layout.js covers the no-JS case by
+     re-adding the background-image unconditionally, so this is a
+     progressive enhancement (faster paint when JS runs), not a
+     content loss when it doesn't.
+     --------------------------------------------------------- */
+  function initHeroTexture() {
+    var layers = document.querySelectorAll('.hero-wave-layer');
+    if (!layers.length) return;
+    function reveal() {
+      layers.forEach(function (el) { el.classList.add('is-loaded'); });
+    }
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(reveal, { timeout: 1500 });
+    } else {
+      window.setTimeout(reveal, 200);
+    }
+  }
+
+  /* ---------------------------------------------------------
      Count-up stat numbers
      --------------------------------------------------------- */
   function initCounters() {
@@ -475,6 +505,7 @@
   function init() {
     initHeader();
     initMotion();
+    initHeroTexture();
     initLazyMedia();
     initCounters();
     initDialogs();
