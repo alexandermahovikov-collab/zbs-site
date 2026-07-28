@@ -1,0 +1,445 @@
+{
+  "home_desktop": {
+    "cueExists": true,
+    "cueRect": {
+      "x": 707,
+      "y": 763.515625,
+      "width": 26,
+      "height": 42,
+      "top": 763.515625,
+      "right": 733,
+      "bottom": 805.515625,
+      "left": 707
+    },
+    "cueDisplay": "block",
+    "cueOpacity": "1",
+    "cueColor": "rgb(255, 255, 255)",
+    "subFont": "16px",
+    "subColor": "rgb(255, 255, 255)",
+    "subW": 586,
+    "heroBtn": {
+      "bg": "rgb(59, 142, 235)",
+      "col": "rgb(255, 255, 255)",
+      "rad": "999px"
+    },
+    "buttons": [
+      {
+        "t": "Получить консультацию",
+        "bg": "rgb(59, 142, 235)",
+        "col": "rgb(255, 255, 255)",
+        "rad": "999px",
+        "w": 213,
+        "h": 51
+      },
+      {
+        "t": "Посмотреть все",
+        "bg": "rgba(0, 0, 0, 0)",
+        "col": "rgb(18, 46, 86)",
+        "rad": "999px",
+        "w": 164,
+        "h": 53
+      },
+      {
+        "t": "Посмотреть все",
+        "bg": "rgba(0, 0, 0, 0)",
+        "col": "rgb(18, 46, 86)",
+        "rad": "999px",
+        "w": 164,
+        "h": 53
+      },
+      {
+        "t": "Отправить",
+        "bg": "rgb(239, 221, 57)",
+        "col": "rgb(18, 46, 86)",
+        "rad": "999px",
+        "w": 116,
+        "h": 64
+      },
+      {
+        "t": "Отправить",
+        "bg": "rgb(239, 221, 57)",
+        "col": "rgb(18, 46, 86)",
+        "rad": "999px",
+        "w": 384,
+        "h": 51
+      }
+    ],
+    "cornerEls": [
+      {
+        "cls": "card-arrow",
+        "bg": "rgba(255, 255, 255, 0.2)",
+        "rad": "8px",
+        "w": 48,
+        "h": 48,
+        "txt": ""
+      },
+      {
+        "cls": "card-arrow",
+        "bg": "rgb(244, 247, 251)",
+        "rad": "8px",
+        "w": 48,
+        "h": 48,
+        "txt": ""
+      },
+      {
+        "cls": "card-arrow",
+        "bg": "rgb(244, 247, 251)",
+        "rad": "8px",
+        "w": 47,
+        "h": 47,
+        "txt": ""
+      }
+    ],
+    "chipSample": [
+      {
+        "cls": "service-card-chips",
+        "bg": "rgba(0, 0, 0, 0)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "chip",
+        "bg": "rgba(255, 255, 255, 0.15)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "chip",
+        "bg": "rgba(255, 255, 255, 0.15)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "chip",
+        "bg": "rgba(255, 255, 255, 0.15)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "chip",
+        "bg": "rgba(255, 255, 255, 0.15)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "chip chip--mono-dark",
+        "bg": "rgba(0, 0, 0, 0.25)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "service-card-chips",
+        "bg": "rgba(0, 0, 0, 0)",
+        "hasImg": true,
+        "txt": "HPSupermicro"
+      },
+      {
+        "cls": "chip",
+        "bg": "rgb(255, 255, 255)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "chip",
+        "bg": "rgb(255, 255, 255)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "chip chip--mono-dark",
+        "bg": "rgb(18, 46, 86)",
+        "hasImg": true,
+        "txt": ""
+      },
+      {
+        "cls": "chip chip--text",
+        "bg": "rgb(255, 255, 255)",
+        "hasImg": false,
+        "txt": "HP"
+      },
+      {
+        "cls": "chip chip--text",
+        "bg": "rgb(255, 255, 255)",
+        "hasImg": false,
+        "txt": "Supermicro"
+      }
+    ],
+    "testimonialImgs": 0,
+    "testimonialCards": 21,
+    "ctaHeadingAccent": false,
+    "ctaHeadingHTML": "Получите индивидуальное коммерческое предложение прямо сейчас!",
+    "ctaPanelBg": "rgba(0, 0, 0, 0)",
+    "ctaSectionBg": "rgba(0, 0, 0, 0)",
+    "consentBox": {
+      "app": "auto",
+      "acc": "rgb(59, 142, 235)",
+      "w": 14,
+      "h": 14,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px none rgb(0, 0, 0)"
+    },
+    "docH": 6572
+  },
+  "certificates_desktop": {
+    "tiles": 0,
+    "certImgs": 17,
+    "firstTile": null,
+    "cols": null,
+    "heroBg": {
+      "cls": "section-page-head",
+      "bg": "rgb(255, 255, 255)",
+      "bgImg": "none",
+      "h": 384
+    },
+    "h1Color": "rgb(18, 46, 86)"
+  },
+  "clients_desktop": {
+    "logoGridCols": "214.391px 214.406px 214.391px 214.406px 214.391px",
+    "logoCount": 25,
+    "logoGridCls": "client-logo-grid reveal-stagger u-mt-32",
+    "lettersCols": "272px 272px 272px 272px",
+    "lettersCount": 8,
+    "lettersCls": "letters-grid reveal-stagger u-mt-32",
+    "firstLetter": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "rad": "0px",
+      "shadow": "none"
+    },
+    "heroBg": {
+      "cls": "section-page-head section-page-head--gray",
+      "bg": "rgb(244, 247, 251)",
+      "h": 384
+    },
+    "h1Color": "rgb(18, 46, 86)"
+  },
+  "policy_desktop": {
+    "subItemsOwnBlock": 9,
+    "mergedBlocks": 2,
+    "mergedSample": [
+      "3.2. Персональные данные, разрешённые к обработке в рамках настоящей Политики конфиденциальности, предоставляются Пользователем путём заполн",
+      "7.2. В случае утраты или разглашения Конфиденциальной информации Администрация Сайта не несёт ответственность, если данная конфиденциальная "
+    ],
+    "ariaCurrent": 1,
+    "h1Size": "46px"
+  },
+  "contacts_desktop": {
+    "headCls": "section-page-head",
+    "headBg": "rgb(255, 255, 255)",
+    "contactCards": 0,
+    "ctaH2": [
+      "Получите индивидуальное коммерческое предложение прямо сейча",
+      "Оставьте заявку"
+    ],
+    "footerPins": 0,
+    "hoursColor": {
+      "txt": "Пн — Пт: с 09:00-18:00",
+      "col": "rgb(33, 88, 200)",
+      "bg": "rgba(0, 0, 0, 0)"
+    }
+  },
+  "about_desktop": {
+    "teamLink": [
+      {
+        "t": "Ознакомиться с нашей командой",
+        "href": "#team"
+      }
+    ],
+    "timeline": {
+      "cls": "timeline-scroll-hint reveal",
+      "overflowX": "visible",
+      "items": 0,
+      "sw": 0,
+      "cw": 0
+    },
+    "darkSections": [
+      {
+        "cls": "hero hero--inner about-hero-continuous",
+        "bg": "rgba(0, 0, 0, 0)",
+        "h": 1339
+      },
+      {
+        "cls": "section bg-dark section-dark-texture",
+        "bg": "rgba(0, 0, 0, 0)",
+        "h": 797
+      }
+    ],
+    "hiddenReveal": [
+      {
+        "cls": "timeline-scroll-hint reveal",
+        "tag": "P",
+        "txt": "Листайте, чтобы увидеть больше",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "valueIcons": 6,
+    "docH": 2564
+  },
+  "information_desktop": {
+    "heroBadges": [
+      {
+        "src": "paloalto.svg",
+        "w": 32,
+        "h": 6,
+        "nw": 300,
+        "parentBg": "rgb(255, 255, 255)"
+      },
+      {
+        "src": "sentinelone.svg",
+        "w": 32,
+        "h": 5,
+        "nw": 300,
+        "parentBg": "rgb(255, 255, 255)"
+      },
+      {
+        "src": "fortinet.svg",
+        "w": 32,
+        "h": 4,
+        "nw": 1024,
+        "parentBg": "rgb(255, 255, 255)"
+      },
+      {
+        "src": "dnssense.png",
+        "w": 32,
+        "h": 5,
+        "nw": 420,
+        "parentBg": "rgb(255, 255, 255)"
+      },
+      {
+        "src": "thales-color.svg",
+        "w": 32,
+        "h": 4,
+        "nw": 484,
+        "parentBg": "rgb(255, 255, 255)"
+      }
+    ],
+    "portfolioCards": [
+      {
+        "cls": "portfolio-card reveal is-visible",
+        "w": 340,
+        "h": 334,
+        "imgs": 1,
+        "txt": "PALO ALTO NETWORKУстройства сетевой безопасностиПо"
+      },
+      {
+        "cls": "portfolio-card reveal is-visible",
+        "w": 340,
+        "h": 334,
+        "imgs": 1,
+        "txt": "SENTINELONEКибербезопасностьПодробнее"
+      },
+      {
+        "cls": "portfolio-card reveal is-visible",
+        "w": 339,
+        "h": 334,
+        "imgs": 1,
+        "txt": "FORTINETУстройства сетевой безопасностиПодробнее"
+      },
+      {
+        "cls": "portfolio-card reveal is-visible",
+        "w": 333,
+        "h": 328,
+        "imgs": 1,
+        "txt": "DNSSENSEУстройства сетевой безопасностиПодробнее"
+      },
+      {
+        "cls": "portfolio-card reveal is-visible",
+        "w": 324,
+        "h": 319,
+        "imgs": 1,
+        "txt": "THALESУстройства сетевой безопасностиПодробнее"
+      }
+    ],
+    "crumbLevels": 4,
+    "ariaCurrent": 2
+  },
+  "vacancies_desktop": [
+    {
+      "bg": "rgb(239, 221, 57)",
+      "col": "rgb(18, 46, 86)",
+      "rad": "8px",
+      "w": 155,
+      "h": 53
+    },
+    {
+      "bg": "rgb(239, 221, 57)",
+      "col": "rgb(18, 46, 86)",
+      "rad": "8px",
+      "w": 155,
+      "h": 53
+    },
+    {
+      "bg": "rgb(239, 221, 57)",
+      "col": "rgb(18, 46, 86)",
+      "rad": "8px",
+      "w": 155,
+      "h": 53
+    }
+  ],
+  "texture": {
+    "bgImage": "image-set(url(\"http://localhost:8123/assets/patterns/wave_texture.avif\") 1dppx, url(\"http://localhost:8123/assets/patter",
+    "bgSize": "1440px",
+    "repeat": "no-repeat",
+    "opacity": "0.45",
+    "pos": "absolute",
+    "rect": {
+      "x": -819.9616088867188,
+      "y": -1111.961669921875,
+      "width": 3079.92333984375,
+      "height": 3079.92333984375,
+      "top": -1111.961669921875,
+      "right": 2259.9617309570312,
+      "bottom": 1967.961669921875,
+      "left": -819.9616088867188
+    }
+  },
+  "clients_tablet": {
+    "lettersCols": "352px 352px",
+    "logoCols": "229.328px 229.328px 229.328px"
+  },
+  "header_tablet": {
+    "phoneHTML": "<a class=\"header-phone\" href=\"tel:+77273132720\" aria-label=\"+7 (727) 313-27-20\"><img src=\"./assets/icons/icon_phone_call.gif\" alt=\"\" width=\"26\" height=\"26\"><span class=\"phone-text\" aria-hidden=\"true\">+7 (727) 313-27-20</",
+    "phoneSpans": [
+      {
+        "t": "+7 (727) 313-27-20",
+        "disp": "block"
+      }
+    ],
+    "phoneVisibleText": "+7 (727) 313-27-20",
+    "burger": {
+      "disp": "flex",
+      "bg": "rgb(18, 46, 86)",
+      "rad": "50%"
+    },
+    "pillW": 728,
+    "pillScroll": 728,
+    "pillClient": 728,
+    "navDisplay": "none"
+  },
+  "certificates_tablet": {
+    "cols": null,
+    "tiles": 0,
+    "docH": 3202
+  },
+  "clients_mobile": {
+    "lettersCols": "167px 167px",
+    "logoCols": "167px 167px"
+  },
+  "header_mobile": {
+    "burger": {
+      "disp": "flex",
+      "bg": "rgb(18, 46, 86)",
+      "rad": "50%",
+      "w": 44
+    },
+    "phoneText": ""
+  }
+}

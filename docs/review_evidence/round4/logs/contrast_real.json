@@ -1,0 +1,1130 @@
+[
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(255, 255, 255)",
+    "fs": 16,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 259.20001220703125,
+      "y": 5895.6826171875,
+      "width": 921.6000366210938,
+      "height": 19.80029296875
+    },
+    "bgSampled": [
+      21,
+      52,
+      96
+    ],
+    "ratio": 12.41,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(0, 0, 0)",
+    "fs": 13.3333,
+    "fw": "400",
+    "text": "",
+    "rect": {
+      "x": 262.79998779296875,
+      "y": 5898.3828125,
+      "width": 14.4000244140625,
+      "height": 14.39990234375
+    },
+    "bgSampled": [
+      21,
+      53,
+      99
+    ],
+    "ratio": 1.72,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgba(255, 255, 255, 0.75)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 288.8999938964844,
+      "y": 5895.6826171875,
+      "width": 347.5406188964844,
+      "height": 17.55029296875
+    },
+    "bgSampled": [
+      21,
+      51,
+      95
+    ],
+    "ratio": 12.57,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(255, 255, 255)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Политикой Конфиденциальности",
+    "rect": {
+      "x": 476.6624755859375,
+      "y": 5895.6826171875,
+      "width": 159.77813720703125,
+      "height": 17.10009765625
+    },
+    "bgSampled": [
+      20,
+      50,
+      94
+    ],
+    "ratio": 12.75,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(27, 39, 51)",
+    "fs": 16,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 528,
+      "y": 541.2900390625,
+      "width": 384,
+      "height": 37.43994140625
+    },
+    "bgSampled": [
+      10,
+      41,
+      99
+    ],
+    "ratio": 1.09,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(0, 0, 0)",
+    "fs": 13.3333,
+    "fw": "400",
+    "text": "",
+    "rect": {
+      "x": 531.8400268554688,
+      "y": 544.1700439453125,
+      "width": 15.3599853515625,
+      "height": 15.3599853515625
+    },
+    "bgSampled": [
+      9,
+      39,
+      94
+    ],
+    "ratio": 1.46,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(85, 99, 122)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 559.6799926757812,
+      "y": 541.2900390625,
+      "width": 352.32000732421875,
+      "height": 37.43994140625
+    },
+    "bgSampled": [
+      10,
+      42,
+      100
+    ],
+    "ratio": 2.26,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(33, 88, 200)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Политикой Конфиденциальности",
+    "rect": {
+      "x": 559.6799926757812,
+      "y": 541.2900390625,
+      "width": 257.2349853515625,
+      "height": 36.96002197265625
+    },
+    "bgSampled": [
+      10,
+      42,
+      100
+    ],
+    "ratio": 2.16,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "stat-label",
+    "sel": ".trust-stat-card .stat-label, .trust-stat-card p, .trust-stat-card span",
+    "color": "rgba(255, 255, 255, 0.9)",
+    "fs": 13,
+    "fw": "300",
+    "text": "реализованных проектов",
+    "rect": {
+      "x": 1143.76171875,
+      "y": 2209.378173828125,
+      "width": 115.8046875,
+      "height": 29.25
+    },
+    "bgSampled": [
+      244,
+      247,
+      251
+    ],
+    "ratio": 1.07,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "hero-subtitle",
+    "sel": ".hero-subtitle",
+    "color": "rgb(255, 255, 255)",
+    "fs": 16,
+    "fw": "300",
+    "text": "С нуля формируем технологическую основу для стабил",
+    "rect": {
+      "x": 152,
+      "y": 596.984375,
+      "width": 586,
+      "height": 76.78125
+    },
+    "bgSampled": [
+      9,
+      35,
+      88
+    ],
+    "ratio": 15.08,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "400",
+    "text": "Главная",
+    "rect": {
+      "x": 275.328125,
+      "y": 23.625,
+      "width": 73,
+      "height": 38.75
+    },
+    "bgSampled": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 13.54,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "400",
+    "text": "Услуги и продукты",
+    "rect": {
+      "x": 352.328125,
+      "y": 23.625,
+      "width": 159.875,
+      "height": 38.75
+    },
+    "bgSampled": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 13.54,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "Информационная безопасность",
+    "rect": {
+      "x": 362.328125,
+      "y": 76.375,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      7,
+      29,
+      77
+    ],
+    "ratio": 1.2,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "Серверные решения",
+    "rect": {
+      "x": 362.328125,
+      "y": 119.125,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      7,
+      31,
+      79
+    ],
+    "ratio": 1.18,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "Системы хранения данных",
+    "rect": {
+      "x": 362.328125,
+      "y": 161.875,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      7,
+      31,
+      79
+    ],
+    "ratio": 1.18,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "Системы резервного копирования",
+    "rect": {
+      "x": 362.328125,
+      "y": 204.625,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      7,
+      31,
+      80
+    ],
+    "ratio": 1.17,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "Защита корпоративных данных",
+    "rect": {
+      "x": 362.328125,
+      "y": 247.375,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      8,
+      32,
+      83
+    ],
+    "ratio": 1.16,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "400",
+    "text": "О нас",
+    "rect": {
+      "x": 516.203125,
+      "y": 23.625,
+      "width": 80.75,
+      "height": 38.75
+    },
+    "bgSampled": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 13.54,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "О компании",
+    "rect": {
+      "x": 526.203125,
+      "y": 76.375,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      9,
+      36,
+      88
+    ],
+    "ratio": 1.1,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "Сертификаты",
+    "rect": {
+      "x": 526.203125,
+      "y": 119.125,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      9,
+      37,
+      89
+    ],
+    "ratio": 1.09,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "Клиенты",
+    "rect": {
+      "x": 526.203125,
+      "y": 161.875,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      9,
+      36,
+      89
+    ],
+    "ratio": 1.1,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "300",
+    "text": "Вакансии",
+    "rect": {
+      "x": 526.203125,
+      "y": 204.625,
+      "width": 280,
+      "height": 42.75
+    },
+    "bgSampled": [
+      9,
+      36,
+      89
+    ],
+    "ratio": 1.1,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(18, 46, 86)",
+    "fs": 15,
+    "fw": "400",
+    "text": "Контакты",
+    "rect": {
+      "x": 600.953125,
+      "y": 23.625,
+      "width": 86.859375,
+      "height": 38.75
+    },
+    "bgSampled": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 13.54,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(255, 255, 255)",
+    "fs": 22,
+    "fw": "300",
+    "text": "Главная",
+    "rect": {
+      "x": 24,
+      "y": 100,
+      "width": 1392,
+      "height": 56.5
+    },
+    "bgSampled": [
+      8,
+      28,
+      73
+    ],
+    "ratio": 16.5,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "desktop",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(255, 255, 255)",
+    "fs": 22,
+    "fw": "300",
+    "text": "Контакты",
+    "rect": {
+      "x": 24,
+      "y": 281.5,
+      "width": 1392,
+      "height": 56.5
+    },
+    "bgSampled": [
+      12,
+      36,
+      87
+    ],
+    "ratio": 14.94,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(255, 255, 255)",
+    "fs": 16,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 81.60002136230469,
+      "y": 2394.823486328125,
+      "width": 604.7999877929688,
+      "height": 19.800048828125
+    },
+    "bgSampled": [
+      23,
+      57,
+      108
+    ],
+    "ratio": 11.42,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(0, 0, 0)",
+    "fs": 13.3333,
+    "fw": "400",
+    "text": "",
+    "rect": {
+      "x": 85.20002746582031,
+      "y": 2397.5234375,
+      "width": 14.399993896484375,
+      "height": 14.39990234375
+    },
+    "bgSampled": [
+      23,
+      58,
+      109
+    ],
+    "ratio": 1.86,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgba(255, 255, 255, 0.75)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 111.3000259399414,
+      "y": 2394.823486328125,
+      "width": 347.5406188964844,
+      "height": 17.550048828125
+    },
+    "bgSampled": [
+      21,
+      54,
+      102
+    ],
+    "ratio": 11.99,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(255, 255, 255)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Политикой Конфиденциальности",
+    "rect": {
+      "x": 299.0625305175781,
+      "y": 2394.823486328125,
+      "width": 159.77810668945312,
+      "height": 17.10009765625
+    },
+    "bgSampled": [
+      21,
+      54,
+      104
+    ],
+    "ratio": 11.94,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(27, 39, 51)",
+    "fs": 16,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 192,
+      "y": 603.2900390625,
+      "width": 384,
+      "height": 37.43994140625
+    },
+    "bgSampled": [
+      232,
+      236,
+      242
+    ],
+    "ratio": 12.79,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(0, 0, 0)",
+    "fs": 13.3333,
+    "fw": "400",
+    "text": "",
+    "rect": {
+      "x": 195.83999633789062,
+      "y": 606.1700439453125,
+      "width": 15.360015869140625,
+      "height": 15.3599853515625
+    },
+    "bgSampled": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 21,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(85, 99, 122)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 223.6800079345703,
+      "y": 603.2900390625,
+      "width": 352.32000732421875,
+      "height": 37.43994140625
+    },
+    "bgSampled": [
+      232,
+      236,
+      242
+    ],
+    "ratio": 5.13,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(33, 88, 200)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Политикой Конфиденциальности",
+    "rect": {
+      "x": 223.6800079345703,
+      "y": 603.2900390625,
+      "width": 257.2349853515625,
+      "height": 36.96002197265625
+    },
+    "bgSampled": [
+      229,
+      232,
+      239
+    ],
+    "ratio": 5.2,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(255, 255, 255)",
+    "fs": 22,
+    "fw": "300",
+    "text": "Главная",
+    "rect": {
+      "x": 24,
+      "y": 100,
+      "width": 720,
+      "height": 56.5
+    },
+    "bgSampled": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 1,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/certificates/",
+    "bpName": "tablet",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(255, 255, 255)",
+    "fs": 22,
+    "fw": "300",
+    "text": "Контакты",
+    "rect": {
+      "x": 24,
+      "y": 281.5,
+      "width": 720,
+      "height": 56.5
+    },
+    "bgSampled": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 1,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(255, 255, 255)",
+    "fs": 16,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 81.60002136230469,
+      "y": 6012.1982421875,
+      "width": 604.7999877929688,
+      "height": 19.80029296875
+    },
+    "bgSampled": [
+      23,
+      57,
+      108
+    ],
+    "ratio": 11.42,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(0, 0, 0)",
+    "fs": 13.3333,
+    "fw": "400",
+    "text": "",
+    "rect": {
+      "x": 85.20002746582031,
+      "y": 6014.8984375,
+      "width": 14.399993896484375,
+      "height": 14.39990234375
+    },
+    "bgSampled": [
+      23,
+      58,
+      109
+    ],
+    "ratio": 1.86,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgba(255, 255, 255, 0.75)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 111.3000259399414,
+      "y": 6012.1982421875,
+      "width": 347.5406188964844,
+      "height": 17.55029296875
+    },
+    "bgSampled": [
+      22,
+      54,
+      103
+    ],
+    "ratio": 11.95,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(255, 255, 255)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Политикой Конфиденциальности",
+    "rect": {
+      "x": 299.0625305175781,
+      "y": 6012.1982421875,
+      "width": 159.77810668945312,
+      "height": 17.10009765625
+    },
+    "bgSampled": [
+      21,
+      54,
+      104
+    ],
+    "ratio": 11.94,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(27, 39, 51)",
+    "fs": 16,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 192,
+      "y": 603.2900390625,
+      "width": 384,
+      "height": 37.43994140625
+    },
+    "bgSampled": [
+      28,
+      73,
+      141
+    ],
+    "ratio": 1.72,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(0, 0, 0)",
+    "fs": 13.3333,
+    "fw": "400",
+    "text": "",
+    "rect": {
+      "x": 195.83999633789062,
+      "y": 606.1700439453125,
+      "width": 15.360015869140625,
+      "height": 15.3599853515625
+    },
+    "bgSampled": [
+      59,
+      142,
+      235
+    ],
+    "ratio": 6.25,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(85, 99, 122)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Нажимая на кнопку Вы соглашаетесь с Политикой Конф",
+    "rect": {
+      "x": 223.6800079345703,
+      "y": 603.2900390625,
+      "width": 352.32000732421875,
+      "height": 37.43994140625
+    },
+    "bgSampled": [
+      16,
+      57,
+      123
+    ],
+    "ratio": 1.82,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "consent",
+    "sel": ".consent-row, .consent-row *",
+    "color": "rgb(33, 88, 200)",
+    "fs": 13,
+    "fw": "300",
+    "text": "Политикой Конфиденциальности",
+    "rect": {
+      "x": 223.6800079345703,
+      "y": 603.2900390625,
+      "width": 257.2349853515625,
+      "height": 36.96002197265625
+    },
+    "bgSampled": [
+      16,
+      56,
+      122
+    ],
+    "ratio": 1.76,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "stat-label",
+    "sel": ".trust-stat-card .stat-label, .trust-stat-card p, .trust-stat-card span",
+    "color": "rgba(255, 255, 255, 0.9)",
+    "fs": 13,
+    "fw": "300",
+    "text": "реализованных проектов",
+    "rect": {
+      "x": 571.3695068359375,
+      "y": 2002.206298828125,
+      "width": 118.589111328125,
+      "height": 14.625
+    },
+    "bgSampled": [
+      244,
+      247,
+      251
+    ],
+    "ratio": 1.07,
+    "need": 4.5,
+    "pass": false
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "hero-subtitle",
+    "sel": ".hero-subtitle",
+    "color": "rgb(255, 255, 255)",
+    "fs": 16,
+    "fw": "300",
+    "text": "С нуля формируем технологическую основу для стабил",
+    "rect": {
+      "x": 24,
+      "y": 504.4375,
+      "width": 586,
+      "height": 76.78125
+    },
+    "bgSampled": [
+      9,
+      37,
+      90
+    ],
+    "ratio": 14.75,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(255, 255, 255)",
+    "fs": 22,
+    "fw": "300",
+    "text": "Главная",
+    "rect": {
+      "x": 24,
+      "y": 100,
+      "width": 720,
+      "height": 56.5
+    },
+    "bgSampled": [
+      8,
+      29,
+      76
+    ],
+    "ratio": 16.27,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "bpName": "tablet",
+    "label": "breadcrumb",
+    "sel": ".breadcrumb a, .breadcrumb span, nav[aria-label] a",
+    "color": "rgb(255, 255, 255)",
+    "fs": 22,
+    "fw": "300",
+    "text": "Контакты",
+    "rect": {
+      "x": 24,
+      "y": 281.5,
+      "width": 720,
+      "height": 56.5
+    },
+    "bgSampled": [
+      113,
+      128,
+      157
+    ],
+    "ratio": 3.98,
+    "need": 4.5,
+    "pass": false
+  }
+]
