@@ -9,20 +9,45 @@ function render(ctx) {
   // V20 (review round 3, major): white/mono vendor logos (xFusion,
   // H3C) on the white `.hero-badge` circle rendered white-on-white.
   // H3C already has a `logoColor` asset (assets/logos_vendors/
-  // h3c-color.svg) — preferred here when present. xFusion has no
-  // color variant anywhere (verified — neither design_assets nor a
-  // Wikimedia Commons wordmark exists for it), so for a vendor that's
-  // mono *and* has no color alternative, the badge itself gets a dark
-  // circle instead (`.hero-badge--dark`) so its white logo is visible
-  // against navy rather than invisible against white — the fallback
-  // pattern the orchestrator asked for.
+  // h3c-color.svg) — preferred here when present. xFusion now has a
+  // real compact mark (see badgeMark below) so it no longer needs the
+  // dark-circle fallback; that fallback stays available for any future
+  // mono vendor with neither a color variant nor a badge mark.
+  //
+  // R4-6 (review round 4, major): the round-3 badges used each
+  // vendor's full wordmark logo squashed into a 32px-wide circle —
+  // measured render height 4-6px for wide wordmarks (paloalto,
+  // sentinelone, fortinet, thales, dell), unreadable. The live
+  // original uses compact icon-only marks in these circles, not
+  // wordmarks. Fix, in priority order per vendor:
+  //  1. `badgeMark` — a real compact icon-mark asset (cropped from the
+  //     vendor's own logo where one exists — paloalto/sentinelone/
+  //     dnssense — or a pre-existing unused "-mark" asset that was
+  //     sourced live but never wired up — hpe/xfusion/veeam/commvault,
+  //     see docs/improvements.md). Rendered at its own intrinsic size.
+  //  2. `badgeText` — vendors whose logo is a pure wordmark with no
+  //     separable icon anywhere (fortinet, thales, dell) fall back to
+  //     the same bold-text treatment already used for vendors with no
+  //     logo asset at all, rather than shipping an illegibly squashed
+  //     image.
+  //  3. Otherwise unchanged: logoColor||logo, still fine for the
+  //     short/blocky wordmarks that read okay at this size (huawei,
+  //     h3c, netapp — not flagged by the review).
   const badges = p.hero.partnerBadges.map((vk) => {
     const v = ctx.vendors[vk];
     if (!v) return '';
-    const logoFile = v.logoColor || v.logo;
-    const needsDarkBadge = v.mono && !v.logoColor;
+    let inner;
+    if (v.badgeMark) {
+      inner = `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.badgeMark)}" alt="${escAttr(v.name)}" width="${v.badgeW}" height="${v.badgeH}" loading="lazy">`;
+    } else if (v.badgeText) {
+      inner = `<span class="hero-badge-fallback-text">${esc(v.name)}</span>`;
+    } else {
+      const logoFile = v.logoColor || v.logo;
+      inner = logoFile ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(logoFile)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy">` : `<span class="hero-badge-fallback-text">${esc(v.name)}</span>`;
+    }
+    const needsDarkBadge = !v.badgeMark && v.mono && !v.logoColor;
     const badgeClass = needsDarkBadge ? ' hero-badge--dark' : '';
-    return `<div class="hero-badge${badgeClass}" title="${escAttr(v.name)}">${logoFile ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(logoFile)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy">` : `<span class="hero-badge-fallback-text">${esc(v.name)}</span>`}</div>`;
+    return `<div class="hero-badge${badgeClass}" title="${escAttr(v.name)}">${inner}</div>`;
   }).join('\n        ');
 
   const solutionCards = p.solutions.cards.map((c) => {

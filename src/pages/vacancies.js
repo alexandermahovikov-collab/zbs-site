@@ -1,6 +1,6 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, breadcrumbHero, checkList, ICONS } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, breadcrumbHero, checkList, twoToneParts, ICONS } = require('../templates/components');
 const { breadcrumbJsonLd } = require('./service');
 
 function render(ctx) {
@@ -72,7 +72,22 @@ function render(ctx) {
          предлагаем" are one 3-column row on the original (email-invite
          | who | offer), all plain text — no card/box styling on any of
          the three, and the invite is NOT a separate centered block
-         below the other two like the previous version had it. -->
+         below the other two like the previous version had it.
+         R4-20 (review round 4, minor): at tablet width the original
+         reflows to 2 columns with the invite spanning the FULL row on
+         its own (docs/review_evidence/round4/shots_orig/
+         vacancies_ru_tablet.webp) and "Кого мы ищем"/"Что мы предлагаем"
+         as an even 2-column row below it — ours just let the 3-item
+         grid wrap normally, which put the invite beside "who" and
+         stranded "offer" alone on its own row with empty space beside
+         it. '.vacancies-intro-row > :first-child' spans both tablet
+         columns (05-components.css) to reproduce that. Also restored
+         "who"/"offer" as real two-tone H2s (matching the original's
+         type scale) instead of the small-caps '.benefits-title' label
+         used for the *service*-page benefit lists — that label styling
+         is correct there but was never this page's actual heading
+         style; "offer" gets the accent color on its last word like the
+         original, "who" stays a plain heading (no accent there). -->
     <div class="wave-transition is-white">
       <section class="section bg-white">
         <div class="container">
@@ -83,15 +98,15 @@ function render(ctx) {
                    same small visual size on the correct semantic level
                    (the CTA-form-block heading further down is also
                    <h2>). -->
-              <h2 class="heading--h3-size">${esc(p.intro.title)}</h2>
+              <h2 class="heading--h3-size">${p.intro.titleParts ? twoToneParts(p.intro.titleParts) : esc(p.intro.title)}</h2>
               <p class="vacancies-intro-text">${esc(p.intro.text)}<br><a href="mailto:${escAttr(p.intro.email)}" class="link-accent">${esc(p.intro.email)}</a></p>
             </div>
             <div class="reveal">
-              <div class="benefits-title">${esc(p.intro.whoTitle)}</div>
+              <h2 class="heading--h3-size">${esc(p.intro.whoTitle)}</h2>
               ${checkList(p.intro.who)}
             </div>
             <div class="reveal">
-              <div class="benefits-title">${esc(p.intro.offerTitle)}</div>
+              <h2 class="heading--h3-size">${p.intro.offerTitleParts ? twoToneParts(p.intro.offerTitleParts) : esc(p.intro.offerTitle)}</h2>
               ${checkList(p.intro.offer)}
             </div>
           </div>

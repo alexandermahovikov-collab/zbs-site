@@ -12,12 +12,39 @@ function render(ctx) {
   // logos directly under the H1, before the thank-you-letter section;
   // ours had no equivalent block at all. `clientLogos` is populated
   // from the sanctioned live-site asset export (docs/review_round_3.md
-  // addendum, A4) — see docs/improvements.md for provenance once that
-  // export lands; rendered defensively (skips cleanly if the array is
-  // still empty) so a partial export never breaks the build.
-  const logoItems = (p.clientLogos || []).map((l) => `<div class="client-logo-tile reveal">
-        <img src="${escAttr(ctx.assets)}logos_clients_grid/${escAttr(l.file)}" alt="${escAttr(l.name)}" loading="lazy" width="140" height="80">
-      </div>`).join('\n        ');
+  // addendum, A4) — see docs/improvements.md for provenance.
+  //
+  // R4-1 (review round 4, blocker — regression introduced by the V23
+  // fix itself): the 25 exported files are whole-tile screenshots of
+  // the live site (557x318, white card background baked in, logo mark
+  // occupying maybe 60% of the frame) — NOT bare logo cutouts. Wrapping
+  // that inside our own smaller grey tile (padding + a `max-height:48px`
+  // <img>) shrank the visible mark to roughly a third of its needed
+  // size and printed the source's white background as a mismatched
+  // rectangle on top of our grey tile.
+  // Fix (the reviewer's own suggested option 2, confirmed against
+  // docs/review_evidence/round4/crops/ORIG_clients_logos.png — the
+  // original's tiles there are exactly this: a white rounded-rect card
+  // sized to the same ~1.75:1 aspect ratio as our exported PNGs): stop
+  // adding a second layer of chrome around the export. The image IS
+  // the tile — `.client-logo-tile` now just gives it rounded corners
+  // (`aspect-ratio` matched to the source's own 557:318, `object-fit:
+  // cover` so nothing is redundantly padded twice) and the section
+  // background switches to the light grey gutter color the original
+  // uses behind these white cards (see the CSS + section class below).
+  // <picture>/webp wired up here too — R4-8 (review round 4, perf):
+  // the 25-logo WebP set was already sitting in assets/logos_clients_grid
+  // unused (612KB of PNG shipped where 308KB of WebP was available,
+  // /clients' single biggest perf cost).
+  const logoItems = (p.clientLogos || []).map((l) => {
+    const webp = l.file.replace('.png', '.webp');
+    return `<div class="client-logo-tile reveal">
+        <picture>
+          <source srcset="${escAttr(ctx.assets)}logos_clients_grid/${escAttr(webp)}" type="image/webp">
+          <img src="${escAttr(ctx.assets)}logos_clients_grid/${escAttr(l.file)}" alt="${escAttr(l.name)}" loading="lazy" width="557" height="318">
+        </picture>
+      </div>`;
+  }).join('\n        ');
   const logoGrid = (p.clientLogos && p.clientLogos.length)
     ? `<div class="client-logo-grid reveal-stagger u-mt-32">
         ${logoItems}
@@ -40,7 +67,7 @@ function render(ctx) {
   const body = `${renderHeader(ctx)}
   <main id="main">
     ${renderLightPageHead(ctx, { ...p.hero, intro: p.hero.subtitle, variant: 'gray' })}
-    ${logoGrid ? `<section class="section bg-white section--tight"><div class="container">${logoGrid}</div></section>` : ''}
+    ${logoGrid ? `<section class="section bg-light section--tight"><div class="container">${logoGrid}</div></section>` : ''}
 
     <section class="section bg-white">
       <div class="container">

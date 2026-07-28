@@ -1,6 +1,6 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, chip, checkList, twoToneParts, ICONS } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, chip, checkList, twoToneHeading, twoToneParts, ICONS } = require('../templates/components');
 
 function render(ctx) {
   const p = ctx.dict.pages.home;
@@ -79,12 +79,31 @@ function render(ctx) {
         <img src="${escAttr(ctx.assets)}certificates/thumbs/${escAttr(f.replace('.jpg', '.webp'))}" alt="" loading="lazy" width="220" height="293">
       </div>`).join('\n      ');
 
-  const testimonials = p.testimonials.items.map((t) => `<div class="testimonial-card reveal">
-        <div class="testimonial-org">${esc(t.org)}</div>
-        <div class="testimonial-name">${esc(t.name)}</div>
+  // V27 (review round 3/4, major — round 4 confirmed the round-3 fix
+  // never actually landed): the original's testimonial cards lead with
+  // the client's logo next to the name/org, not a standalone caption
+  // above it (docs/review_evidence/round4/crops/ORIG_home_testimonials.png).
+  // The 4 logo assets were exported and sitting unused in
+  // assets/logos_clients/testimonial_*.png (0 references anywhere in
+  // dist/ per the round-4 grep) — wired up here as a `.testimonial-
+  // header` row (logo + stacked name/org) ahead of the excerpt.
+  const testimonials = p.testimonials.items.map((t) => {
+    const logo = t.logo ? `<picture>
+          <source srcset="${escAttr(ctx.assets)}logos_clients/${escAttr(t.logo.replace('.png', '.webp'))}" type="image/webp">
+          <img class="testimonial-logo" src="${escAttr(ctx.assets)}logos_clients/${escAttr(t.logo)}" alt="" loading="lazy" width="40" height="40">
+        </picture>` : '';
+    return `<div class="testimonial-card reveal">
+        <div class="testimonial-header">
+          ${logo}
+          <div>
+            <div class="testimonial-name">${esc(t.name)}</div>
+            <div class="testimonial-org">${esc(t.org)}</div>
+          </div>
+        </div>
         <p class="testimonial-excerpt">${esc(t.excerpt)}</p>
         <a class="testimonial-link" href="${escAttr(ctx.href('clients'))}">${esc(t.linkText)} →</a>
-      </div>`).join('\n      ');
+      </div>`;
+  }).join('\n      ');
 
   const body = `${renderHeader(ctx)}
   <main id="main">
@@ -108,22 +127,32 @@ function render(ctx) {
       <div class="hero-scroll-cue" aria-hidden="true"></div>
     </section>
 
-    <div class="wave-transition is-white wave-transition--dip">
-      <section class="section">
+    <!-- R4-5 (review round 4, major): '.wave-transition--dip' cut an
+         elliptical notch out of the white cap's top-center via a CSS
+         mask — the live original has no such notch anywhere, just the
+         same plain rounded-rectangle cap every other page uses
+         (docs/review_evidence/round4/crops/ORIG_home_wavedivider.png
+         vs. OURS_..., which shows the dark hero peeking through a bite
+         taken out of the corner). Dropped the '--dip' modifier
+         entirely — homepage now uses the exact same '.wave-transition'
+         as every inner page, which was the actual original bug this
+         modifier was trying (incorrectly) to fix in round 3.
+         R4-17 (review round 4, minor): the "Мы в цифрах" label+heading
+         used to render in their own plain white section here, with the
+         stat cards immediately below in a SEPARATE dark section — a
+         hard white/dark seam splitting one visual block in two. Both
+         now live in the one dark section together. -->
+    <div class="wave-transition is-white">
+      <section class="section bg-dark section-dark-texture section--tight">
         <div class="container">
           ${renderSectionLabel(ctx, p.stats.sectionLabel, 'icon_about.gif')}
           <h2 class="reveal">${esc(p.stats.title)}</h2>
+          <div class="stats-grid reveal-stagger u-mt-28">
+            ${statsCards}
+          </div>
         </div>
       </section>
     </div>
-
-    <section class="section bg-dark section-dark-texture section--tight">
-      <div class="container">
-        <div class="stats-grid reveal-stagger">
-          ${statsCards}
-        </div>
-      </div>
-    </section>
 
     <section class="section bg-white">
       <div class="container">
@@ -190,8 +219,8 @@ function render(ctx) {
       <div class="container">
         ${renderSectionLabel(ctx, p.certificatesPreview.sectionLabel, 'icon_certificates.gif')}
         <div class="row-between-wrap">
-          <h2 class="reveal">${esc(p.certificatesPreview.title)}</h2>
-          <a class="btn btn-outline" href="${escAttr(ctx.href('certificates'))}">${esc(p.certificatesPreview.linkText)}</a>
+          <h2 class="reveal">${twoToneHeading(p.certificatesPreview.title)}</h2>
+          <a class="btn btn-primary" href="${escAttr(ctx.href('certificates'))}">${esc(p.certificatesPreview.linkText)}</a>
         </div>
         <div class="grid grid--5 reveal-stagger u-mt-32">
           ${certPreview}
@@ -203,8 +232,8 @@ function render(ctx) {
       <div class="container">
         ${renderSectionLabel(ctx, p.testimonials.sectionLabel, 'icon_clients.gif')}
         <div class="row-between-wrap">
-          <h2 class="reveal">${esc(p.testimonials.title)}</h2>
-          <a class="btn btn-outline" href="${escAttr(ctx.href('clients'))}">${esc(p.testimonials.linkText)}</a>
+          <h2 class="reveal">${p.testimonials.titleParts ? twoToneParts(p.testimonials.titleParts) : esc(p.testimonials.title)}</h2>
+          <a class="btn btn-primary" href="${escAttr(ctx.href('clients'))}">${esc(p.testimonials.linkText)}</a>
         </div>
         <div class="testimonial-grid reveal-stagger u-mt-32">
           ${testimonials}
