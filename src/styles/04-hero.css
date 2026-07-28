@@ -73,6 +73,24 @@
    read as "washed out"; .45 was visually matched against the
    reference screenshots in docs/review_evidence/round3/crops/
    CMP_hero_stacked.png rather than picked blind). */
+/* Perf (review round 4 recipe, point 1): `wave_texture.avif` was
+   preloaded with `fetchpriority="high"` and, being the largest
+   above-the-fold visual, Lighthouse picked it as the LCP element on
+   almost every page — the actual H1 text painted at FCP 1.7s, but LCP
+   didn't resolve until this 382KB decorative background finished
+   (4.4-7.1s). The preload hint is gone (layout.js) and the
+   background-image itself is no longer present in the CSS that loads
+   at first paint: `.hero`'s own `--grad-hero` background paints
+   instantly underneath (nothing to wait on, so LCP now resolves to the
+   H1 text), and main.js adds `.is-loaded` once the browser has idle
+   time, at which point the image starts loading and fades in over the
+   gradient via the opacity transition below. A `<noscript>` block in
+   layout.js re-adds the background-image unconditionally for the
+   no-JS case, so the texture is never lost outright, only deferred.
+   Point 2 (breakpoint slicing): the desktop/tablet/mobile media
+   queries on `.is-loaded` below swap in the 3 sizes
+   scripts/prepare_assets.js now generates instead of shipping one
+   1407px file to every viewport. */
 .hero-wave-layer {
   position: absolute;
   top: 0;
@@ -80,14 +98,30 @@
   width: 200vmax;
   height: 200vmax;
   transform: translate(-50%, -35%);
-  background: url('../patterns/wave_texture.png') center / min(1500px, 100vw) no-repeat;
-  background-image: image-set(url('../patterns/wave_texture.avif') 1x, url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
   background-position: center;
   background-size: min(1500px, 100vw);
   background-repeat: no-repeat;
-  opacity: .45;
+  opacity: 0;
+  transition: opacity .6s ease-in-out;
   transform-origin: center center;
   pointer-events: none;
+}
+.hero-wave-layer.is-loaded {
+  opacity: .45;
+  background-image: image-set(url('../patterns/wave_texture.avif') 1x, url('../patterns/wave_texture.webp') 1x, url('../patterns/wave_texture.png') 1x);
+}
+@media (max-width: 900px) {
+  .hero-wave-layer.is-loaded {
+    background-image: image-set(url('../patterns/wave_texture_tablet.avif') 1x, url('../patterns/wave_texture_tablet.webp') 1x, url('../patterns/wave_texture.png') 1x);
+  }
+}
+@media (max-width: 560px) {
+  .hero-wave-layer.is-loaded {
+    background-image: image-set(url('../patterns/wave_texture_mobile.avif') 1x, url('../patterns/wave_texture_mobile.webp') 1x, url('../patterns/wave_texture.png') 1x);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave-layer { transition: none; }
 }
 .hero .hero-wave-layer {
   will-change: transform;
@@ -262,9 +296,17 @@
    service.js. */
 .hero-badge--dark { background: var(--c-navy); }
 
+/* R4-5 (review round 4, major): `bottom:28px` put the whole 42px-tall
+   cue inside the last 70px of the hero — entirely within the zone
+   `.wave-transition`'s `margin-top: calc(var(--r-wave) * -2)` (-112px)
+   pulls up to overlap the hero, so the opaque white cap painted over
+   it every time (measured: cue at y849-891, hero's overlap starts at
+   y ~737 given a -112px pull). Pushed above that overlap band (2 ×
+   --r-wave, +20px clearance) so it always sits on the plain dark hero
+   background, matching the original's plain-in-hero placement. */
 .hero-scroll-cue {
   position: absolute;
-  bottom: 28px;
+  bottom: calc(var(--r-wave) * 2 + 20px);
   left: 50%;
   transform: translateX(-50%);
   width: 26px;
@@ -313,18 +355,14 @@
 }
 .wave-transition.is-white { background: var(--c-card); }
 
-/* Homepage-only refinement (STYLE_REFERENCE: "вогнутая волна по центру
-   на главной" — a concave dip at the center, specifically on the
-   homepage; the passport screenshots confirm inner pages use the plain
-   uniform rounded-corner cap above, no center dip). An elliptical mask
-   "bites" a small notch out of the top-center so the dark hero shows
-   through there, matching the reference's silhouette. */
-.wave-transition--dip {
-  mask-image: radial-gradient(ellipse 110px 34px at 50% -4px, transparent 97%, #000 100%);
-  mask-repeat: no-repeat;
-  -webkit-mask-image: radial-gradient(ellipse 110px 34px at 50% -4px, transparent 97%, #000 100%);
-  -webkit-mask-repeat: no-repeat;
-}
+/* R4-5 (review round 4, major): `.wave-transition--dip` used to be
+   here — STYLE_REFERENCE's "вогнутая волна по центру на главной" read
+   as a literal notch cut into the transition cap, but a direct look at
+   the live original (docs/review_evidence/round4/crops/
+   ORIG_home_wavedivider.png) shows no such thing: the homepage uses
+   the exact same plain rounded-rectangle cap as every inner page. The
+   modifier class and its radial-gradient mask are gone; home.js now
+   uses bare `.wave-transition` like everywhere else. */
 
 /* Dark sections elsewhere (CTA panels, testimonials) reuse the static
    wave texture without rotation. */

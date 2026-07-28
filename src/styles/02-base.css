@@ -101,6 +101,11 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
   color: #fff;
   text-decoration-color: rgba(255,255,255,.55);
 }
+.bg-dark .consent-row input[type="checkbox"], .section-dark-texture .consent-row input[type="checkbox"],
+.hero .consent-row input[type="checkbox"], .cta-inline .consent-row input[type="checkbox"], .cta-panel .consent-row input[type="checkbox"] {
+  border-color: var(--c-border-dark);
+  background: rgba(255,255,255,.08);
+}
 .bg-dark .contact-hours, .section-dark-texture .contact-hours, .hero .contact-hours {
   color: rgba(255,255,255,.8);
 }

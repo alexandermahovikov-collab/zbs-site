@@ -62,8 +62,13 @@
 .btn-reset-block { background: none; border: none; color: #fff; text-align: left; width: 100%; font: inherit; }
 
 /* Decorative texture layer, dimmed for the inline CTA panels (as
-   opposed to the full-strength hero texture) */
-.hero-wave-layer--faint { opacity: .15; }
+   opposed to the full-strength hero texture). Gated the same way the
+   base `.is-loaded` opacity is (04-hero.css, perf/R4-7) — scoped to
+   `.is-loaded` so it doesn't fight the deferred-load transition (this
+   file loads after 04-hero.css, so `.hero-wave-layer--faint.is-loaded`
+   correctly wins over `.hero-wave-layer.is-loaded`'s .45 at equal
+   specificity). */
+.hero-wave-layer--faint.is-loaded { opacity: .15; }
 
 /* Content wrapper that needs to sit above a decorative absolutely-
    positioned layer within the same relatively-positioned parent */

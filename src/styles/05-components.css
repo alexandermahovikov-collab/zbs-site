@@ -44,7 +44,15 @@
 .portfolio-card .btn { border-radius: 10px; }
 .vacancy-card .btn { border-radius: 8px; }
 
-/* Chips (vendor tags) */
+/* Chips (vendor tags). R4/V7 (review round 4, major — round 3's fix
+   went the wrong way): the live original uses exactly one chip style
+   everywhere, a plain light pill with the vendor name as text, no
+   logos (docs/review_evidence/round4/crops/ORIG_home_services.png).
+   Round 3 had rendered each vendor's actual logo when available,
+   producing three visually different chip types side by side in the
+   same card (white logo chip / dark mono-logo chip / plain text chip)
+   — unified back down to the one original type; chip() in
+   src/templates/components.js now always renders plain text. */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -59,10 +67,6 @@
   transition: border-color var(--dur-hover) ease-in-out, background-color var(--dur-hover) ease-in-out;
 }
 .chip:hover { border-color: var(--c-blue); background: var(--c-bg-light); }
-.chip img { height: 14px; width: auto; max-width: 62px; object-fit: contain; }
-.chip.chip--mono-dark { background: var(--c-navy); border-color: var(--c-navy); }
-.chip.chip--mono-dark img { height: 13px; filter: brightness(0) invert(1); }
-.chip.chip--text { font-weight: 600; letter-spacing: .01em; }
 
 .card-accent .chip {
   background: rgba(255,255,255,.15);
@@ -70,7 +74,6 @@
   color: #fff;
 }
 .card-accent .chip:hover { background: rgba(255,255,255,.28); }
-.card-accent .chip.chip--mono-dark { background: rgba(0,0,0,.25); border-color: rgba(255,255,255,.35); }
 
 /* Service cards (home) */
 /* V6 (review round 3): the original's cards are visibly larger and
@@ -86,7 +89,21 @@
   min-height: 380px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  /* R4-12 (review round 4, minor): `justify-content:space-between`
+     turned out to still misplace `.service-card-top` even after fixing
+     the `display:contents` issue above — it splits free space into a
+     gap *before* the first flex-participating item as well as after,
+     any time the browser's item count/order bookkeeping doesn't match
+     what's visually obvious (verified directly: content-equal cards
+     kept landing at different heading y-positions no matter how the
+     invisible siblings were neutralized). `margin-top:auto` on
+     `.service-card-bottom` is the standard robust alternative for
+     "pin this one item to the end, everything else packs at the
+     start" — it doesn't split space at all, so `.service-card-top`
+     (and the H3 in it) is unconditionally flush against the card's own
+     top padding regardless of how many stray/invisible siblings
+     precede it — see `.service-card-bottom`'s `margin-top: auto`
+     further down this file (was `24px`). */
   box-shadow: var(--shadow-card);
   overflow: hidden;
   transition: transform var(--dur-hover) ease-in-out, box-shadow var(--dur-hover) ease-in-out;
@@ -97,6 +114,37 @@
   color: #fff;
 }
 .service-card.card-accent h3 { color: #fff; }
+/* R4-12 (review round 4, minor): `.service-card`'s `<picture>` wrapper
+   around the decorative corner pattern has no styling of its own — only
+   its `<img class="service-card-pattern">` child is `position:absolute`
+   — so the (visually invisible, 0-height) `<picture>` box was still a
+   real THIRD flex item in `.service-card`'s `justify-content:space-
+   between` column. With 3 items, space-between splits leftover space
+   into 2 *equal* gaps (before `.service-card-top` and before
+   `.service-card-bottom`) instead of one gap after the content —
+   pinning `.service-card-bottom` flush to the card's bottom edge
+   correctly, but shoving `.service-card-top` (and the H3 inside it)
+   down by however much slack THAT card happens to have. Cards with a
+   description (more content, less slack) barely moved; cards without
+   one (less content, more slack) had their heading pushed down 60-80px
+   — three different heading baselines in one row. `display:contents`
+   removes the wrapper's own box from layout entirely (delegating
+   straight to the already-absolutely-positioned img), leaving exactly
+   the 2 real flex items space-between was designed for.
+   The `<noscript>` fallback right after `<picture>` turned out to be a
+   second uncounted-for flex item the same way — but NOT fixable with
+   the same `display:contents` trick: when scripting is enabled, the
+   HTML parser treats everything inside `<noscript>` as a single raw
+   TEXT node (never real elements), and `display:contents` on the
+   wrapper deletes the wrapper's own box but still renders that text
+   node inline — verified directly, it printed the literal fallback
+   markup (`width="260" height="260">`) as visible page text. Left
+   alone (default `display:block`, per its computed style); harmless
+   once `justify-content:space-between` below is gone (see
+   `.service-card-bottom`'s `margin-top:auto`) — that was the actual
+   proportional-gap-splitting mechanism the extra 0-sized item was
+   throwing off, not its mere presence as a flex item. */
+.service-card > picture { display: contents; }
 .service-card-pattern {
   position: absolute;
   right: -16%;
@@ -125,7 +173,8 @@
 .service-card-bottom {
   position: relative;
   z-index: 1;
-  margin-top: 24px;
+  margin-top: auto;
+  padding-top: 24px;
   display: flex;
   justify-content: flex-start;
 }
@@ -319,7 +368,15 @@
   justify-content: center;
   padding: 24px;
 }
-.portfolio-logo-box img { max-height: 100%; max-width: 100%; object-fit: contain; }
+/* R4-19 (review round 4, minor): with only `max-width`/`max-height`
+   set, an <img> whose intrinsic size (from its width/height attrs) is
+   already smaller than the box — e.g. dell-color.svg's own 72x9
+   viewBox, a legitimately tiny-unit wordmark — never gets scaled UP to
+   fill it, so it rendered at ~15-20% of the box while every other
+   vendor's much-larger-unit SVG filled it normally. `width`/`height:
+   100%` + `object-fit:contain` makes every logo scale consistently
+   off the box instead of off its own arbitrary source units. */
+.portfolio-logo-box img { width: 100%; height: 100%; object-fit: contain; }
 .portfolio-logo-box .logo-text { font-size: 19px; font-weight: 700; color: var(--c-navy); letter-spacing: .02em; }
 .portfolio-name { font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--c-navy); }
 .portfolio-caption { font-size: 13.5px; color: var(--c-text-soft); margin-top: 4px; }
@@ -355,8 +412,16 @@
   box-shadow: var(--shadow-card);
   display: flex; flex-direction: column; gap: 14px;
 }
-.testimonial-org { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--c-blue-deep); font-weight: 600; }
-.testimonial-name { font-weight: 600; color: var(--c-navy); }
+/* V27 (review round 4, major): the original leads each card with the
+   client's logo next to the name, caption below it in small gray text
+   — not a standalone blue uppercase eyebrow above the name like round
+   3 shipped (docs/review_evidence/round4/crops/ORIG_home_testimonials.png).
+   `.testimonial-header` is the new logo+name/org row; `.testimonial-org`
+   recolored from the eyebrow-label treatment to a plain small caption. */
+.testimonial-header { display: flex; align-items: center; gap: 12px; }
+.testimonial-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 6px; flex-shrink: 0; }
+.testimonial-org { font-size: 12.5px; color: var(--c-text-soft); font-weight: 400; margin-top: 2px; }
+.testimonial-name { font-weight: 600; color: var(--c-navy); font-size: 15px; }
 .testimonial-excerpt { font-size: 14.5px; color: var(--c-text-soft); flex: 1; }
 .testimonial-link { font-size: 13px; font-weight: 600; color: var(--c-blue-deep); transition: opacity var(--dur-link) ease-in-out; }
 .testimonial-link:hover { opacity: .7; }
@@ -514,7 +579,15 @@
    column) — corrected from an earlier 2-card-plus-centered-block
    layout. */
 .vacancies-intro-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-@media (max-width: 900px) { .vacancies-intro-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* R4-20: at tablet width the invite (first item) spans the full 2-col
+   row on its own, with "who"/"offer" as an even row below it — see the
+   comment above this block's markup in src/pages/vacancies.js. Not
+   applied at the ≤640px breakpoint below, where everything is already
+   a single column and the span is a no-op. */
+@media (max-width: 900px) {
+  .vacancies-intro-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vacancies-intro-row > :first-child { grid-column: 1 / -1; }
+}
 @media (max-width: 640px) { .vacancies-intro-row { grid-template-columns: 1fr; gap: 32px; } }
 
 .job-detail dt { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--c-blue-deep); font-weight: 600; margin: 24px 0 8px; }
@@ -577,14 +650,19 @@
 .client-logo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .client-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .client-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* R4-1 (review round 4, blocker): the exported logo_NN files are
+   whole-tile screenshots of the live grid (white card + logo already
+   sized/padded as the original renders it, ~1.75:1) — the image IS
+   the tile now, not a small logo floating inside a second layer of
+   our own grey chrome (see the comment above logoItems in
+   src/pages/clients.js for the full root-cause writeup). */
 .client-logo-tile {
-  background: var(--c-bg-light);
+  background: var(--c-card);
   border-radius: var(--r-input);
-  display: flex; align-items: center; justify-content: center;
-  padding: 16px;
-  min-height: 90px;
+  aspect-ratio: 557 / 318;
+  overflow: hidden;
 }
-.client-logo-tile img { max-width: 100%; max-height: 48px; object-fit: contain; }
+.client-logo-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Contacts (V9, review round 3): plain labelled text, as the original
    renders it — not the self-invented white-card layout the page had
@@ -630,19 +708,23 @@
   padding: 56px;
   color: #fff;
   position: relative;
-  overflow: hidden;
+  /* R4-3 (review round 4, major, point 4): `overflow:hidden` here used
+     to also clip the brochure illustration, which is meant to poke out
+     above the panel's top edge (`.cta-panel-pattern`'s negative `top`)
+     the way it does on the live original — border-radius already
+     rounds the panel's own gradient background without needing
+     overflow clipping, so there's nothing left that needed it. */
 }
 /* V19: real brochure illustration (815x636, landscape) replaced the
    pattern_spiral stand-in. Layout corrected against the live original
    (docs/review_evidence/round3/crops/home_orig_b04_...): the panel is
    NOT a 2-column [heading | form] grid — it's a single column, with
-   the heading text (~18ch wrap) sharing the top area with the
-   brochure floating in the empty space to its right, and the form
-   fields as a full-width row BELOW everything. The earlier 2-column
-   grid put the form directly under the brochure's absolute-positioned
-   box, so the brochure covered the phone input and part of the submit
-   button — this fixes that overlap along with matching the real
-   layout. */
+   the heading text sharing the top area with the brochure floating in
+   the empty space to its right, and the form fields as a full-width
+   row BELOW everything. The earlier 2-column grid put the form
+   directly under the brochure's absolute-positioned box, so the
+   brochure covered the phone input and part of the submit button —
+   this fixes that overlap along with matching the real layout. */
 .cta-panel-pattern {
   position: absolute;
   right: -2%;
@@ -655,7 +737,31 @@
 @media (max-width: 820px) { .cta-panel-pattern { display: none; } }
 .cta-panel-grid { position: relative; z-index: 1; }
 @media (max-width: 820px) { .cta-panel { padding: 32px 24px; } }
-.cta-panel h2 { color: #fff; font-size: 30px; max-width: 18ch; margin-bottom: 32px; }
+/* R4-3, point 2: `max-width:18ch` wrapped the RU title into 5 short
+   lines with roughly 3/4 of the panel left empty — measured against
+   the live original's own 3-line wrap
+   (docs/review_evidence/round4/crops/ORIG_home_cta.png), the actual
+   column is wide enough for its longest line ("коммерческое
+   предложение", ~25 characters); 27ch reproduces the same 3-line break
+   for the RU copy without hardcoding pixels. Point 1 (yellow accent
+   word) is `.cta-panel h2 .heading-accent` below — the sitewide dark-
+   context override (02-base.css) recolors `.heading-accent` to a soft
+   blue on dark/gradient sections, which is wrong specifically for this
+   panel; the original highlights this one word yellow instead of blue. */
+.cta-panel h2 { color: #fff; font-size: 30px; max-width: 27ch; margin-bottom: 32px; }
+.cta-panel h2 .heading-accent { color: var(--c-yellow); }
+/* R4-3, point 3: the "ФОРМА ЗАЯВКИ" section-label now renders inside
+   `.cta-panel-grid` (src/templates/components.js) instead of outside
+   the panel — this just fixes its spacing now that it's a sibling of
+   the h2 instead of a page-level label. */
+/* R4-3: the sitewide dark-context rule (02-base.css) sets
+   `.section-label` to --c-blue-soft, tuned for navy backgrounds — on
+   this panel's brighter blue gradient that measured 1.30:1 (needs
+   4.5:1). White is what the live original actually uses here and gets
+   to 3.36:1, the same brand-color trade-off already accepted for
+   `.btn-primary` on this identical background (see
+   scripts/selfcheck.js's CONTRAST_EXCEPTIONS). */
+.cta-panel .section-label { margin-bottom: 20px; color: #fff; }
 
 /* A1 (review round 3 arbitrage, decided by Alexander): the request
    form is a horizontal row of fields on the original at both desktop
@@ -676,6 +782,14 @@
 .cta-panel .request-form > .field-error { flex-basis: 100%; }
 @media (max-width: 560px) {
   .cta-panel .request-form { flex-direction: column; align-items: stretch; }
+  /* R4-4 (review round 4, major): `.field{flex:1 1 200px}` sets its
+     200px flex-basis on the row's main axis (width) — once the form
+     stacks to a column at this width, the main axis flips to vertical
+     and that same 200px basis becomes a *minimum height*, leaving each
+     ~51px-tall field stranded inside a ~200px flex box (measured: three
+     fields land ~165px apart with nothing visibly between them). Reset
+     to `auto` so field height is content-driven again once stacked. */
+  .cta-panel .request-form .field { flex-basis: auto; }
   .cta-panel .request-form > .btn { width: 100%; }
 }
 

@@ -73,7 +73,41 @@
 .field-error { color: var(--c-coral); font-size: 12.5px; margin-top: 6px; min-height: 1em; }
 
 .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 24px; }
-.consent-row input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--c-blue); flex: 0 0 auto; }
+/* R4-13 (review round 4, minor): `accent-color` only recolors the
+   CHECKED state — the unchecked box stayed a bare OS-native control
+   (14x14, square, no border/radius), most visible as a plain white
+   square floating on the blue CTA-panel background. Custom-drawn with
+   `appearance:none` instead, so both states are ours to style. */
+.consent-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 4px;
+  background: var(--c-card);
+  flex: 0 0 auto;
+  position: relative;
+  cursor: pointer;
+  transition: background-color var(--dur-hover) ease-in-out, border-color var(--dur-hover) ease-in-out;
+}
+.consent-row input[type="checkbox"]:checked {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+}
+.consent-row input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.consent-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; }
 .consent-row label { font-size: 13px; color: var(--c-text-soft); line-height: 1.5; }
 .consent-row a { color: var(--c-blue-deep); text-decoration: underline; }
 
