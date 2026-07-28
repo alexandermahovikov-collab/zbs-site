@@ -122,12 +122,12 @@
     ],
     "social": [
       {
-        "name": "LinkedIn",
-        "href": "https://www.linkedin.com/company/zerde-business-solutions/?viewAsMember=true"
-      },
-      {
         "name": "Instagram",
         "href": "https://www.instagram.com/zerdebusinesssolutions?igsh=MjhkMTN0eGc1bTU5&utm_source=qr"
+      },
+      {
+        "name": "LinkedIn",
+        "href": "https://www.linkedin.com/company/zerde-business-solutions/?viewAsMember=true"
       },
       {
         "name": "Facebook",
@@ -141,7 +141,7 @@
     "title": "Submit a Request",
     "subtitle": "And we will contact you shortly!",
     "nameLabel": "Enter your name",
-    "phonePlaceholder": "+7",
+    "phonePlaceholder": "+7 (000) 000-00-00",
     "consentPrefix": "By clicking the button, you agree to the",
     "consentLinkText": "Privacy Policy",
     "submitButton": "Submit",
@@ -241,6 +241,7 @@
       "services": {
         "sectionLabel": "Services",
         "title": "Our Products & Services",
+        "titleParts": ["Our ", "Products", " & Services"],
         "cards": [
           {
             "key": "information",
@@ -947,8 +948,13 @@
           "Home",
           "About the Company"
         ],
-        "h1": "We Are Pleased to Present a Brief History of Our Company",
-        "intro": "We are a dynamic and energetic company that began its journey in 2016 and has been growing rapidly ever since. Our success is built on the extensive experience of our management team and highly qualified specialists. We are proud to have become a reliable provider of comprehensive IT solutions and equipment for businesses in the Kazakhstan market."
+        "h1Parts": [
+          "We Are Pleased to Present a ",
+          "Brief History",
+          " of Our Company"
+        ],
+        "intro": "We are a dynamic and energetic company that began its journey in 2016 and has been growing rapidly ever since. Our success is built on the extensive experience of our management team and highly qualified specialists. We are proud to have become a reliable provider of comprehensive IT solutions and equipment for businesses in the Kazakhstan market.",
+        "teamLink": "Meet Our Team"
       },
       "values": {
         "sectionLabel": "About the Company",
@@ -964,6 +970,7 @@
       "timeline": {
         "sectionLabel": "History",
         "title": "Our Journey",
+        "scrollHint": "Swipe to see more",
         "items": [
           {
             "date": "1996",
@@ -1047,6 +1054,51 @@
           "file": "cert_kzq02e079.jpg",
           "name": "ST-KZ",
           "caption": "ST-KZ Certificate of Conformity"
+        },
+        {
+          "file": "cert_iqnet_27001.jpg",
+          "name": "IQNet",
+          "caption": "IQNet International Certificate ISO/IEC 27001:2013"
+        },
+        {
+          "file": "cert_iso9001_2023_kz.jpg",
+          "name": "ISO 9001:2015",
+          "caption": "Quality Management System (KZ, 2023)"
+        },
+        {
+          "file": "cert_iso14001_2023_ru.jpg",
+          "name": "ISO 14001:2015",
+          "caption": "Environmental Management System (2023)"
+        },
+        {
+          "file": "cert_iso14001_2023_kz.jpg",
+          "name": "ISO 14001:2015",
+          "caption": "Environmental Management System (KZ, 2023)"
+        },
+        {
+          "file": "cert_iso45001_2023_ru.jpg",
+          "name": "ISO 45001:2018",
+          "caption": "Occupational Health and Safety Management System (2023)"
+        },
+        {
+          "file": "cert_iso45001_2023_kz.jpg",
+          "name": "ISO 45001:2018",
+          "caption": "Occupational Health and Safety Management System (KZ, 2023)"
+        },
+        {
+          "file": "license_tspi_101_2021.jpg",
+          "name": "License No. 101",
+          "caption": "Technical information-security inspection services"
+        },
+        {
+          "file": "license_design_activity_21000586.jpg",
+          "name": "License No. 21000586",
+          "caption": "Design activities"
+        },
+        {
+          "file": "license_construction_21000587.jpg",
+          "name": "License No. 21000587",
+          "caption": "Construction and installation works"
         }
       ]
     },
@@ -1061,8 +1113,111 @@
           "Clients"
         ],
         "title": "Our Clients",
+        "titleParts": ["Our ", "Clients", ""],
         "subtitle": "Our team has already delivered major, notable, and landmark projects."
       },
+      "clientLogos": [
+        {
+          "file": "logo_01.png",
+          "name": "Отбасы Банк"
+        },
+        {
+          "file": "logo_02.png",
+          "name": "Kaspi.kz"
+        },
+        {
+          "file": "logo_03.png",
+          "name": "AMANAT"
+        },
+        {
+          "file": "logo_04.png",
+          "name": "Eurasian Bank"
+        },
+        {
+          "file": "logo_05.png",
+          "name": "Verny Capital"
+        },
+        {
+          "file": "logo_06.png",
+          "name": "Bereke Bank"
+        },
+        {
+          "file": "logo_07.png",
+          "name": "Самрук-Қазына"
+        },
+        {
+          "file": "logo_08.png",
+          "name": "Petro Retail"
+        },
+        {
+          "file": "logo_09.png",
+          "name": "KATKO"
+        },
+        {
+          "file": "logo_10.png",
+          "name": "ЕНПФ"
+        },
+        {
+          "file": "logo_11.png",
+          "name": "Intergas Central Asia"
+        },
+        {
+          "file": "logo_12.png",
+          "name": "Yessenov University"
+        },
+        {
+          "file": "logo_13.png",
+          "name": "Total"
+        },
+        {
+          "file": "logo_14.png",
+          "name": "Академия государственного управления при Президенте РК"
+        },
+        {
+          "file": "logo_15.png",
+          "name": "Halyk Kazteleport"
+        },
+        {
+          "file": "logo_16.png",
+          "name": "KMG Engineering"
+        },
+        {
+          "file": "logo_17.png",
+          "name": "Казатомпром"
+        },
+        {
+          "file": "logo_18.png",
+          "name": "ZhaikMunai"
+        },
+        {
+          "file": "logo_19.png",
+          "name": "KazTransGas"
+        },
+        {
+          "file": "logo_20.png",
+          "name": "Городская клиническая аптека №7 (Алматы)"
+        },
+        {
+          "file": "logo_21.png",
+          "name": "Ахмет Ясауи Университеті"
+        },
+        {
+          "file": "logo_22.png",
+          "name": "One (Bank)"
+        },
+        {
+          "file": "logo_23.png",
+          "name": "PetroKazakhstan"
+        },
+        {
+          "file": "logo_24.png",
+          "name": "Astana Polytechnic College"
+        },
+        {
+          "file": "logo_25.png",
+          "name": "Jusan Bank"
+        }
+      ],
       "letters": {
         "title": "Letters of Appreciation",
         "items": [
@@ -1267,9 +1422,14 @@
             "Analytical skills",
             "Ability to multitask",
             "Communication skills and stress resilience"
-          ]
+          ],
+          "metaExtra": "Skill: AutoCAD"
         }
-      ]
+      ],
+      "experienceLabel": "Required experience:",
+      "employmentLabel": "Employment type:",
+      "educationLabel": "Education:",
+      "cityLabel": "City:"
     },
     "contacts": {
       "seo": {
@@ -1348,7 +1508,16 @@
         {
           "title": "4. Purposes of Collecting the User's Personal Information",
           "paragraphs": [
-            "4.1. The Website Administration may use the User's personal data for the purposes of: 4.1.1. Identifying the User registered on the Website; 4.1.2. Providing the User with access to personalized resources of the Website; 4.1.3. Establishing feedback with the User, including sending notifications and requests related to the use of the Website and the provision of services, and processing requests and applications from the User; 4.1.4. Determining the User's location to ensure security and prevent fraud; 4.1.5. Confirming the accuracy and completeness of the personal data provided by the User; 4.1.6. Processing and receiving payments, confirming tax or tax benefits, disputing a payment, and determining the User's eligibility for a credit line; 4.1.9. Providing the User with effective customer and technical support in the event of problems related to the use of the Website; 4.1.10. Carrying out advertising activities with the User's consent; 4.1.11. Providing the User with access to the websites or services of the Website's partners in order to obtain products, updates, and services."
+            "4.1. The Website Administration may use the User's personal data for the purposes of:",
+            "4.1.1. Identifying the User registered on the Website;",
+            "4.1.2. Providing the User with access to personalized resources of the Website;",
+            "4.1.3. Establishing feedback with the User, including sending notifications and requests related to the use of the Website and the provision of services, and processing requests and applications from the User;",
+            "4.1.4. Determining the User's location to ensure security and prevent fraud;",
+            "4.1.5. Confirming the accuracy and completeness of the personal data provided by the User;",
+            "4.1.6. Processing and receiving payments, confirming tax or tax benefits, disputing a payment, and determining the User's eligibility for a credit line;",
+            "4.1.9. Providing the User with effective customer and technical support in the event of problems related to the use of the Website;",
+            "4.1.10. Carrying out advertising activities with the User's consent;",
+            "4.1.11. Providing the User with access to the websites or services of the Website's partners in order to obtain products, updates, and services."
           ]
         },
         {
@@ -1365,8 +1534,14 @@
         {
           "title": "6. Obligations of the Parties",
           "paragraphs": [
-            "6.1. The User is obliged to: 6.1.1. Provide the personal data information necessary for using the Website. 6.1.2. Update or supplement the provided personal data information in the event that such information changes.",
-            "6.2. The Website Administration is obliged to: 6.2.1. Use the information received solely for the purposes specified in Section 4 of this Privacy Policy. 6.2.2. Keep confidential information secret, not disclose it without the User's prior written permission, and not sell, exchange, publish, or otherwise disclose the User's transferred personal data, except as provided in clauses 5.2 and 5.3 of this Privacy Policy. 6.2.3. Take precautions to protect the confidentiality of the User's personal data in accordance with the procedure normally used to protect this kind of information in existing business practice. 6.2.4. Block personal data relating to the relevant User from the moment of a request from the User, the User's legal representative, or the authorized body for the protection of personal data subjects' rights, for the duration of the review, in the event that inaccurate personal data or unlawful actions are identified."
+            "6.1. The User is obliged to:",
+            "6.1.1. Provide the personal data information necessary for using the Website.",
+            "6.1.2. Update or supplement the provided personal data information in the event that such information changes.",
+            "6.2. The Website Administration is obliged to:",
+            "6.2.1. Use the information received solely for the purposes specified in Section 4 of this Privacy Policy.",
+            "6.2.2. Keep confidential information secret, not disclose it without the User's prior written permission, and not sell, exchange, publish, or otherwise disclose the User's transferred personal data, except as provided in clauses 5.2 and 5.3 of this Privacy Policy.",
+            "6.2.3. Take precautions to protect the confidentiality of the User's personal data in accordance with the procedure normally used to protect this kind of information in existing business practice.",
+            "6.2.4. Block personal data relating to the relevant User from the moment of a request from the User, the User's legal representative, or the authorized body for the protection of personal data subjects' rights, for the duration of the review, in the event that inaccurate personal data or unlawful actions are identified."
           ]
         },
         {

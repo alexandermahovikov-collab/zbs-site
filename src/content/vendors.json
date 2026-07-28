@@ -12,15 +12,19 @@
     "name": "SentinelOne",
     "officialName": "SENTINELONE",
     "url": "https://www.sentinelone.com/",
-    "logo": null,
-    "mono": false
+    "logo": "sentinelone.svg",
+    "mono": false,
+    "w": 2363,
+    "h": 399
   },
   "fortinet": {
     "name": "Fortinet",
     "officialName": "FORTINET",
     "url": "https://www.fortinet.com/",
-    "logo": null,
-    "mono": false
+    "logo": "fortinet.svg",
+    "mono": false,
+    "w": 4267,
+    "h": 517
   },
   "dnssense": {
     "name": "DNSSense",
@@ -106,8 +110,10 @@
     "name": "Infortrend",
     "officialName": "INFORTREND",
     "url": "https://www.infortrend.com/",
-    "logo": null,
-    "mono": false
+    "logo": "infortrend.svg",
+    "mono": false,
+    "w": 2078,
+    "h": 300
   },
   "veeam": {
     "name": "Veeam",
