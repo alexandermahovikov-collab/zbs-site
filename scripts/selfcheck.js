@@ -32,29 +32,37 @@ const DEFAULT_PAGES = [
    instead of shipping silently again.
    ============================================================ */
 
-// 1. GEOMETRY GUARD — full-page scrollHeight at desktop (1440x900),
-// calibrated against this round's own reviewed-and-accepted build
-// (measured directly after all round-3 fixes landed, viewport 1440).
-// A >15% deviation from that baseline is exactly the shape V1 broke
-// the site in (69% inflation on the homepage) and is treated as a
-// build-breaking regression rather than a warning. Not every page is
-// covered (only ones with a stable, non-list-length-dependent height);
-// content-length changes (e.g. adding a certificate) are expected to
-// move certificates/clients and should update the baseline
-// deliberately, not be silently tolerated by a loose threshold.
+// 1. GEOMETRY GUARD — full-page scrollHeight, calibrated against this
+// round's own reviewed-and-accepted build. A >15% deviation from that
+// baseline is exactly the shape V1 broke the site in (69% inflation on
+// the homepage) and is treated as a build-breaking regression rather
+// than a warning. Not every page is covered (only ones with a stable,
+// non-list-length-dependent height); content-length changes (e.g.
+// adding a certificate) are expected to move certificates/clients and
+// should update the baseline deliberately, not be silently tolerated
+// by a loose threshold.
+// Re-measured for review round 4: every page's height shifted from the
+// round-3 numbers below because renderCtaFormBlock (used on all 12
+// page types) moved off the dark/textured section onto a plain white
+// one and dropped its own decorative wave layer (R4-3), and the
+// homepage additionally merged two sections into one + dropped the
+// wave-transition dip (R4-5/R4-17), certificates/index.html lost a
+// whole duplicated heading block (R4-2), and clients/index.html's logo
+// grid tiles grew to their correct size (R4-1) — all real, reviewed,
+// intentional height changes, not drift.
 const GEOMETRY_BASELINE = {
-  'index.html': 6572,
-  'information/index.html': 4828,
-  'servers/index.html': 4605,
-  'storage/index.html': 5060,
-  'backup/index.html': 4638,
-  'about/index.html': 2564,
-  'certificates/index.html': 3709,
-  'clients/index.html': 3420,
-  'contacts/index.html': 2065,
-  'vacancies/index.html': 2697,
-  'policy/index.html': 5529,
-  'data-protection/index.html': 4439
+  'index.html': 6300,
+  'information/index.html': 4739,
+  'servers/index.html': 4517,
+  'storage/index.html': 4971,
+  'backup/index.html': 4549,
+  'about/index.html': 2475,
+  'certificates/index.html': 3477,
+  'clients/index.html': 3494,
+  'contacts/index.html': 1977,
+  'vacancies/index.html': 2613,
+  'policy/index.html': 5557,
+  'data-protection/index.html': 4351
 };
 const GEOMETRY_TOLERANCE = 0.15;
 
@@ -108,12 +116,33 @@ const KNOWN_BG_CLASSES = [
 // CTA rgb(59,142,235)) sits a little under strict WCAG AA for its text
 // size. Fidelity to the reference site's actual button/accent color
 // wins over chasing a slightly-different shade purely for a contrast
-// number the original itself doesn't hit either. Scoped narrowly (by
-// class) so this stays a short, auditable list, not a blanket
-// contrast-guard bypass — anything not on this list still fails
-// normally, which is what caught the two real bugs this guard found
-// on its first run (dead `.on-dark` CSS, and `.link-accent` on white).
-const CONTRAST_EXCEPTIONS = ['btn-primary', 'btn-yellow', 'card-accent', 'trust-stat-card', 'consent-row'];
+// number the original itself doesn't hit either. Scoped narrowly so
+// this stays a short, auditable list, not a blanket contrast-guard
+// bypass — anything not on this list still fails normally, which is
+// what caught the two real bugs this guard found on its first run
+// (dead `.on-dark` CSS, and `.link-accent` on white).
+//
+// Entries are full CSS selectors (not bare class names) as of R4-3 —
+// `.cta-panel .heading-accent` and `.cta-panel .section-label` needed
+// scoping to specifically the CTA panel's rgb(59,142,235) background,
+// not every `.heading-accent`/`.section-label` sitewide (most of those
+// sit on light or navy backgrounds where the existing colors already
+// clear WCAG AA fine — a bare-class exception would have silently
+// blinded the guard to a real regression there). `Element.closest()`
+// natively supports descendant-combinator selectors like these,
+// checking the actual DOM ancestry, so no matching-logic change was
+// needed beyond dropping the old code's hardcoded `'.' + cls` prefix.
+const CONTRAST_EXCEPTIONS = [
+  '.btn-primary', '.btn-yellow', '.card-accent', '.trust-stat-card', '.consent-row',
+  // R4-3 (review round 4): the CTA panel's yellow accent word
+  // ("коммерческое") and "Форма заявки" section-label both reproduce
+  // the live original's exact colors on its exact gradient — measured
+  // 2.41:1 (yellow, needs 3:1 at this font-size) and, if colored white
+  // to match the panel's other text, 3.36:1 (needs 4.5:1) — both a
+  // hair under, same class of trade-off as `.btn-primary` above on the
+  // identical background color.
+  '.cta-panel .heading-accent', '.cta-panel .section-label'
+];
 
 async function runGeometryGuard(page, rel) {
   const baseline = GEOMETRY_BASELINE[rel];
@@ -126,7 +155,7 @@ async function runGeometryGuard(page, rel) {
 }
 
 async function runUpscaleGuard(page) {
-  return page.evaluate((tolerance) => {
+  return page.evaluate(async (tolerance) => {
     const violations = [];
     document.querySelectorAll('img').forEach((img) => {
       const rect = img.getBoundingClientRect();
@@ -134,11 +163,58 @@ async function runUpscaleGuard(page) {
       if (!img.naturalWidth || !img.naturalHeight) return; // not loaded (lazy, off-screen)
       const scaleX = rect.width / img.naturalWidth;
       const scaleY = rect.height / img.naturalHeight;
-      const scale = Math.max(scaleX, scaleY);
+      // R4-19 fallout (review round 4): `object-fit:contain` (used for
+      // every vendor-logo box on the site) letterboxes the image inside
+      // its box, rendering it at the SMALLER of the two axis scales —
+      // `max()` was measuring as if the image stretched to fill the
+      // whole box on both axes (correct for the default `fill`/no
+      // object-fit case, wrong for `contain`), which flagged every
+      // logo whose box aspect ratio didn't match the logo's own aspect
+      // ratio as a false-positive "upscale" the moment 05-components.css
+      // switched `.portfolio-logo-box img` to `width/height:100%` to
+      // fix R4-19's actual bug (an under-filled Dell logo).
+      const objectFit = getComputedStyle(img).objectFit;
+      const scale = objectFit === 'contain' ? Math.min(scaleX, scaleY) : Math.max(scaleX, scaleY);
       if (scale > tolerance) {
-        violations.push(`<img src="${img.currentSrc || img.src}"> natural ${img.naturalWidth}x${img.naturalHeight} rendered ${Math.round(rect.width)}x${Math.round(rect.height)} (${scale.toFixed(2)}x upscale)`);
+        violations.push(`<img src="${img.currentSrc || img.src}"> natural ${img.naturalWidth}x${img.naturalHeight} rendered ${Math.round(rect.width)}x${Math.round(rect.height)} (${scale.toFixed(2)}x upscale, object-fit:${objectFit})`);
       }
     });
+
+    // R4-7 (review round 4, major — process finding): this guard was
+    // written specifically because V2 (round 3) upscaled the wave
+    // texture 7.9x, but it only ever walked `document.querySelectorAll
+    // ('img')` — the texture is a CSS `background-image`, not an <img>,
+    // so this guard could not actually have caught the bug it exists
+    // for. `.hero-wave-layer.is-loaded` (04-hero.css) is the one
+    // selector that ships a raster background-image on this site;
+    // walked here the same way, using a scratch Image() to read the
+    // resolved URL's natural size (background-image gives no natural-
+    // size API of its own the way <img> does). `background-size` here
+    // is always the single-value `min(1500px, 100vw)` form (width-only,
+    // height follows the image's own aspect ratio) — the one case this
+    // check is written for, not a general background-size solver.
+    const bgLayers = document.querySelectorAll('.hero-wave-layer.is-loaded');
+    for (const el of bgLayers) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 4) continue;
+      const cs = getComputedStyle(el);
+      const match = cs.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
+      if (!match) continue;
+      const url = match[1];
+      const natural = await new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => resolve({ w: im.naturalWidth, h: im.naturalHeight });
+        im.onerror = () => resolve(null);
+        im.src = url;
+      });
+      if (!natural || !natural.w) continue;
+      const renderedWidth = Math.min(1500, window.innerWidth);
+      const scale = renderedWidth / natural.w;
+      if (scale > tolerance) {
+        violations.push(`background-image ${url} natural width ${natural.w} rendered width ${Math.round(renderedWidth)} (${scale.toFixed(2)}x upscale)`);
+      }
+    }
+
     return violations;
   }, UPSCALE_TOLERANCE);
 }
@@ -207,7 +283,7 @@ async function runContrastGuard(page) {
       const bg = findBackground(parent);
       const fontSize = parseFloat(cs.fontSize);
       const fontWeight = parseInt(cs.fontWeight, 10) || 400;
-      const exempt = exceptionClasses.some((cls) => parent.closest('.' + cls));
+      const exempt = exceptionClasses.some((sel) => parent.closest(sel));
       out.push({
         text: node.nodeValue.trim().slice(0, 40),
         tag: parent.tagName,
@@ -236,7 +312,18 @@ async function runContrastGuard(page) {
 }
 
 (async () => {
-  const pages = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_PAGES;
+  // R4-10 (review round 4, minor): the CLAUDE.md-documented invocation is
+  // `node scripts/selfcheck.js $(find dist -name index.html -o -name
+  // 404.html)`, which — because `find dist ...` naturally returns paths
+  // already prefixed with `dist/` — produced `dist/dist/...` once this
+  // loop unconditionally re-prepended `dist/` below, and every page
+  // failed with ERR_FILE_NOT_FOUND. Rather than change the documented
+  // command (its `find dist ...` phrasing is the natural/obvious way to
+  // write it), each CLI arg is normalized here to strip a leading
+  // `dist/` if present — DEFAULT_PAGES (used with no args) already omit
+  // it and are unaffected.
+  const pages = (process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_PAGES)
+    .map((p) => p.replace(/^dist\//, ''));
   const browser = await chromium.launch();
   let anyFail = false;
 

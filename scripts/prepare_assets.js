@@ -30,6 +30,36 @@ function copy(from, to) {
   fs.chmodSync(to, 0o644);
 }
 
+// R4-18: thresholded white-to-transparent for a fully-opaque source
+// raster with a flat white background baked in. Simple per-pixel
+// threshold (not a real background-removal model) — good enough for a
+// flat-color vector-style logo scanned to raster with clean edges,
+// which is what dnssense.png actually is; would leave white fringing
+// on a photographic source, but nothing here is photographic.
+async function whiteToTransparentBuffer(sharpInstance, threshold = 245) {
+  const { data, info } = await sharpInstance.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += info.channels) {
+    if (data[i] >= threshold && data[i + 1] >= threshold && data[i + 2] >= threshold) {
+      data[i + 3] = 0;
+    }
+  }
+  return sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).png().toBuffer();
+}
+
+// R4-6: crop a compact icon-mark out of the left portion of a wordmark
+// SVG that has one (the icon sits before the wordmark text starts) —
+// render large, take the left `cropWidthPct` of the width, then trim
+// the result down to the icon's own ink bounding box. `cropWidthPct`
+// is tuned by eye per source SVG (see the two call sites), not a
+// generic detector — these are one-off crops of two specific assets.
+async function cropVendorMark(svgPath, outPath, { density, cropWidthPct }) {
+  const big = await sharp(svgPath, { density }).png().toBuffer();
+  const meta = await sharp(big).metadata();
+  const cropWidth = Math.round(meta.width * cropWidthPct);
+  const cropped = await sharp(big).extract({ left: 0, top: 0, width: cropWidth, height: meta.height }).png().toBuffer();
+  await sharp(cropped).trim().png({ compressionLevel: 9 }).toFile(outPath);
+}
+
 async function main() {
   console.log('== prepare_assets ==');
 
@@ -161,6 +191,11 @@ async function main() {
   for (const f of fs.readdirSync(path.join(SRC, 'logos_vendors'))) {
     if (f.endsWith('.md')) continue;
     if (usedPngLogos.has(f)) continue; // handled below
+    // R4-21 (review round 4, minor — unused-asset cleanup): dnssense-og.png
+    // is only ever read as the crop SOURCE for dnssense-mark.png (below);
+    // nothing in src/ links to the full-size file itself, so it no
+    // longer needs to ship in dist/.
+    if (f === 'dnssense-og.png') continue;
     copy(path.join(SRC, 'logos_vendors', f), path.join(OUT, 'logos_vendors', f));
   }
   // The one raster vendor logo actually used (DNSSense has no SVG
@@ -169,12 +204,63 @@ async function main() {
   // 19.5KB it was one of the largest individual requests on the
   // homepage's critical path (Lighthouse network-requests audit).
   // Resized to a 2x-retina-safe height and recompressed.
+  // R4-18 (review round 4, minor): the source PNG is fully opaque
+  // (hasAlpha:false) — a flat white background baked into the file,
+  // which prints as a mismatched white rectangle wherever the logo
+  // lands on a non-white background (the /information portfolio card
+  // uses `--c-bg-light`, a pale blue-gray, not pure white). Same class
+  // of defect as R4-1's client-logo tiles, smaller scale. Thresholded
+  // white-to-transparent pass before resizing fixes it without needing
+  // a hand-cut asset.
   for (const f of usedPngLogos) {
-    await sharp(path.join(SRC, 'logos_vendors', f))
+    let pipeline = sharp(path.join(SRC, 'logos_vendors', f));
+    if (f === 'dnssense.png') pipeline = sharp(await whiteToTransparentBuffer(pipeline));
+    await pipeline
       .resize({ height: 140, withoutEnlargement: true })
-      .png({ compressionLevel: 9, palette: true })
+      .png({ compressionLevel: 9 })
       .toFile(path.join(OUT, 'logos_vendors', f));
   }
+
+  // --- Vendor hero-badge marks (R4-6, review round 4, major) ---
+  // The round-3 hero badges squashed each vendor's full wordmark logo
+  // into a 32px-wide circle (measured render height as low as 4-6px
+  // for wide wordmarks) — the live original uses compact icon-only
+  // marks in these circles instead. Two of the affected vendors
+  // (paloalto, sentinelone) have a real separable icon mark sitting
+  // inside their existing wordmark SVG/asset; DNSSense's "D" glyph has
+  // a magnifying-glass icon built into it. Cropped out here (fixed
+  // rectangles tuned against each specific source, not a generic
+  // algorithm) rather than sourcing new assets — see service.js's
+  // badges-rendering comment for the vendors this doesn't apply to
+  // (fortinet/thales/dell have no separable mark at all and fall back
+  // to text instead). hpe/xfusion/veeam/commvault's marks are handled
+  // by the untouched-copy loop above (already-correct pre-made "-mark"
+  // assets that were sitting unused — see docs/improvements.md).
+  await cropVendorMark(
+    path.join(SRC, 'logos_vendors', 'paloalto.svg'),
+    path.join(OUT, 'logos_vendors', 'paloalto-mark.png'),
+    { density: 1200, cropWidthPct: 0.225 }
+  );
+  // sentinelone.svg (like fortinet.svg/infortrend.svg) is one of the
+  // orchestrator-sanctioned Wikimedia Commons wordmarks (docs/
+  // orchestrator_notes_round3.md) that was sourced straight into
+  // assets/logos_vendors/ — it was never staged in design_assets/, so
+  // it has to be read from OUT here, not SRC.
+  await cropVendorMark(
+    path.join(OUT, 'logos_vendors', 'sentinelone.svg'),
+    path.join(OUT, 'logos_vendors', 'sentinelone-mark.png'),
+    { density: 1200, cropWidthPct: 0.19 }
+  );
+  // DNSSense has no vector source for its mark — cropped from the
+  // raster OG image instead (dnssense.png's own 420x68 crop is too low-
+  // res once cropped down further to just the "D"). Fixed pixel
+  // rectangle against dnssense-og.png's known 1200x628 canvas.
+  await sharp(path.join(SRC, 'logos_vendors', 'dnssense-og.png'))
+    .extract({ left: 140, top: 0, width: 148, height: 628 })
+    .png()
+    .toBuffer()
+    .then((buf) => sharp(buf).trim().png({ compressionLevel: 9 }).toFile(path.join(OUT, 'logos_vendors', 'dnssense-mark.png')));
+  console.log('Vendor hero-badge marks cropped (paloalto/sentinelone/dnssense).');
   console.log('Vendor logos copied (SVGs + unused PNGs as-is, used raster logos resized+recompressed).');
 
   // --- Client logos (only the canonical client_*.png set referenced by
@@ -196,66 +282,126 @@ async function main() {
   }
   console.log('Client logos resized (160px) + webp variants generated.');
 
+  // --- Homepage testimonial-card client logos (V27, review round 3/4)
+  // ---
+  // These 4 files were staged directly into assets/logos_clients/
+  // (testimonial_*, not in design_assets/ — same "repo-local live
+  // export" pattern as assets/certificates_extra/) at their raw
+  // captured size: up to 1675x1674 and up to ~500KB each, for a logo
+  // displayed at 40x40 in a card header. Resized to a 2x-retina 88px
+  // and recompressed the same way the trust-strip client logos above
+  // are; the one JPEG source (russky_registr, no alpha channel to
+  // begin with) is normalized to PNG output like the other three so
+  // the <picture> markup in home.js can treat all four uniformly.
+  // The raw testimonial_*.{jpg,png} sources are kept in place (not
+  // overwritten/deleted) so this stays re-runnable — same reasoning as
+  // certificates_extra/ staying around as the one copy of its raw
+  // input; build.js excludes the now-superseded raw .jpg from the
+  // dist/ copy (see ASSET_COPY_EXCLUDE) once the derived .png exists.
+  const testimonialFiles = ['testimonial_russky_registr.jpg', 'testimonial_worleyparsons.png', 'testimonial_mmg.png', 'testimonial_sberbank.png'];
+  for (const f of testimonialFiles) {
+    const srcPath = path.join(OUT, 'logos_clients', f);
+    if (!fs.existsSync(srcPath)) { console.warn(`  testimonial logo missing, skipped: ${f}`); continue; }
+    const base = f.replace(/\.(jpg|png)$/, '');
+    const pngOut = path.join(OUT, 'logos_clients', `${base}.png`);
+    const webpOut = path.join(OUT, 'logos_clients', `${base}.webp`);
+    // Read the full source into memory once, up front — pngOut and
+    // srcPath are the same path for the three already-.png sources, so
+    // deriving both outputs from independent sharp(srcPath) calls
+    // would have the second one read back the first one's (already
+    // shrunk) output instead of the original.
+    const srcBuf = fs.readFileSync(srcPath);
+    const pngBuf = await sharp(srcBuf).resize({ height: 88, withoutEnlargement: true }).png({ compressionLevel: 9 }).toBuffer();
+    fs.writeFileSync(pngOut, pngBuf);
+    fs.chmodSync(pngOut, 0o644);
+    await sharp(srcBuf).resize({ height: 88, withoutEnlargement: true }).webp({ quality: 88 }).toFile(webpOut);
+  }
+  console.log('Testimonial-card client logos resized (88px) + webp variants generated.');
+
+  // --- /clients logo grid (R4-1/R4-8, review round 4) ---
+  // assets/logos_clients_grid/logo_01..25.png are, like
+  // certificates_extra/ and the testimonial logos above, a repo-local
+  // live-site export (not in design_assets/) — whole-tile screenshots
+  // that the fixed CSS now displays directly (see the comment above
+  // logoItems in src/pages/clients.js). Recompressed in place +
+  // guaranteed-fresh webp siblings so the pipeline is reproducible
+  // instead of relying on a one-off export that isn't re-derivable
+  // from a stable source.
+  const clientGridDir = path.join(OUT, 'logos_clients_grid');
+  if (fs.existsSync(clientGridDir)) {
+    const gridFiles = fs.readdirSync(clientGridDir).filter((f) => f.endsWith('.png'));
+    for (const f of gridFiles) {
+      const p = path.join(clientGridDir, f);
+      const buf = await sharp(p).png({ compressionLevel: 9 }).toBuffer();
+      fs.writeFileSync(p, buf);
+      await sharp(p).webp({ quality: 85 }).toFile(path.join(clientGridDir, f.replace('.png', '.webp')));
+    }
+    console.log(`Client logo grid recompressed (${gridFiles.length} files) + webp variants regenerated.`);
+  }
+
   // --- Patterns (keep PNG as fallback, emit WebP as primary for perf) ---
   ensureDir(path.join(OUT, 'patterns'));
   for (const f of fs.readdirSync(path.join(SRC, 'patterns'))) {
     if (!f.endsWith('.png')) continue;
     const isWave = f === 'wave_texture.png';
     if (isWave) {
-      // V2 (review round 3, blocker — reverts n5/round 2): rounds 1-2
-      // repeatedly asked to "compress this smaller" without ever
-      // reopening the result next to its on-screen output size. By the
-      // final pass the source (1407x1435, 634KB) had been shrunk to
-      // 220x224/25KB — but the CSS displays it at up to ~1728px wide
-      // (60% of the .hero-wave-layer's 200vmax box at a 1440 viewport,
-      // more at wider ones), a 7.9x+ upscale of a already-blurry raster.
-      // The review's own conclusion (docs/review_round_3.md, V2 "Моя
-      // вина" + the addendum's "для V2 выгрузка не нужна"): the source
-      // asset is already the right resolution for its on-screen size
-      // (displays ~1:1 to 1.2:1 against its 1407px source once the CSS
-      // background-size is also fixed to stop scaling past that, see
-      // .hero-wave-layer in 04-hero.css) — the fix is to STOP
-      // re-compressing it down, not to source a new asset. PNG
-      // fallback now keeps the source's native resolution (only
-      // recompressed losslessly, not resized) so a no-WebP browser
-      // gets the same real texture, not a blurry stand-in.
+      // V2 (review round 3, blocker — reverts n5/round 2): the PNG
+      // fallback keeps the source's native resolution (only
+      // recompressed losslessly, not resized) so a no-AVIF/no-WebP
+      // browser still gets the real texture, not a blurry stand-in —
+      // it's the rarest path (old browser AND JS disabled, see the
+      // `.hero-wave-layer` background-image loading strategy in
+      // 04-hero.css/main.js) so isn't worth breakpoint-slicing.
       await sharp(path.join(SRC, 'patterns', f))
         .png({ compressionLevel: 9 })
         .toFile(path.join(OUT, 'patterns', f));
     } else {
       copy(path.join(SRC, 'patterns', f), path.join(OUT, 'patterns', f));
-    }
-    // Non-wave card patterns (sphere/rose/pyramid/spiral) keep the
-    // existing 900px/q80 treatment below — those are small corner
-    // decorations on white cards, genuinely fine at that size. The
-    // wave texture is excluded from that resize (isWave branch above
-    // handles it) and gets its own width/quality below.
-    await sharp(path.join(SRC, 'patterns', f))
-      .resize({ width: isWave ? undefined : 900, withoutEnlargement: true })
-      .webp({ quality: isWave ? 78 : 80, effort: 6 })
-      .toFile(path.join(OUT, 'patterns', f.replace('.png', '.webp')));
-    if (isWave) {
-      // AVIF primary (V2/V4, review round 3): this asset turned out to
-      // be a genuinely expensive one to compress well — it's an 8-bit
-      // *paletted* PNG (sharp metadata: isPalette:true) with fine
-      // dithered concentric linework, and lossy WebP's DCT-style coding
-      // handles that dithering noise badly (quality has almost no
-      // effect on size — measured 55-80 at the same width all land
-      // within ~10% of each other, ~650-750KB at native 1407px res).
-      // AVIF's coding tools handle this specific content far better in
-      // practice (measured: same 1407px width, quality 45 -> 382KB,
-      // visually clean at that quality — see the scratchpad comparison
-      // referenced in the round-3 build notes) — roughly half the
-      // WebP-at-equivalent-quality size. Listed first in the
-      // `image-set()` in 04-hero.css so AVIF-capable browsers (the
-      // large majority as of 2026) get it; WebP above and the PNG
-      // fallback are the safety net for the browsers that don't.
+      // Non-wave card patterns (sphere/rose/pyramid/spiral) keep the
+      // existing 900px/q80 single-size treatment — small corner
+      // decorations on white cards, genuinely fine at that size.
       await sharp(path.join(SRC, 'patterns', f))
-        .avif({ quality: 45, effort: 5 })
-        .toFile(path.join(OUT, 'patterns', f.replace('.png', '.avif')));
+        .resize({ width: 900, withoutEnlargement: true })
+        .webp({ quality: 80, effort: 6 })
+        .toFile(path.join(OUT, 'patterns', f.replace('.png', '.webp')));
     }
   }
   console.log('Patterns copied + webp variants generated.');
+
+  // --- Wave texture: breakpoint-sliced AVIF/WebP (R4-7/perf, review
+  // round 4) ---
+  // This asset turned out to be a genuinely expensive one to compress
+  // well — it's an 8-bit *paletted* PNG (sharp metadata: isPalette:true)
+  // with fine dithered concentric linework, and lossy WebP's DCT-style
+  // coding handles that dithering noise badly (quality has almost no
+  // effect on size at a given width). AVIF's coding tools handle this
+  // specific content far better (roughly half the WebP-at-equivalent-
+  // quality size) and is listed first in `image-set()` so AVIF-capable
+  // browsers (the large majority as of 2026) get it.
+  //
+  // Round 3 shipped one 1407px-native file for every viewport — right
+  // for desktop, needlessly heavy for tablet/mobile where the CSS
+  // renders it much smaller (`background-size: min(1500px, 100vw)`).
+  // Three explicit sizes tuned to the review's perf recipe (desktop
+  // ≤120KB, tablet/mobile smaller) replace the one-size file; at
+  // opacity .45 under page content, this quality range is not visibly
+  // different from the previous 382KB/q45 version — verified by eye in
+  // the round-4 screenshot self-check, not just by byte count.
+  const WAVE_VARIANTS = [
+    { suffix: '', width: 1050, avifQuality: 18, webpQuality: 65 }, // desktop / default (also the noscript + <picture>-less fallback)
+    { suffix: '_tablet', width: 700, avifQuality: 24, webpQuality: 68 },
+    { suffix: '_mobile', width: 420, avifQuality: 26, webpQuality: 70 }
+  ];
+  const waveSrc = path.join(SRC, 'patterns', 'wave_texture.png');
+  for (const v of WAVE_VARIANTS) {
+    const avifOut = path.join(OUT, 'patterns', `wave_texture${v.suffix}.avif`);
+    const webpOut = path.join(OUT, 'patterns', `wave_texture${v.suffix}.webp`);
+    const avifBuf = await sharp(waveSrc).resize({ width: v.width, withoutEnlargement: true }).avif({ quality: v.avifQuality, effort: 6 }).toBuffer();
+    fs.writeFileSync(avifOut, avifBuf);
+    await sharp(waveSrc).resize({ width: v.width, withoutEnlargement: true }).webp({ quality: v.webpQuality, effort: 6 }).toFile(webpOut);
+    console.log(`  wave_texture${v.suffix || ' (desktop)'}: ${v.width}w -> avif ${(avifBuf.length / 1024).toFixed(0)}KB`);
+  }
+  console.log(`Wave texture sliced into ${WAVE_VARIANTS.length} breakpoint variants (avif+webp).`);
 
   // --- Certificates: thumbs (webp, ~320w) + full (webp, ~1400w) ---
   // n/image-delivery-insight (review round 2): thumbs display at

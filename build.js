@@ -65,14 +65,26 @@ function rmrf(p) {
 // it directly, so shipping it would just be ~4.5MB of dead weight in
 // every deploy and in the distribution zip.
 const ASSET_COPY_EXCLUDE = new Set(['certificates_extra']);
-function copyDir(from, to, isRoot) {
+// R4-21 (review round 4, minor — unreferenced dist/ weight): individual
+// files (not whole directories) that are source-only inputs for
+// prepare_assets.js or otherwise confirmed dead, keyed by path relative
+// to assets/. Kept alongside their derived output (unlike
+// certificates_extra, these live inside a directory that's otherwise
+// real/shipped) so this list has to name them one by one.
+const ASSET_FILE_EXCLUDE = new Set([
+  'logos_clients/testimonial_russky_registr.jpg', // superseded by testimonial_russky_registr.png — see prepare_assets.js
+  'icons/icon_pin.svg' // path data was inlined into components.js's ICONS.pin; the file itself is never referenced
+]);
+function copyDir(from, to, isRoot, relBase) {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     if (entry.name === '.DS_Store') continue;
     if (isRoot && ASSET_COPY_EXCLUDE.has(entry.name)) continue;
+    const relPath = relBase ? `${relBase}/${entry.name}` : entry.name;
+    if (!entry.isDirectory() && ASSET_FILE_EXCLUDE.has(relPath)) continue;
     const fromPath = path.join(from, entry.name);
     const toPath = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(fromPath, toPath, false);
+    if (entry.isDirectory()) copyDir(fromPath, toPath, false, relPath);
     else fs.copyFileSync(fromPath, toPath);
   }
 }
