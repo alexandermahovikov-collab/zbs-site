@@ -137,6 +137,18 @@ io.unobserve(entry.target);
 }, { rootMargin: '300px 0px' });
 targets.forEach(function (img) { io.observe(img); });
 }
+function initHeroTexture() {
+var layers = document.querySelectorAll('.hero-wave-layer');
+if (!layers.length) return;
+function reveal() {
+layers.forEach(function (el) { el.classList.add('is-loaded'); });
+}
+if ('requestIdleCallback' in window) {
+window.requestIdleCallback(reveal, { timeout: 1500 });
+} else {
+window.setTimeout(reveal, 200);
+}
+}
 function initCounters() {
 var counters = document.querySelectorAll('[data-count-to]');
 if (!counters.length) return;
@@ -351,6 +363,7 @@ a.addEventListener('focus', trigger);
 function init() {
 initHeader();
 initMotion();
+initHeroTexture();
 initLazyMedia();
 initCounters();
 initDialogs();
