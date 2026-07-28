@@ -1,0 +1,974 @@
+[
+  {
+    "name": "home",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/",
+    "w": 1440,
+    "h": 12204,
+    "kb": 4973
+  },
+  {
+    "name": "information",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/information/",
+    "w": 1440,
+    "h": 7289,
+    "kb": 2753
+  },
+  {
+    "name": "servers",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/servers/",
+    "w": 1440,
+    "h": 7216,
+    "kb": 2872
+  },
+  {
+    "name": "storage",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/storage/",
+    "w": 1440,
+    "h": 7670,
+    "kb": 3011
+  },
+  {
+    "name": "backup",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/backup/",
+    "w": 1440,
+    "h": 7249,
+    "kb": 2857
+  },
+  {
+    "name": "data-protection",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/data-protection/",
+    "w": 1440,
+    "h": 10098,
+    "kb": 4009
+  },
+  {
+    "name": "about",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/about/",
+    "w": 1440,
+    "h": 6029,
+    "kb": 2418
+  },
+  {
+    "name": "certificates",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/certificates/",
+    "w": 1440,
+    "h": 5430,
+    "kb": 2756
+  },
+  {
+    "name": "clients",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/clients/",
+    "w": 1440,
+    "h": 5518,
+    "kb": 2540
+  },
+  {
+    "name": "contacts",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/contacts/",
+    "w": 1440,
+    "h": 4836,
+    "kb": 2138
+  },
+  {
+    "name": "vacancies",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/vacancies/",
+    "w": 1440,
+    "h": 5635,
+    "kb": 2360
+  },
+  {
+    "name": "policy",
+    "lang": "ru",
+    "bp": "desktop",
+    "url": "http://localhost:8123/policy/",
+    "w": 1440,
+    "h": 7933,
+    "kb": 2798
+  },
+  {
+    "name": "home",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/",
+    "w": 1440,
+    "h": 12144,
+    "kb": 4935
+  },
+  {
+    "name": "information",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/information/",
+    "w": 1440,
+    "h": 7375,
+    "kb": 2796
+  },
+  {
+    "name": "servers",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/servers/",
+    "w": 1440,
+    "h": 7233,
+    "kb": 2832
+  },
+  {
+    "name": "storage",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/storage/",
+    "w": 1440,
+    "h": 7670,
+    "kb": 3007
+  },
+  {
+    "name": "backup",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/backup/",
+    "w": 1440,
+    "h": 7179,
+    "kb": 2855
+  },
+  {
+    "name": "data-protection",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/data-protection/",
+    "w": 1440,
+    "h": 10067,
+    "kb": 4001
+  },
+  {
+    "name": "about",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/about/",
+    "w": 1440,
+    "h": 6009,
+    "kb": 2419
+  },
+  {
+    "name": "certificates",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/certificates/",
+    "w": 1440,
+    "h": 5412,
+    "kb": 2750
+  },
+  {
+    "name": "clients",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/clients/",
+    "w": 1440,
+    "h": 5537,
+    "kb": 2537
+  },
+  {
+    "name": "contacts",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/contacts/",
+    "w": 1440,
+    "h": 4836,
+    "kb": 2146
+  },
+  {
+    "name": "vacancies",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/vacancies/",
+    "w": 1440,
+    "h": 5635,
+    "kb": 2366
+  },
+  {
+    "name": "policy",
+    "lang": "kz",
+    "bp": "desktop",
+    "url": "http://localhost:8123/kz/policy/",
+    "w": 1440,
+    "h": 8039,
+    "kb": 2749
+  },
+  {
+    "name": "home",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/",
+    "w": 1440,
+    "h": 11942,
+    "kb": 4819
+  },
+  {
+    "name": "information",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/information/",
+    "w": 1440,
+    "h": 7344,
+    "kb": 2762
+  },
+  {
+    "name": "servers",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/servers/",
+    "w": 1440,
+    "h": 7143,
+    "kb": 2773
+  },
+  {
+    "name": "storage",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/storage/",
+    "w": 1440,
+    "h": 7501,
+    "kb": 2881
+  },
+  {
+    "name": "backup",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/backup/",
+    "w": 1440,
+    "h": 7106,
+    "kb": 2758
+  },
+  {
+    "name": "data-protection",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/data-protection/",
+    "w": 1440,
+    "h": 10048,
+    "kb": 3972
+  },
+  {
+    "name": "about",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/about/",
+    "w": 1440,
+    "h": 5969,
+    "kb": 2386
+  },
+  {
+    "name": "certificates",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/certificates/",
+    "w": 1440,
+    "h": 5394,
+    "kb": 2732
+  },
+  {
+    "name": "clients",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/clients/",
+    "w": 1440,
+    "h": 5518,
+    "kb": 2520
+  },
+  {
+    "name": "contacts",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/contacts/",
+    "w": 1440,
+    "h": 4836,
+    "kb": 2129
+  },
+  {
+    "name": "vacancies",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/vacancies/",
+    "w": 1440,
+    "h": 5608,
+    "kb": 2318
+  },
+  {
+    "name": "policy",
+    "lang": "en",
+    "bp": "desktop",
+    "url": "http://localhost:8123/en/policy/",
+    "w": 1440,
+    "h": 7688,
+    "kb": 2673
+  },
+  {
+    "name": "home",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/",
+    "w": 768,
+    "h": 11058,
+    "kb": 2990
+  },
+  {
+    "name": "information",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/information/",
+    "w": 768,
+    "h": 6975,
+    "kb": 1786
+  },
+  {
+    "name": "servers",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/servers/",
+    "w": 768,
+    "h": 6617,
+    "kb": 1820
+  },
+  {
+    "name": "storage",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/storage/",
+    "w": 768,
+    "h": 7161,
+    "kb": 1930
+  },
+  {
+    "name": "backup",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/backup/",
+    "w": 768,
+    "h": 6637,
+    "kb": 1805
+  },
+  {
+    "name": "data-protection",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/data-protection/",
+    "w": 768,
+    "h": 8856,
+    "kb": 2240
+  },
+  {
+    "name": "about",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/about/",
+    "w": 768,
+    "h": 5787,
+    "kb": 1523
+  },
+  {
+    "name": "certificates",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/certificates/",
+    "w": 768,
+    "h": 5171,
+    "kb": 1689
+  },
+  {
+    "name": "clients",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/clients/",
+    "w": 768,
+    "h": 5227,
+    "kb": 1532
+  },
+  {
+    "name": "contacts",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/contacts/",
+    "w": 768,
+    "h": 4133,
+    "kb": 1185
+  },
+  {
+    "name": "vacancies",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/vacancies/",
+    "w": 768,
+    "h": 5132,
+    "kb": 1406
+  },
+  {
+    "name": "policy",
+    "lang": "ru",
+    "bp": "tablet",
+    "url": "http://localhost:8123/policy/",
+    "w": 768,
+    "h": 7642,
+    "kb": 1868
+  },
+  {
+    "name": "home",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/",
+    "w": 768,
+    "h": 10875,
+    "kb": 2947
+  },
+  {
+    "name": "information",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/information/",
+    "w": 768,
+    "h": 6891,
+    "kb": 1754
+  },
+  {
+    "name": "servers",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/servers/",
+    "w": 768,
+    "h": 6548,
+    "kb": 1792
+  },
+  {
+    "name": "storage",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/storage/",
+    "w": 768,
+    "h": 6982,
+    "kb": 1898
+  },
+  {
+    "name": "backup",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/backup/",
+    "w": 768,
+    "h": 6475,
+    "kb": 1787
+  },
+  {
+    "name": "data-protection",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/data-protection/",
+    "w": 768,
+    "h": 8562,
+    "kb": 2195
+  },
+  {
+    "name": "about",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/about/",
+    "w": 768,
+    "h": 5726,
+    "kb": 1519
+  },
+  {
+    "name": "certificates",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/certificates/",
+    "w": 768,
+    "h": 5060,
+    "kb": 1664
+  },
+  {
+    "name": "clients",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/clients/",
+    "w": 768,
+    "h": 5134,
+    "kb": 1509
+  },
+  {
+    "name": "contacts",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/contacts/",
+    "w": 768,
+    "h": 4133,
+    "kb": 1191
+  },
+  {
+    "name": "vacancies",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/vacancies/",
+    "w": 768,
+    "h": 5114,
+    "kb": 1391
+  },
+  {
+    "name": "policy",
+    "lang": "kz",
+    "bp": "tablet",
+    "url": "http://localhost:8123/kz/policy/",
+    "w": 768,
+    "h": 7526,
+    "kb": 1795
+  },
+  {
+    "name": "home",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/",
+    "w": 768,
+    "h": 10698,
+    "kb": 2871
+  },
+  {
+    "name": "information",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/information/",
+    "w": 768,
+    "h": 6834,
+    "kb": 1732
+  },
+  {
+    "name": "servers",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/servers/",
+    "w": 768,
+    "h": 6344,
+    "kb": 1703
+  },
+  {
+    "name": "storage",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/storage/",
+    "w": 768,
+    "h": 6823,
+    "kb": 1810
+  },
+  {
+    "name": "backup",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/backup/",
+    "w": 768,
+    "h": 6333,
+    "kb": 1693
+  },
+  {
+    "name": "data-protection",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/data-protection/",
+    "w": 768,
+    "h": 8593,
+    "kb": 2170
+  },
+  {
+    "name": "about",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/about/",
+    "w": 768,
+    "h": 5592,
+    "kb": 1464
+  },
+  {
+    "name": "certificates",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/certificates/",
+    "w": 768,
+    "h": 5040,
+    "kb": 1648
+  },
+  {
+    "name": "clients",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/clients/",
+    "w": 768,
+    "h": 5113,
+    "kb": 1488
+  },
+  {
+    "name": "contacts",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/contacts/",
+    "w": 768,
+    "h": 4111,
+    "kb": 1178
+  },
+  {
+    "name": "vacancies",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/vacancies/",
+    "w": 768,
+    "h": 5033,
+    "kb": 1361
+  },
+  {
+    "name": "policy",
+    "lang": "en",
+    "bp": "tablet",
+    "url": "http://localhost:8123/en/policy/",
+    "w": 768,
+    "h": 7171,
+    "kb": 1722
+  },
+  {
+    "name": "home",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/",
+    "w": 390,
+    "h": 14800,
+    "kb": 2547
+  },
+  {
+    "name": "information",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/information/",
+    "w": 390,
+    "h": 8623,
+    "kb": 1199
+  },
+  {
+    "name": "servers",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/servers/",
+    "w": 390,
+    "h": 7654,
+    "kb": 1208
+  },
+  {
+    "name": "storage",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/storage/",
+    "w": 390,
+    "h": 8885,
+    "kb": 1334
+  },
+  {
+    "name": "backup",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/backup/",
+    "w": 390,
+    "h": 7770,
+    "kb": 1200
+  },
+  {
+    "name": "data-protection",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/data-protection/",
+    "w": 390,
+    "h": 9659,
+    "kb": 1392
+  },
+  {
+    "name": "about",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/about/",
+    "w": 390,
+    "h": 6893,
+    "kb": 987
+  },
+  {
+    "name": "certificates",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/certificates/",
+    "w": 390,
+    "h": 7844,
+    "kb": 1737
+  },
+  {
+    "name": "clients",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/clients/",
+    "w": 390,
+    "h": 8282,
+    "kb": 1316
+  },
+  {
+    "name": "contacts",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/contacts/",
+    "w": 390,
+    "h": 4541,
+    "kb": 706
+  },
+  {
+    "name": "vacancies",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/vacancies/",
+    "w": 390,
+    "h": 5741,
+    "kb": 880
+  },
+  {
+    "name": "policy",
+    "lang": "ru",
+    "bp": "mobile",
+    "url": "http://localhost:8123/policy/",
+    "w": 390,
+    "h": 9795,
+    "kb": 1316
+  },
+  {
+    "name": "home",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/",
+    "w": 390,
+    "h": 14663,
+    "kb": 2534
+  },
+  {
+    "name": "information",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/information/",
+    "w": 390,
+    "h": 8444,
+    "kb": 1177
+  },
+  {
+    "name": "servers",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/servers/",
+    "w": 390,
+    "h": 7697,
+    "kb": 1198
+  },
+  {
+    "name": "storage",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/storage/",
+    "w": 390,
+    "h": 8627,
+    "kb": 1322
+  },
+  {
+    "name": "backup",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/backup/",
+    "w": 390,
+    "h": 7592,
+    "kb": 1190
+  },
+  {
+    "name": "data-protection",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/data-protection/",
+    "w": 390,
+    "h": 9432,
+    "kb": 1370
+  },
+  {
+    "name": "about",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/about/",
+    "w": 390,
+    "h": 6744,
+    "kb": 987
+  },
+  {
+    "name": "certificates",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/certificates/",
+    "w": 390,
+    "h": 7794,
+    "kb": 1738
+  },
+  {
+    "name": "clients",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/clients/",
+    "w": 390,
+    "h": 8189,
+    "kb": 1303
+  },
+  {
+    "name": "contacts",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/contacts/",
+    "w": 390,
+    "h": 4541,
+    "kb": 712
+  },
+  {
+    "name": "vacancies",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/vacancies/",
+    "w": 390,
+    "h": 5761,
+    "kb": 878
+  },
+  {
+    "name": "policy",
+    "lang": "kz",
+    "bp": "mobile",
+    "url": "http://localhost:8123/kz/policy/",
+    "w": 390,
+    "h": 9449,
+    "kb": 1265
+  },
+  {
+    "name": "home",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/",
+    "w": 390,
+    "h": 14277,
+    "kb": 2460
+  },
+  {
+    "name": "information",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/information/",
+    "w": 390,
+    "h": 8204,
+    "kb": 1135
+  },
+  {
+    "name": "servers",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/servers/",
+    "w": 390,
+    "h": 7127,
+    "kb": 1107
+  },
+  {
+    "name": "storage",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/storage/",
+    "w": 390,
+    "h": 8200,
+    "kb": 1220
+  },
+  {
+    "name": "backup",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/backup/",
+    "w": 390,
+    "h": 7341,
+    "kb": 1112
+  },
+  {
+    "name": "data-protection",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/data-protection/",
+    "w": 390,
+    "h": 9157,
+    "kb": 1307
+  },
+  {
+    "name": "about",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/about/",
+    "w": 390,
+    "h": 6490,
+    "kb": 939
+  },
+  {
+    "name": "certificates",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/certificates/",
+    "w": 390,
+    "h": 7682,
+    "kb": 1709
+  },
+  {
+    "name": "clients",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/clients/",
+    "w": 390,
+    "h": 8138,
+    "kb": 1285
+  },
+  {
+    "name": "contacts",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/contacts/",
+    "w": 390,
+    "h": 4470,
+    "kb": 698
+  },
+  {
+    "name": "vacancies",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/vacancies/",
+    "w": 390,
+    "h": 5572,
+    "kb": 850
+  },
+  {
+    "name": "policy",
+    "lang": "en",
+    "bp": "mobile",
+    "url": "http://localhost:8123/en/policy/",
+    "w": 390,
+    "h": 8846,
+    "kb": 1192
+  }
+]
