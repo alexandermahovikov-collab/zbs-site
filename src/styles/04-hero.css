@@ -148,6 +148,24 @@
   color: rgba(255,255,255,.55);
   margin-bottom: 28px;
 }
+/* CLS (review round 4 mini-round, BUILD_SPEC §7 <0.1): traced this one
+   down with a raw PerformanceObserver (not just Lighthouse's summary
+   number) — on /information/ at 412px this element is what shifts
+   first, going from a 2-line wrap (43px, first layout pass) to 1 line
+   (17.5px) within the first ~15ms of load, which then pushes the H1
+   and everything below it down. Not actually a `font-display:swap`
+   timing issue (it resolves before `document.fonts.ready` even fires)
+   — some combination of the `size-adjust`-adjusted local fallback and
+   this row's specific item widths puts it right on a wrap boundary at
+   this viewport. Reserving 2 lines' worth of height (measured value,
+   not guessed) means a wrap-count change here can no longer move
+   anything after it, regardless of which of the two states ends up
+   final — confirmed 0.127 -> 0 on /information/. Scoped to the dark
+   hero specifically (`.hero .hero-breadcrumb`) — the light page-head
+   variant (certificates/clients/contacts) doesn't have this problem
+   and its height was just deliberately tuned down for R4-14/R4-15;
+   adding unconditional space there would undo that. */
+.hero .hero-breadcrumb { min-height: 44px; }
 .hero-breadcrumb a { color: rgba(255,255,255,.55); transition: color var(--dur-link) ease-in-out; }
 .hero-breadcrumb a:hover { color: #fff; }
 .hero-breadcrumb .sep { opacity: .5; }
@@ -160,11 +178,29 @@
    RIGHT of the H1 (two-column, like .hero-grid) rather than stacked
    underneath — --section-page-head--gray + .section-page-head-grid
    below reproduce both. Contacts (no intro passed) stays a simple
-   stacked white block, which is what its own live layout shows. */
+   stacked white block, which is what its own live layout shows.
+   R4-14/R4-15 (review round 4 mini-round): re-measured directly
+   against the live original (Playwright, certificates + clients, both
+   confirmed 288px) — the section's own box, from its actual (negative-
+   margin-shifted) top edge to its bottom edge, is 288px TOTAL, not
+   288px of content *plus* another 96px of header-clearance stacked on
+   top. `min-height` was mistakenly adding var(--header-clearance) a
+   SECOND time: `margin-top: -96px` already does the one job that
+   value needs to do here (shifting the box up so its background
+   reaches the true viewport top, behind the floating header pill —
+   confirmed live: the original's header is also a fixed pill floating
+   over this exact section, not pushing it down in normal flow).
+   `padding-top` dropped from `64+96=160px` to plain
+   `var(--header-clearance)` (96px, matching where the header pill's
+   own reserved zone ends) — the old value's extra 64px is exactly
+   the source of R4-14's "86px of dead space under the H1". Policy is
+   NOT part of this fix — verified live it uses a dark textured hero
+   like the service pages, not this light variant, despite being
+   grouped with certificates/clients in the original bug report. */
 .section-page-head {
   margin-top: calc(-1 * var(--header-clearance));
-  padding: calc(64px + var(--header-clearance)) 0 40px;
-  min-height: calc(288px + var(--header-clearance));
+  padding: var(--header-clearance) 0 40px;
+  min-height: 288px;
   display: flex;
   align-items: center;
   background: var(--c-card);
