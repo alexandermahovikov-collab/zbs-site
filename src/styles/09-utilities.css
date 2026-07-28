@@ -111,7 +111,10 @@
 .dialog-title--sm { margin: 0; font-size: 22px; }
 
 /* Vacancies intro: mailto link styled like a primary text link */
-.link-accent { color: var(--c-blue); font-weight: 600; }
+/* Contrast-guard finding: --c-blue (#3B8EEB) on white is 3.36:1, below
+   AA's 4.5:1 for normal text — same swap already documented on
+   .section-label's own comment (--c-blue-deep hits 6.37:1/5.93:1). */
+.link-accent { color: var(--c-blue-deep); font-weight: 600; }
 .vacancies-intro-text { color: var(--c-text-soft); margin: 10px 0 20px; }
 
 /* 404 page: thin decorative rule between the three language blocks */

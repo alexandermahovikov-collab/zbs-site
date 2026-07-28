@@ -57,6 +57,88 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
 
 .on-dark h1, .on-dark h2, .on-dark h3, .on-dark { color: var(--c-on-dark-strong); }
 
+/* Dark/gradient color-context rules (review round 3 "system root"
+   finding: V3 hero CTA navy-on-navy, V5 dim hero intro, V17 partners
+   H2 navy-on-navy, V24 contact hours dark-gray-on-navy, V32 consent
+   text unreadable on the blue CTA gradient — six separate findings,
+   all the same root cause: a component authored for a light/white
+   background was reused on a dark or bright-gradient background
+   without its foreground colors being re-asserted for that context.
+   Rather than patch each call site individually (and risk a seventh
+   instance nobody thought to check), every dark/gradient container
+   class re-asserts heading/body/link/muted-text colors here, once,
+   for every element that can land inside one — new dark sections
+   automatically inherit correct contrast instead of needing to
+   remember this. `.bg-dark`/`.section-dark-texture`/`.cta-inline` are
+   navy; `.cta-panel` is the brighter blue accent gradient — same
+   fix, different starting color, both need it. */
+.bg-dark h1, .bg-dark h2, .bg-dark h3, .bg-dark h4,
+.section-dark-texture h1, .section-dark-texture h2, .section-dark-texture h3, .section-dark-texture h4,
+.hero h1, .hero h2, .hero h3, .hero h4,
+.cta-inline h1, .cta-inline h2, .cta-inline h3, .cta-inline h4,
+.cta-panel h1, .cta-panel h2, .cta-panel h3, .cta-panel h4 {
+  color: var(--c-on-dark-strong);
+}
+.bg-dark .btn-primary, .section-dark-texture .btn-primary, .hero .btn-primary, .cta-inline .btn-primary {
+  /* V3: .btn-primary's default (var(--c-navy)) is the same family of
+     color as every dark-section background, so it reads as
+     essentially invisible there (~1.3:1 contrast, measured). The
+     accent blue token is what the live site actually uses for a
+     primary CTA sitting on a dark background. */
+  background: var(--c-blue);
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.bg-dark .btn-primary:hover, .section-dark-texture .btn-primary:hover, .hero .btn-primary:hover, .cta-inline .btn-primary:hover {
+  background: var(--c-yellow);
+  color: var(--c-navy);
+}
+.bg-dark .consent-row label, .section-dark-texture .consent-row label,
+.hero .consent-row label, .cta-inline .consent-row label, .cta-panel .consent-row label {
+  color: rgba(255,255,255,.75);
+}
+.bg-dark .consent-row a, .section-dark-texture .consent-row a,
+.hero .consent-row a, .cta-inline .consent-row a, .cta-panel .consent-row a {
+  color: #fff;
+  text-decoration-color: rgba(255,255,255,.55);
+}
+.bg-dark .contact-hours, .section-dark-texture .contact-hours, .hero .contact-hours {
+  color: rgba(255,255,255,.8);
+}
+/* Contrast-guard finding (scripts/selfcheck.js, added this round):
+   `.on-dark .section-label`/`.on-dark .check-list li`/`.on-dark
+   .btn-outline` already existed in the stylesheet as the "correct"
+   fix for this exact class of bug — but `.on-dark` is never actually
+   applied to any element anywhere in the templates (checked: zero
+   matches), so those three rules were dead code and every section
+   label / check-list item / outline button inside a real dark section
+   was still rendering with its light-background colors the whole
+   time. Re-targeted at the classes actually used in markup. */
+.bg-dark .section-label, .section-dark-texture .section-label, .hero .section-label, .cta-inline .section-label, .cta-panel .section-label {
+  color: var(--c-blue-soft);
+}
+.bg-dark .check-list li, .section-dark-texture .check-list li, .hero .check-list li, .cta-inline .check-list li {
+  color: rgba(255,255,255,.85);
+}
+.bg-dark .btn-outline, .section-dark-texture .btn-outline, .hero .btn-outline, .cta-inline .btn-outline {
+  color: #fff;
+  border-color: var(--c-border-dark);
+}
+.bg-dark .btn-outline:hover, .section-dark-texture .btn-outline:hover, .hero .btn-outline:hover, .cta-inline .btn-outline:hover {
+  background: var(--c-yellow);
+  color: var(--c-navy);
+  border-color: var(--c-yellow);
+}
+
+/* V33 (review round 3): two-tone heading accent span — see
+   twoToneHeading() in components.js ("Наш портфель"/"Наши
+   сертификаты") and the About hero's h1Parts accent word ("краткую
+   историю"). Brighter on dark backgrounds for the same contrast
+   reasons as everything else in this block. */
+.heading-accent { color: var(--c-blue); }
+.hero .heading-accent, .bg-dark .heading-accent, .section-dark-texture .heading-accent {
+  color: var(--c-blue-soft);
+}
+
 /* M12 (review round 1): a couple of spots used <h3> immediately under
    <h1> with no intervening <h2> purely to get a smaller visual size,
    which fails the "no skipped heading level" a11y check. This class
