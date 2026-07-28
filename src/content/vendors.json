@@ -6,7 +6,10 @@
     "logo": "paloalto.svg",
     "mono": false,
     "w": 391,
-    "h": 71
+    "h": 71,
+    "badgeMark": "paloalto-mark.png",
+    "badgeW": 293,
+    "badgeH": 238
   },
   "sentinelone": {
     "name": "SentinelOne",
@@ -15,7 +18,10 @@
     "logo": "sentinelone.svg",
     "mono": false,
     "w": 2363,
-    "h": 399
+    "h": 399,
+    "badgeMark": "sentinelone-mark.png",
+    "badgeW": 224,
+    "badgeH": 200
   },
   "fortinet": {
     "name": "Fortinet",
@@ -24,7 +30,8 @@
     "logo": "fortinet.svg",
     "mono": false,
     "w": 4267,
-    "h": 517
+    "h": 517,
+    "badgeText": true
   },
   "dnssense": {
     "name": "DNSSense",
@@ -33,7 +40,10 @@
     "logo": "dnssense.png",
     "mono": false,
     "w": 420,
-    "h": 68
+    "h": 68,
+    "badgeMark": "dnssense-mark.png",
+    "badgeW": 123,
+    "badgeH": 130
   },
   "thales": {
     "name": "Thales",
@@ -43,7 +53,8 @@
     "logoColor": "thales-color.svg",
     "mono": true,
     "w": 484,
-    "h": 57
+    "h": 57,
+    "badgeText": true
   },
   "dell": {
     "name": "DELL",
@@ -53,7 +64,8 @@
     "logoColor": "dell-color.svg",
     "mono": false,
     "w": 72,
-    "h": 9
+    "h": 9,
+    "badgeText": true
   },
   "huawei": {
     "name": "Huawei",
@@ -72,7 +84,10 @@
     "logo": "xfusion.svg",
     "mono": true,
     "w": 2339,
-    "h": 298
+    "h": 298,
+    "badgeMark": "xfusion-mark.png",
+    "badgeW": 177,
+    "badgeH": 120
   },
   "hpe": {
     "name": "HPE",
@@ -81,7 +96,10 @@
     "logo": "hpe.svg",
     "mono": false,
     "w": 424,
-    "h": 177
+    "h": 177,
+    "badgeMark": "hpe-mark.png",
+    "badgeW": 289,
+    "badgeH": 88
   },
   "hp": {
     "name": "HP",
@@ -122,7 +140,10 @@
     "logo": "veeam.svg",
     "mono": false,
     "w": 419,
-    "h": 75
+    "h": 75,
+    "badgeMark": "veeam-mark.png",
+    "badgeW": 304,
+    "badgeH": 120
   },
   "commvault": {
     "name": "Commvault",
@@ -131,7 +152,10 @@
     "logo": "commvault.svg",
     "mono": false,
     "w": 1626,
-    "h": 267
+    "h": 267,
+    "badgeMark": "commvault-mark.png",
+    "badgeW": 106,
+    "badgeH": 120
   },
   "imperva": {
     "name": "Imperva",

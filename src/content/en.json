@@ -153,7 +153,8 @@
   },
   "ctaBlock": {
     "sectionLabel": "Request Form",
-    "title": "Get a personalized commercial proposal right now!"
+    "title": "Get a personalized commercial proposal right now!",
+    "titleParts": ["Get a personalized ", "commercial", " proposal right now!"]
   },
   "pages": {
     "home": {
@@ -339,6 +340,7 @@
       "testimonials": {
         "sectionLabel": "Clients",
         "title": "What Our Clients Say About Us",
+        "titleParts": ["What Our ", "Clients", " Say About Us"],
         "linkText": "View All",
         "items": [
           {
@@ -346,28 +348,32 @@
             "org": "Certification Association",
             "excerpt": "The Russian Register Certification Association thanks you for your successful long-term cooperation and expresses confidence in preserving the friendly relations that have been established...",
             "linkText": "Read Full Testimonial",
-            "letterFile": "letter_russky_registr.jpg"
+            "letterFile": "letter_russky_registr.jpg",
+            "logo": "testimonial_russky_registr.png"
           },
           {
             "name": "WorleyParsons",
             "org": "resources & energy",
             "excerpt": "WorleyParsons Kazakhstan hereby expresses its gratitude to Zerde Business Solutions for a fruitful and mutually beneficial partnership. We confirm that Zerde Business Solutions has been operating since 2006...",
             "linkText": "Read Full Testimonial",
-            "letterFile": "letter_worleyparsons_2016.jpg"
+            "letterFile": "letter_worleyparsons_2016.jpg",
+            "logo": "testimonial_worleyparsons.png"
           },
           {
             "name": "Mangistaumunaigas",
             "org": "Joint Stock Company",
             "excerpt": "By this letter, JSC Mangistaumunaigas recommends Zerde Business Solutions as a reliable and competent supplier of telecommunications equipment...",
             "linkText": "Read Full Testimonial",
-            "letterFile": "letter_mangistaumunaygas.jpg"
+            "letterFile": "letter_mangistaumunaygas.jpg",
+            "logo": "testimonial_mmg.png"
           },
           {
             "name": "Sberbank Russia",
             "org": "Joint Stock Company",
             "excerpt": "Zerde Business Solutions has been our supplier of telecommunications and IT equipment for 5 years. During this time, Zerde Business Solutions has demonstrated its ability to fully...",
             "linkText": "Read Full Testimonial",
-            "letterFile": "letter_sberbank.jpg"
+            "letterFile": "letter_sberbank.jpg",
+            "logo": "testimonial_sberbank.png"
           }
         ]
       }
@@ -1017,7 +1023,8 @@
           "Home",
           "Certificates"
         ],
-        "title": "Our Certificates"
+        "title": "Our Certificates",
+        "titleParts": ["Our ", "Certificates", ""]
       },
       "items": [
         {
@@ -1271,6 +1278,7 @@
       },
       "intro": {
         "title": "Want to Join Our Team?",
+        "titleParts": ["Want to Join Our ", "Team", "?"],
         "text": "Send your resume to:",
         "email": "o.medyntseva@zbs.kz",
         "whoTitle": "Who We're Looking For",
@@ -1281,6 +1289,7 @@
           "Creative, out-of-the-box thinkers"
         ],
         "offerTitle": "What We Offer",
+        "offerTitleParts": ["What We ", "Offer", ""],
         "offer": [
           "We set ambitious goals",
           "We provide opportunities for self-fulfillment",
@@ -1500,7 +1509,9 @@
           "title": "3. Subject of the Privacy Policy",
           "paragraphs": [
             "3.1. This Privacy Policy establishes the obligations of the Website Administration regarding non-disclosure and ensuring the confidentiality protection regime for personal data that the User provides at the request of the Website Administration when registering on the Website.",
-            "3.2. Personal data permitted for processing under this Privacy Policy is provided by the User by completing the registration form on the Website and includes the following information: 3.2.1. the User's last name and first name; 3.2.2. email address (e-mail).",
+            "3.2. Personal data permitted for processing under this Privacy Policy is provided by the User by completing the registration form on the Website and includes the following information:",
+            "3.2.1. the User's last name and first name;",
+            "3.2.2. email address (e-mail).",
             "3.3. The Website collects statistics on the IP addresses of its visitors. This information is used to identify and resolve technical problems and to monitor the legality of financial payments made.",
             "3.4. Any other personal information not specified above (purchase history, browsers and operating systems used, etc.) shall be securely stored and not disclosed, except in the cases provided for in clauses 5.2 and 5.3 of this Privacy Policy."
           ]
@@ -1548,7 +1559,10 @@
           "title": "7. Liability of the Parties",
           "paragraphs": [
             "7.1. The Website Administration, having failed to fulfill its obligations, shall be liable for losses incurred by the User in connection with the unlawful use of personal data, in accordance with the legislation of the Republic of Kazakhstan, except in the cases provided for in clauses 5.2, 5.3, and 7.2 of this Privacy Policy.",
-            "7.2. In the event of loss or disclosure of Confidential Information, the Website Administration shall not be liable if such confidential information: 7.2.1. Became public knowledge prior to its loss or disclosure. 7.2.2. Was received from a third party prior to its receipt by the Website Administration. 7.2.3. Was disclosed with the User's consent."
+            "7.2. In the event of loss or disclosure of Confidential Information, the Website Administration shall not be liable if such confidential information:",
+            "7.2.1. Became public knowledge prior to its loss or disclosure.",
+            "7.2.2. Was received from a third party prior to its receipt by the Website Administration.",
+            "7.2.3. Was disclosed with the User's consent."
           ]
         },
         {
