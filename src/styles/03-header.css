@@ -7,7 +7,9 @@
 
 .site-header {
   position: fixed;
-  top: 20px;
+  /* Round-3 live fact-check: pill floats ~12px from the viewport top
+     on the original, not 20px. */
+  top: 12px;
   left: 0;
   right: 0;
   z-index: 500;
@@ -153,17 +155,23 @@
   color: var(--c-navy);
 }
 
+/* V11 (review round 3): was a light-gray circle with a navy icon on
+   the white header pill — light-on-light, barely a button. The
+   original's burger is a dark navy circle with white lines. */
 .header-burger {
   display: none;
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--c-bg-light);
+  background: var(--c-navy);
+  color: #fff;
   border: none;
   align-items: center;
   justify-content: center;
+  transition: background-color var(--dur-hover) ease-in-out;
 }
+.header-burger:hover { background: var(--c-blue-deep); }
 .header-burger svg { width: 20px; height: 20px; }
 
 /* Overflow behaviour: container query collapses to burger when the pill
@@ -174,11 +182,24 @@
    just its icon. On the very narrowest real devices (≤360px, e.g. an
    iPhone SE at 320px wide) even logo + icon-only-phone + burger can't
    fit the pill's gap+padding — so the flex gap tightens there instead
-   of hiding anything further. */
+   of hiding anything further.
+   V13 (review round 3, major): both stages used to collapse at the
+   SAME 900px threshold, so the phone number's text vanished the
+   instant nav/lang/cta did — even at 768px/1024px container widths,
+   where logo + full phone text + burger alone measure ~728px and fit
+   with room to spare (verified: forced the text visible at 768 and
+   confirmed scrollWidth === clientWidth, i.e. genuinely no overflow —
+   docs/review_round_3.md V13). That violated §6.8's actual rule
+   ("collapse only once something truly doesn't fit"). Splitting the
+   phone-text collapse into its own, much narrower threshold means it
+   only disappears once logo+phone+burger alone are tight — which in
+   practice is true real mobile widths, not 768/1024. */
 @container (max-width: 900px) {
   .header-nav, .lang-switch, .header-cta { display: none; }
-  .header-phone .phone-text { display: none; }
   .header-burger { display: flex; }
+}
+@container (max-width: 460px) {
+  .header-phone .phone-text { display: none; }
 }
 @container (max-width: 360px) {
   .header-pill { gap: 10px; padding-left: 16px; }

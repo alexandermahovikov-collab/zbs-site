@@ -1,78 +1,65 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderSectionLabel, breadcrumbHero, renderInlineRequestForm, ctaPanelPattern } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderLightPageHead, ICONS } = require('../templates/components');
 const { breadcrumbJsonLd } = require('./service');
 
+// V8/V9/V12/V24 + the light-hero finding (review round 3): the
+// Contacts page had drifted the furthest from the original of any page
+// — a dark hero the live page doesn't have, hours in low-contrast gray
+// on that dark panel (V24), a self-invented 4-white-card layout instead
+// of the original's plain labelled text (V9), a duplicated/wrong CTA
+// heading instead of the shared one (V8), and only a bare "+7" phone
+// placeholder in the form (V12, fixed via the shared
+// modal.phonePlaceholder content field, not here). Rebuilt to match
+// docs/review_evidence/round3/crops/contacts_orig_b00_... byte for
+// byte: light page-head, "Адрес:"/"Номер телефона:"/"Почта:" labels
+// (no icons — see the V10 note below), addresses as one line per city
+// ("Алматы, <address>"), hours directly underneath in accent blue,
+// social icons, then the one shared CTA-with-form block (no
+// page-specific reimplementation of it any more).
+// V10 correction: the asset-export agent's live-site check found the
+// pin icon is used in the FOOTER address block only — the /contacts
+// page's own content block has no field icons at all on the live
+// site. Icons intentionally NOT added here; see renderFooter() in
+// components.js for the pin icon on the footer addresses instead.
 function render(ctx) {
   const p = ctx.dict.pages.contacts;
   const site = ctx.dict.site;
-  const m = ctx.dict.modal;
+  const social = ctx.dict.footer.social;
+  const socialIcon = { LinkedIn: ICONS.linkedin, Instagram: ICONS.instagram, Facebook: ICONS.facebook };
 
-  // M12 (review round 1): was <h3> directly under the page's <h1> with
-  // no <h2> in between (heading-order skip); <h2 class="heading--h3-size">
-  // keeps the same small visual size while fixing the semantic level —
-  // the later CTA heading ("Оставьте заявку") is also an <h2>, so both
-  // now sit as siblings under <h1>, which is valid nesting.
-  const officeCards = p.offices.map((o) => `<div class="contact-card reveal">
-        <h2 class="heading--h3-size">${esc(o.city)}</h2>
-        <div class="contact-field">
-          <div class="contact-field-label">${esc(p.addressLabel)}</div>
-          <div>${esc(o.address)}</div>
-        </div>
-      </div>`).join('\n      ');
+  const addressLines = p.offices.map((o) => `<div>${esc(o.city)}, ${esc(o.address)}</div>`).join('\n          ');
+  const hoursLines = p.hero.hours.map((h) => `<div>${esc(h)}</div>`).join('\n          ');
+  const socialLinks = social.map((s) => `<a href="${escAttr(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escAttr(s.name)}">${socialIcon[s.name] || ''}</a>`).join('\n          ');
 
   const body = `${renderHeader(ctx)}
   <main id="main">
-    <section class="hero hero--inner">
-      <div class="hero-wave-layer" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        ${breadcrumbHero(ctx, p.hero)}
-        <h1>${esc(p.hero.title)}</h1>
-        <div class="hero-lead u-border-none-p0">
-          <div class="contact-hours">
-            ${p.hero.hours.map((h) => `<div>${esc(h)}</div>`).join('\n            ')}
+    ${renderLightPageHead(ctx, p.hero)}
+
+    <section class="section bg-white section--tight">
+      <div class="container">
+        <div class="contact-info reveal">
+          <div class="contact-info-field">
+            <div class="contact-field-label">${esc(p.addressLabel)}</div>
+            <div class="contact-info-addresses">${addressLines}</div>
+            <div class="contact-hours">${hoursLines}</div>
+          </div>
+          <div class="contact-info-field">
+            <div class="contact-field-label">${esc(p.phoneLabel)}</div>
+            <a class="contact-info-value" href="${escAttr(site.phoneHref)}">${esc(site.phone)}</a>
+          </div>
+          <div class="contact-info-field">
+            <div class="contact-field-label">${esc(p.emailLabel)}</div>
+            <a class="contact-info-value" href="mailto:${escAttr(site.email)}">${esc(site.email)}</a>
+          </div>
+          <div class="contact-social">
+          ${socialLinks}
           </div>
         </div>
       </div>
     </section>
 
-    <div class="wave-transition is-white">
-      <section class="section bg-white">
-        <div class="container">
-          <div class="contact-grid reveal-stagger">
-            ${officeCards}
-          </div>
-          <div class="grid grid--2 u-mt-20">
-            <div class="contact-card reveal">
-              <div class="contact-field">
-                <div class="contact-field-label">${esc(p.phoneLabel)}</div>
-                <a href="${escAttr(site.phoneHref)}">${esc(site.phone)}</a>
-              </div>
-            </div>
-            <div class="contact-card reveal">
-              <div class="contact-field">
-                <div class="contact-field-label">${esc(p.emailLabel)}</div>
-                <a href="mailto:${escAttr(site.email)}">${esc(site.email)}</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <section class="section bg-dark section-dark-texture">
-      <div class="hero-wave-layer" aria-hidden="true"></div>
-      <div class="container reveal">
-        ${renderSectionLabel(ctx, ctx.dict.ctaBlock.sectionLabel, 'icon_form.gif')}
-        <div class="cta-panel">
-          ${ctaPanelPattern(ctx)}
-          <div class="cta-panel-grid">
-            <h2>${esc(m.title)}</h2>
-            <div>${renderInlineRequestForm(ctx, 'contacts')}</div>
-          </div>
-        </div>
-      </div>
-    </section>
+    ${renderCtaFormBlock(ctx)}
   </main>
   ${renderFooter(ctx)}
   ${renderRequestModal(ctx)}`;

@@ -3,56 +3,100 @@ const { esc, escAttr } = require('../templates/util');
 const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, breadcrumbHero, ICONS } = require('../templates/components');
 const { breadcrumbJsonLd } = require('./service');
 
+// V14/V15/V22 (review round 3): the original's About page is ONE
+// continuous dark navy section running from the hero straight through
+// the values cards and the history timeline (docs/review_evidence/
+// round3/crops/about_orig_b00/b01_...) — ours had chopped that into
+// hero (dark) + values (white card-chrome) + timeline (light-gray
+// card-chrome), three visually disconnected blocks. Also restores the
+// "Ознакомиться с нашей командой" link (V14, present on the live page,
+// missing from ours entirely) and replaces the flattened single-row
+// timeline (V15 — 8 items squeezed into one unscrollable row) with a
+// horizontally-scrollable strip (all breakpoints) plus a 3-column wrap
+// at tablet width, matching the original's carousel-like presentation
+// without requiring hand-built prev/next controls.
 function render(ctx) {
   const p = ctx.dict.pages.about;
 
-  const valueCards = p.values.items.map((v) => `<div class="value-card reveal">
-        <span class="check-icon u-flex-shrink-0">${ICONS.check}</span>
-        <span>${esc(v)}</span>
-      </div>`).join('\n      ');
+  const h1 = p.hero.h1Parts
+    ? `${esc(p.hero.h1Parts[0])}<span class="heading-accent">${esc(p.hero.h1Parts[1])}</span>${esc(p.hero.h1Parts[2])}`
+    : esc(p.hero.h1);
 
-  const timelineItems = p.timeline.items.map((t) => `<div class="timeline-item reveal">
+  // Icons sourced live (sanctioned, ORCHESTRATION/A4 — see
+  // docs/improvements.md) from the original's own 6 value-card icons,
+  // matched to our content array by MEANING (our array's item order
+  // doesn't match the live page's DOM order, so a positional 1:1 copy
+  // would have mismatched icons/text) — assets/icons/value_1..5.svg
+  // (yellow outline, static) + value_6 (gear, animated GIF, same
+  // lazy-load treatment as every other decorative icon on the site).
+  const VALUE_ICON_FILES = [
+    'value_1.svg', // wallet+check — "price/quality ratio"
+    'value_2.svg', // crown — "business reputation"
+    'value_3.svg', // star — "quality standard"
+    'value_6.gif', // gear — "technical support" (animated)
+    'value_5.svg', // two people — "flexible approach to clients"
+    'value_4.svg'  // thumbs-up — "reliable relationships"
+  ];
+  const valueCards = p.values.items.map((v, i) => {
+    const file = VALUE_ICON_FILES[i % VALUE_ICON_FILES.length];
+    const isGif = file.endsWith('.gif');
+    const url = `${ctx.assets}icons/${file}`;
+    const icon = isGif
+      ? `<img class="value-icon lazy-gif" data-src="${escAttr(url)}" alt="" width="28" height="28"><noscript><img class="value-icon" src="${escAttr(url)}" alt="" width="28" height="28"></noscript>`
+      : `<img class="value-icon" src="${escAttr(url)}" alt="" width="28" height="28" loading="lazy">`;
+    return `<div class="value-card-dark reveal">
+        <span class="u-flex-shrink-0">${icon}</span>
+        <span>${esc(v)}</span>
+      </div>`;
+  }).join('\n      ');
+
+  const timelineItems = p.timeline.items.map((t) => `<div class="timeline-item-dark reveal">
+        <span class="timeline-dot" aria-hidden="true"></span>
         <div class="timeline-date">${esc(t.date)}</div>
         <div class="timeline-text">${esc(t.text)}</div>
       </div>`).join('\n      ');
 
   const body = `${renderHeader(ctx)}
   <main id="main">
-    <section class="hero hero--inner">
+    <section class="hero hero--inner about-hero-continuous">
       <div class="hero-wave-layer" aria-hidden="true"></div>
       <div class="container hero-inner">
         ${breadcrumbHero(ctx, p.hero)}
         <div class="hero-grid">
-          <h1>${esc(p.hero.h1)}</h1>
+          <h1>${h1}</h1>
           <div class="hero-lead">
             <p>${esc(p.hero.intro)}</p>
+            <!-- V14, corrected per live fact-check: the original's
+                 "Ознакомиться с нашей командой" is a plain anchor link
+                 to #team, which lands on the CTA/form section near the
+                 bottom of the page — there is no dedicated team-roster
+                 section anywhere on the live site, and no icon was
+                 found next to the link either. Reproduced exactly as
+                 that (real link + real anchor target, see
+                 renderCtaFormBlock(ctx, 'team') below), not invented. -->
+            ${p.hero.teamLink ? `<a class="about-team-link" href="#team">${esc(p.hero.teamLink)}</a>` : ''}
           </div>
         </div>
       </div>
-    </section>
 
-    <div class="wave-transition is-white">
-      <section class="section bg-white">
-        <div class="container">
-          ${renderSectionLabel(ctx, p.values.sectionLabel, 'icon_about.gif')}
-          <div class="values-grid reveal-stagger">
-            ${valueCards}
-          </div>
+      <div class="container u-mt-40">
+        ${renderSectionLabel(ctx, p.values.sectionLabel, 'icon_about.gif')}
+        <div class="values-grid-dark reveal-stagger">
+          ${valueCards}
         </div>
-      </section>
-    </div>
+      </div>
 
-    <section class="section bg-light">
-      <div class="container">
+      <div class="container u-mt-40">
         ${renderSectionLabel(ctx, p.timeline.sectionLabel, 'icon_about.gif')}
         <h2 class="reveal">${esc(p.timeline.title)}</h2>
-        <div class="timeline reveal-stagger timeline-card">
+        <p class="timeline-scroll-hint reveal">${esc(p.timeline.scrollHint || '')}</p>
+        <div class="timeline-dark reveal-stagger">
           ${timelineItems}
         </div>
       </div>
     </section>
 
-    ${renderCtaFormBlock(ctx)}
+    ${renderCtaFormBlock(ctx, 'team')}
   </main>
   ${renderFooter(ctx)}
   ${renderRequestModal(ctx)}`;

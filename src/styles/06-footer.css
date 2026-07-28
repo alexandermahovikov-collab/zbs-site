@@ -26,23 +26,28 @@
 
 .footer-brand img { height: 30px; margin-bottom: 18px; }
 .footer-tagline { font-size: 14px; line-height: 1.6; max-width: 26ch; color: rgba(255,255,255,.55); }
+/* A2 (review round 3, arbitrage — decided by Alexander): yellow
+   filled circles by default (not just on hover), order Instagram /
+   LinkedIn / Facebook (see components.js's f.social data / renderFooter
+   — order comes from content dict, this is just styling), position as
+   in the original (brand column). */
 .footer-social { display: flex; gap: 12px; margin-top: 22px; }
 .footer-social a {
   width: 38px; height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--c-border-dark);
+  background: var(--c-yellow);
+  border: 1px solid var(--c-yellow);
   display: flex; align-items: center; justify-content: center;
-  transition: background-color var(--dur-hover) ease-in-out, border-color var(--dur-hover) ease-in-out;
+  transition: background-color var(--dur-hover) ease-in-out, transform var(--dur-hover) ease-in-out;
 }
-.footer-social a:hover { background: var(--c-yellow); border-color: var(--c-yellow); }
-.footer-social a:hover svg { color: var(--c-navy); }
+.footer-social a:hover { background: #fff; border-color: #fff; transform: translateY(-2px); }
 /* `color`, not `fill`/`stroke` directly — the icon markup uses
    fill/stroke="currentColor" on its own shapes (see ICONS in
    components.js), so setting `color` here lets both solid-fill icons
    (LinkedIn/Facebook) and stroke-outline icons (Instagram) resolve to
    the same color without one rule accidentally overriding the other
    icon's `fill="none"`. */
-.footer-social svg { width: 16px; height: 16px; color: #fff; }
+.footer-social svg { width: 16px; height: 16px; color: var(--c-navy); }
 
 .footer-col-title {
   font-size: 12px;
@@ -55,11 +60,22 @@
 .footer-links { display: flex; flex-direction: column; gap: 12px; }
 .footer-links a { font-size: 14.5px; color: rgba(255,255,255,.72); transition: color var(--dur-link) ease-in-out; }
 .footer-links a:hover { color: #fff; }
+/* Round-3 live fact-check: the МЕНЮ column specifically renders as 2
+   sub-columns at tablet width (768) on the original — every other
+   footer column (УСЛУГИ, etc.) stays single-column there, and МЕНЮ
+   itself goes back to single-column at both mobile and desktop. A
+   narrow, specific range rather than the usual "wider = more
+   columns" pattern, but that's what's actually on the live site. */
+@media (max-width: 900px) and (min-width: 561px) {
+  .footer-links--menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 12px; }
+}
 
 .footer-contacts { display: flex; flex-direction: column; gap: 16px; }
 .footer-contacts a { font-size: 15px; color: #fff; font-weight: 500; }
-.footer-address { font-size: 13.5px; color: rgba(255,255,255,.55); line-height: 1.5; }
+.footer-address { display: flex; gap: 8px; font-size: 13.5px; color: rgba(255,255,255,.55); line-height: 1.5; }
 .footer-address strong { display: block; color: rgba(255,255,255,.75); font-weight: 500; margin-bottom: 2px; }
+.footer-address-icon { flex: 0 0 auto; width: 10px; height: 12px; margin-top: 4px; color: var(--c-blue-soft); }
+.footer-address-icon svg { width: 100%; height: 100%; }
 
 .footer-bottom {
   border-top: 1px solid var(--c-border-dark);

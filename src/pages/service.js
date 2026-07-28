@@ -1,15 +1,28 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, breadcrumbHero, chip, checkList, ICONS } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, breadcrumbHero, chip, checkList, twoToneHeading, ICONS } = require('../templates/components');
 
 /** Generic renderer shared by information / servers / storage / backup pages. */
 function render(ctx) {
   const p = ctx.dict.pages[ctx.pageKey];
 
+  // V20 (review round 3, major): white/mono vendor logos (xFusion,
+  // H3C) on the white `.hero-badge` circle rendered white-on-white.
+  // H3C already has a `logoColor` asset (assets/logos_vendors/
+  // h3c-color.svg) — preferred here when present. xFusion has no
+  // color variant anywhere (verified — neither design_assets nor a
+  // Wikimedia Commons wordmark exists for it), so for a vendor that's
+  // mono *and* has no color alternative, the badge itself gets a dark
+  // circle instead (`.hero-badge--dark`) so its white logo is visible
+  // against navy rather than invisible against white — the fallback
+  // pattern the orchestrator asked for.
   const badges = p.hero.partnerBadges.map((vk) => {
     const v = ctx.vendors[vk];
     if (!v) return '';
-    return `<div class="hero-badge" title="${escAttr(v.name)}">${v.logo ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy">` : `<span class="hero-badge-fallback-text">${esc(v.name)}</span>`}</div>`;
+    const logoFile = v.logoColor || v.logo;
+    const needsDarkBadge = v.mono && !v.logoColor;
+    const badgeClass = needsDarkBadge ? ' hero-badge--dark' : '';
+    return `<div class="hero-badge${badgeClass}" title="${escAttr(v.name)}">${logoFile ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(logoFile)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy">` : `<span class="hero-badge-fallback-text">${esc(v.name)}</span>`}</div>`;
   }).join('\n        ');
 
   const solutionCards = p.solutions.cards.map((c) => {
@@ -24,12 +37,18 @@ function render(ctx) {
 
   const portfolioCards = p.portfolio.items.map((item, idx) => {
     const v = ctx.vendors[item.vendor];
-    const logoInner = v && v.logo
-      ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(item.name)}" width="${v.w}" height="${v.h}" loading="lazy">`
+    const portfolioLogoFile = v && (v.logoColor || v.logo);
+    const logoInner = portfolioLogoFile
+      ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(portfolioLogoFile)}" alt="${escAttr(item.name)}" width="${v.w}" height="${v.h}" loading="lazy">`
       : `<span class="logo-text">${esc(item.name)}</span>`;
     const modalId = `vendor-modal-${ctx.pageKey}-${idx}`;
+    // V16/V21 (review round 3): the original's "Подробнее" is a
+    // full-width FILLED navy pill, not the thin-bordered ghost/outline
+    // button we shipped (same ghost-button pattern found sitewide —
+    // vacancies' "Узнать больше", certificates/clients "Посмотреть
+    // все" — all switched to filled buttons in this pass).
     const trigger = item.modal
-      ? `<button type="button" class="btn btn-outline u-mt-auto" data-modal-target="${escAttr(modalId)}">${esc(p.portfolio.moreButton)}</button>`
+      ? `<button type="button" class="btn btn-primary btn-block" data-modal-target="${escAttr(modalId)}">${esc(p.portfolio.moreButton)}</button>`
       : '';
     // M1 (review round 1): the original's category pages (servers/
     // storage/backup) never show a caption under the portfolio-card
@@ -38,8 +57,18 @@ function render(ctx) {
     // caption is now optional per item so category pages can omit it
     // (see the content-dictionary fix in src/content/*.json).
     const caption = item.caption ? `<div class="portfolio-caption">${esc(item.caption)}</div>` : '';
+    // V21 (review round 3, blocker for SentinelOne/Fortinet): the old
+    // markup ran the logo and the name/caption text as one tight flex
+    // column with a negative top margin on the caption — for vendors
+    // with no logo file (text-fallback wordmark instead of an <img>)
+    // that negative margin pulled the caption straight onto the name,
+    // rendering them stacked on top of each other. The logo (or its
+    // text fallback) now always sits in its own fixed-height boxed
+    // area first, with a normal positive gap before the name/caption
+    // stack — no more overlap regardless of whether there's a real
+    // logo image or a text fallback.
     return `<div class="portfolio-card reveal">
-        <div class="portfolio-logo">${logoInner}</div>
+        <div class="portfolio-logo-box">${logoInner}</div>
         <div>
           <div class="portfolio-name">${esc(item.name)}</div>
           ${caption}
@@ -104,7 +133,7 @@ function render(ctx) {
     <section class="section bg-light">
       <div class="container">
         ${renderSectionLabel(ctx, p.portfolio.sectionLabel, 'icon_partners.gif')}
-        <h2 class="reveal">${esc(p.portfolio.title)}</h2>
+        <h2 class="reveal">${twoToneHeading(p.portfolio.title)}</h2>
         <div class="portfolio-grid reveal-stagger u-mt-32">
           ${portfolioCards}
         </div>

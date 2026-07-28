@@ -1,6 +1,6 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, chip, checkList, ICONS } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, chip, checkList, twoToneParts, ICONS } = require('../templates/components');
 
 function render(ctx) {
   const p = ctx.dict.pages.home;
@@ -61,7 +61,7 @@ function render(ctx) {
           </div>
         </div>
         <div class="service-card-bottom">
-          <a class="card-arrow" href="${escAttr(ctx.href(card.key))}" aria-hidden="true" tabindex="-1">${ICONS.arrow}</a>
+          <a class="card-arrow" href="${escAttr(ctx.href(card.key))}" aria-hidden="true" tabindex="-1">${ICONS.chevRight}</a>
         </div>
       </div>`;
   }).join('\n      ');
@@ -153,8 +153,22 @@ function render(ctx) {
     <section class="section bg-white" id="services">
       <div class="container">
         ${renderSectionLabel(ctx, p.services.sectionLabel, 'icon_services.gif')}
-        <h2 class="reveal">${esc(p.services.title)}</h2>
-        <div class="grid grid--4 reveal-stagger u-mt-40">
+        <!-- V33 (round 3, corrected per live fact-check): accent is the
+             key noun "продукты", not "и услуги" too — twoToneParts()
+             takes an explicit [before, accent, after] split rather
+             than the generic "everything after the first space"
+             heuristic, which would have wrongly colored "и услуги". -->
+        <h2 class="reveal">${p.services.titleParts ? twoToneParts(p.services.titleParts) : esc(p.services.title)}</h2>
+        <!-- V6 (review round 3): a 4-column grid holding exactly 5
+             cards (our reduced 5-category scope vs. the original's
+             11+) always leaves an orphan row with 3 empty slots — the
+             original doesn't hit this since it has enough cards to
+             fill full rows either way. 3 columns turns 5 into 3+2 (one
+             gap instead of three, reads as intentional) and, as a
+             side effect, gives each card ~35% more width, addressing
+             the same finding's "cards read smaller than the
+             original's" half. -->
+        <div class="grid grid--3 reveal-stagger u-mt-40">
           ${serviceCards}
         </div>
       </div>

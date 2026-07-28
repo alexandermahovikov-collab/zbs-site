@@ -1,6 +1,6 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, breadcrumbHero, ICONS } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, renderLightPageHead, twoToneHeading, ICONS } = require('../templates/components');
 const { breadcrumbJsonLd } = require('./service');
 
 function render(ctx) {
@@ -14,40 +14,40 @@ function render(ctx) {
 
   // Review round 2, "дешёвые ходы" (lcp-discovery-insight): the
   // first thumbnail is the actual LCP element on this page (largest
-  // above-the-fold content — the h1 sits in the dark hero above it and
-  // isn't the LCP candidate). Lighthouse flagged it as
+  // above-the-fold content — the h1 sits in the light page-head above
+  // it and isn't the LCP candidate). Lighthouse flagged it as
   // `priorityHinted:false, eagerlyLoaded:false` — shipped under the
   // same `loading="lazy"` as every other card in the grid, which is
   // right for cards 2+ (below the fold / later in the grid) but wrong
   // for the very first one. Textbook fix: only the first card skips
   // `loading="lazy"` and gets `fetchpriority="high"`; every other card
   // is unchanged.
-  const cards = p.items.map((it, idx) => `<button type="button" class="thumb-card reveal" data-gallery-index="${idx}">
+  // V18a (review round 3): the reviewer's own ruling — captions stay
+  // (an unlabelled 274x387 scan is unidentifiable and, for a screen
+  // reader, blank; that's an accessibility improvement, not a taste
+  // change), but the card "chrome" (background/radius/shadow) goes —
+  // the original is a dense bare grid of thumbnails, not a grid of
+  // white cards. `.thumb-bare` replaces `.thumb-card` for exactly
+  // that: same button/image/caption structure, no box styling.
+  const cards = p.items.map((it, idx) => `<button type="button" class="thumb-bare reveal" data-gallery-index="${idx}">
         <img src="${escAttr(ctx.assets)}certificates/thumbs/${escAttr(it.file.replace('.jpg', '.webp'))}" alt="${escAttr(it.name)} — ${escAttr(it.caption)}"${idx === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} width="220" height="293">
-        <div class="thumb-card-title">${esc(it.name)}</div>
-        <div class="thumb-card-caption">${esc(it.caption)}</div>
+        <div class="thumb-bare-title">${esc(it.name)}</div>
+        <div class="thumb-bare-caption">${esc(it.caption)}</div>
       </button>`).join('\n      ');
 
   const body = `${renderHeader(ctx)}
   <main id="main">
-    <section class="hero hero--inner">
-      <div class="hero-wave-layer" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        ${breadcrumbHero(ctx, p.hero)}
-        <h1>${esc(p.hero.title)}</h1>
+    ${renderLightPageHead(ctx, p.hero)}
+
+    <section class="section bg-white">
+      <div class="container" data-gallery='${escAttr(JSON.stringify(galleryData))}' data-gallery-target="cert-lightbox">
+        ${renderSectionLabel(ctx, p.hero.title, 'icon_certificates.gif')}
+        <h2 class="reveal">${twoToneHeading(p.hero.title)}</h2>
+        <div class="thumb-grid-bare reveal-stagger u-mt-32">
+          ${cards}
+        </div>
       </div>
     </section>
-
-    <div class="wave-transition is-white">
-      <section class="section bg-white">
-        <div class="container" data-gallery='${escAttr(JSON.stringify(galleryData))}' data-gallery-target="cert-lightbox">
-          ${renderSectionLabel(ctx, p.hero.title, 'icon_certificates.gif')}
-          <div class="grid grid--4 reveal-stagger">
-            ${cards}
-          </div>
-        </div>
-      </section>
-    </div>
 
     ${renderCtaFormBlock(ctx)}
   </main>
