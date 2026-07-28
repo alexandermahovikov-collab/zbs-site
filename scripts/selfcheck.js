@@ -50,19 +50,26 @@ const DEFAULT_PAGES = [
 // whole duplicated heading block (R4-2), and clients/index.html's logo
 // grid tiles grew to their correct size (R4-1) — all real, reviewed,
 // intentional height changes, not drift.
+// Re-measured again for the round-4 mini-round (R4-11/R4-14/R4-15/CLS):
+// certificates/clients/contacts dropped ~100px each (.section-page-head
+// 384->288, R4-14/R4-15); about grew (~230->260px value cards + ~56px
+// timeline medallions, R4-11/V15); information/servers/storage/backup/
+// data-protection shifted a few px from the .hero-breadcrumb min-height
+// CLS fix (04-hero.css) reserving a bit more space than some pages'
+// content needs at rest.
 const GEOMETRY_BASELINE = {
   'index.html': 6300,
-  'information/index.html': 4739,
-  'servers/index.html': 4517,
-  'storage/index.html': 4971,
-  'backup/index.html': 4549,
-  'about/index.html': 2475,
-  'certificates/index.html': 3477,
-  'clients/index.html': 3494,
-  'contacts/index.html': 1977,
-  'vacancies/index.html': 2613,
-  'policy/index.html': 5557,
-  'data-protection/index.html': 4351
+  'information/index.html': 4766,
+  'servers/index.html': 4543,
+  'storage/index.html': 4998,
+  'backup/index.html': 4576,
+  'about/index.html': 2621,
+  'certificates/index.html': 3381,
+  'clients/index.html': 3398,
+  'contacts/index.html': 1881,
+  'vacancies/index.html': 2640,
+  'policy/index.html': 5584,
+  'data-protection/index.html': 4377
 };
 const GEOMETRY_TOLERANCE = 0.15;
 
