@@ -243,12 +243,24 @@ function minifyCss(css) {
     .trim();
 }
 
-/** Collapse whitespace between HTML tags (safe: never touches text inside
- * tags, attribute values, <pre>/<script>/<style> content is untouched
- * since we only collapse runs of whitespace that sit strictly between
- * '>' and '<'). */
+/** Strip HTML comments, then collapse whitespace between tags (safe:
+ * never touches text inside tags, attribute values; <pre>/<script>/
+ * <style> content is untouched since we only collapse runs of
+ * whitespace that sit strictly between '>' and '<').
+ *
+ * R5-7 (review round 5, major): every internal review-process comment
+ * (round numbers, finding IDs like "R4-5"/"V14", commit-message-style
+ * notes) was shipping to `dist/` verbatim — 136 KB across 37 files,
+ * visible to anyone via view-source, which REVIEW_CHECKLIST E2
+ * explicitly forbids ("нет ... внутренних заметок"). `src/` is where
+ * that history belongs; the built artifact isn't the place for it.
+ * The one exception is BUILD_SPEC §6.6's "PROD TODO" markers, which
+ * are *supposed* to ship (they're instructions for whoever wires up
+ * the real backend/analytics later) — those survive by name, same
+ * exception minifyJs() now applies to JS comments below. */
 function minifyHtml(html) {
-  return html.replace(/>\s+</g, '><');
+  const stripped = html.replace(/<!--([\s\S]*?)-->/g, (whole, text) => (/PROD TODO/i.test(text) ? whole : ''));
+  return stripped.replace(/>\s+</g, '><');
 }
 
 /** Conservative JS minifier (n7, review round 2): no bundler/dependency
@@ -293,16 +305,27 @@ function minifyJs(src) {
     const c = src[i];
     const c2 = i + 1 < n ? src[i + 1] : '';
 
-    // Line comment.
+    // Line comment. R5-7 (review round 5): BUILD_SPEC §6.5 requires
+    // "PROD TODO" markers to survive into the shipped bundle (they're
+    // the one comment type meant for whoever wires up the real
+    // backend later) — everything else gets dropped as before. Kept
+    // comments are emitted as their own line so they can't fuse with
+    // surrounding code.
     if (c === '/' && c2 === '/') {
+      const start = i;
       while (i < n && src[i] !== '\n') i++;
+      const text = src.slice(start, i);
+      if (/PROD TODO/i.test(text)) { out += '\n' + text + '\n'; }
       continue;
     }
-    // Block comment.
+    // Block comment — same PROD TODO exception as the line-comment case.
     if (c === '/' && c2 === '*') {
+      const start = i;
       i += 2;
       while (i < n && !(src[i] === '*' && src[i + 1] === '/')) i++;
       i += 2;
+      const text = src.slice(start, i);
+      if (/PROD TODO/i.test(text)) { out += '\n' + text + '\n'; }
       continue;
     }
     // String literal — copied verbatim, untouched.

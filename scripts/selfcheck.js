@@ -5,6 +5,7 @@
  * Chrome, verify console is clean, fonts/images load, nav works, zero
  * external requests. Usage: node scripts/selfcheck.js [urls...]
  */
+const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
@@ -57,19 +58,26 @@ const DEFAULT_PAGES = [
 // data-protection shifted a few px from the .hero-breadcrumb min-height
 // CLS fix (04-hero.css) reserving a bit more space than some pages'
 // content needs at rest.
+// Re-measured for review round 6: hero/footer/head padding fixes
+// (R5-9, R5-16, R5-27) shift every page a few px; contacts' 3-column
+// info-grid + trimmed head-to-content gap (R5-28) is the one real
+// structural change (1881->1624, -14%, still content-preserving —
+// same fields, just reflowed); vacancies' two-column hero (R5-33)
+// also shrinks total height since the lead paragraph no longer stacks
+// under the H1.
 const GEOMETRY_BASELINE = {
-  'index.html': 6300,
-  'information/index.html': 4766,
-  'servers/index.html': 4543,
-  'storage/index.html': 4998,
-  'backup/index.html': 4576,
-  'about/index.html': 2621,
-  'certificates/index.html': 3381,
-  'clients/index.html': 3398,
-  'contacts/index.html': 1881,
-  'vacancies/index.html': 2640,
-  'policy/index.html': 5584,
-  'data-protection/index.html': 4377
+  'index.html': 6349,
+  'information/index.html': 4732,
+  'servers/index.html': 4509,
+  'storage/index.html': 4964,
+  'backup/index.html': 4542,
+  'about/index.html': 2598,
+  'certificates/index.html': 3427,
+  'clients/index.html': 3358,
+  'contacts/index.html': 1624,
+  'vacancies/index.html': 2552,
+  'policy/index.html': 5550,
+  'data-protection/index.html': 4343
 };
 const GEOMETRY_TOLERANCE = 0.15;
 
@@ -148,7 +156,21 @@ const CONTRAST_EXCEPTIONS = [
   // to match the panel's other text, 3.36:1 (needs 4.5:1) — both a
   // hair under, same class of trade-off as `.btn-primary` above on the
   // identical background color.
-  '.cta-panel .heading-accent', '.cta-panel .section-label'
+  '.cta-panel .heading-accent', '.cta-panel .section-label',
+  // R5-28/R5-32 (review round 5): `/contacts/`'s working-hours text
+  // uses --c-blue (#3B8EEB) on white, measured directly from the live
+  // original (getComputedStyle on the live page's own hours text) —
+  // 3.36:1, a hair under 4.5:1. Same underlying color/ratio as the
+  // already-sanctioned `.btn-primary` trade-off above (3.37:1, white
+  // text on this identical blue) — same class of "matches the live
+  // original's exact color" exception, not a new deviation.
+  '.contact-hours',
+  // R5-29 (review round 5): `/policy/`'s "https://www.zbs.kz/"
+  // self-links use the same --c-blue-on-white — measured directly on
+  // the live original (getComputedStyle on its own zbs.kz link): same
+  // rgb(59,142,235), same 3.36:1. Identical trade-off class as the two
+  // exceptions above.
+  '.u-mw-900 p a'
 ];
 
 async function runGeometryGuard(page, rel) {
@@ -224,6 +246,32 @@ async function runUpscaleGuard(page) {
 
     return violations;
   }, UPSCALE_TOLERANCE);
+}
+
+// 4. INTERNAL-COMMENT GUARD (R5-7, review round 5, major) — the built
+// artifact shipped to the client is what "Просмотр кода страницы"
+// shows, and REVIEW_CHECKLIST §E2 is explicit: no internal notes in
+// `dist/`. Round 5 found 129 review-process HTML comments (round
+// numbers, finding IDs like "R4-5"/"V14", even Alexandr's name) baked
+// into every one of the 37 built pages — 136 KB total — because
+// `minifyHtml()` only ever collapsed whitespace, never stripped
+// comments. `build.js`'s `minifyHtml()` now strips every HTML comment
+// except ones containing "PROD TODO" (BUILD_SPEC §6.5/§6.6 requires
+// those to ship, as instructions for whoever wires up the real
+// backend/analytics later — the one comment type that's SUPPOSED to
+// be in `dist/`). This guard reads the raw built file directly (not
+// through the DOM — a browser never exposes comment nodes to the
+// normal accessible-content checks above, so this is the only guard
+// here that has to open the file itself) and fails on any survivor
+// that isn't the sanctioned exception, so a future regression in the
+// build pipeline (or a comment added straight into `dist/`, or a
+// non-PROD-TODO "TODO"/"NOTE" left in `src/` that leaks through) fails
+// the build instead of shipping silently again.
+function runCommentGuard(rel) {
+  const filePath = path.join(ROOT, 'dist', rel);
+  const html = fs.readFileSync(filePath, 'utf8');
+  const comments = html.match(/<!--[\s\S]*?-->/g) || [];
+  return comments.filter((c) => !/PROD TODO/i.test(c));
 }
 
 function relLuminance([r, g, b]) {
@@ -382,12 +430,14 @@ async function runContrastGuard(page) {
     const geometry = await runGeometryGuard(page, rel);
     const upscaleViolations = await runUpscaleGuard(page);
     const contrastViolations = await runContrastGuard(page);
+    const commentViolations = runCommentGuard(rel);
 
     const ok = consoleErrors.length === 0 && externalRequests.length === 0 && failedRequests.length === 0
       && h1Count === 1 && hasContent
       && (!geometry || geometry.ok)
       && upscaleViolations.length === 0
-      && contrastViolations.length === 0;
+      && contrastViolations.length === 0
+      && commentViolations.length === 0;
     console.log(`${ok ? 'OK  ' : 'FAIL'} ${rel}`);
     console.log(`     title: ${title}`);
     console.log(`     h1 count: ${h1Count}, body text length: ${bodyText.trim().length}`);
@@ -399,6 +449,7 @@ async function runContrastGuard(page) {
     if (geometry && !geometry.ok) { anyFail = true; }
     if (upscaleViolations.length) { console.log('     UPSCALE GUARD violations:'); upscaleViolations.forEach((v) => console.log('       - ' + v)); anyFail = true; }
     if (contrastViolations.length) { console.log('     CONTRAST GUARD violations:'); contrastViolations.forEach((v) => console.log('       - ' + v)); anyFail = true; }
+    if (commentViolations.length) { console.log('     INTERNAL-COMMENT GUARD violations:'); commentViolations.forEach((v) => console.log('       - ' + v.replace(/\s+/g, ' ').slice(0, 120))); anyFail = true; }
     await page.close();
   }
 
