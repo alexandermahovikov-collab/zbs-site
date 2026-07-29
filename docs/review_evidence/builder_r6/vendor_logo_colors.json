@@ -1,0 +1,7 @@
+{
+  "note": "Brand colors sampled directly from live-site-sourced raster renders of each vendor's own portfolio/backup-page logo tile (static.tildacdn.pro), used to fix R5-8's missing <style> fill blocks in the repo's SVG copies (design_assets/ untouched).",
+  "veeam": {"source": "static.tildacdn.pro/tild6462-6330-4961-b039-653962613364/Group_360.svg (rasterized)", "sampled_rgb": [0, 179, 54], "hex": "#00B336"},
+  "paloalto_chevron": {"source": "static.tildacdn.pro/tild3166-6463-4034-b136-613139393564/Group_321_1.png", "sampled_rgb": [240, 78, 35], "hex": "#F04E23"},
+  "commvault_wordmark_and_hex": {"source": "static.tildacdn.pro/tild6563-6538-4434-b531-336466643537/Group_359.png", "sampled_rgb": [13, 17, 35], "hex": "#0D1123 (rounded to #0E1124 in the fix)"},
+  "commvault_triangle": {"source": "static.tildacdn.pro/tild6563-6538-4434-b531-336466643537/Group_359.png", "sampled_rgb": [236, 51, 48], "hex": "#EC3330"}
+}

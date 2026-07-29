@@ -4,13 +4,13 @@ Zerde Business Solutions sells cybersecurity integration services, so the site i
 
 ## 1. Content-Security-Policy
 
-Delivered via `<meta http-equiv="Content-Security-Policy">` on every page (see `src/templates/layout.js`):
+Delivered via `<meta http-equiv="Content-Security-Policy">` on every page, computed fresh per page by `buildCSP()` (see `src/templates/layout.js`) — the shape is the same on every page, but `style-src`'s hash values are NOT (see below):
 
 ```
 default-src 'self';
 img-src 'self' data:;
 font-src 'self';
-style-src 'self';
+style-src 'self' 'sha256-<hash of this page's inlined CSS>' 'sha256-<hash of the deferred wave-texture noscript style>';
 script-src 'self';
 base-uri 'self';
 form-action 'self';
@@ -21,7 +21,22 @@ upgrade-insecure-requests
 Notes:
 
 - **No external origins anywhere.** `default-src 'self'` alone would block all third-party fetches; the only broadening is `img-src ... data:` (needed for nothing at the moment, kept as a safe, narrow allowance if a future inline SVG data-URI is needed).
-- **`style-src 'self'`, no `unsafe-inline` (tightened in review round 2, M10)**: round 1 shipped with `style-src 'self' 'unsafe-inline'` to cover ~40 static `style="..."` attributes scattered across the templates (one-off spacing/max-width/color tweaks). Review round 1 correctly pointed out that on a security vendor's own site, "we could remove it but didn't bother" is exactly the gap between an A and an A+ — so every one of those 40 declarations was moved into a named utility class in `src/styles/09-utilities.css` (loaded last in the CSS bundle so a single-purpose class reliably wins the cascade), and the directive was tightened. This wasn't a nonce/hash exercise (still correctly rejected — a nonce baked into a static file isn't a nonce) — it was simply moving static values from `style=""` to `class=""`, something that's always possible for values that don't depend on runtime data (which none of them did). Runtime JS (`src/js/main.js`) still uses `element.style.property = value` in a couple of places (the mobile nav-group toggle now uses `classList.toggle()` instead, but e.g. the request form's error-state styling is class-driven too) — none of that goes through the CSSOM in a way `style-src` restricts; the directive only governs `style` *attributes* parsed from markup and `<style>` elements, not individual property assignment via the CSSOM API.
+- **`style-src 'self'` plus per-page SHA-256 hashes, no `unsafe-inline` (round 2, M10 — corrected in round 6, R5-23).** Round 1 shipped with `'unsafe-inline'` to cover ~40 static `style="..."` attributes; round 2 moved every one of those into a named class in `src/styles/09-utilities.css` and dropped `unsafe-inline`. **What changed since round 2 and wasn't reflected here until now:** round 2's follow-up (B4) inlined the *entire* CSS bundle into a `<style>` tag on every page (eliminating a render-blocking external request — this is the single biggest lever behind the Performance jump from the 70s in early rounds to 94–99 today) and switched `style-src` to hash sources instead, computed at build time in `buildCSP()` (`src/templates/layout.js`) — the opposite of a nonce (a nonce baked into a static file isn't a nonce at all, and round 1's rejection of that idea still stands). This doc used to say the opposite of the actual mechanism (line "wasn't a nonce/hash exercise" — false as of round 2) and gave a `style-src 'self'` nginx snippet with **no hashes at all**, which would have **blocked every inline `<style>` and shipped a completely unstyled site** if anyone actually deployed it — the exact opposite of hardening. §2 below now carries real hashes taken from the current build (verified: `grep -o 'style-src[^;]*' dist/**/index.html` deduplicated, run again below).
+  - **Why there isn't just one hash pair for the whole site:** the inlined CSS embeds page-relative asset paths (`./assets/...` vs `../assets/...` vs `../../assets/...`, computed per page by `linkTo`/`assetsRel` in `src/templates/util.js` from how many directory levels deep the page sits), so the literal CSS text — and therefore its hash — differs by URL depth, not by page content. Exactly **3 depth levels** exist across the 36 language/page combinations (RU home at depth 0; RU inner pages + KZ/EN home at depth 1; KZ/EN inner pages at depth 2) plus the single language-agnostic `404.html`, which has only one `<style>` block (no deferred wave-texture noscript style) and so only one hash. **6 distinct hashes total**, not 2.
+  - **This list goes stale on every CSS edit.** Any change to `src/styles/*.css` changes every one of these hashes on the next `node build.js`. Regenerate before deploying a header-based config with:
+    ```bash
+    node build.js && python3 -c "
+    import re, html, glob
+    seen = set()
+    for f in glob.glob('dist/**/index.html', recursive=True) + ['dist/404.html']:
+        data = open(f, encoding='utf-8').read()
+        m = re.search(r'content=\"(default-src[^\"]*)\"', data)
+        for h in re.findall(r'sha256-[^\x27]*', html.unescape(m.group(1))):
+            seen.add(h)
+    print('\n'.join(sorted(seen)))
+    "
+    ```
+  - The meta tag (delivered fresh on every page, already correct) is the actual enforcement mechanism today; the header snippet in §2 is for a future production host that wants defense-in-depth at the edge too. **A header-level `style-src` that doesn't carry the exact same hash set as the page it's answering for will conflict with (not replace) the meta tag's policy** — CSP header and meta policies are enforced as an intersection, so a mismatched header would silently break every page's styling in production, which is precisely the failure mode this finding (R5-23) caught in the *previous* version of this doc.
 - **`script-src 'self'`**: only `assets/js/site.js` runs, no inline `<script>` tags, no `eval`, no `Function()`. This directive alone blocks injected `<script>` tags and inline event handlers even without `unsafe-inline` being present (it's absent, so inline JS is blocked).
 - **No `frame-ancestors` in the meta tag.** Per the CSP spec, `frame-ancestors`, `sandbox`, and `report-uri`/`report-to` are only honored when delivered via a real HTTP response header — a `<meta>` delivery is silently ignored **and produces a console warning** in every Chromium/Firefox build tested. Since BUILD_SPEC also requires zero console warnings on every page, keeping `frame-ancestors` in the meta tag would fail that bar for a directive that doesn't even work there. It is instead documented below as a required production header.
 
@@ -29,15 +44,24 @@ Notes:
 
 GitHub Pages serves static files with a fixed header set and does not allow custom response headers. If/when this site moves to a server Zerde controls (or Cloudflare in front of Pages), apply:
 
-**nginx**
+**nginx** — headers that don't depend on page content are safe as a single static block:
 ```nginx
 add_header X-Frame-Options "DENY" always;
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()" always;
 add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
-add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
 ```
+
+**`Content-Security-Policy` needs its own note — do not just copy the line below without reading it.** `style-src` here MUST carry every hash the current build actually produces (see the regeneration command in §1) or it will conflict with the meta tag's per-page policy and blank out the site's styling in production. As of this build (regenerate before using — CSS hashes are not stable across edits):
+```nginx
+add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'sha256-eXLzEOP4/zSr0QYHPsXyDtq9YbcgOBIjSHiWAthDsMs=' 'sha256-1Y1xvUov/s9CcBbpjid+M71aDQuuyxHzYryuNmeajxE=' 'sha256-+HqDP5UxC1rynIXYtnz+c/f5vnhinhfGRYrP778GAQE=' 'sha256-9dRc41B+vpNylNoxcjsU+ZggT7EhLmdEkXkhZwBOSfY=' 'sha256-GtF75cPCYXuGgSnWD9X4x89FZ04Ma15gUHgwHueIjA0=' 'sha256-Twm4Jqhr2prQ69Y/hmP4IjIXQK1IPrkCrnHeWaUB2Ik='; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
+```
+A calmer alternative that sidesteps the whole "hashes go stale" problem: **drop this header entirely** and let the per-page `<meta>` tag (already correct, already deployed, regenerated automatically by every `node build.js`) be the sole `style-src`/`default-src`/etc. enforcement, and only add a *server* header for the one directive that structurally cannot go in a meta tag at all — `frame-ancestors` — via a minimal header that doesn't touch `style-src`:
+```nginx
+add_header Content-Security-Policy "frame-ancestors 'none'" always;
+```
+This gets the one thing GitHub Pages can never provide (clickjacking protection) without taking on a hash list that silently rots the next time someone edits a CSS file and forgets this doc exists.
 
 **Cloudflare (Transform Rules / Workers)** — same header set as above, added as response headers; Cloudflare in front of GitHub Pages is the simplest path to get `frame-ancestors`/HSTS/X-Frame-Options live without leaving Pages.
 

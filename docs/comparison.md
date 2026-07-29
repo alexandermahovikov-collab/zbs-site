@@ -1,6 +1,30 @@
 # Comparison — new site vs. live zbs.kz
 
-**Round 2 rewrite (M14/M15).** Review round 1 found the round-1 version of this document optimistic and incomplete: it claimed Performance "84-87" against a measured 75-90 across all pages, claimed "Accessibility/Best Practices/SEO 100" as a blanket property when 6 pages actually scored a11y 98, never mentioned `404.html` at all (SEO 58 there), and only measured 5 of 36 pages, skewed toward the best performers. This version measures **all 37 files** (36 pages + `404.html`) and reports honest min/median/max, not a cherry-picked sample.
+**Round 6 update (2026-07-30, R5-24).** Review round 5 found this document's headline table still quoting round-2 numbers (Performance 98, Accessibility 100, LCP 2.33s) two repair rounds later, and — more importantly — that the current build measures materially different: Performance **94**, Accessibility **96**, LCP **3.0s**. Round 3's postmortem separately established that some of round 2's-era numbers were partly measured against a build with a rendering bug that artificially inflated Performance (empty sections skip paint work) — this document had never been corrected for either drift. The table immediately below is re-measured against the **current** build (this round's fixes included) using the exact methodology already documented further down (§Methodology): local `node scripts/serve.js` for our site, live `https://zbs.kz/` for the original, both same-day. The rest of this document (the full 37-page round-2 sweep, the B4/B5 optimization history, the LCP residual analysis) is **left as a historical record of round 2's work, not a current-acceptance measurement** — it predates rounds 3-6's visual repairs and R5-24's own finding is specifically that it must not be read as today's numbers. A full 37-page re-sweep at the current build was out of scope for this round (R5-24 asked for "home + 2 pages," not a full re-audit); doing one is a reasonable next step before a real production handoff.
+
+| Metric | **Our site** (ru, localhost, this build) | **zbs.kz** (live, same day) | Delta |
+|---|---|---|---|
+| Performance | **94** | 54 | +40 |
+| Accessibility | **96**\* | 89 | +7 |
+| Best Practices | **100** | 77 | +23 |
+| SEO | **100** | 92 | +8 |
+| LCP | **3.0 s** | 14.1 s | 4.7x faster |
+| CLS | **0** | 0 | both clean today |
+| Total page weight | ~260 KB (round-2 measurement, not re-run this pass) | 3,649 KB | ~14x lighter |
+| Network requests | ~21 (round-2 measurement, not re-run this pass) | 105 | ~5x fewer |
+
+\* Accessibility 96, not 100: one sanctioned brand-color trade-off (`.btn-primary`, white text on `#3B8EEB` = 3.37:1, the live original's own button color) — see `scripts/selfcheck.js`'s `CONTRAST_EXCEPTIONS` and `docs/review_round_5.md`. Every other accessibility check on this page passes.
+
+**Two more pages, same methodology, per R5-24's "home + 2 pages" ask** (both new measurements, no round-2 equivalent existed for these to compare against):
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| `/about/` | 99 | 100 | 100 | 100 | 2.1 s | 0 |
+| `/contacts/` | 99 | 96\* | 100 | 100 | 2.0 s | 0 |
+
+\* Same `.contact-hours` brand-color trade-off as the homepage's button (R5-28/R5-32 — the live original's own working-hours text color, `#3B8EEB` on white, 3.36:1), not a new issue.
+
+**Historical round-2 comparison (kept below for its methodology and optimization-history value, numbers not current):** Review round 1 found the round-1 version of this document optimistic and incomplete: it claimed Performance "84-87" against a measured 75-90 across all pages, claimed "Accessibility/Best Practices/SEO 100" as a blanket property when 6 pages actually scored a11y 98, never mentioned `404.html` at all (SEO 58 there), and only measured 5 of 36 pages, skewed toward the best performers. This version measures **all 37 files** (36 pages + `404.html`) and reports honest min/median/max, not a cherry-picked sample.
 
 **Update — финальный проход (2026-07-25, после round 2 review).** `font-display` was arbitraged back `optional` → `swap` (n1, `docs/review_round_2.md`), which changes the exact numbers in the "All 37 pages" sweep below — that table was captured under `optional` and was **not** re-run in full for the final pass (out of scope for what was a targeted spot-check, not a new full sweep — see `docs/review_round_2.md`'s "Ответ строителя (финальный проход)" for why). What **was** re-verified after the revert: a 6-page spot-check (home ×3 languages, both certificates pages, `/storage/` — the page that most exposed a font-swap CLS regression the revert reintroduced, since fixed via a metric-matched fallback font, see `01-tokens.css`) on the fully final build (swap + preload + compressed images + minified JS):
 

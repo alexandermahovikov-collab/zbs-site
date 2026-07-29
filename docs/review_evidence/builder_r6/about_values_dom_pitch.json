@@ -1,0 +1,14 @@
+{
+  "note": "Live /about page's 6 value-card icon+text items, measured by DOM position at ~1376px viewport width. Confirms the live row is a Tilda zero-block canvas wider than this site's own 1240px --container (used to explain why R5-3's card-width gap can't be fully closed within a uniform 6-column grid without breaking the site's shared container convention).",
+  "viewport_width": 1376,
+  "items_left_to_right": [
+    {"text": "Оптимальное соотношение цены", "left": 121},
+    {"text": "Безупречная деловая репутация", "left": 336},
+    {"text": "Гибкий подход", "left": 550},
+    {"text": "Осуществление технической поддержки", "left": 765},
+    {"text": "Высокий стандарт", "left": 979},
+    {"text": "Прочные и надежные", "left": 1191}
+  ],
+  "measured_pitch_px": [215, 214, 215, 214, 212],
+  "implied_row_width_px": "~1191 + card_width, exceeding this site's 1240px --container once card width is added"
+}
