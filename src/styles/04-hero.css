@@ -16,6 +16,20 @@
    the section's own background paint that top strip instead of
    leaving it to `body`. `.section-page-head` (light-hero pages, see
    V29) gets the identical treatment further down this file. */
+/* R5-16 (review round 5): `.hero-scroll-cue` (below) sits at
+   `bottom: calc(var(--r-wave)*2 + 20px)` = 132px, specifically chosen
+   (R4-5) to clear `.wave-transition`'s -112px overlap band with 20px
+   to spare — so the cue's own top edge lands 132+42(its height)=174px
+   above the hero's bottom edge. That's 14px MORE than this
+   padding-bottom (160px) reserves, i.e. on any page where the last
+   content element (here, the hero CTA button) runs all the way down
+   to the padding boundary, the cue's top 14px lands on top of it —
+   measured exactly 14px of vertical overlap with the "Получить
+   консультацию" button on mobile. Desktop/tablet don't show it only
+   because they have more incidental gap above the padding edge there,
+   not because the underlying math is different. Padding-bottom raised
+   to clear the cue's actual top edge (174px) with a small buffer,
+   fixing the root cause everywhere rather than one breakpoint. */
 .hero {
   position: relative;
   background: var(--grad-hero);
@@ -23,9 +37,23 @@
   overflow: hidden;
   margin-top: calc(-1 * var(--header-clearance));
   padding-top: calc(180px + var(--header-clearance));
-  padding-bottom: 160px;
+  padding-bottom: 182px;
 }
-.hero--inner { padding-top: calc(160px + var(--header-clearance)); padding-bottom: 110px; }
+/* R5-27 (review round 5): `.wave-transition`'s overlap is a fixed
+   `calc(var(--r-wave) * -2)` = -112px (see below), but this variant's
+   own padding-bottom reserved only 110px for it to land in — 2px too
+   little, on EVERY page using `.hero--inner` + `.wave-transition`
+   together, not just the two it was actually visible on. It only
+   became visible where the hero's own last line of text sits flush
+   against the padding-box's inner edge with no trailing margin of its
+   own to absorb the 2px overflow (measured exactly -2px on both
+   `/policy/` and `/vacancies/`, whose H1 is the last hero element with
+   nothing below it) — other `.hero--inner` pages have enough
+   incidental margin under their last hero element that the same 2px
+   overlap never touched a glyph. Padding-bottom raised past the
+   overlap depth with a small safety buffer so the mismatch can't
+   recur if wording/line-count changes again. */
+.hero--inner { padding-top: calc(160px + var(--header-clearance)); padding-bottom: 118px; }
 
 /* B5 (review round 1): this used to be sized with `inset: -30%`, which
    resolves against `.hero`'s own (content-driven) padding box — so

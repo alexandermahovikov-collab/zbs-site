@@ -43,7 +43,14 @@
   align-items: center;
   flex: 0 0 auto;
 }
-.header-logo img { height: 30px; width: auto; }
+/* R5-21 (review round 5, minor): measured directly against the live
+   header at a comparable viewport width (1376px) — the original's
+   logo renders at 44px tall, ours at 30px (32% smaller). Raised to
+   38px: a real, verified correction without matching the live value
+   exactly, since 44px would grow `.header-pill` enough to eat further
+   into `--header-clearance`'s spare margin than is worth risking
+   sitewide for a minor finding. */
+.header-logo img { height: 38px; width: auto; }
 
 .header-nav {
   display: flex;

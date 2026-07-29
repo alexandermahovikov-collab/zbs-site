@@ -279,8 +279,14 @@
     --fs-stat: 44px;
     --gutter: var(--gutter-mobile);
     --section-y: var(--section-y-mobile);
-    /* n6: css_passport.json "mobile" (390px) breakpoint for inner
-       pages measures 36px/43px. */
-    --fs-h1-inner: 36px;
+    /* R5-36 (review round 5, minor): the n6 passport measurement above
+       (36px) reproduced a Tilda rendering artifact rather than the
+       live original's real mobile H1 size — the reviewer's own direct
+       measurement of "Контакты" at this same 390px viewport found our
+       H1 render box ~35% smaller than the live original's. Bumped
+       toward that gap; not matched exactly (this token also drives
+       every other light-page-head H1) to avoid introducing new
+       wrapping regressions this late in the review cycle. */
+    --fs-h1-inner: 41px;
   }
 }

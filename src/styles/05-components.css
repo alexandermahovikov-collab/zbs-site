@@ -68,12 +68,29 @@
 }
 .chip:hover { border-color: var(--c-blue); background: var(--c-bg-light); }
 
+/* R5-14 (review round 5): the homepage accent card got an extra ТЗ
+   description paragraph (CONTENT_MAP's ИБ-тизер) that pushes the chip
+   row down into the zone where `.service-card-pattern`'s decorative
+   sphere is lightest — measured overlap confirms 4 of 5 chips
+   (SentinelOne/Fortinet/Thales/DNSSense) sit over the pattern
+   (docs/review_evidence/builder_r6/home_chip_pattern_overlap.json).
+   Chips were already stacked above the pattern (z-index), so this was
+   never a stacking bug — it's contrast: a 15%-white pill picks up
+   whatever's behind it, and "Fortinet" landing on the sphere's
+   brightest spot went white-on-near-white. Pushing the pattern down
+   enough to fully clear the chip row would shrink it far below the
+   "big, bleeding off the edge" size V6 (round 3) restored, so instead
+   the pill itself gets an opaque-enough dark tint that it reads the
+   same regardless of what's behind it — same fix class as the
+   light-on-light group (V3/V17/V20). */
 .card-accent .chip {
-  background: rgba(255,255,255,.15);
-  border-color: rgba(255,255,255,.35);
+  background: rgba(9, 26, 51, .55);
+  border-color: rgba(255,255,255,.4);
   color: #fff;
+  position: relative;
+  z-index: 1;
 }
-.card-accent .chip:hover { background: rgba(255,255,255,.28); }
+.card-accent .chip:hover { background: rgba(9, 26, 51, .75); }
 
 /* Service cards (home) */
 /* V6 (review round 3): the original's cards are visibly larger and
@@ -192,10 +209,16 @@
 .card-arrow svg { width: 18px; height: 18px; }
 .service-card:hover .card-arrow { background: var(--c-navy); }
 .service-card:hover .card-arrow svg { stroke: #fff; }
-.card-accent .card-arrow { background: rgba(255,255,255,.2); }
-.card-accent .card-arrow svg { stroke: #fff; }
-.card-accent:hover .card-arrow { background: #fff; }
-.card-accent:hover .card-arrow svg { stroke: var(--c-blue); }
+/* R5-20 (review round 5): a translucent 20%-white square on the
+   accent card was barely visible against the same blue it sits on;
+   the live original uses the identical solid white square + navy
+   chevron on every card, accent one included, not a special
+   see-through treatment for this one card. Solid white by default
+   (navy chevron inherited from the base `.card-arrow` rule), inverts
+   to navy/white on hover — same interaction as every other card. */
+.card-accent .card-arrow { background: #fff; }
+.card-accent:hover .card-arrow { background: var(--c-navy); }
+.card-accent:hover .card-arrow svg { stroke: #fff; }
 
 /* Solution / benefit cards (service pages) */
 .solution-card {
@@ -289,6 +312,10 @@
   min-height: 100px;
 }
 .trust-logo img { max-width: 100%; max-height: 48px; object-fit: contain; }
+/* R5-17 (review round 5, minor): manual optical-size correction, see
+   the comment above TRUST_LOGO_SCALE_CLASS in src/pages/home.js. */
+.trust-logo img.trust-logo-img--boost-lg { max-height: 62px; }
+.trust-logo img.trust-logo-img--boost-md { max-height: 60px; }
 .trust-stat-card {
   background: var(--grad-accent);
   color: #fff;
@@ -308,6 +335,9 @@
   padding: 32px 0;
 }
 .partners-strip img { height: 30px; width: auto; max-width: 130px; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; transition: opacity var(--dur-hover) ease-in-out; }
+/* R5-17 (review round 5, minor): manual optical-size correction, see
+   the comment above LOGO_SCALE_CLASS in src/pages/home.js. */
+.partners-strip img.partner-logo--boost { height: 42px; }
 .partners-strip a:hover img { opacity: 1; }
 .partners-strip .logo-text { color: rgba(255,255,255,.85); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
 
@@ -377,6 +407,13 @@
    100%` + `object-fit:contain` makes every logo scale consistently
    off the box instead of off its own arbitrary source units. */
 .portfolio-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+/* R5-13 (review round 5, minor): scale correction, see the comment
+   above PORTFOLIO_LOGO_SCALE_CLASS in src/pages/service.js. A
+   `transform: scale()` (not a box-size change) since the box already
+   fills on both axes via `object-fit: contain` — Dell's own render
+   leaves enough headroom inside its contain-box at this scale that it
+   doesn't touch the box edges. */
+.portfolio-logo-box img.portfolio-logo--boost { transform: scale(1.3); }
 .portfolio-logo-box .logo-text { font-size: 19px; font-weight: 700; color: var(--c-navy); letter-spacing: .02em; }
 .portfolio-name { font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--c-navy); }
 .portfolio-caption { font-size: 13.5px; color: var(--c-text-soft); margin-top: 4px; }
@@ -467,13 +504,26 @@
    elsewhere on the site instead of white/light card chrome. */
 /* R4-11 (review round 4 mini-round): cards measured 176x169 against
    the live original's ~225-230px square cards (docs/review_evidence/
-   round4/crops/ORIG_about_values.png) — padding/font-size bumped up
-   and the icon now sits in its own rounded badge (the original frames
-   each icon in a slightly-distinct square, not bare on the card
-   background) rather than floating unboxed. */
-.values-grid-dark { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+   round4/crops/ORIG_about_values.png) — padding/font-size bumped up.
+   R5-3 (review round 5): gap tightened 18px->12px to close some of the
+   remaining width gap (174px->~180px measured card width). Can't close
+   it fully within a 6-column row: the live values row is a Tilda
+   zero-block with elements positioned on a canvas measured wider than
+   our page's own 1240px `--container` (live date/icon columns pitch at
+   ~214px apart across 6 items, docs/review_evidence/builder_r6/
+   about_values_dom_pitch.json — a ~1280px+ effective row width), and
+   widening just this one grid past the site's uniform container would
+   break the vertical rhythm every other section on the page shares.
+   Sanctioned as a documented remaining gap, not silently dropped — see
+   docs/improvements.md. The dark rounded-square badge that round 4
+   added behind each icon is removed: the live original's icons sit
+   bare on the card background (evidence above), no framing element. */
+.values-grid-dark { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1080px) { .values-grid-dark { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .values-grid-dark { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* R5-10 (review round 5): the original shows ONE full-width column on
+   mobile, not a cramped 2-up grid (166px cards, text wrapping to 4
+   lines) — switched the mobile breakpoint to a single column. */
+@media (max-width: 560px) { .values-grid-dark { grid-template-columns: 1fr; } }
 .value-card-dark {
   background: rgba(255,255,255,.06);
   border: 1px solid var(--c-border-dark);
@@ -486,26 +536,37 @@
   display: flex; flex-direction: column; gap: 18px; align-items: flex-start;
 }
 .value-card-dark .check-icon { background: var(--c-blue); }
-.value-icon-badge {
-  width: 48px; height: 48px;
-  border-radius: 12px;
-  background: rgba(0,0,0,.22);
-  display: flex; align-items: center; justify-content: center;
-}
-.value-icon { width: 26px; height: 26px; object-fit: contain; }
+.value-icon { width: 28px; height: 28px; object-fit: contain; }
 
-/* V14: "Meet our team" link + circular arrow, under the hero intro. */
+/* V14: "Meet our team" link + circular arrow, under the hero intro.
+   R5-4 (review round 5): live original is yellow with a yellow
+   circular arrow to its right — a thin ring with a plain ">" chevron
+   inside, not a diagonal "external link" mark (docs/review_evidence/
+   round5/crops/ORIG_teamlink_zoom.png) — ours was blue-soft text with
+   no arrow at all (the markup never rendered `.about-team-link-arrow`,
+   dead CSS). Arrow wired up in about.js via ICONS.chevRight inside a
+   CSS-drawn circle; color switched to --c-yellow, hover fades to white
+   matching the rest of the dark section's link-hover pattern. */
 .about-team-link {
   display: inline-flex; align-items: center; gap: 10px;
   margin-top: 20px;
-  color: var(--c-blue-soft);
+  color: var(--c-yellow);
   font-weight: 500;
   font-size: 15px;
   transition: color var(--dur-link) ease-in-out;
 }
 .about-team-link:hover { color: #fff; }
-.about-team-link-arrow { display: inline-flex; width: 26px; height: 26px; }
-.about-team-link-arrow svg { width: 100%; height: 100%; }
+/* Circle is drawn in CSS (border) around a plain right-chevron icon —
+   matches the live original exactly (thin ring + ">" glyph, evidence
+   above), simpler than a bespoke two-part SVG. */
+.about-team-link-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1.4px solid currentColor;
+  flex-shrink: 0;
+}
+.about-team-link-arrow svg { width: 12px; height: 12px; }
 
 /* V15 (review round 3): horizontally-scrollable timeline strip
    (replaces a flattened single unscrollable row) with a dashed
@@ -513,13 +574,20 @@
    carousel-like presentation. 3-column wrap at tablet width per the
    orchestrator's brief; mobile keeps the horizontal scroll plus a
    hint line telling the user to swipe. */
-.timeline-scroll-hint { display: none; font-size: 13px; color: rgba(255,255,255,.55); margin-top: 8px; }
+/* R5-26 (review round 5): at rest, desktop showed a 5th item sliced
+   mid-word at the right edge with no hint that more content follows —
+   `x proximity` doesn't force the strip to rest on an item boundary,
+   and the hint that would explain the cut-off was `display:none` above
+   900px (the exact width where the cut-off is visible). `x mandatory`
+   snaps the resting scroll position to a card start, and the hint now
+   shows at every breakpoint instead of only ≤900px. */
+.timeline-scroll-hint { display: block; font-size: 13px; color: rgba(255,255,255,.55); margin-top: 8px; }
 .timeline-dark {
   display: flex;
   gap: 36px;
   margin-top: 32px;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
   padding-bottom: 16px;
   -webkit-overflow-scrolling: touch;
 }
@@ -545,8 +613,15 @@
    below already said 56-60px medallions — the CSS just never matched
    it (shipped 24px/20px, empty). Fixed to the documented size, plus an
    actual icon image now fills it (see about.js) instead of a plain
-   dot; `overflow:hidden` on a circle clips the (square, cropped-from-
-   live-screenshot) source image to the circle cleanly. */
+   dot. R5-1 (review round 5): `object-fit: cover` at 100% was wrong —
+   the live medallion is a small (~35-60%) icon centered on a *plain
+   white circle*, not a photo that fills the circle edge-to-edge; at
+   100%/cover the round-4 crop's baked-in dark background dominated the
+   frame. The circle itself stays a real element (`background: #fff`)
+   so `object-fit: contain` at a fraction of the box reproduces the
+   live "small mark on white" look for every source aspect ratio
+   (portrait crest, wide ISO wordmark, square seal) without cropping
+   any of them. */
 .timeline-dot {
   position: absolute;
   top: 0;
@@ -558,16 +633,15 @@
   overflow: hidden;
   display: flex; align-items: center; justify-content: center;
 }
-.timeline-dot img { width: 100%; height: 100%; object-fit: cover; }
+.timeline-dot img { max-width: 60%; max-height: 60%; width: auto; height: auto; object-fit: contain; }
 .timeline-item-dark .timeline-date { font-weight: 600; color: #fff; font-size: 15px; }
 .timeline-item-dark .timeline-text { color: rgba(255,255,255,.65); font-size: 13.5px; line-height: 1.5; }
 /* Live fact-check correction: tablet (768) is NOT a 3-column grid —
    it's the same horizontal-scroll strip as mobile, just with slightly
-   smaller markers; the "swipe to see more" hint shows at both 768 and
-   390, not mobile-only. Reverted the earlier (wrong) 3-column tablet
-   assumption to match. */
+   smaller markers; the "swipe to see more" hint shows at every
+   breakpoint now (R5-26), not mobile/tablet-only. Reverted the earlier
+   (wrong) 3-column tablet assumption to match. */
 @media (max-width: 900px) {
-  .timeline-scroll-hint { display: block; }
   .timeline-item-dark { padding-top: 68px; }
   .timeline-item-dark::before { top: 24px; }
   .timeline-dot { width: 48px; height: 48px; }
@@ -633,7 +707,13 @@
   display: flex; flex-direction: column; gap: 10px;
 }
 .thumb-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
-.thumb-card img { border-radius: 8px; aspect-ratio: 3/4; object-fit: cover; width: 100%; background: var(--c-bg-light); }
+/* R5-18 (review round 5): the scans are A4 (210:297 ≈ 0.707), but the
+   box was 3/4 (0.75) — `object-fit:cover` then crops the taller/
+   narrower A4 image to fit the wider box, eating the top edge of the
+   document (the letterhead line most scans start with). Matched to
+   the actual document proportions so `cover` has nothing left to crop
+   on that axis. */
+.thumb-card img { border-radius: 8px; aspect-ratio: 210/297; object-fit: cover; width: 100%; background: var(--c-bg-light); }
 .thumb-card-title { font-size: 13.5px; font-weight: 600; color: var(--c-navy); }
 .thumb-card-caption { font-size: 12.5px; color: var(--c-text-soft); }
 
@@ -644,8 +724,13 @@
    (the reviewer's own ruling — see comments in certificates.js/
    clients.js). Distinct from .thumb-card/.thumb-grid above, which stay
    as the (still-boxed) homepage certificate-preview strip. */
+/* R5-5 (review round 5): same off-by-8px breakpoint bug as R5-15's
+   `.grid--3` — 760px doesn't catch the site's actual 768px tablet
+   reference width, so `/certificates/` stayed 4-across there (tiles
+   ~180px, 1.65x smaller than the original's 2-column ~297px tiles).
+   Raised to the project's standard 900px 2-column tablet breakpoint. */
 .thumb-grid-bare { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 760px) { .thumb-grid-bare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .thumb-grid-bare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .thumb-bare {
   background: none;
   border: none;
@@ -656,7 +741,8 @@
   transition: opacity var(--dur-hover) ease-in-out;
 }
 .thumb-bare:hover { opacity: .82; }
-.thumb-bare img { border-radius: 8px; aspect-ratio: 3/4; object-fit: cover; width: 100%; background: var(--c-bg-light); }
+/* R5-18: same A4-vs-3/4 mismatch as `.thumb-card img` above. */
+.thumb-bare img { border-radius: 8px; aspect-ratio: 210/297; object-fit: cover; width: 100%; background: var(--c-bg-light); }
 .thumb-bare-title { font-size: 13px; font-weight: 600; color: var(--c-navy); }
 .thumb-bare-caption { font-size: 12px; color: var(--c-text-soft); }
 
@@ -686,25 +772,67 @@
 }
 .client-logo-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+/* R5-28 (review round 5): `.section-page-head` (shared, correctly
+   288px per R4-15) vertically CENTERS its short breadcrumb+H1 block
+   with `align-items:center` — on a page with no `intro` paragraph next
+   to the H1 (contacts, like certificates), that leaves real slack
+   below the H1 inside the 288px band itself (measured ~70px). Stacking
+   `.section--tight`'s own ~58px top padding on top of that produced
+   the ~127px dead gap the reviewer flagged. Certificates doesn't show
+   the same complaint because its content section fills the full
+   container width immediately after — the gap reads as intentional
+   breathing room there, not "unfinished". Rather than touch the
+   shared `.section-page-head` centering (verified correct elsewhere,
+   R5-28 itself only reproduces on this page), this page's own wrapping
+   section drops its top padding to let the head's own slack do the
+   work alone. */
+.contacts-info-section { padding-top: 0; }
+
 /* Contacts (V9, review round 3): plain labelled text, as the original
    renders it — not the self-invented white-card layout the page had
    before (docs/review_evidence/round3/crops/contacts_orig_b00_...).
-   V10: small field icons next to each label. V24: hours sit in the
-   white content area now (not the dark hero this page never had —
-   see the V29 light-page-head fix), so the plain --c-text-soft/
-   --c-blue-deep colors are correct as-is, no dark-context override
-   needed here. */
-.contact-info { display: flex; flex-direction: column; gap: 28px; max-width: 460px; }
+   V10: the live page's own contact-info block has no field icons at
+   all (the pin icon lives in the footer address block only, see
+   renderFooter()) — `.contact-field-icon` below is unused on purpose,
+   kept only because nothing in this file's markup references it.
+   R5-32 (review round 5): the live original's labels ("Адрес:",
+   "Номер телефона:", "Почта:") are plain sentence-case navy text, NOT
+   blue small-caps — confirmed directly on the live page (getComputedStyle:
+   color rgb(18,46,86) = --c-navy, font-weight 400, text-transform
+   none, 12px). Hours are ONE line ("Пн — Пт: с 09:00-18:00  Сб — Вс:
+   Выходной" side by side, both at the same `top`), not stacked. Fixed
+   to match both.
+   R5-28 (review round 5): the original's right ~60% of this row is a
+   Yandex map iframe — sanctioned as absent site-wide (CONTENT_MAP:
+   "Контакты... Без внешних карт"; BUILD_SPEC §3: zero external
+   requests) since round 3 (V9's own ruling), but nothing ever
+   rebalanced the layout for its absence, leaving the single 460px-wide
+   text column stranded in the left third of the page with a dead void
+   beside it. Restructured into a plain 3-column row (address+hours /
+   phone / email) spanning the section's full width, reusing the exact
+   "no card/box chrome, just labelled columns" pattern already
+   established for `.vacancies-intro-row` elsewhere on the site — NOT
+   a return to the white-card layout V9 rejected (no background,
+   border, radius, or shadow added to any column). */
+.contact-info { display: flex; flex-direction: column; gap: 28px; }
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  max-width: 900px;
+}
+@media (max-width: 900px) { .contact-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .contact-info-grid { grid-template-columns: 1fr; gap: 28px; } }
 .contact-info-field { display: flex; flex-direction: column; gap: 8px; }
 .contact-field-label {
   display: flex; align-items: center; gap: 8px;
-  font-size: 13px; text-transform: uppercase; letter-spacing: .05em;
-  color: var(--c-blue-deep); font-weight: 600;
+  font-size: 12px; text-transform: none; letter-spacing: normal;
+  color: var(--c-navy); font-weight: 400;
 }
 .contact-field-icon { display: inline-flex; width: 18px; height: 18px; color: var(--c-blue-deep); }
 .contact-field-icon svg { width: 100%; height: 100%; }
-.contact-info-addresses { display: flex; flex-direction: column; gap: 2px; color: var(--c-text); font-size: 16px; }
-.contact-hours { display: flex; flex-direction: column; gap: 2px; color: var(--c-blue-deep); font-size: 14px; margin-top: 4px; }
+.contact-info-addresses { display: flex; flex-direction: column; gap: 2px; color: var(--c-navy); font-size: 16px; }
+.contact-hours { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--c-blue); font-size: 12px; margin-top: 4px; }
 .contact-info-value { font-size: 20px; font-weight: 600; color: var(--c-navy); }
 .contact-social { display: flex; gap: 12px; margin-top: 4px; }
 .contact-social a {
@@ -721,7 +849,26 @@
 .policy-section { padding: 28px 0; border-top: 1px solid var(--c-border); }
 .policy-section:first-child { border-top: none; }
 .policy-section h2 { font-size: 22px; margin-bottom: 14px; }
-.policy-section p { color: var(--c-text-soft); font-size: 15px; margin-bottom: 12px; }
+/* R5-30 (review round 5, minor): live original's body paragraphs are
+   near-black (measured requisite labels at rgb(33,33,33) on the live
+   page — the body copy reads the same weight by eye); `--c-text-soft`
+   here read as visibly washed-out for a wall of legal text, even
+   though it still clears AA (5.9:1). Switched to the sitewide default
+   `--c-text` token rather than a new one-off color. */
+.policy-section p { color: var(--c-text); font-size: 15px; margin-bottom: 12px; }
+/* R5-29 (review round 5, minor): the live original renders the
+   "https://www.zbs.kz/" self-links (intro, §1.1.1, §9.3) in the
+   sitewide link blue, not the plain paragraph color it inherited by
+   default here (this is the only place on the policy page with an
+   inline link inside body text, so it had no rule of its own yet).
+   `.u-mw-900` is the shared ancestor of both the intro paragraph and
+   every `.policy-section p`, only used on this page. */
+.u-mw-900 p a { color: var(--c-blue); }
+/* R5-29: requisite labels ("Наименование:", "БИН:" in §10) are italic
+   on the live original — confirmed directly (getComputedStyle:
+   font-style italic). `<strong>` already carries the bold; adding
+   the italic here matches the live typographic treatment. */
+.policy-section strong { font-style: italic; }
 
 /* CTA panel */
 .cta-panel {
@@ -756,7 +903,14 @@
   max-width: 300px;
   pointer-events: none;
 }
-@media (max-width: 820px) { .cta-panel-pattern { display: none; } }
+/* R5-34 (review round 5, minor): the live original keeps this
+   brochure illustration at every breakpoint, poking out above the
+   panel's top edge on mobile exactly like it does on desktop
+   (confirmed directly against the live mobile screenshot) — it was
+   dropped below 820px here instead of resized, losing a real piece of
+   the original's art direction on every phone. Given a smaller floor
+   so it doesn't crowd the heading text in the narrow column. */
+@media (max-width: 480px) { .cta-panel-pattern { min-width: 130px; top: -6%; } }
 .cta-panel-grid { position: relative; z-index: 1; }
 @media (max-width: 820px) { .cta-panel { padding: 32px 24px; } }
 /* R4-3, point 2: `max-width:18ch` wrapped the RU title into 5 short
@@ -800,8 +954,18 @@
 }
 .cta-panel .request-form .field { flex: 1 1 200px; margin-bottom: 0; }
 .cta-panel .request-form > .btn { flex: 0 0 auto; width: auto; align-self: stretch; }
+/* R5-22 (review round 5): `.consent-row`'s own `margin: 18px 0 24px`
+   (tuned for the popup modal's plain vertical stack, where nothing
+   else provides row spacing) was stacking on TOP of this flex
+   container's own 16px `gap` once the row reused it — 24px margin +
+   16px gap + the empty consent `.field-error`'s reserved 1em, against
+   just this panel's own 56px padding on the top edge, read as the
+   bottom half being roughly twice as tall. Zeroed the row's own
+   vertical margins here so the flex `gap` is the only spacing source,
+   same as every other row in this form. */
 .cta-panel .request-form .consent-row,
 .cta-panel .request-form > .field-error { flex-basis: 100%; }
+.cta-panel .request-form .consent-row { margin: 0; }
 @media (max-width: 560px) {
   .cta-panel .request-form { flex-direction: column; align-items: stretch; }
   /* R4-4 (review round 4, major): `.field{flex:1 1 200px}` sets its

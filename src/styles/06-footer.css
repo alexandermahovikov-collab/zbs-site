@@ -77,9 +77,23 @@
 .footer-address-icon { flex: 0 0 auto; width: 10px; height: 12px; margin-top: 4px; color: var(--c-blue-soft); }
 .footer-address-icon svg { width: 100%; height: 100%; }
 
+/* R5-9 (review round 5): this element carries BOTH `.container` (which
+   sets `padding: 0 var(--gutter)` for the side gutters) and
+   `.footer-bottom` — two rules of equal specificity (0,1,0) on the
+   same element, `padding` is a shorthand so whichever rule comes later
+   in the concatenated stylesheet wins *outright* (not just the
+   properties it mentions), and 06-footer.css is concatenated after
+   02-base.css. That silently zeroed the side gutters below the
+   breakpoint where `max-width` stops constraining the box (desktop
+   masks it because centering leaves visual margin anyway) — same
+   mechanism as the V1 regression in round 3 (two same-specificity
+   rules on one element, cascade order picks a shorthand winner).
+   Fixed by folding the gutter into this rule's own padding instead of
+   relying on `.container`'s (which this selector was always going to
+   clobber). */
 .footer-bottom {
   border-top: 1px solid var(--c-border-dark);
-  padding: 24px 0;
+  padding: 24px var(--gutter);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -89,5 +103,10 @@
   position: relative;
   z-index: 1;
 }
-.footer-bottom a { color: rgba(255,255,255,.6); transition: color var(--dur-link) ease-in-out; }
+/* R5-35 (review round 5, minor): the live original's footer-bottom
+   link ("Политика конфиденциальности") is brighter (~4.6:1 against
+   the footer bg, measured by the reviewer) and underlined; ours was
+   60%-opacity white with no underline (~3.5:1). Brightened and
+   underlined to match. */
+.footer-bottom a { color: rgba(255,255,255,.75); text-decoration: underline; transition: color var(--dur-link) ease-in-out; }
 .footer-bottom a:hover { color: #fff; }

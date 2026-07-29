@@ -248,8 +248,26 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
 @media (max-width: 1080px) {
   .grid--4, .grid--5, .grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* R5-15 (review round 5): `.grid--3` (homepage services — the only
+   `.grid--3` on the site) used to switch to 2 columns at the same
+   760px breakpoint as --4/--5/--6, but the site's own tablet reference
+   width is 768px (every breakpoint elsewhere on the site — .hero-inner
+   review shots, .vacancies-intro-row, etc. — is measured at 768, not
+   760) — 8px too narrow to catch it, so at 768 this grid was still 3
+   columns. Each card landed at ~159px wide, and the accent card's
+   title "Информационная безопасность" doesn't have a natural break
+   point at that width — `overflow-wrap:break-word` (a deliberate
+   belt-and-suspenders default, see `body` in this file) then split it
+   mid-word. Split into its own rule at 900px (matching the tablet
+   breakpoint most other 2-column card grids on the site already use,
+   e.g. `.vacancies-intro-row`) instead of raising the shared 760px
+   value, so `.grid--4/5/6` (certificates preview, dataprotection
+   cards — not reported broken) keep their existing behavior exactly. */
+@media (max-width: 900px) {
+  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
-  .grid--3, .grid--4, .grid--5, .grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--4, .grid--5, .grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   .grid--2, .grid--3, .grid--4, .grid--5, .grid--6 { grid-template-columns: 1fr; }
