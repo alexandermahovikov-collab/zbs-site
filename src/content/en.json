@@ -1237,10 +1237,6 @@
             "org": "WorleyParsons Kazakhstan (2016)"
           },
           {
-            "file": "letter_worleyparsons_2006.jpg",
-            "org": "WorleyParsons Kazakhstan (2006)"
-          },
-          {
             "file": "letter_dar_ecosystem.jpg",
             "org": "DAR Ecosystem"
           },
@@ -1251,6 +1247,10 @@
           {
             "file": "letter_almaty_dc.jpg",
             "org": "JSC Almaty Development Center"
+          },
+          {
+            "file": "letter_worleyparsons_2006.jpg",
+            "org": "WorleyParsons Kazakhstan (2006)"
           },
           {
             "file": "letter_sberbank.jpg",

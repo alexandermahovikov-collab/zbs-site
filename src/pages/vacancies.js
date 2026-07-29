@@ -16,9 +16,23 @@ function render(ctx) {
   // job.metaExtra) as explicit field labels.
   const jobCards = p.items.map((job, idx) => {
     const modalId = `job-modal-${idx}`;
-    const eduLine = job.education
-      ? `<div class="vacancy-meta-item"><span class="vacancy-meta-label">${esc(p.educationLabel)}</span>${esc(job.education)}</div>`
-      : (job.metaExtra ? `<div class="vacancy-meta-item"><span class="vacancy-meta-label"></span>${esc(job.metaExtra)}</div>` : '');
+    // R5-31 (review round 5, minor): `metaExtra` ("Знание: AutoCAD")
+    // was dropped in whole into an item with an EMPTY label span —
+    // this vacancy's third meta line rendered as one plain gray
+    // sentence while its two siblings (and the other two vacancies'
+    // third line) show the blue-caps label + value pairing. The
+    // string already carries its own "Label: value" split (same
+    // shape across ru/kz/en) — split on the first ": " instead of
+    // adding a new dedicated content field just for this one vacancy.
+    let eduLine = '';
+    if (job.education) {
+      eduLine = `<div class="vacancy-meta-item"><span class="vacancy-meta-label">${esc(p.educationLabel)}</span>${esc(job.education)}</div>`;
+    } else if (job.metaExtra) {
+      const sep = job.metaExtra.indexOf(': ');
+      const label = sep === -1 ? job.metaExtra : job.metaExtra.slice(0, sep + 1);
+      const value = sep === -1 ? '' : job.metaExtra.slice(sep + 2);
+      eduLine = `<div class="vacancy-meta-item"><span class="vacancy-meta-label">${esc(label)}</span>${esc(value)}</div>`;
+    }
     return `<div class="vacancy-card reveal">
         <div>
           <div class="vacancy-title">${esc(job.title)} — ${esc(job.city)}</div>
@@ -62,8 +76,19 @@ function render(ctx) {
       <div class="hero-wave-layer" aria-hidden="true"></div>
       <div class="container hero-inner">
         ${breadcrumbHero(ctx, p.hero)}
-        <h1>${esc(p.hero.title)}</h1>
-        <p class="hero-subtitle">${esc(p.hero.subtitle)}</p>
+        <!-- R5-33 (review round 5, minor): the live original runs this
+             hero as the same two-column [H1 | lead] layout every other
+             service-style dark hero already uses (see .hero-grid in
+             src/pages/service.js/about.js) — H1 and subtitle were
+             stacked in one column here instead, leaving the right half
+             of the hero empty. Reused the existing shared pattern
+             rather than inventing a vacancies-specific one. -->
+        <div class="hero-grid">
+          <h1>${esc(p.hero.title)}</h1>
+          <div class="hero-lead">
+            <p>${esc(p.hero.subtitle)}</p>
+          </div>
+        </div>
       </div>
     </section>
 

@@ -36,21 +36,23 @@ function render(ctx) {
   <main id="main">
     ${renderLightPageHead(ctx, p.hero)}
 
-    <section class="section bg-white section--tight">
+    <section class="section bg-white section--tight contacts-info-section">
       <div class="container">
         <div class="contact-info reveal">
-          <div class="contact-info-field">
-            <div class="contact-field-label">${esc(p.addressLabel)}</div>
-            <div class="contact-info-addresses">${addressLines}</div>
-            <div class="contact-hours">${hoursLines}</div>
-          </div>
-          <div class="contact-info-field">
-            <div class="contact-field-label">${esc(p.phoneLabel)}</div>
-            <a class="contact-info-value" href="${escAttr(site.phoneHref)}">${esc(site.phone)}</a>
-          </div>
-          <div class="contact-info-field">
-            <div class="contact-field-label">${esc(p.emailLabel)}</div>
-            <a class="contact-info-value" href="mailto:${escAttr(site.email)}">${esc(site.email)}</a>
+          <div class="contact-info-grid">
+            <div class="contact-info-field">
+              <div class="contact-field-label">${esc(p.addressLabel)}</div>
+              <div class="contact-info-addresses">${addressLines}</div>
+              <div class="contact-hours">${hoursLines}</div>
+            </div>
+            <div class="contact-info-field">
+              <div class="contact-field-label">${esc(p.phoneLabel)}</div>
+              <a class="contact-info-value" href="${escAttr(site.phoneHref)}">${esc(site.phone)}</a>
+            </div>
+            <div class="contact-info-field">
+              <div class="contact-field-label">${esc(p.emailLabel)}</div>
+              <a class="contact-info-value" href="mailto:${escAttr(site.email)}">${esc(site.email)}</a>
+            </div>
           </div>
           <div class="contact-social">
           ${socialLinks}

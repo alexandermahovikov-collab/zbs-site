@@ -37,41 +37,61 @@ function render(ctx) {
     'value_5.svg', // two people — "flexible approach to clients"
     'value_4.svg'  // thumbs-up — "reliable relationships"
   ];
+  // R5-3 (review round 5): the original renders each value-card icon
+  // bare on the card background, no framing square — verified against
+  // the live page (docs/review_evidence/builder_r6/about_values_orig_
+  // zoom.png), which shows plain yellow glyphs with nothing behind
+  // them. The round-4 mini-round's `.value-icon-badge` dark square was
+  // added on a claim about the original ("frames each icon in a
+  // slightly-distinct square") that this evidence disproves — removed.
   const valueCards = p.values.items.map((v, i) => {
     const file = VALUE_ICON_FILES[i % VALUE_ICON_FILES.length];
     const isGif = file.endsWith('.gif');
     const url = `${ctx.assets}icons/${file}`;
     const icon = isGif
-      ? `<img class="value-icon lazy-gif" data-src="${escAttr(url)}" alt="" width="28" height="28"><noscript><img class="value-icon" src="${escAttr(url)}" alt="" width="28" height="28"></noscript>`
-      : `<img class="value-icon" src="${escAttr(url)}" alt="" width="28" height="28" loading="lazy">`;
+      ? `<img class="value-icon lazy-gif u-flex-shrink-0" data-src="${escAttr(url)}" alt="" width="28" height="28"><noscript><img class="value-icon" src="${escAttr(url)}" alt="" width="28" height="28"></noscript>`
+      : `<img class="value-icon u-flex-shrink-0" src="${escAttr(url)}" alt="" width="28" height="28" loading="lazy">`;
     return `<div class="value-card-dark reveal">
-        <span class="value-icon-badge u-flex-shrink-0">${icon}</span>
+        ${icon}
         <span>${esc(v)}</span>
       </div>`;
   }).join('\n      ');
 
-  // R4-11/V15 (review round 4 mini-round): the original marks each
-  // timeline entry with a white ~56px medallion holding a small icon —
-  // ours had empty 18-24px dots. The first 4 of our 8 entries share
-  // their exact dates with the live original (1996 / 14 дек 2016 /
-  // ноябрь 2018 / 10 марта 2021), so those 4 medallions were cropped
-  // directly from the live page (sanctioned live-asset sourcing,
-  // ORCHESTRATION/A4 — see docs/improvements.md), circle-masked to
-  // assets/icons/timeline_{1996,2016,2018,iso}.png. Our remaining 4
-  // entries (May/Nov 2021, May/Jun 2023) are additional milestones the
-  // live carousel doesn't expose within reach (drag-scroll, not a
-  // native scrollable element — see the round-4 mini-round session
-  // notes) — rather than fabricate a specific look-alike badge for
-  // content we can't verify against a real source, they share one
-  // plain, original (not traced from any brand) checkmark-medallion
-  // that matches the same "certification milestone" theme every one of
-  // those 4 entries' own text is actually about.
-  const TIMELINE_ICON_FILES = ['timeline_1996.png', 'timeline_2016.png', 'timeline_2018.png', 'timeline_iso.png'];
+  // R5-1/R5-2 (review round 5): the round-4 mini-round's claim that
+  // "the live carousel doesn't expose" the remaining 4 medallions was
+  // false — the reviewer showed all 8 are listed by one DOM query
+  // (docs/review_evidence/round5/logs/live_timeline2.json). Re-sourced
+  // all 8 directly (sanctioned live-asset sourcing, ORCHESTRATION/A4 —
+  // see docs/improvements.md), matched to milestones by on-page
+  // left-position (each date and its medallion share the same x
+  // coordinate in the live carousel's laid-out track — evidence in
+  // docs/review_evidence/builder_r6/timeline_dom_match.json). The
+  // round-4 crop also baked in the dark page background around each
+  // icon (that's what made them read as dark disks, R5-1) — these
+  // assets are re-cropped to the icon's own ink bounding box, no
+  // background, meant to sit small and centered on the *CSS* white
+  // circle (.timeline-dot), not fill it edge-to-edge — see
+  // `.timeline-dot img` in 05-components.css. `timeline_iso.png` is
+  // reused for both "10 марта 2021" and "21 июня 2023": the live page
+  // shows the identical ISO globe logo for both dates (same source
+  // URL, confirmed in the DOM dump). The synthetic hand-drawn
+  // checkmark badge (`timeline_cert.svg`) is gone — no milestone needs
+  // it anymore.
+  const TIMELINE_ICON_FILES = [
+    'timeline_1996.png',
+    'timeline_2016.png',
+    'timeline_2018.png',
+    'timeline_iso.png',
+    'timeline_may2021.png',
+    'timeline_nov2021.png',
+    'timeline_may2023.png',
+    'timeline_iso.png'
+  ];
   const timelineItems = p.timeline.items.map((t, i) => {
-    const file = TIMELINE_ICON_FILES[i] || 'timeline_cert.svg';
+    const file = TIMELINE_ICON_FILES[i];
     const url = `${ctx.assets}icons/${file}`;
     return `<div class="timeline-item-dark reveal">
-        <span class="timeline-dot" aria-hidden="true"><img src="${escAttr(url)}" alt="" width="56" height="56" loading="lazy"></span>
+        <span class="timeline-dot" aria-hidden="true"><img src="${escAttr(url)}" alt="" loading="lazy"></span>
         <div class="timeline-date">${esc(t.date)}</div>
         <div class="timeline-text">${esc(t.text)}</div>
       </div>`;
@@ -95,7 +115,7 @@ function render(ctx) {
                  found next to the link either. Reproduced exactly as
                  that (real link + real anchor target, see
                  renderCtaFormBlock(ctx, 'team') below), not invented. -->
-            ${p.hero.teamLink ? `<a class="about-team-link" href="#team">${esc(p.hero.teamLink)}</a>` : ''}
+            ${p.hero.teamLink ? `<a class="about-team-link" href="#team">${esc(p.hero.teamLink)}<span class="about-team-link-arrow" aria-hidden="true">${ICONS.chevRight}</span></a>` : ''}
           </div>
         </div>
       </div>

@@ -21,15 +21,27 @@ function render(ctx) {
 
   const whyItems = p.whyUs.items.map((i) => `<li><span class="check-icon">${ICONS.check}</span><span>${esc(i)}</span></li>`).join('\n        ');
 
+  // R5-17 (review round 5, minor): same optical-sizing issue as the
+  // partner-logo strip above, one tier down — "Мангистаумунайгаз"
+  // (a compact circular crest, near-square) and "Центр развития
+  // города Алматы" (a portrait-oriented mark) hit this tile's 48px
+  // height cap using only a third of the tile's width, while the wide
+  // wordmarks (WorleyParsons/Sberbank/DAR) use nearly all of it —
+  // same root cause as HPE above (emblem-shaped marks vs. wordmarks,
+  // not a cropping defect in either asset). Given the same small
+  // manual scale bump.
+  const TRUST_LOGO_SCALE_CLASS = { mmg: 'trust-logo-img--boost-lg', almaty_dc: 'trust-logo-img--boost-md' };
   const trustLogos = p.trust.logos.map((l) => {
     const pngUrl = `${ctx.assets}logos_clients/${l.file}`;
     const webpUrl = `${ctx.assets}logos_clients/${l.file.replace('.png', '.webp')}`;
+    const scaleClass = TRUST_LOGO_SCALE_CLASS[l.key] ? ` ${TRUST_LOGO_SCALE_CLASS[l.key]}` : '';
+    const noscriptClassAttr = TRUST_LOGO_SCALE_CLASS[l.key] ? ` class="${TRUST_LOGO_SCALE_CLASS[l.key]}"` : '';
     return `<div class="trust-logo reveal">
         <picture>
           <source data-srcset="${escAttr(webpUrl)}" type="image/webp">
-          <img class="lazy-img" data-src="${escAttr(pngUrl)}" alt="${escAttr(l.name)}" width="160" height="80">
+          <img class="lazy-img${scaleClass}" data-src="${escAttr(pngUrl)}" alt="${escAttr(l.name)}" width="160" height="80">
         </picture>
-        <noscript><img src="${escAttr(pngUrl)}" alt="${escAttr(l.name)}" width="160" height="80"></noscript>
+        <noscript><img${noscriptClassAttr} src="${escAttr(pngUrl)}" alt="${escAttr(l.name)}" width="160" height="80"></noscript>
       </div>`;
   }).join('\n      ');
 
@@ -66,11 +78,31 @@ function render(ctx) {
       </div>`;
   }).join('\n      ');
 
+  // R5-17 (review round 5, minor): every logo in this strip is
+  // rendered at the same fixed height, which optically favors bold,
+  // wide wordmarks (Huawei, NetApp, Veeam) over HPE's own mark — a
+  // compact, comparatively thin "Hewlett Packard Enterprise" lockup
+  // that has real ink covering its own SVG canvas edge-to-edge (no
+  // baked-in padding to trim, confirmed by rasterizing+trimming the
+  // source), it's just a visually lighter mark than its neighbors at
+  // the same box height. A uniform crop-box can't fix a difference
+  // that's inherent to the two brands' actual logo designs — the
+  // common professional fix for exactly this ("optical sizing" in a
+  // multi-brand logo bar) is a small manual scale bump on the
+  // lighter-weight mark, not a universal rule change that would then
+  // throw off every other logo's already-correct size.
+  // CSP note: `style-src` has no `unsafe-inline` (see layout.js) — a
+  // per-logo `style=""` attribute would be silently dropped by the
+  // browser, not applied. Scale bump goes through a dedicated class
+  // (05-components.css) instead, same convention as every other
+  // one-off visual tweak on this site (see 09-utilities.css's header).
+  const LOGO_SCALE_CLASS = { hpe: 'partner-logo--boost' };
   const partnerLogos = p.partners.logos.map((vk) => {
     const v = ctx.vendors[vk];
     if (!v) return '';
+    const classAttr = LOGO_SCALE_CLASS[vk] ? ` class="${LOGO_SCALE_CLASS[vk]}"` : '';
     return v.logo
-      ? `<a href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escAttr(v.name)}"><img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy"></a>`
+      ? `<a href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escAttr(v.name)}"><img${classAttr} src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(v.name)}" width="${v.w}" height="${v.h}" loading="lazy"></a>`
       : `<a href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer" class="logo-text">${esc(v.name)}</a>`;
   }).join('\n        ');
 
@@ -156,6 +188,14 @@ function render(ctx) {
 
     <section class="section bg-white">
       <div class="container">
+        <!-- R5-19 (review round 5): every other section on this page
+             (О компании/Клиенты/Услуги/Партнёры/Сертификаты/Форма
+             заявки) carries the small icon+label eyebrow above its H2
+             — this one didn't, even though p.whyUs.sectionLabel
+             ("Почему ZBS") was already sitting unused in the content
+             dictionary. Wired in for rhythm consistency with the rest
+             of the page. -->
+        ${renderSectionLabel(ctx, p.whyUs.sectionLabel, 'icon_about.gif')}
         <div class="section-head reveal">
           <h2>${esc(p.whyUs.title)}</h2>
         </div>

@@ -32,7 +32,17 @@ function render(ctx) {
   //     image.
   //  3. Otherwise unchanged: logoColor||logo, still fine for the
   //     short/blocky wordmarks that read okay at this size (huawei,
-  //     h3c, netapp — not flagged by the review).
+  //     h3c).
+  //
+  // R5-13 (review round 5, minor): netapp was assumed short/blocky
+  // enough for case 3 above but its actual wordmark SVG is 1008x182
+  // (AR 5.54, same ballpark as the wide wordmarks case 2 already
+  // covers) — squeezed into this badge's ~32px content box it comes
+  // out under 6px tall, same "unreadable blob" defect as the vendors
+  // already moved to `badgeText`. Same fix, same reasoning: no
+  // separable icon-only mark exists for NetApp, so it now falls back
+  // to the bold-text treatment (vendors.json's `badgeText: true`)
+  // instead of shipping the illegibly squashed wordmark image.
   const badges = p.hero.partnerBadges.map((vk) => {
     const v = ctx.vendors[vk];
     if (!v) return '';
@@ -60,11 +70,21 @@ function render(ctx) {
       </div>`;
   }).join('\n      ');
 
+  // R5-13 (review round 5, minor): DELL's own wordmark ("DELL
+  // Technologies") is a noticeably lighter/thinner-set logotype than
+  // its portfolio-box neighbors (Infortrend, HPE, Veeam, Commvault —
+  // all bold, blocky marks) — at the same `object-fit: contain` scale
+  // it reads visibly smaller even though the box math is identical.
+  // Same manual optical-scale correction as R5-17 (HPE/mmg/almaty_dc)
+  // — a class, never a `style=""` attribute (site CSP has no
+  // `style-src unsafe-inline`, see components.js's header-logo note).
+  const PORTFOLIO_LOGO_SCALE_CLASS = { dell: 'portfolio-logo--boost' };
   const portfolioCards = p.portfolio.items.map((item, idx) => {
     const v = ctx.vendors[item.vendor];
     const portfolioLogoFile = v && (v.logoColor || v.logo);
+    const scaleClass = PORTFOLIO_LOGO_SCALE_CLASS[item.vendor] ? ` class="${PORTFOLIO_LOGO_SCALE_CLASS[item.vendor]}"` : '';
     const logoInner = portfolioLogoFile
-      ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(portfolioLogoFile)}" alt="${escAttr(item.name)}" width="${v.w}" height="${v.h}" loading="lazy">`
+      ? `<img${scaleClass} src="${escAttr(ctx.assets)}logos_vendors/${escAttr(portfolioLogoFile)}" alt="${escAttr(item.name)}" width="${v.w}" height="${v.h}" loading="lazy">`
       : `<span class="logo-text">${esc(item.name)}</span>`;
     const modalId = `vendor-modal-${ctx.pageKey}-${idx}`;
     // V16/V21 (review round 3): the original's "Подробнее" is a

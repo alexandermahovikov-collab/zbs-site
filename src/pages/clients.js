@@ -1,6 +1,6 @@
 'use strict';
 const { esc, escAttr } = require('../templates/util');
-const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, renderLightPageHead } = require('../templates/components');
+const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderLightPageHead } = require('../templates/components');
 const { breadcrumbJsonLd } = require('./service');
 const { renderLightbox } = require('./certificates');
 
@@ -71,7 +71,16 @@ function render(ctx) {
 
     <section class="section bg-white">
       <div class="container">
-        ${renderSectionLabel(ctx, p.letters.title, 'icon_clients.gif')}
+        <!-- R5-11 (review round 5): the eyebrow label above this H2 used
+             p.letters.title for BOTH the small-caps label and the heading
+             itself, so "БЛАГОДАРСТВЕННЫЕ ПИСЬМА" printed immediately
+             above "Благодарственные письма" — the same text twice. The
+             live original has no eyebrow above this heading at all
+             (confirmed directly: the string "Благодарственные письма"
+             appears exactly once in the live page's full text, and the
+             heading's own containing block is sized for just the H2,
+             no icon+label row above it) — dropped rather than inventing
+             a distinct label the source doesn't have. -->
         <h2 class="reveal">${esc(p.letters.title)}</h2>
         <div class="letters-grid reveal-stagger u-mt-32" data-gallery='${escAttr(JSON.stringify(galleryData))}' data-gallery-target="letters-lightbox">
           ${cards}

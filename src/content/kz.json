@@ -1243,10 +1243,6 @@
             "org": "«УорлиПарсонс Казахстан» ЖШС (2016)"
           },
           {
-            "file": "letter_worleyparsons_2006.jpg",
-            "org": "«УорлиПарсонс Казахстан» ЖШС (2006)"
-          },
-          {
             "file": "letter_dar_ecosystem.jpg",
             "org": "«DAR Ecosystem» ЖШС"
           },
@@ -1257,6 +1253,10 @@
           {
             "file": "letter_almaty_dc.jpg",
             "org": "«Алматы қаласын дамыту орталығы» АҚ"
+          },
+          {
+            "file": "letter_worleyparsons_2006.jpg",
+            "org": "«УорлиПарсонс Казахстан» ЖШС (2006)"
           },
           {
             "file": "letter_sberbank.jpg",

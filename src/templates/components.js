@@ -24,8 +24,6 @@ const ICONS = {
   // hardcoded fill swapped for currentColor so CSS controls its color
   // like every other icon here.
   pin: '<svg viewBox="0 0 10 12" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.72106 11.9126C4.73937 11.923 4.75375 11.931 4.76394 11.9366L4.78087 11.9458C4.91594 12.0183 5.08349 12.0177 5.21869 11.946L5.23606 11.9366C5.24625 11.931 5.26063 11.923 5.27894 11.9126C5.31555 11.8918 5.36786 11.8616 5.43364 11.822C5.56513 11.7428 5.75076 11.6261 5.97249 11.4729C6.41521 11.1671 7.00591 10.7133 7.59791 10.1206C8.77617 8.94098 10 7.16861 10 4.88924C10 2.18899 7.76142 0 5 0C2.23858 0 0 2.18899 0 4.88924C0 7.16861 1.22383 8.94098 2.40209 10.1206C2.99409 10.7133 3.58479 11.1671 4.02751 11.4729C4.24924 11.6261 4.43487 11.7428 4.56636 11.822C4.63214 11.8616 4.68445 11.8918 4.72106 11.9126ZM5 6.66714C6.00415 6.66714 6.81818 5.87115 6.81818 4.88924C6.81818 3.90733 6.00415 3.11133 5 3.11133C3.99585 3.11133 3.18182 3.90733 3.18182 4.88924C3.18182 5.87115 3.99585 6.66714 5 6.66714Z" fill="currentColor"/></svg>',
-  // V14: circular arrow next to the About page's "Meet our team" link.
-  arrowCircle: '<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 17.5L17.5 10.5M17.5 10.5H12M17.5 10.5V16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   // NOTE: every shape below carries its own explicit fill/stroke="currentColor"
   // (never relying on inheriting a blanket CSS `fill`) — a generic
   // `svg { fill: #fff }` rule previously cascaded onto Instagram's
@@ -85,7 +83,20 @@ function renderHeader(ctx) {
   return `<header class="site-header">
     <div class="header-pill">
       <a class="header-logo" href="${escAttr(ctx.href('home'))}" aria-label="${escAttr(ctx.dict.site.name)}">
-        <img src="${escAttr(ctx.assets)}brand/zerde_logo_color.svg" alt="${escAttr(ctx.dict.site.name)}" width="120" height="30">
+        <!-- R5-21 (review round 5): below 480px (the same threshold the
+             header already uses to drop the phone-number text, see
+             improvements.md) the full lockup's "BUSINESS SOLUTIONS"
+             subtitle shrinks to ~4px and turns into illegible fuzz —
+             the live original simply doesn't show a subtitle at that
+             width at all. zerde_logo_color_wordmark.svg is the same
+             source file with only the 17 subtitle paths removed (the
+             "ZERDE" wordmark + diamond mark paths are untouched, same
+             viewBox/position), so swapping to it is a straight crop,
+             not a redraw. -->
+        <picture>
+          <source media="(max-width: 480px)" srcset="${escAttr(ctx.assets)}brand/zerde_logo_color_wordmark.svg">
+          <img src="${escAttr(ctx.assets)}brand/zerde_logo_color.svg" alt="${escAttr(ctx.dict.site.name)}" width="120" height="30">
+        </picture>
       </a>
       <nav class="header-nav" aria-label="Primary">
         <ul class="nav-list-inline">

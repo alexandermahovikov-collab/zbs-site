@@ -122,7 +122,8 @@
     "logo": "netapp.svg",
     "mono": false,
     "w": 1008,
-    "h": 182
+    "h": 182,
+    "badgeText": true
   },
   "infortrend": {
     "name": "Infortrend",
