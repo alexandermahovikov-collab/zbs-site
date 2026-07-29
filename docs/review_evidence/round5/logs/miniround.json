@@ -1,0 +1,2925 @@
+{
+  "home_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 919,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Нам доверяют"
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-stat-card reveal",
+        "tag": "DIV",
+        "txt": "1000+ реализованных проектов"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наши продукты и услуги"
+      },
+      {
+        "cls": "service-card card-accent reveal",
+        "tag": "DIV",
+        "txt": "Информационная безопасность Помогаем организациям "
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Серверные решения DELL Huawei xFusion HP Supermicr"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Системы хранения данных DELL Huawei Infortrend"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Системы резервного копирования Veeam Commvault"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Защита корпоративных данных Thales Imperva"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Мы сотрудничаем с известными международными произв"
+      },
+      {
+        "cls": "reveal u-mw-760 u-mt-16 u-color-dim-on-dark",
+        "tag": "P",
+        "txt": "Платиновый, Золотой, Серебряный Партнер известных "
+      },
+      {
+        "cls": "partners-strip reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наши сертификаты"
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Что о нас говорят наши клиенты"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Русский регистр Ассоциация по сертификации Ассоциа"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "WorleyParsons resources & energy Настоящим ТОО \"Уо"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Мангистаумунайгаз Акционерное общество Настоящим п"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Сбербанк России Акционерное общество ТОО \"Zerde Bu"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 6300,
+    "hscroll": false
+  },
+  "information_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 644,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "PALO ALTO NETWORK Устройства сетевой безопасности "
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "SENTINELONE Кибербезопасность Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "FORTINET Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "DNSSENSE Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "THALES Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Не уверены, какое решение подойдет вашей организац"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Экспертиза, которой доверяют лидеры рынка"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4766,
+    "hscroll": false
+  },
+  "servers_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 810,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "HEWLETT PACKARD Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Готовы модернизировать серверную инфраструктуру? П"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Ваш надежный партнер в области серверных решений"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4543,
+    "hscroll": false
+  },
+  "storage_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 862,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Внедрение и интеграция Реализуем полный цикл внедр"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита данных и отказоустойчивость Обеспечиваем на"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Масштабируемость и производительность Решения, кот"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Техническая поддержка и сопровождение Обеспечиваем"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "DELL EMC Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "INFORTREND Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Готовы повысить надежность вашей ИТ-инфраструктуры"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Наши преимущества в области систем хранения данных"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4998,
+    "hscroll": false
+  },
+  "backup_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 810,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "VEEAM Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "COMMVAULT Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Защитите свои данные до того, как произойдет сбой "
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Надежная защита ваших данных — основа стабильного "
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4576,
+    "hscroll": false
+  },
+  "data-protection_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 710,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Комплексная система защиты информационных активов"
+      },
+      {
+        "cls": "reveal u-color-soft u-mt-10",
+        "tag": "P",
+        "txt": "Многоуровневая архитектура информационной безопасн"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Шифрование данных Прозрачное шифрование корпоратив"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита баз данных Контроль доступа и защита корпор"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "HSM решения Аппаратные модули безопасности для защ"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита транзакций Безопасность платежных и финансо"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Управление ключами Централизованное управление жиз"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Технологические партнеры"
+      },
+      {
+        "cls": "portfolio-card reveal u-align-start",
+        "tag": "DIV",
+        "txt": "Криптографическая защита, HSM, управление ключами,"
+      },
+      {
+        "cls": "portfolio-card reveal u-align-start",
+        "tag": "DIV",
+        "txt": "Защита приложений, баз данных и периметра от совре"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Почему Zerde Business Solutions"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Экспертиза в критических инфраструктурах Проекты д"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Статус Gold Partner Прямой доступ к технологиям и "
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Сертифицированная команда Инженеры с подтвержденны"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Реальные внедрения Практический опыт построения за"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Результат внедрения"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4377,
+    "hscroll": false
+  },
+  "about_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 1485,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "timeline-scroll-hint reveal",
+        "tag": "P",
+        "txt": "Листайте, чтобы увидеть больше"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 2621,
+    "hscroll": false
+  },
+  "certificates_desktop": {
+    "pageHead": {
+      "h": 288,
+      "w": 1440
+    },
+    "pageHeadBg": "rgb(255, 255, 255)",
+    "gapUnderH1": 70,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 9001:2015 Система менеджмента качества (KZ, 20"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 14001:2015 Система экологического менеджмента "
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 14001:2015 Система экологического менеджмента "
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 45001:2018 Система менеджмента охраны труда (2"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 45001:2018 Система менеджмента охраны труда (K"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Лицензия №101 На деятельность по выявлению техниче"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Лицензия №21000586 На проектную деятельность"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Лицензия №21000587 На строительно-монтажные работы"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lightbox-image",
+        "ds": ""
+      }
+    ],
+    "docH": 3381,
+    "hscroll": false
+  },
+  "clients_desktop": {
+    "pageHead": {
+      "h": 288,
+      "w": 1440
+    },
+    "pageHeadBg": "rgb(244, 247, 251)",
+    "gapUnderH1": 70,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Ассоциация по сертификации «Русский регистр»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «УорлиПарсонс Казахстан» (2016)"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «УорлиПарсонс Казахстан» (2006)"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «DAR Ecosystem»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "АО «Мангистаумунайгаз»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "АО «Центр развития города Алматы»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ДБ АО «Сбербанк России»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «ABRIS Distribution Kazakhstan»"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lightbox-image",
+        "ds": ""
+      }
+    ],
+    "docH": 3398,
+    "hscroll": false
+  },
+  "contacts_desktop": {
+    "pageHead": {
+      "h": 288,
+      "w": 1440
+    },
+    "pageHeadBg": "rgb(255, 255, 255)",
+    "gapUnderH1": 70,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [],
+    "broken": [],
+    "docH": 1881,
+    "hscroll": false
+  },
+  "vacancies_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 566,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "vacancy-card reveal",
+        "tag": "DIV",
+        "txt": "Инженер-проектировщик систем видеонаблюдения — г. "
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 2640,
+    "hscroll": false
+  },
+  "policy_desktop": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 548,
+      "w": 1440
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "4. Цели сбора персональной информации пользователя"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "5. Способы и сроки обработки персональной информац"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "6. Обязательства сторон 6.1. Пользователь обязан: "
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "7. Ответственность сторон 7.1. Администрация Сайта"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "8. Разрешение споров 8.1. До обращения в суд с иск"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "9. Дополнительные условия 9.1. Администрация Сайта"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "10. Адрес и реквизиты компании Наименование: ТОО «"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 5584,
+    "hscroll": false
+  },
+  "home_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 826,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Нам доверяют"
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-stat-card reveal",
+        "tag": "DIV",
+        "txt": "1000+ реализованных проектов"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наши продукты и услуги"
+      },
+      {
+        "cls": "service-card card-accent reveal",
+        "tag": "DIV",
+        "txt": "Информационная безопасность Помогаем организациям "
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Серверные решения DELL Huawei xFusion HP Supermicr"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Системы хранения данных DELL Huawei Infortrend"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Системы резервного копирования Veeam Commvault"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Защита корпоративных данных Thales Imperva"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Мы сотрудничаем с известными международными произв"
+      },
+      {
+        "cls": "reveal u-mw-760 u-mt-16 u-color-dim-on-dark",
+        "tag": "P",
+        "txt": "Платиновый, Золотой, Серебряный Партнер известных "
+      },
+      {
+        "cls": "partners-strip reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наши сертификаты"
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Что о нас говорят наши клиенты"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Русский регистр Ассоциация по сертификации Ассоциа"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "WorleyParsons resources & energy Настоящим ТОО \"Уо"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Мангистаумунайгаз Акционерное общество Настоящим п"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Сбербанк России Акционерное общество ТОО \"Zerde Bu"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 6579,
+    "hscroll": false
+  },
+  "information_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 728,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "PALO ALTO NETWORK Устройства сетевой безопасности "
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "SENTINELONE Кибербезопасность Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "FORTINET Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "DNSSENSE Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "THALES Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Не уверены, какое решение подойдет вашей организац"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Экспертиза, которой доверяют лидеры рынка"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 5118,
+    "hscroll": false
+  },
+  "servers_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 877,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "HEWLETT PACKARD Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Готовы модернизировать серверную инфраструктуру? П"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Ваш надежный партнер в области серверных решений"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4475,
+    "hscroll": false
+  },
+  "storage_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 930,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Масштабируемость и производительность Решения, кот"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Техническая поддержка и сопровождение Обеспечиваем"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "DELL EMC Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "INFORTREND Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Готовы повысить надежность вашей ИТ-инфраструктуры"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Наши преимущества в области систем хранения данных"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 5019,
+    "hscroll": false
+  },
+  "backup_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 904,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "VEEAM Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "COMMVAULT Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Защитите свои данные до того, как произойдет сбой "
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Надежная защита ваших данных — основа стабильного "
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4495,
+    "hscroll": false
+  },
+  "data-protection_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 747,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита транзакций Безопасность платежных и финансо"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Управление ключами Централизованное управление жиз"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Технологические партнеры"
+      },
+      {
+        "cls": "portfolio-card reveal u-align-start",
+        "tag": "DIV",
+        "txt": "Криптографическая защита, HSM, управление ключами,"
+      },
+      {
+        "cls": "portfolio-card reveal u-align-start",
+        "tag": "DIV",
+        "txt": "Защита приложений, баз данных и периметра от совре"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Почему Zerde Business Solutions"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Экспертиза в критических инфраструктурах Проекты д"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Статус Gold Partner Прямой доступ к технологиям и "
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Сертифицированная команда Инженеры с подтвержденны"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Реальные внедрения Практический опыт построения за"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Результат внедрения"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4497,
+    "hscroll": false
+  },
+  "about_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 1762,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 2973,
+    "hscroll": false
+  },
+  "certificates_tablet": {
+    "pageHead": {
+      "h": 288,
+      "w": 768
+    },
+    "pageHeadBg": "rgb(255, 255, 255)",
+    "gapUnderH1": 76,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lightbox-image",
+        "ds": ""
+      }
+    ],
+    "docH": 2909,
+    "hscroll": false
+  },
+  "clients_tablet": {
+    "pageHead": {
+      "h": 288,
+      "w": 768
+    },
+    "pageHeadBg": "rgb(244, 247, 251)",
+    "gapUnderH1": 112,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "client-logo-tile reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Благодарственные письма"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Ассоциация по сертификации «Русский регистр»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «УорлиПарсонс Казахстан» (2016)"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «УорлиПарсонс Казахстан» (2006)"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «DAR Ecosystem»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "АО «Мангистаумунайгаз»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "АО «Центр развития города Алматы»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ДБ АО «Сбербанк России»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «ABRIS Distribution Kazakhstan»"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lightbox-image",
+        "ds": ""
+      }
+    ],
+    "docH": 5196,
+    "hscroll": false
+  },
+  "contacts_tablet": {
+    "pageHead": {
+      "h": 288,
+      "w": 768
+    },
+    "pageHeadBg": "rgb(255, 255, 255)",
+    "gapUnderH1": 76,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 1917,
+    "hscroll": false
+  },
+  "vacancies_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 553,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "vacancy-card reveal",
+        "tag": "DIV",
+        "txt": "Инженер-проектировщик систем видеонаблюдения — г. "
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 2929,
+    "hscroll": false
+  },
+  "policy_tablet": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 534,
+      "w": 768
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "4. Цели сбора персональной информации пользователя"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "5. Способы и сроки обработки персональной информац"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "6. Обязательства сторон 6.1. Пользователь обязан: "
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "7. Ответственность сторон 7.1. Администрация Сайта"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "8. Разрешение споров 8.1. До обращения в суд с иск"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "9. Дополнительные условия 9.1. Администрация Сайта"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "10. Адрес и реквизиты компании Наименование: ТОО «"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 5805,
+    "hscroll": false
+  },
+  "home_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 866,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Нам доверяют"
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-logo reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "trust-stat-card reveal",
+        "tag": "DIV",
+        "txt": "1000+ реализованных проектов"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наши продукты и услуги"
+      },
+      {
+        "cls": "service-card card-accent reveal",
+        "tag": "DIV",
+        "txt": "Информационная безопасность Помогаем организациям "
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Серверные решения DELL Huawei xFusion HP Supermicr"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Системы хранения данных DELL Huawei Infortrend"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Системы резервного копирования Veeam Commvault"
+      },
+      {
+        "cls": "service-card reveal",
+        "tag": "DIV",
+        "txt": "Защита корпоративных данных Thales Imperva"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Мы сотрудничаем с известными международными произв"
+      },
+      {
+        "cls": "reveal u-mw-760 u-mt-16 u-color-dim-on-dark",
+        "tag": "P",
+        "txt": "Платиновый, Золотой, Серебряный Партнер известных "
+      },
+      {
+        "cls": "partners-strip reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наши сертификаты"
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "thumb-card reveal u-cursor-default",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Что о нас говорят наши клиенты"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Русский регистр Ассоциация по сертификации Ассоциа"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "WorleyParsons resources & energy Настоящим ТОО \"Уо"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Мангистаумунайгаз Акционерное общество Настоящим п"
+      },
+      {
+        "cls": "testimonial-card reveal",
+        "tag": "DIV",
+        "txt": "Сбербанк России Акционерное общество ТОО \"Zerde Bu"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "service-card-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 11652,
+    "hscroll": false
+  },
+  "information_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 819,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Шифрование данных и управление ключами Внедряем ре"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита от DDoS-атак Обеспечиваем непрерывную досту"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "PALO ALTO NETWORK Устройства сетевой безопасности "
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "SENTINELONE Кибербезопасность Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "FORTINET Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "DNSSENSE Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "THALES Устройства сетевой безопасности Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Не уверены, какое решение подойдет вашей организац"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Экспертиза, которой доверяют лидеры рынка"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 7652,
+    "hscroll": false
+  },
+  "servers_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 1046,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Проектирование серверной инфраструктуры Разрабатыв"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Внедрение и интеграция Берем на себя полный цикл в"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Техническая поддержка и сопровождение Обеспечиваем"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "HEWLETT PACKARD Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Готовы модернизировать серверную инфраструктуру? П"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Ваш надежный партнер в области серверных решений"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 6151,
+    "hscroll": false
+  },
+  "storage_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 1185,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Проектирование архитектуры хранения данных Создаем"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Внедрение и интеграция Реализуем полный цикл внедр"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита данных и отказоустойчивость Обеспечиваем на"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Масштабируемость и производительность Решения, кот"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Техническая поддержка и сопровождение Обеспечиваем"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "DELL EMC Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "INFORTREND Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Готовы повысить надежность вашей ИТ-инфраструктуры"
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Наши преимущества в области систем хранения данных"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 7505,
+    "hscroll": false
+  },
+  "backup_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 1089,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Восстановление данных Быстрое восстановление инфор"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Контроль и управление процессами Backup Полная про"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита от потери и изменения данных Обеспечение ус"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш портфель"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "VEEAM Подробнее"
+      },
+      {
+        "cls": "portfolio-card reveal",
+        "tag": "DIV",
+        "txt": "COMMVAULT Подробнее"
+      },
+      {
+        "cls": "cta-inline reveal",
+        "tag": "DIV",
+        "txt": "Защитите свои данные до того, как произойдет сбой "
+      },
+      {
+        "cls": "reveal u-mw-26ch",
+        "tag": "H2",
+        "txt": "Надежная защита ваших данных — основа стабильного "
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 6364,
+    "hscroll": false
+  },
+  "data-protection_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 941,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Комплексная система защиты информационных активов"
+      },
+      {
+        "cls": "reveal u-color-soft u-mt-10",
+        "tag": "P",
+        "txt": "Многоуровневая архитектура информационной безопасн"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Шифрование данных Прозрачное шифрование корпоратив"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита баз данных Контроль доступа и защита корпор"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "HSM решения Аппаратные модули безопасности для защ"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Защита транзакций Безопасность платежных и финансо"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Управление ключами Централизованное управление жиз"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Технологические партнеры"
+      },
+      {
+        "cls": "portfolio-card reveal u-align-start",
+        "tag": "DIV",
+        "txt": "Криптографическая защита, HSM, управление ключами,"
+      },
+      {
+        "cls": "portfolio-card reveal u-align-start",
+        "tag": "DIV",
+        "txt": "Защита приложений, баз данных и периметра от совре"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Почему Zerde Business Solutions"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Экспертиза в критических инфраструктурах Проекты д"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Статус Gold Partner Прямой доступ к технологиям и "
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Сертифицированная команда Инженеры с подтвержденны"
+      },
+      {
+        "cls": "solution-card reveal",
+        "tag": "DIV",
+        "txt": "Реальные внедрения Практический опыт построения за"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Результат внедрения"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 6286,
+    "hscroll": false
+  },
+  "about_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 2134,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "value-card-dark reveal",
+        "tag": "DIV",
+        "txt": "Гибкий подход ко всем клиентам"
+      },
+      {
+        "cls": "value-card-dark reveal",
+        "tag": "DIV",
+        "txt": "Прочные и надежные взаимоотношения с Компаниями"
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Наш путь"
+      },
+      {
+        "cls": "timeline-scroll-hint reveal",
+        "tag": "P",
+        "txt": "Листайте, чтобы увидеть больше"
+      },
+      {
+        "cls": "timeline-item-dark reveal",
+        "tag": "DIV",
+        "txt": "1996 г. Компания начала свою активную деятельность"
+      },
+      {
+        "cls": "timeline-item-dark reveal",
+        "tag": "DIV",
+        "txt": "14 декабря 2016 г. После проведения независимого а"
+      },
+      {
+        "cls": "timeline-item-dark reveal",
+        "tag": "DIV",
+        "txt": "ноябрь 2018 г. Согласно данным Национального бизне"
+      },
+      {
+        "cls": "timeline-item-dark reveal",
+        "tag": "DIV",
+        "txt": "10 марта 2021 г. Нами были получены казахстанские "
+      },
+      {
+        "cls": "timeline-item-dark reveal",
+        "tag": "DIV",
+        "txt": "май 2021 г. Компания успешно прошла международную "
+      },
+      {
+        "cls": "timeline-item-dark reveal",
+        "tag": "DIV",
+        "txt": "ноябрь 2021 г. В 2021 году наша компания впервые п"
+      },
+      {
+        "cls": "timeline-item-dark reveal",
+        "tag": "DIV",
+        "txt": "май 2023 г. Ежегодный плановый аудит был успешно п"
+      },
+      {
+        "cls": "timeline-item-dark reveal",
+        "tag": "DIV",
+        "txt": "21 июня 2023 г. Наша компания получила казахстанск"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4112,
+    "hscroll": false
+  },
+  "certificates_mobile": {
+    "pageHead": {
+      "h": 288,
+      "w": 390
+    },
+    "pageHeadBg": "rgb(255, 255, 255)",
+    "gapUnderH1": 82,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "СТ-KZ Сертификат соответствия СТ-KZ"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "IQNet Международный сертификат IQNet ISO/IEC 27001"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 9001:2015 Система менеджмента качества (KZ, 20"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 14001:2015 Система экологического менеджмента "
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 14001:2015 Система экологического менеджмента "
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 45001:2018 Система менеджмента охраны труда (2"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ISO 45001:2018 Система менеджмента охраны труда (K"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Лицензия №101 На деятельность по выявлению техниче"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Лицензия №21000586 На проектную деятельность"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Лицензия №21000587 На строительно-монтажные работы"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lightbox-image",
+        "ds": ""
+      }
+    ],
+    "docH": 4894,
+    "hscroll": false
+  },
+  "clients_mobile": {
+    "pageHead": {
+      "h": 288,
+      "w": 390
+    },
+    "pageHeadBg": "rgb(244, 247, 251)",
+    "gapUnderH1": 117,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "client-logo-tile reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "client-logo-tile reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "client-logo-tile reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "client-logo-tile reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "client-logo-tile reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "client-logo-tile reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "client-logo-tile reveal",
+        "tag": "DIV",
+        "txt": ""
+      },
+      {
+        "cls": "reveal",
+        "tag": "H2",
+        "txt": "Благодарственные письма"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "Ассоциация по сертификации «Русский регистр»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «УорлиПарсонс Казахстан» (2016)"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «УорлиПарсонс Казахстан» (2006)"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «DAR Ecosystem»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "АО «Мангистаумунайгаз»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "АО «Центр развития города Алматы»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ДБ АО «Сбербанк России»"
+      },
+      {
+        "cls": "thumb-bare reveal",
+        "tag": "BUTTON",
+        "txt": "ТОО «ABRIS Distribution Kazakhstan»"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lightbox-image",
+        "ds": ""
+      }
+    ],
+    "docH": 5163,
+    "hscroll": false
+  },
+  "contacts_mobile": {
+    "pageHead": {
+      "h": 288,
+      "w": 390
+    },
+    "pageHeadBg": "rgb(255, 255, 255)",
+    "gapUnderH1": 82,
+    "hero": null,
+    "heroBg": null,
+    "h1count": 1,
+    "hidden": [],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 2695,
+    "hscroll": false
+  },
+  "vacancies_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 568,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "vacancy-card reveal",
+        "tag": "DIV",
+        "txt": "Менеджер по продажам IT-оборудования, ПО и услуг /"
+      },
+      {
+        "cls": "vacancy-card reveal",
+        "tag": "DIV",
+        "txt": "Инженер-проектировщик систем видеонаблюдения — г. "
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 4264,
+    "hscroll": false
+  },
+  "policy_mobile": {
+    "pageHead": null,
+    "pageHeadBg": null,
+    "gapUnderH1": null,
+    "hero": {
+      "h": 555,
+      "w": 390
+    },
+    "heroBg": "linear-gradient(122.4deg, rgb(0, 9, 43) 0%, rgb(5, 27, 74) 3",
+    "h1count": 1,
+    "hidden": [
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "3. Предмет политики конфиденциальности 3.1. Настоя"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "4. Цели сбора персональной информации пользователя"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "5. Способы и сроки обработки персональной информац"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "6. Обязательства сторон 6.1. Пользователь обязан: "
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "7. Ответственность сторон 7.1. Администрация Сайта"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "8. Разрешение споров 8.1. До обращения в суд с иск"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "9. Дополнительные условия 9.1. Администрация Сайта"
+      },
+      {
+        "cls": "policy-section reveal",
+        "tag": "DIV",
+        "txt": "10. Адрес и реквизиты компании Наименование: ТОО «"
+      },
+      {
+        "cls": "container reveal",
+        "tag": "DIV",
+        "txt": "ФОРМА ЗАЯВКИ Получите индивидуальное коммерческое "
+      }
+    ],
+    "broken": [
+      {
+        "src": "(no src)",
+        "cls": "cta-panel-pattern lazy-img",
+        "ds": "has-data-src"
+      },
+      {
+        "src": "(no src)",
+        "cls": "lazy-gif",
+        "ds": "has-data-src"
+      }
+    ],
+    "docH": 8578,
+    "hscroll": false
+  }
+}
