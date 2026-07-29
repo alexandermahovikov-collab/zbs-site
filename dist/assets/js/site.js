@@ -257,6 +257,10 @@ input.value = formatPhone(input.value);
 });
 });
 }
+/* ---------------------------------------------------------
+Request form validation (client-side only, no backend)
+PROD TODO: подключить бэкенд формы
+--------------------------------------------------------- */
 function initForms() {
 document.querySelectorAll('[data-request-form]').forEach(function (form) {
 var nameInput = form.querySelector('[data-field="name"]');
@@ -287,6 +291,7 @@ valid = false;
 setError(consentInput, '');
 }
 if (!valid) return;
+// PROD TODO: подключить бэкенд формы — сейчас форма ничего никуда не отправляет.
 form.reset();
 form.classList.add('is-hidden');
 if (successEl) successEl.classList.add('is-visible');
