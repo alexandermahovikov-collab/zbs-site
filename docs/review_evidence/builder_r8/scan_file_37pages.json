@@ -1,0 +1,668 @@
+[
+  {
+    "relPath": "404.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/404.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 1,
+      "withSrcCount": 1,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 0,
+      "revealVisible": 0,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "about/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/about/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 23,
+      "withSrcCount": 23,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 17,
+      "revealVisible": 17,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "backup/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/backup/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 15,
+      "withSrcCount": 15,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 12,
+      "revealVisible": 12,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "certificates/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/certificates/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 24,
+      "withSrcCount": 23,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 17,
+      "revealVisible": 17,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "clients/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/clients/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 41,
+      "withSrcCount": 40,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 35,
+      "revealVisible": 35,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "contacts/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/contacts/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 7,
+      "withSrcCount": 7,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 2,
+      "revealVisible": 2,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "data-protection/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/data-protection/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 10,
+      "withSrcCount": 10,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 20,
+      "revealVisible": 20,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/about/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/about/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 23,
+      "withSrcCount": 23,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 17,
+      "revealVisible": 17,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/backup/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/backup/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 15,
+      "withSrcCount": 15,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 12,
+      "revealVisible": 12,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/certificates/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/certificates/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 24,
+      "withSrcCount": 23,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 17,
+      "revealVisible": 17,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/clients/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/clients/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 41,
+      "withSrcCount": 40,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 35,
+      "revealVisible": 35,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/contacts/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/contacts/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 7,
+      "withSrcCount": 7,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 2,
+      "revealVisible": 2,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/data-protection/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/data-protection/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 10,
+      "withSrcCount": 10,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 20,
+      "revealVisible": 20,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 45,
+      "withSrcCount": 45,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 33,
+      "revealVisible": 33,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/information/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/information/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 22,
+      "withSrcCount": 22,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 15,
+      "revealVisible": 15,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/policy/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/policy/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 7,
+      "withSrcCount": 7,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 12,
+      "revealVisible": 12,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/servers/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/servers/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 15,
+      "withSrcCount": 15,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 11,
+      "revealVisible": 11,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/storage/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/storage/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 15,
+      "withSrcCount": 15,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 14,
+      "revealVisible": 14,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "en/vacancies/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/en/vacancies/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 8,
+      "withSrcCount": 8,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 7,
+      "revealVisible": 7,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 45,
+      "withSrcCount": 45,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 33,
+      "revealVisible": 33,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "information/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/information/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 22,
+      "withSrcCount": 22,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 15,
+      "revealVisible": 15,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/about/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/about/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 23,
+      "withSrcCount": 23,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 17,
+      "revealVisible": 17,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/backup/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/backup/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 15,
+      "withSrcCount": 15,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 12,
+      "revealVisible": 12,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/certificates/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/certificates/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 24,
+      "withSrcCount": 23,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 17,
+      "revealVisible": 17,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/clients/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/clients/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 41,
+      "withSrcCount": 40,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 35,
+      "revealVisible": 35,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/contacts/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/contacts/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 7,
+      "withSrcCount": 7,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 2,
+      "revealVisible": 2,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/data-protection/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/data-protection/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 10,
+      "withSrcCount": 10,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 20,
+      "revealVisible": 20,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 45,
+      "withSrcCount": 45,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 33,
+      "revealVisible": 33,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/information/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/information/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 22,
+      "withSrcCount": 22,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 15,
+      "revealVisible": 15,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/policy/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/policy/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 7,
+      "withSrcCount": 7,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 12,
+      "revealVisible": 12,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/servers/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/servers/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 17,
+      "withSrcCount": 17,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 12,
+      "revealVisible": 12,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/storage/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/storage/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 15,
+      "withSrcCount": 15,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 14,
+      "revealVisible": 14,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "kz/vacancies/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/kz/vacancies/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 8,
+      "withSrcCount": 8,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 7,
+      "revealVisible": 7,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "policy/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/policy/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 7,
+      "withSrcCount": 7,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 12,
+      "revealVisible": 12,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "servers/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/servers/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 15,
+      "withSrcCount": 15,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 11,
+      "revealVisible": 11,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "storage/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/storage/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 15,
+      "withSrcCount": 15,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 14,
+      "revealVisible": 14,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "relPath": "vacancies/index.html",
+    "url": "file:///Users/alexandrmakhovikov/Claude Workspace/Coding Projects/zbs_site/dist/vacancies/index.html",
+    "navError": null,
+    "stats": {
+      "totalImgs": 8,
+      "withSrcCount": 8,
+      "brokenCount": 0,
+      "brokenSrcs": [],
+      "stillPendingLazy": 0,
+      "reveals": 7,
+      "revealVisible": 7,
+      "emptyPictureCount": 0
+    },
+    "consoleMsgs": [],
+    "pageErrors": [],
+    "failedRequests": []
+  }
+]

@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { scrollFullPage, checkRendering, checkInteractiveSmoke, renderingOk } = require('./lib/render_check');
 
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_PAGES = [
@@ -382,8 +383,18 @@ async function runContrastGuard(page) {
   const browser = await chromium.launch();
   let anyFail = false;
 
+  // HTTP mode (round 8, BLOCKER-IMG item 3): SELFCHECK_BASE=http://localhost:8123
+  // runs every check below against the http server (scripts/serve.js)
+  // instead of file://, so the exact same rendering/console/upscale/
+  // contrast/comment guards run on both protocols from one script
+  // instead of two divergent ones. Requests are still same-origin (the
+  // "external requests" guard below only makes sense for the file://
+  // "zero external requests" invariant, so it's skipped in http mode —
+  // localhost:8123 requests would trivially "fail" it otherwise).
+  const HTTP_BASE = process.env.SELFCHECK_BASE || null;
+
   for (const rel of pages) {
-    const fileUrl = 'file://' + path.join(ROOT, 'dist', rel);
+    const url = HTTP_BASE ? `${HTTP_BASE.replace(/\/$/, '')}/${rel}` : 'file://' + path.join(ROOT, 'dist', rel);
     const page = await browser.newPage();
     const consoleErrors = [];
     const externalRequests = [];
@@ -392,15 +403,16 @@ async function runContrastGuard(page) {
     page.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
     page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + e.message));
     page.on('request', (req) => {
-      const url = req.url();
-      if (!url.startsWith('file://') && !url.startsWith('data:')) externalRequests.push(url);
+      if (HTTP_BASE) return; // see HTTP_BASE comment above
+      const reqUrl = req.url();
+      if (!reqUrl.startsWith('file://') && !reqUrl.startsWith('data:')) externalRequests.push(reqUrl);
     });
     page.on('requestfailed', (req) => {
       failedRequests.push(req.url() + ' :: ' + (req.failure() ? req.failure().errorText : 'unknown'));
     });
 
     try {
-      await page.goto(fileUrl, { waitUntil: 'load', timeout: 20000 });
+      await page.goto(url, { waitUntil: 'load', timeout: 20000 });
       await page.waitForTimeout(400);
     } catch (err) {
       console.log(`FAIL ${rel}: navigation error ${err.message}`);
@@ -414,30 +426,39 @@ async function runContrastGuard(page) {
     const bodyText = await page.locator('body').innerText().catch(() => '');
     const hasContent = bodyText.trim().length > 100;
 
-    // Scroll through fully before measuring geometry/upscale/contrast —
-    // lazy-loaded images (loading="lazy", data-src) and reveal-on-scroll
+    // Scroll through fully before measuring geometry/upscale/contrast/
+    // rendering — lazy-loaded images (data-src) and reveal-on-scroll
     // content need to actually enter the viewport at least once first,
     // or the guards would be checking placeholder/unloaded state
     // (exactly the kind of false-negative that let V1/V2 through — see
-    // the CLAUDE.md note on Playwright fullPage screenshots).
-    const fullHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-    await page.evaluate(async (total) => {
-      for (let y = 0; y < total; y += 250) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 20)); }
-      window.scrollTo(0, 0);
-    }, fullHeight);
-    await page.waitForTimeout(300);
+    // the CLAUDE.md note on Playwright fullPage screenshots, and
+    // scripts/lib/render_check.js for how round 8/BLOCKER-IMG
+    // generalized that lesson to lazy images).
+    await scrollFullPage(page);
+    await page.evaluate(() => window.scrollTo(0, 0));
 
     const geometry = await runGeometryGuard(page, rel);
     const upscaleViolations = await runUpscaleGuard(page);
     const contrastViolations = await runContrastGuard(page);
     const commentViolations = runCommentGuard(rel);
+    // RENDER GUARD (round 8, BLOCKER-IMG item 5) — see
+    // scripts/lib/render_check.js's header comment for the full
+    // rationale. Catches: images stuck at naturalWidth 0, lazy images
+    // whose data-src never got swapped in, <picture> elements that
+    // resolved to nothing, and .reveal elements that never picked up
+    // .is-visible — none of which any guard above actually checked
+    // (the upscale guard explicitly *skips* unloaded images).
+    const render = await checkRendering(page);
+    const interactive = await checkInteractiveSmoke(page);
 
     const ok = consoleErrors.length === 0 && externalRequests.length === 0 && failedRequests.length === 0
       && h1Count === 1 && hasContent
       && (!geometry || geometry.ok)
       && upscaleViolations.length === 0
       && contrastViolations.length === 0
-      && commentViolations.length === 0;
+      && commentViolations.length === 0
+      && renderingOk(render)
+      && (interactive.skipped || (interactive.opened && interactive.closedAgain));
     console.log(`${ok ? 'OK  ' : 'FAIL'} ${rel}`);
     console.log(`     title: ${title}`);
     console.log(`     h1 count: ${h1Count}, body text length: ${bodyText.trim().length}`);
@@ -450,6 +471,20 @@ async function runContrastGuard(page) {
     if (upscaleViolations.length) { console.log('     UPSCALE GUARD violations:'); upscaleViolations.forEach((v) => console.log('       - ' + v)); anyFail = true; }
     if (contrastViolations.length) { console.log('     CONTRAST GUARD violations:'); contrastViolations.forEach((v) => console.log('       - ' + v)); anyFail = true; }
     if (commentViolations.length) { console.log('     INTERNAL-COMMENT GUARD violations:'); commentViolations.forEach((v) => console.log('       - ' + v.replace(/\s+/g, ' ').slice(0, 120))); anyFail = true; }
+    if (!renderingOk(render)) {
+      console.log('     RENDER GUARD violations:');
+      if (render.brokenImgs.length) console.log(`       - ${render.brokenImgs.length} broken <img src>: ${render.brokenImgs.slice(0, 10).join(', ')}`);
+      if (render.stuckLazy.length) console.log(`       - ${render.stuckLazy.length} lazy <img data-src> never loaded: ${render.stuckLazy.slice(0, 10).join(', ')}`);
+      if (render.emptyPictures) console.log(`       - ${render.emptyPictures} <picture> resolved to nothing`);
+      if (render.stuckReveals) console.log(`       - ${render.stuckReveals}/${render.totalReveal} .reveal never got .is-visible after full scroll`);
+      anyFail = true;
+    } else {
+      console.log(`     render guard: ${render.totalReveal} reveal ok, all images loaded, no empty pictures`);
+    }
+    if (!interactive.skipped && !(interactive.opened && interactive.closedAgain)) {
+      console.log(`     INTERACTIVE SMOKE violation: request-modal opened=${interactive.opened} closedAgain=${interactive.closedAgain}`);
+      anyFail = true;
+    }
     await page.close();
   }
 

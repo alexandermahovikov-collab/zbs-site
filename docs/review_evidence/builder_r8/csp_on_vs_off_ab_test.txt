@@ -1,0 +1,22 @@
+
+=== file:// WITH CSP (proper slow scroll) ===
+{
+  "totalImgs": 45,
+  "withSrcBroken": 0,
+  "brokenList": [],
+  "stillLazyUnloaded": 0,
+  "reveals": 33,
+  "revealVisible": 33
+}
+console messages: 0
+
+=== file:// WITHOUT CSP meta (proper slow scroll) ===
+{
+  "totalImgs": 45,
+  "withSrcBroken": 0,
+  "brokenList": [],
+  "stillLazyUnloaded": 0,
+  "reveals": 33,
+  "revealVisible": 33
+}
+console messages: 0

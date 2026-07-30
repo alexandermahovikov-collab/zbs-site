@@ -174,4 +174,71 @@ npm-debug.log*
 
 **4. Свежий `npm audit --omit=dev`** (после добавления `terser`-независимого пути для n7 — минификатор JS написан руками, никакой новой зависимости не добавлено): **0 vulnerabilities**. Совпадает с §4 выше; вывод не изменился с прошлой проверки.
 
+## 9. Round 8 (BLOCKER-IMG) — CSP-blocks-images claim investigated and refuted
+
+A reviewer report claimed `style-src`/`script-src 'self'` (no
+`unsafe-inline`, §1 above) was silently blocking `site.js`, especially
+under `file://` (null origin defeating `'self'`), causing 38/45 broken
+images and 0/33 visible `.reveal` elements on the homepage. Full
+investigation, evidence, and controlled A/B tests (CSP present vs.
+manually stripped, identical scroll methodology, Chromium **and**
+WebKit, `file://` **and** `http://`, all 37 pages):
+`docs/review_evidence/builder_r8/ROOT_CAUSE.md`.
+
+**Result: refuted.** `src/js/main.js` contains no dynamic `style`-attribute
+writes anywhere (`setAttribute('style', ...)` — zero matches in `src/`);
+every state change goes through `classList`, which CSP `style-src` does
+not govern. A controlled A/B with the CSP meta tag present vs. manually
+removed (same page, same scroll/wait methodology) produced **byte-identical
+results**: 0 broken images, 0 stuck lazy-loads, 33/33 `.reveal.is-visible`,
+0 console messages, in both conditions. `script-src 'self'` was also
+verified to load `assets/js/site.js` correctly under `file://` (null
+origin) in **both** Chromium and WebKit — installed Playwright's WebKit
+engine specifically to rule out a Safari-specific `'self'`-matching
+difference, since a double-clicked file most plausibly opens in Safari on
+macOS, not Chrome. The reported numbers reproduce only when
+`img.naturalWidth` is checked before scrolling / before
+`IntersectionObserver` has fired — the exact same "must actually scroll,
+not just wait" trap this project's `CLAUDE.md` already documents for
+`.reveal` under Playwright's `fullPage` screenshots, generalized here to
+lazy images (`img data-src`, no `src` attribute at all until
+`initLazyMedia()` swaps it in).
+
+**One real, unrelated, WebKit-only finding surfaced during the
+investigation and is accepted as a known trade-off (not fixed) —
+same class of issue as the font-preload/`crossorigin` note already in
+`CLAUDE.md`:** every page's `<link rel="manifest" href="...">` triggers a
+browser-initiated CORS-mode fetch of `site.webmanifest`. Chromium never
+attempts this fetch under `file://` at all (0 requests observed — verified
+directly), so it produces no console output there. WebKit *does* attempt
+it, and since a `null` (`file://`) origin can never satisfy a CORS check
+against a local file (no server, no `Access-Control-Allow-Origin` header
+possible), it logs 2 console errors: `Origin null is not allowed by
+Access-Control-Allow-Origin.` No CSP directive and no `crossorigin` value
+on the `<link>` changes this outcome — it is a Fetch-spec CORS
+restriction (identical mechanism to the font-preload case), not a CSP
+one, and it does not affect Chromium, does not affect any `http://`/
+production deployment (real HTTP responses satisfy CORS normally there),
+and does not break any visible content, image, or interactive feature —
+confirmed by scrolling the full page and re-checking rendering afterward
+(all 45 images loaded, all 33 `.reveal` visible, `site.js` demonstrably
+ran — `initMotion()`'s `js-motion` class was present). Removing the
+manifest link entirely would lose PWA/`theme-color`/icon metadata
+site-wide to silence a Safari-only, offline-only console message; kept as
+documented, accepted scope (Safari + `file://` + before-any-network-request
+is a narrow, non-production combination — GitHub Pages serves real HTTP
+responses, where this fetch succeeds normally).
+
+Process gap closed regardless of the above: neither `scripts/selfcheck.js`
+nor `scripts/file_protocol_test.js` had ever asserted that an image
+*actually rendered* (`naturalWidth > 0`) — only that the page had *some*
+text content and a clean console. `scripts/lib/render_check.js` (new,
+shared by both scripts) closes that gap: full-speed-matched scroll, then
+assert every `<img src>` decoded, no `img[data-src]` survives the scroll,
+no `<picture>` resolves to nothing, every `.reveal` picked up
+`.is-visible` — see `ROOT_CAUSE.md` for the one false-positive this
+surfaced against itself (the certificate/letter lightbox's
+`.lightbox-overlay`, a second always-hidden container class the guard's
+exclusion list didn't know about yet) and the fix.
+
 **Итог: репозиторий и `dist/` чисты для публикации.** Единственное, что осознанно не публикуется — `zbs_site_prototype.zip` (см. `.gitignore`) и содержимое `node_modules/` (dev-only тулинг, никогда не коммитился).
