@@ -1,0 +1,253 @@
+{
+ "widthSweep": [
+  {
+   "w": 320,
+   "docScrollW": 320,
+   "clientW": 320,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 360,
+   "docScrollW": 360,
+   "clientW": 360,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 390,
+   "docScrollW": 390,
+   "clientW": 390,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 480,
+   "docScrollW": 480,
+   "clientW": 480,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 600,
+   "docScrollW": 600,
+   "clientW": 600,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 640,
+   "docScrollW": 640,
+   "clientW": 640,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 720,
+   "docScrollW": 720,
+   "clientW": 720,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 768,
+   "docScrollW": 768,
+   "clientW": 768,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 860,
+   "docScrollW": 860,
+   "clientW": 860,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 900,
+   "docScrollW": 900,
+   "clientW": 900,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "w": 1024,
+   "docScrollW": 1024,
+   "clientW": 1024,
+   "horizontalOverflow": false,
+   "burgerVisible": false,
+   "navVisible": true,
+   "headerH": 62
+  },
+  {
+   "w": 1100,
+   "docScrollW": 1100,
+   "clientW": 1100,
+   "horizontalOverflow": false,
+   "burgerVisible": false,
+   "navVisible": true,
+   "headerH": 62
+  },
+  {
+   "w": 1280,
+   "docScrollW": 1280,
+   "clientW": 1280,
+   "horizontalOverflow": false,
+   "burgerVisible": false,
+   "navVisible": true,
+   "headerH": 62
+  },
+  {
+   "w": 1440,
+   "docScrollW": 1440,
+   "clientW": 1440,
+   "horizontalOverflow": false,
+   "burgerVisible": false,
+   "navVisible": true,
+   "headerH": 62
+  },
+  {
+   "w": 1920,
+   "docScrollW": 1920,
+   "clientW": 1920,
+   "horizontalOverflow": false,
+   "burgerVisible": false,
+   "navVisible": true,
+   "headerH": 62
+  },
+  {
+   "w": 2560,
+   "docScrollW": 2560,
+   "clientW": 2560,
+   "horizontalOverflow": false,
+   "burgerVisible": false,
+   "navVisible": true,
+   "headerH": 62
+  }
+ ],
+ "zoom": [
+  {
+   "label": "200%@1280",
+   "docScrollW": 640,
+   "clientW": 640,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "label": "200%@1440",
+   "docScrollW": 720,
+   "clientW": 720,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  },
+  {
+   "label": "400%@1280",
+   "docScrollW": 320,
+   "clientW": 320,
+   "horizontalOverflow": false,
+   "burgerVisible": true,
+   "navVisible": false,
+   "headerH": 64
+  }
+ ],
+ "largeFont": {
+  "docScrollW": 1280,
+  "clientW": 1280,
+  "horizontalOverflow": false,
+  "burgerVisible": false,
+  "navVisible": true,
+  "headerH": 62
+ },
+ "form": {
+  "found": true,
+  "fields": [
+   {
+    "name": "name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "name": "phone",
+    "type": "tel",
+    "required": false
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "hasCheckbox": true,
+  "action": null,
+  "novalidate": true
+ },
+ "formEmptySubmit": {
+  "url": "http://localhost:8123/contacts/",
+  "invalidCount": 0
+ },
+ "phoneMask": "+7 (999) 123-45-67",
+ "filled": true,
+ "formSuccess": {
+  "exists": true,
+  "visible": true,
+  "text": "Спасибо!Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время."
+ },
+ "formUrlAfter": "http://localhost:8123/contacts/",
+ "formConsoleErrors": [],
+ "focusTrap": {
+  "escaped": 14,
+  "total": 14,
+  "sample": [
+   {
+    "tag": "BUTTON.dialog-close",
+    "inside": false
+   },
+   {
+    "tag": "BUTTON.dialog-close",
+    "inside": false
+   },
+   {
+    "tag": "BUTTON.dialog-close",
+    "inside": false
+   },
+   {
+    "tag": "BUTTON.dialog-close",
+    "inside": false
+   },
+   {
+    "tag": "BUTTON.dialog-close",
+    "inside": false
+   }
+  ]
+ },
+ "modalClosesOnEscape": false,
+ "notFound": {
+  "status": 200,
+  "h1": 1,
+  "text": "Страница не найдена Возможно, страница была перемещена или больше не существует. На глав"
+ }
+}

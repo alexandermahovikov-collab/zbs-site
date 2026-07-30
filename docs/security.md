@@ -21,7 +21,7 @@ upgrade-insecure-requests
 Notes:
 
 - **No external origins anywhere.** `default-src 'self'` alone would block all third-party fetches; the only broadening is `img-src ... data:` (needed for nothing at the moment, kept as a safe, narrow allowance if a future inline SVG data-URI is needed).
-- **`style-src 'self'` plus per-page SHA-256 hashes, no `unsafe-inline` (round 2, M10 — corrected in round 6, R5-23).** Round 1 shipped with `'unsafe-inline'` to cover ~40 static `style="..."` attributes; round 2 moved every one of those into a named class in `src/styles/09-utilities.css` and dropped `unsafe-inline`. **What changed since round 2 and wasn't reflected here until now:** round 2's follow-up (B4) inlined the *entire* CSS bundle into a `<style>` tag on every page (eliminating a render-blocking external request — this is the single biggest lever behind the Performance jump from the 70s in early rounds to 94–99 today) and switched `style-src` to hash sources instead, computed at build time in `buildCSP()` (`src/templates/layout.js`) — the opposite of a nonce (a nonce baked into a static file isn't a nonce at all, and round 1's rejection of that idea still stands). This doc used to say the opposite of the actual mechanism (line "wasn't a nonce/hash exercise" — false as of round 2) and gave a `style-src 'self'` nginx snippet with **no hashes at all**, which would have **blocked every inline `<style>` and shipped a completely unstyled site** if anyone actually deployed it — the exact opposite of hardening. §2 below now carries real hashes taken from the current build (verified: `grep -o 'style-src[^;]*' dist/**/index.html` deduplicated, run again below).
+- **`style-src 'self'` plus per-page SHA-256 hashes, no `unsafe-inline` (round 2, M10 — corrected in round 6, R5-23).** Round 1 shipped with `'unsafe-inline'` to cover ~40 static `style="..."` attributes; round 2 moved every one of those into a named class in `src/styles/09-utilities.css` and dropped `unsafe-inline`. **What changed since round 2 and wasn't reflected here until now:** round 2's follow-up (B4) inlined the *entire* CSS bundle into a `<style>` tag on every page (eliminating a render-blocking external request — this is the single biggest lever behind the Performance jump from the 70s in early rounds to 94–99 today) and switched `style-src` to hash sources instead, computed at build time in `buildCSP()` (`src/templates/layout.js`) — the opposite of a nonce (a nonce baked into a static file isn't a nonce at all, and round 1's rejection of that idea still stands). This doc used to say the opposite of the actual mechanism (line "wasn't a nonce/hash exercise" — false as of round 2) and gave a `style-src 'self'` nginx snippet with **no hashes at all**, which would have **blocked every inline `<style>` and shipped a completely unstyled site** if anyone actually deployed it — the exact opposite of hardening. §2 below no longer prints literal hashes at all — review round 6 found the round-5 list had already gone stale one code commit later (3 of 6 values no longer in `dist/`), so the snippet now carries a `<HASHES>` placeholder plus the command that regenerates it. See §2 for the reasoning and the recommendation to skip that header entirely.
   - **Why there isn't just one hash pair for the whole site:** the inlined CSS embeds page-relative asset paths (`./assets/...` vs `../assets/...` vs `../../assets/...`, computed per page by `linkTo`/`assetsRel` in `src/templates/util.js` from how many directory levels deep the page sits), so the literal CSS text — and therefore its hash — differs by URL depth, not by page content. Exactly **3 depth levels** exist across the 36 language/page combinations (RU home at depth 0; RU inner pages + KZ/EN home at depth 1; KZ/EN inner pages at depth 2) plus the single language-agnostic `404.html`, which has only one `<style>` block (no deferred wave-texture noscript style) and so only one hash. **6 distinct hashes total**, not 2.
   - **This list goes stale on every CSS edit.** Any change to `src/styles/*.css` changes every one of these hashes on the next `node build.js`. Regenerate before deploying a header-based config with:
     ```bash
@@ -53,11 +53,29 @@ add_header Permissions-Policy "geolocation=(), microphone=(), camera=(), payment
 add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
 ```
 
-**`Content-Security-Policy` needs its own note — do not just copy the line below without reading it.** `style-src` here MUST carry every hash the current build actually produces (see the regeneration command in §1) or it will conflict with the meta tag's per-page policy and blank out the site's styling in production. As of this build (regenerate before using — CSS hashes are not stable across edits):
+**`Content-Security-Policy` needs its own note — do not just copy the line below without reading it.** `style-src` here MUST carry every hash the current build actually produces (see the regeneration command in §1) or it will conflict with the meta tag's per-page policy and blank out the site's styling in production.
+
+**Why there are no literal hashes printed below any more (review round 6).** This snippet used to carry the six hashes of whatever build was current when the doc was last touched. That list went stale **twice in two commits**: round 5 (R5‑23) corrected it, and the very next code commit (`0342a54`, a CSS change to the About timeline and values grid) invalidated three of the six again — the review that checked it found 3 of 6 documented hashes no longer present in `dist/`, and 3 hashes in `dist/` not documented. A hash list that has to be hand-synced with every CSS edit is not documentation, it is a latent production outage with a delay fuse: the failure mode is a **fully unstyled site**, and nothing in the build warns you. So the example below deliberately carries a placeholder that cannot rot instead of values that can:
+
 ```nginx
-add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'sha256-eXLzEOP4/zSr0QYHPsXyDtq9YbcgOBIjSHiWAthDsMs=' 'sha256-1Y1xvUov/s9CcBbpjid+M71aDQuuyxHzYryuNmeajxE=' 'sha256-+HqDP5UxC1rynIXYtnz+c/f5vnhinhfGRYrP778GAQE=' 'sha256-9dRc41B+vpNylNoxcjsU+ZggT7EhLmdEkXkhZwBOSfY=' 'sha256-GtF75cPCYXuGgSnWD9X4x89FZ04Ma15gUHgwHueIjA0=' 'sha256-Twm4Jqhr2prQ69Y/hmP4IjIXQK1IPrkCrnHeWaUB2Ik='; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
+# Regenerate <HASHES> before use — see the command in §1. Never paste this line as-is.
+add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' <HASHES>; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
 ```
-A calmer alternative that sidesteps the whole "hashes go stale" problem: **drop this header entirely** and let the per-page `<meta>` tag (already correct, already deployed, regenerated automatically by every `node build.js`) be the sole `style-src`/`default-src`/etc. enforcement, and only add a *server* header for the one directive that structurally cannot go in a meta tag at all — `frame-ancestors` — via a minimal header that doesn't touch `style-src`:
+
+`<HASHES>` must expand to the **complete** set of `'sha256-…'` values the current build emits — as of review round 6 that is **six** distinct hashes across the 37 pages (two per depth level: root, one-deep, two-deep), but treat the count itself as build-dependent, not fixed. One-liner to produce the exact replacement text from the current `dist/`:
+
+```bash
+python3 - <<'PY'
+import re, pathlib, html
+hs = []
+for p in sorted(pathlib.Path('dist').rglob('*.html')):
+    for h in re.findall(r'sha256-[A-Za-z0-9+/=]+', html.unescape(p.read_text(encoding='utf-8'))):
+        if h not in hs: hs.append(h)
+print(' '.join(f"'{h}'" for h in hs))
+PY
+```
+
+**The recommended option, however, is not to ship this header at all** — a calmer alternative that sidesteps the whole "hashes go stale" problem: **drop this header entirely** and let the per-page `<meta>` tag (already correct, already deployed, regenerated automatically by every `node build.js`) be the sole `style-src`/`default-src`/etc. enforcement, and only add a *server* header for the one directive that structurally cannot go in a meta tag at all — `frame-ancestors` — via a minimal header that doesn't touch `style-src`:
 ```nginx
 add_header Content-Security-Policy "frame-ancestors 'none'" always;
 ```
@@ -147,11 +165,12 @@ npm-debug.log*
 - Результат: секретов, токенов и паролей в репозитории нет — ни закоммиченных, ни в рабочем дереве.
 
 **3. `dist/` не содержит служебных/внутренних файлов:**
-- `find dist -name ".*"` → пусто (ни `.git`, ни любых dotfile-артефактов).
+- `find dist -name ".*"` → единственный dotfile `dist/.nojekyll` (нужен GitHub Pages, чтобы не прогонять сборку через Jekyll и не терять пути с подчёркиванием); ни `.git`, ни любых других dotfile-артефактов. _Уточнено в раунде 6: раньше здесь стояло «пусто» — верно на момент написания, но `.nojekyll` пишется билдом с раунда 4._
 - `find dist -iname "*.map"` → пусто (в пайплайне нет бандлера/минификатора, который порождал бы sourcemap — ни у CSS/HTML-минификации в `build.js`, ни у нового `minifyJs()`, все три — однопроходные конвертеры текста, не транспайлеры).
 - `find dist -iname "*.md"` → пусто — `docs/`, `scripts/`, `src/`, ссылки на `design_assets` в `dist/` не копируются; `build.js`'s явный список копирования — единственный источник того, что попадает в `dist/`.
-- Разбивка `dist/` по расширениям файлов: `html, gif, ico, js, png, svg, txt, webmanifest, webp, woff, woff2, xml` — ровно ожидаемый набор для статического сайта, никаких посторонних типов.
-- Единственные комментарии внутри `dist/*.html` — рабочие пометки самого билда (`PROD TODO`, ссылки на номера m/n-правок review) — по построению не содержат секретов (это статические строки шаблонов, а не данные окружения).
+- Разбивка `dist/` по расширениям файлов: `avif, gif, html, ico, js, png, svg, txt, webmanifest, webp, woff, woff2, xml` (+ расширения нет у одного `.nojekyll`) — ровно ожидаемый набор для статического сайта, никаких посторонних типов.
+- Единственный комментарий внутри `dist/*.html` — санкционированный `PROD TODO: аналитика` (BUILD_SPEC §6.6), по одной копии на каждую из 36 страниц; в `dist/assets/js/site.js` — `PROD TODO: подключить бэкенд формы`. Ни секретов, ни данных окружения (это статические строки шаблонов).
+  - **Исправлено в раунде 6.** До раунда 5 этот пункт утверждал, что в `dist/*.html` нормально лежат ещё и «ссылки на номера m/n-правок review» — то есть описывал утечку внутренних заметок ревью как штатную пометку билда. Это и была находка R5‑7: 129 комментариев с номерами раундов, идентификаторами находок и именем заказчика, 136 КБ, видимых в «Просмотре кода страницы». `minifyHtml()` теперь вырезает все комментарии кроме `PROD TODO`, а сторож INTERNAL-COMMENT в `scripts/selfcheck.js` валит билд на любой выживший (проверено подлогом в раунде 6). Проверка ревьюера раунда 6: регулярка `round \d|R4-\d|R5-\d|V\d{1,2}|review round|раунд` по всем 37 файлам `dist/` даёт 0 совпадений вне данных SVG-путей.
 
 **4. Свежий `npm audit --omit=dev`** (после добавления `terser`-независимого пути для n7 — минификатор JS написан руками, никакой новой зависимости не добавлено): **0 vulnerabilities**. Совпадает с §4 выше; вывод не изменился с прошлой проверки.
 
