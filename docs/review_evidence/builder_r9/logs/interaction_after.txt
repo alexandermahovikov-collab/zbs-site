@@ -1,0 +1,23 @@
+OK   desktop dropdown opens on hover
+OK   dropdown item visible
+OK   dropdown closes on mouse-away
+OK   dropdown parent link navigates correctly
+OK   request modal opens
+OK   empty-name validation error shown
+OK   phone mask formats input
+OK   form shows success state after valid submit
+OK   modal closes
+OK   vendor modal opens
+OK   vendor modal has body text
+OK   lightbox opens
+OK   lightbox image src populated
+OK   lightbox next changes image
+OK   lightbox closes on Escape
+OK   burger visible on mobile
+OK   mobile menu opens
+OK   mobile menu closes
+OK   lang switch RU->KZ lands on /kz/servers/
+OK   lang switch KZ->EN lands on /en/servers/
+OK   first Tab focuses skip-link
+
+ALL INTERACTION TESTS PASSED
