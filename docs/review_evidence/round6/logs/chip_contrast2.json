@@ -1,0 +1,353 @@
+{
+  "desktop": [
+    {
+      "chip": "Palo Alto",
+      "box": {
+        "t": "Palo Alto",
+        "x": 187,
+        "y": 482,
+        "w": 79,
+        "h": 34
+      },
+      "n": 141,
+      "lightestBg": [
+        40,
+        83,
+        138
+      ],
+      "lightestContrast": 7.79,
+      "medianBg": [
+        40,
+        83,
+        137
+      ],
+      "medianContrast": 7.81
+    },
+    {
+      "chip": "SentinelOne",
+      "box": {
+        "t": "SentinelOne",
+        "x": 273,
+        "y": 482,
+        "w": 95,
+        "h": 34
+      },
+      "n": 171,
+      "lightestBg": [
+        78,
+        111,
+        147
+      ],
+      "lightestContrast": 5.23,
+      "medianBg": [
+        41,
+        85,
+        139
+      ],
+      "medianContrast": 7.59
+    },
+    {
+      "chip": "Fortinet",
+      "box": {
+        "t": "Fortinet",
+        "x": 376,
+        "y": 482,
+        "w": 73,
+        "h": 34
+      },
+      "n": 129,
+      "lightestBg": [
+        91,
+        118,
+        147
+      ],
+      "lightestContrast": 4.71,
+      "medianBg": [
+        84,
+        113,
+        146
+      ],
+      "medianContrast": 5.06
+    },
+    {
+      "chip": "DNSSense",
+      "box": {
+        "t": "DNSSense",
+        "x": 187,
+        "y": 524,
+        "w": 86,
+        "h": 34
+      },
+      "n": 156,
+      "lightestBg": [
+        40,
+        84,
+        138
+      ],
+      "lightestContrast": 7.71,
+      "medianBg": [
+        40,
+        83,
+        138
+      ],
+      "medianContrast": 7.79
+    },
+    {
+      "chip": "Thales",
+      "box": {
+        "t": "Thales",
+        "x": 281,
+        "y": 524,
+        "w": 63,
+        "h": 34
+      },
+      "n": 111,
+      "lightestBg": [
+        86,
+        114,
+        145
+      ],
+      "lightestContrast": 4.99,
+      "medianBg": [
+        68,
+        106,
+        146
+      ],
+      "medianContrast": 5.64
+    }
+  ],
+  "tablet": [
+    {
+      "chip": "Palo Alto",
+      "box": {
+        "t": "Palo Alto",
+        "x": 59,
+        "y": 528,
+        "w": 79,
+        "h": 34
+      },
+      "n": 141,
+      "lightestBg": [
+        36,
+        80,
+        136
+      ],
+      "lightestContrast": 8.15,
+      "medianBg": [
+        36,
+        80,
+        136
+      ],
+      "medianContrast": 8.15
+    },
+    {
+      "chip": "SentinelOne",
+      "box": {
+        "t": "SentinelOne",
+        "x": 145,
+        "y": 528,
+        "w": 95,
+        "h": 34
+      },
+      "n": 171,
+      "lightestBg": [
+        79,
+        111,
+        146
+      ],
+      "lightestContrast": 5.22,
+      "medianBg": [
+        38,
+        83,
+        137
+      ],
+      "medianContrast": 7.83
+    },
+    {
+      "chip": "Fortinet",
+      "box": {
+        "t": "Fortinet",
+        "x": 248,
+        "y": 528,
+        "w": 73,
+        "h": 34
+      },
+      "n": 129,
+      "lightestBg": [
+        101,
+        121,
+        146
+      ],
+      "lightestContrast": 4.46,
+      "medianBg": [
+        89,
+        116,
+        146
+      ],
+      "medianContrast": 4.84
+    },
+    {
+      "chip": "DNSSense",
+      "box": {
+        "t": "DNSSense",
+        "x": 59,
+        "y": 570,
+        "w": 86,
+        "h": 34
+      },
+      "n": 156,
+      "lightestBg": [
+        37,
+        81,
+        136
+      ],
+      "lightestContrast": 8.04,
+      "medianBg": [
+        36,
+        80,
+        136
+      ],
+      "medianContrast": 8.15
+    },
+    {
+      "chip": "Thales",
+      "box": {
+        "t": "Thales",
+        "x": 152,
+        "y": 570,
+        "w": 64,
+        "h": 34
+      },
+      "n": 114,
+      "lightestBg": [
+        78,
+        110,
+        142
+      ],
+      "lightestContrast": 5.32,
+      "medianBg": [
+        64,
+        104,
+        145
+      ],
+      "medianContrast": 5.82
+    }
+  ],
+  "mobile": [
+    {
+      "chip": "Palo Alto",
+      "box": {
+        "t": "Palo Alto",
+        "x": 56,
+        "y": 480,
+        "w": 78,
+        "h": 34
+      },
+      "n": 138,
+      "lightestBg": [
+        220,
+        227,
+        236
+      ],
+      "lightestContrast": 1.29,
+      "medianBg": [
+        103,
+        133,
+        172
+      ],
+      "medianContrast": 3.8
+    },
+    {
+      "chip": "SentinelOne",
+      "box": {
+        "t": "SentinelOne",
+        "x": 142,
+        "y": 480,
+        "w": 94,
+        "h": 34
+      },
+      "n": 168,
+      "lightestBg": [
+        255,
+        255,
+        255
+      ],
+      "lightestContrast": 1,
+      "medianBg": [
+        122,
+        149,
+        182
+      ],
+      "medianContrast": 3.09
+    },
+    {
+      "chip": "Fortinet",
+      "box": {
+        "t": "Fortinet",
+        "x": 244,
+        "y": 480,
+        "w": 72,
+        "h": 34
+      },
+      "n": 132,
+      "lightestBg": [
+        211,
+        218,
+        228
+      ],
+      "lightestContrast": 1.41,
+      "medianBg": [
+        139,
+        159,
+        181
+      ],
+      "medianContrast": 2.72
+    },
+    {
+      "chip": "DNSSense",
+      "box": {
+        "t": "DNSSense",
+        "x": 56,
+        "y": 522,
+        "w": 85,
+        "h": 34
+      },
+      "n": 153,
+      "lightestBg": [
+        218,
+        226,
+        235
+      ],
+      "lightestContrast": 1.31,
+      "medianBg": [
+        117,
+        144,
+        179
+      ],
+      "medianContrast": 3.28
+    },
+    {
+      "chip": "Thales",
+      "box": {
+        "t": "Thales",
+        "x": 149,
+        "y": 522,
+        "w": 63,
+        "h": 34
+      },
+      "n": 111,
+      "lightestBg": [
+        241,
+        243,
+        246
+      ],
+      "lightestContrast": 1.11,
+      "medianBg": [
+        117,
+        143,
+        171
+      ],
+      "medianContrast": 3.35
+    }
+  ]
+}
