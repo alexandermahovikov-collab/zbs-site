@@ -1,0 +1,134 @@
+{
+  "base": "http://localhost:8137",
+  "cssAnimation": {
+    "present": true,
+    "isLoaded": true,
+    "animationName": "hero-rotate",
+    "animationDuration": "90s",
+    "animationTimingFunction": "linear",
+    "animationIterationCount": "infinite",
+    "animationPlayState": "running",
+    "willChange": "transform",
+    "transformOrigin": "1440px 1440px",
+    "opacity": "0.45",
+    "backgroundImage": "image-set(url(\"http://localhost:8137/assets/patterns/wave_texture.avif\") 1dppx, url(\"http://localhost:8137/assets/patterns/wave_texture.webp\") 1dppx, url(\"http://localhost:8137/assets/patterns/wave_te",
+    "backgroundSize": "1440px",
+    "backgroundRepeat": "no-repeat",
+    "webAnimations": [
+      {
+        "id": "hero-rotate",
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 90000,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "none",
+          "iterationStart": 0,
+          "iterations": null
+        },
+        "playState": "running"
+      }
+    ]
+  },
+  "rotationMeasurement": {
+    "t0Matrix": "matrix(0.984809, 0.173643, -0.173643, 0.984809, -1440, -1008)",
+    "t1Matrix": "matrix(0.511074, 0.859537, -0.859537, 0.511074, -1440, -1008)",
+    "t0AngleDeg": 10,
+    "t1AngleDeg": 59.265,
+    "elapsedSec": 12.308,
+    "deltaDeg": 49.265,
+    "derivedPeriodSec": 89.94,
+    "matricesDiffer": true
+  },
+  "screenshotBytesDiffer": true,
+  "cornerExposure": {
+    "heroRect": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 940.515625
+    },
+    "layerBox": {
+      "w": 2880,
+      "h": 2880
+    },
+    "backgroundSizePx": 1440,
+    "backgroundHeightPx": 1469,
+    "layerCentreViewport": {
+      "cx": 720,
+      "cy": 432
+    },
+    "anyCornerLeavesTexture": true,
+    "worstAngleDeg": 31,
+    "worstCornersOutside": 4,
+    "sample": [
+      {
+        "deg": 0,
+        "cornersOutsideTexture": 0
+      },
+      {
+        "deg": 45,
+        "cornersOutsideTexture": 4
+      },
+      {
+        "deg": 90,
+        "cornersOutsideTexture": 0
+      },
+      {
+        "deg": 135,
+        "cornersOutsideTexture": 4
+      },
+      {
+        "deg": 180,
+        "cornersOutsideTexture": 1
+      },
+      {
+        "deg": 225,
+        "cornersOutsideTexture": 4
+      },
+      {
+        "deg": 270,
+        "cornersOutsideTexture": 0
+      },
+      {
+        "deg": 315,
+        "cornersOutsideTexture": 4
+      }
+    ]
+  },
+  "nonHeroTextures": [
+    {
+      "inHero": true,
+      "parent": "SECTION.hero",
+      "animationName": "hero-rotate",
+      "animationDuration": "90s",
+      "transform": "matrix(-1, 0, 0, -1, -1440, -1008)",
+      "opacity": "0.45"
+    },
+    {
+      "inHero": false,
+      "parent": "SECTION.section bg-dark section-dark-texture",
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transform": "matrix(1, 0, 0, 1, -1440, -1008)",
+      "opacity": "0.45"
+    }
+  ],
+  "innerHero": [
+    {
+      "inHero": true,
+      "parent": "SECTION.hero hero--inner",
+      "animationName": "hero-rotate",
+      "animationDuration": "90s",
+      "opacity": "0.45"
+    },
+    {
+      "inHero": false,
+      "parent": "DIV.cta-inline reveal",
+      "animationName": "none",
+      "animationDuration": "0s",
+      "opacity": "0.15"
+    }
+  ]
+}

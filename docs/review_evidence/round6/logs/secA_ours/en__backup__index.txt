@@ -1,0 +1,141 @@
+Backup Systems — Zerde Business Solutions Skip to content
+Home
+Services & Products
+Information Security
+Server Solutions
+Data Storage Systems
+Backup Systems
+Corporate Data Protection
+About Us
+About the Company
+Certificates
+Clients
+Careers
+Contacts
++7 (727) 313-27-20
+RU
+KZ
+EN
+Submit a Request
+Home
+Services & Products
+Information Security
+Server Solutions
+Data Storage Systems
+Backup Systems
+Corporate Data Protection
+About Us
+About the Company
+Certificates
+Clients
+Careers
+Contacts
++7 (727) 313-27-20
+RU
+KZ
+EN
+Submit a Request
+Home
+/
+Products & Services
+/
+Backup Systems
+Reliable Protection of Corporate Data and Business Process Continuity
+Data loss is one of the most critical risks for any organization. It can halt business processes, cause financial losses, and lead to serious reputational consequences.
+Modern backup and recovery (Backup & Recovery) systems provide reliable data protection, enabling fast recovery in the event of any failure or incident. We offer world-class solutions for protecting, storing, and recovering corporate data.
+Services
+Our Solutions
+Data Protection and Preservation
+We provide reliable backup of mission-critical information.
+What Your Business Gets
+Automatic backup creation
+Protection of critical data
+Flexible retention policy
+Minimized risk of data loss
+Data Recovery
+Fast data recovery in the event of any failure.
+What Your Business Gets
+Data recovery in the shortest possible time
+Minimized downtime
+Recovery of individual files or entire systems
+Support for various recovery scenarios
+Backup Process Control and Management
+Full transparency and control over backup processes.
+What Your Business Gets
+Centralized backup management
+Backup process monitoring
+Data integrity control
+Flexible configuration of backup policies
+Protection Against Data Loss and Alteration
+Ensuring data resilience against external and internal threats.
+What Your Business Gets
+Protection against accidental deletion and modification
+Protection against malware
+Data versioning
+Access control for backups
+Products
+Our Portfolio
+VEEAM
+Learn More
+COMMVAULT
+Learn More
+Protect Your Data Before a Failure Happens
+Get advice from our experts and implement a backup system that ensures full protection and fast recovery of your IT infrastructure.
+Get a Consultation
+Reliable Data Protection — the Foundation of a Stable Business
+Protection of mission-critical information
+Fast recovery of systems and data
+Backup process control and management
+Solutions from global market leaders
+Request Form
+Get a personalized commercial
+proposal right now!
+Enter your name
++7 (000) 000-00-00
+Submit
+By clicking the button, you agree to the Privacy Policy
+Thank you!
+Your request has been sent. We will contact you shortly.
+Systems integration and IT project implementation
+MENU
+Home
+Products & Services
+Certificates
+About the Company
+Clients
+Contacts
+Careers
+SERVICES
+Information Security
+Server Solutions
+Data Storage Systems
+Backup Systems
+Corporate Data Protection
+CONTACTS
++7 (727) 313-27-20
+info@zbs.kz
+Head office in Almaty:
+Nazarbayev Ave 103, 7th floor
+Office in Astana:
+Mangilik El Ave 11/1, office 601, Yesil district
+Privacy Policy
+© 2026 Zerde Business Solutions. All rights reserved.
+Submit a Request
+And we will contact you shortly!
+Enter your name
++7 (000) 000-00-00
+By clicking the button, you agree to the Privacy Policy
+Submit
+Thank you!
+Your request has been sent. We will contact you shortly.
+VEEAM
+Veeam builds simple, flexible, and reliable solutions. For more than a decade, Veeam has delivered industry-leading capabilities and world-class support. Organizations that use the Veeam Cloud Data Management Platform operate more efficiently, solve business challenges faster, and deliver new digital services.
+Veeam backup and recovery products:
+Veeam Availability Suite — a single solution for backing up your data regardless of its location. Intuitive management of backups and data through a single console. Choice of storage and cloud without being tied to a specific vendor. Use your data as you see fit to protect and accelerate your business growth.
+Veeam Backup & Replication — the industry's leading backup and replication solution. Simple, reliable, and flexible. Built to protect data across cloud, virtual, and physical environments. Hardware-agnostic and compatible with cloud technologies.
+COMMVAULT
+Commvault Complete Backup & Recovery includes everything needed to perform backup, recovery, and archiving operations, generate operational reports, and manage hardware snapshots — all in a single comprehensive solution.
+As your company grows and your needs expand, you can:
+— simplify disaster recovery, development and testing, and workload migration through automation and orchestration (Commvault Orchestrate);
+— extract insights from your data for better data management and business outcomes (Commvault Activate);
+— bring the cost efficiency and scalability of the cloud on-premises using a software-defined, scale-out architecture (Commvault HyperScale technology).

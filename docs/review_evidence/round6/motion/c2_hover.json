@@ -1,0 +1,249 @@
+{
+  "base": "http://localhost:8137",
+  "ctaHover": [
+    {
+      "name": "hero .btn-primary \"Получить консультацию\"",
+      "sel": ".hero .btn.btn-primary",
+      "present": true,
+      "before": {
+        "backgroundColor": "rgb(59, 142, 235)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "backgroundColor": "rgb(239, 221, 57)",
+        "color": "rgb(18, 46, 86)"
+      }
+    },
+    {
+      "name": "header .header-cta",
+      "sel": ".header-cta",
+      "present": true,
+      "before": {
+        "backgroundColor": "rgb(18, 46, 86)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "backgroundColor": "rgb(239, 221, 57)",
+        "color": "rgb(18, 46, 86)"
+      }
+    },
+    {
+      "name": "section .btn-primary \"Посмотреть все\"",
+      "sel": ".section .btn.btn-primary",
+      "present": true,
+      "before": {
+        "backgroundColor": "rgb(18, 46, 86)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "after": {
+        "backgroundColor": "rgb(239, 221, 57)",
+        "color": "rgb(18, 46, 86)"
+      }
+    }
+  ],
+  "revealHoverConflicts": {
+    "revealTotal": 33,
+    "conflicts": [
+      {
+        "selector": ".service-card",
+        "total": 5,
+        "alsoReveal": 5,
+        "classList": "service-card card-accent reveal",
+        "computedTransitionProperty": "opacity, transform",
+        "computedTransitionDuration": "1s, 1s",
+        "computedTransitionTimingFunction": "cubic-bezier(0.19, 1, 0.22, 1), cubic-bezier(0.19, 1, 0.22, 1)",
+        "willChange": "opacity, transform"
+      },
+      {
+        "selector": ".thumb-card",
+        "total": 5,
+        "alsoReveal": 5,
+        "classList": "thumb-card reveal u-cursor-default",
+        "computedTransitionProperty": "opacity, transform",
+        "computedTransitionDuration": "1s, 1s",
+        "computedTransitionTimingFunction": "cubic-bezier(0.19, 1, 0.22, 1), cubic-bezier(0.19, 1, 0.22, 1)",
+        "willChange": "opacity, transform"
+      },
+      {
+        "selector": ".testimonial-card",
+        "total": 4,
+        "alsoReveal": 4,
+        "classList": "testimonial-card reveal",
+        "computedTransitionProperty": "opacity, transform",
+        "computedTransitionDuration": "1s, 1s",
+        "computedTransitionTimingFunction": "cubic-bezier(0.19, 1, 0.22, 1), cubic-bezier(0.19, 1, 0.22, 1)",
+        "willChange": "opacity, transform"
+      },
+      {
+        "selector": ".stat-card",
+        "total": 3,
+        "alsoReveal": 3,
+        "classList": "stat-card reveal",
+        "computedTransitionProperty": "opacity, transform",
+        "computedTransitionDuration": "1s, 1s",
+        "computedTransitionTimingFunction": "cubic-bezier(0.19, 1, 0.22, 1), cubic-bezier(0.19, 1, 0.22, 1)",
+        "willChange": "opacity, transform"
+      }
+    ],
+    "revealTransitionCensus": {
+      "opacity, transform | 1s, 1s | cubic-bezier(0.19, 1, 0.22, 1), cubic-bezier(0.19, 1, 0.22, 1)": 33
+    }
+  },
+  "cardLiftTiming": {
+    "rest": {
+      "t": 2056.5,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "boxShadow": "rgba(18, 46, 86, 0.08) 0px 10px 30px 0px"
+    },
+    "timeline": [
+      {
+        "dt": 0,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.08) 0px 10px 30px 0px"
+      },
+      {
+        "dt": 52,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 102,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 152,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 203,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 252,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 303,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 353,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 402,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 453,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 503,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 551,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 601,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 653,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 702,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 752,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 801,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 853,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 903,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 953,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1002,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1052,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1101,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1153,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1203,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1252,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1303,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1353,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      },
+      {
+        "dt": 1403,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "rgba(18, 46, 86, 0.14) 0px 16px 44px 0px"
+      }
+    ]
+  },
+  "outlineBtn": {
+    "present": false
+  }
+}

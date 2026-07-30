@@ -1,0 +1,87 @@
+{
+  "chip": {
+    "before": {
+      "borderColor": "rgba(255, 255, 255, 0.4)",
+      "backgroundColor": "rgba(9, 26, 51, 0.55)",
+      "color": "rgb(255, 255, 255)",
+      "boxShadow": "none",
+      "transitionProperty": "border-color, background-color",
+      "transitionDuration": "0.2s, 0.2s",
+      "transitionTimingFunction": "ease-in-out, ease-in-out",
+      "isReveal": false
+    },
+    "at80ms": {
+      "borderColor": "rgba(255, 255, 255, 0.4)",
+      "backgroundColor": "rgba(9, 26, 51, 0.62)"
+    },
+    "settled": {
+      "borderColor": "rgba(255, 255, 255, 0.4)",
+      "backgroundColor": "rgba(9, 26, 51, 0.75)"
+    },
+    "animated": false
+  },
+  "cardArrow": {
+    "before": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "transitionProperty": "background-color, transform",
+      "transitionDuration": "0.2s, 0.2s",
+      "transitionTimingFunction": "ease-in-out, ease-in-out"
+    },
+    "walk": [
+      "rgb(224, 228, 233)",
+      "rgb(137, 151, 171)",
+      "rgb(48, 73, 108)",
+      "rgb(18, 46, 86)",
+      "rgb(18, 46, 86)",
+      "rgb(18, 46, 86)"
+    ]
+  },
+  "scrollCue": {
+    "animationName": "scroll-blink",
+    "animationDuration": "0.7s",
+    "animationTimingFunction": "ease",
+    "animationIterationCount": "infinite",
+    "webAnimations": [
+      {
+        "name": "scroll-blink",
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 700,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "none",
+          "iterationStart": 0,
+          "iterations": null
+        },
+        "playState": "running"
+      }
+    ]
+  },
+  "header": {
+    "selector": "site-header",
+    "position": "fixed",
+    "top": "12px",
+    "zIndex": "500",
+    "rectTopAtScroll0": 12
+  },
+  "headerAfterScroll": {
+    "rectTop": 12,
+    "scrollY": 2494
+  },
+  "anchorSmooth": {
+    "scrollBehavior": "smooth",
+    "before": 860,
+    "samples": [
+      860,
+      620,
+      497,
+      359,
+      287,
+      201,
+      156,
+      119
+    ],
+    "animated": true
+  }
+}

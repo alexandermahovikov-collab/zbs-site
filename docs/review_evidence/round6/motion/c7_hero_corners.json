@@ -1,0 +1,146 @@
+{
+  "heroBox": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 940.515625
+  },
+  "screenshotPx": {
+    "w": 1440,
+    "h": 941
+  },
+  "regions": {
+    "topLeft": {
+      "left": 0,
+      "top": 90
+    },
+    "topRight": {
+      "left": 1240,
+      "top": 90
+    },
+    "bottomLeft": {
+      "left": 0,
+      "top": 621
+    },
+    "bottomRight": {
+      "left": 1240,
+      "top": 621
+    },
+    "centre": {
+      "left": 620,
+      "top": 371
+    }
+  },
+  "phases": [
+    {
+      "deg": 0,
+      "file": "corner_phase_0.png",
+      "textureContribution": {
+        "topLeft": 11.232,
+        "topRight": 3.447,
+        "bottomLeft": 6.123,
+        "bottomRight": 0.881,
+        "centre": 0.653
+      }
+    },
+    {
+      "deg": 22,
+      "file": "corner_phase_22.png",
+      "textureContribution": {
+        "topLeft": 10.79,
+        "topRight": 4.732,
+        "bottomLeft": 5.111,
+        "bottomRight": 1.186,
+        "centre": 0.659
+      }
+    },
+    {
+      "deg": 31,
+      "file": "corner_phase_31.png",
+      "textureContribution": {
+        "topLeft": 10.545,
+        "topRight": 5.417,
+        "bottomLeft": 4.964,
+        "bottomRight": 1.693,
+        "centre": 0.639
+      }
+    },
+    {
+      "deg": 45,
+      "file": "corner_phase_45.png",
+      "textureContribution": {
+        "topLeft": 9.478,
+        "topRight": 5.412,
+        "bottomLeft": 4.414,
+        "bottomRight": 2.155,
+        "centre": 0.631
+      }
+    },
+    {
+      "deg": 67,
+      "file": "corner_phase_67.png",
+      "textureContribution": {
+        "topLeft": 10.003,
+        "topRight": 7.242,
+        "bottomLeft": 4.457,
+        "bottomRight": 3.352,
+        "centre": 0.657
+      }
+    },
+    {
+      "deg": 90,
+      "file": "corner_phase_90.png",
+      "textureContribution": {
+        "topLeft": 7.918,
+        "topRight": 8.662,
+        "bottomLeft": 4.131,
+        "bottomRight": 4.419,
+        "centre": 0.672
+      }
+    },
+    {
+      "deg": 135,
+      "file": "corner_phase_135.png",
+      "textureContribution": {
+        "topLeft": 7.943,
+        "topRight": 7.55,
+        "bottomLeft": 4.182,
+        "bottomRight": 6.583,
+        "centre": 0.703
+      }
+    },
+    {
+      "deg": 180,
+      "file": "corner_phase_180.png",
+      "textureContribution": {
+        "topLeft": 6.035,
+        "topRight": 5.804,
+        "bottomLeft": 5.145,
+        "bottomRight": 5.724,
+        "centre": 0.784
+      }
+    },
+    {
+      "deg": 225,
+      "file": "corner_phase_225.png",
+      "textureContribution": {
+        "topLeft": 7.375,
+        "topRight": 3.031,
+        "bottomLeft": 9.439,
+        "bottomRight": 4.26,
+        "centre": 0.855
+      }
+    },
+    {
+      "deg": 315,
+      "file": "corner_phase_315.png",
+      "textureContribution": {
+        "topLeft": 6.969,
+        "topRight": 1.015,
+        "bottomLeft": 4.801,
+        "bottomRight": 0.578,
+        "centre": 0.304
+      }
+    }
+  ]
+}

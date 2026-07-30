@@ -1,0 +1,860 @@
+{
+  "reduced": [
+    {
+      "url": "/",
+      "beforeScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 33,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s, 0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": {
+          "animationName": "none",
+          "animationDuration": "0s"
+        },
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": [
+          {
+            "text": "25+",
+            "target": "25+"
+          },
+          {
+            "text": "1000+",
+            "target": "1000+"
+          },
+          {
+            "text": "25+",
+            "target": "25+"
+          }
+        ]
+      },
+      "afterScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 33,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s, 0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": {
+          "animationName": "none",
+          "animationDuration": "0s"
+        },
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": [
+          {
+            "text": "25+",
+            "target": "25+"
+          },
+          {
+            "text": "1000+",
+            "target": "1000+"
+          },
+          {
+            "text": "25+",
+            "target": "25+"
+          }
+        ]
+      },
+      "counterMutations": {
+        "mutations": [
+          {
+            "i": 0,
+            "t": 2618,
+            "text": "25+"
+          },
+          {
+            "i": 1,
+            "t": 2619,
+            "text": "1000+"
+          },
+          {
+            "i": 2,
+            "t": 2619,
+            "text": "25+"
+          }
+        ],
+        "initial": [
+          "25+",
+          "1000+",
+          "25+"
+        ]
+      }
+    },
+    {
+      "url": "/information/",
+      "beforeScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 15,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s, 0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "afterScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 15,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s, 0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "counterMutations": {
+        "mutations": [],
+        "initial": []
+      }
+    },
+    {
+      "url": "/about/",
+      "beforeScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 17,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "afterScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 17,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "counterMutations": {
+        "mutations": [],
+        "initial": []
+      }
+    },
+    {
+      "url": "/certificates/",
+      "beforeScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 17,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0.2s",
+          "0s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": null,
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "afterScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 17,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0.2s",
+          "0s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": null,
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "counterMutations": {
+        "mutations": [],
+        "initial": []
+      }
+    },
+    {
+      "url": "/clients/",
+      "beforeScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 35,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": null,
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "afterScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 35,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": null,
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "counterMutations": {
+        "mutations": [],
+        "initial": []
+      }
+    },
+    {
+      "url": "/contacts/",
+      "beforeScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 2,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": null,
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "afterScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 2,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": null,
+        "scrollCue": null,
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": []
+      },
+      "counterMutations": {
+        "mutations": [],
+        "initial": []
+      }
+    },
+    {
+      "url": "/kz/",
+      "beforeScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 33,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s, 0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": {
+          "animationName": "none",
+          "animationDuration": "0s"
+        },
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": [
+          {
+            "text": "25+",
+            "target": "25+"
+          },
+          {
+            "text": "1000+",
+            "target": "1000+"
+          },
+          {
+            "text": "25+",
+            "target": "25+"
+          }
+        ]
+      },
+      "afterScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 33,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s, 0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": {
+          "animationName": "none",
+          "animationDuration": "0s"
+        },
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": [
+          {
+            "text": "25+",
+            "target": "25+"
+          },
+          {
+            "text": "1000+",
+            "target": "1000+"
+          },
+          {
+            "text": "25+",
+            "target": "25+"
+          }
+        ]
+      },
+      "counterMutations": {
+        "mutations": [
+          {
+            "i": 0,
+            "t": 2573,
+            "text": "25+"
+          },
+          {
+            "i": 1,
+            "t": 2573,
+            "text": "1000+"
+          },
+          {
+            "i": 2,
+            "t": 2573,
+            "text": "25+"
+          }
+        ],
+        "initial": [
+          "25+",
+          "1000+",
+          "25+"
+        ]
+      }
+    },
+    {
+      "url": "/en/",
+      "beforeScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 33,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s, 0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": {
+          "animationName": "none",
+          "animationDuration": "0s"
+        },
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": [
+          {
+            "text": "25+",
+            "target": "25+"
+          },
+          {
+            "text": "1000+",
+            "target": "1000+"
+          },
+          {
+            "text": "25+",
+            "target": "25+"
+          }
+        ]
+      },
+      "afterScroll": {
+        "htmlClass": "",
+        "jsMotion": false,
+        "reveals": 33,
+        "revealOpacities": [
+          "1"
+        ],
+        "revealTransforms": [
+          "none"
+        ],
+        "revealTransitionDurations": [
+          "0s",
+          "0.2s, 0.2s"
+        ],
+        "revealNotVisibleCount": 0,
+        "runningAnimations": [],
+        "heroLayer": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "0.45",
+          "isLoaded": true,
+          "hasBackground": true
+        },
+        "scrollCue": {
+          "animationName": "none",
+          "animationDuration": "0s"
+        },
+        "scrollBehavior": "auto",
+        "dropdownTransition": {
+          "property": "none",
+          "duration": "0s",
+          "timing": "ease"
+        },
+        "overlayTransition": "0s",
+        "dialogTransition": "0.2s",
+        "counters": [
+          {
+            "text": "25+",
+            "target": "25+"
+          },
+          {
+            "text": "1000+",
+            "target": "1000+"
+          },
+          {
+            "text": "25+",
+            "target": "25+"
+          }
+        ]
+      },
+      "counterMutations": {
+        "mutations": [
+          {
+            "i": 0,
+            "t": 2560,
+            "text": "25+"
+          },
+          {
+            "i": 1,
+            "t": 2560,
+            "text": "1000+"
+          },
+          {
+            "i": 2,
+            "t": 2560,
+            "text": "25+"
+          }
+        ],
+        "initial": [
+          "25+",
+          "1000+",
+          "25+"
+        ]
+      }
+    }
+  ],
+  "control": {
+    "htmlClass": "js-motion",
+    "jsMotion": true,
+    "reveals": 33,
+    "revealOpacities": [
+      "0"
+    ],
+    "revealTransforms": [
+      "matrix(0.9, 0, 0, 0.9, 0, 0)"
+    ],
+    "revealTransitionDurations": [
+      "1s, 1s"
+    ],
+    "revealNotVisibleCount": 33,
+    "runningAnimations": [
+      {
+        "name": "hero-rotate",
+        "duration": 90000,
+        "playState": "running"
+      },
+      {
+        "name": "scroll-blink",
+        "duration": 700,
+        "playState": "running"
+      }
+    ],
+    "heroLayer": {
+      "animationName": "hero-rotate",
+      "animationDuration": "90s",
+      "transitionDuration": "0.6s",
+      "opacity": "0.45",
+      "isLoaded": true,
+      "hasBackground": true
+    },
+    "scrollCue": {
+      "animationName": "scroll-blink",
+      "animationDuration": "0.7s"
+    },
+    "scrollBehavior": "smooth",
+    "dropdownTransition": {
+      "property": "opacity, transform, visibility",
+      "duration": "0.2s, 0.2s, 0s",
+      "timing": "ease-out, ease-out, linear"
+    },
+    "overlayTransition": "0.2s, 0s",
+    "dialogTransition": "0.2s",
+    "counters": [
+      {
+        "text": "25+",
+        "target": "25+"
+      },
+      {
+        "text": "1000+",
+        "target": "1000+"
+      },
+      {
+        "text": "25+",
+        "target": "25+"
+      }
+    ]
+  },
+  "dropdownTiming": {
+    "declared": {
+      "closedState": {
+        "property": "opacity, transform, visibility",
+        "duration": "0.2s, 0.2s, 0s",
+        "timing": "ease-out, ease-out, linear",
+        "transform": "matrix(1, 0, 0, 1, 0, -6)"
+      }
+    },
+    "openSamples": [
+      {
+        "opacity": "0.134907",
+        "transform": "matrix(1, 0, 0, 1, 0, -5.19056)",
+        "visibility": "visible"
+      },
+      {
+        "opacity": "0.59095",
+        "transform": "matrix(1, 0, 0, 1, 0, -2.4543)",
+        "visibility": "visible"
+      },
+      {
+        "opacity": "0.906461",
+        "transform": "matrix(1, 0, 0, 1, 0, -0.561233)",
+        "visibility": "visible"
+      },
+      {
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, -1.37171e-07)",
+        "visibility": "visible"
+      },
+      {
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "visibility": "visible"
+      }
+    ],
+    "closeSamples": [
+      {
+        "opacity": "0.621588",
+        "transform": "matrix(1, 0, 0, 1, 0, -2.27047)",
+        "visibility": "visible"
+      },
+      {
+        "opacity": "0.315142",
+        "transform": "matrix(1, 0, 0, 1, 0, -4.10915)",
+        "visibility": "visible"
+      },
+      {
+        "opacity": "0.0933298",
+        "transform": "matrix(1, 0, 0, 1, 0, -5.44002)",
+        "visibility": "visible"
+      },
+      {
+        "opacity": "1.7001e-07",
+        "transform": "matrix(1, 0, 0, 1, 0, -6)",
+        "visibility": "visible"
+      },
+      {
+        "opacity": "0",
+        "transform": "matrix(1, 0, 0, 1, 0, -6)",
+        "visibility": "hidden"
+      },
+      {
+        "opacity": "0",
+        "transform": "matrix(1, 0, 0, 1, 0, -6)",
+        "visibility": "hidden"
+      }
+    ]
+  }
+}
