@@ -53,13 +53,19 @@ function render(ctx) {
   // them. The round-4 mini-round's `.value-icon-badge` dark square was
   // added on a claim about the original ("frames each icon in a
   // slightly-distinct square") that this evidence disproves — removed.
+  // BLOCKER-IMG2 (round 9): the .gif branch used to ship as
+  // `data-src` + a separate `<noscript>` fallback (the custom
+  // IntersectionObserver loader's GIF path, initLazyMedia() in
+  // src/js/main.js, removed this round) — permanently broken whenever
+  // that script never ran (see the note on renderSectionLabel() in
+  // components.js for the concrete failure mode). Native
+  // `loading="lazy"` defers both SVGs and the animated GIF exactly the
+  // same way without needing JS at all, so the two branches collapse
+  // into one.
   const valueCards = p.values.items.map((v, i) => {
     const file = VALUE_ICON_FILES[i % VALUE_ICON_FILES.length];
-    const isGif = file.endsWith('.gif');
     const url = `${ctx.assets}icons/${file}`;
-    const icon = isGif
-      ? `<img class="value-icon lazy-gif u-flex-shrink-0" data-src="${escAttr(url)}" alt="" width="28" height="28"><noscript><img class="value-icon" src="${escAttr(url)}" alt="" width="28" height="28"></noscript>`
-      : `<img class="value-icon u-flex-shrink-0" src="${escAttr(url)}" alt="" width="28" height="28" loading="lazy">`;
+    const icon = `<img class="value-icon u-flex-shrink-0" src="${escAttr(url)}" alt="" width="28" height="28" loading="lazy" decoding="async">`;
     return `<div class="value-card-dark reveal">
         ${icon}
         <span>${esc(v)}</span>

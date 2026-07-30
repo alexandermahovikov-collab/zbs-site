@@ -109,34 +109,6 @@ requestAnimationFrame(sweepReveals);
 }, { passive: true });
 window.addEventListener('scrollend', function () { requestAnimationFrame(sweepReveals); });
 }
-function initLazyMedia() {
-var targets = document.querySelectorAll('img.lazy-gif[data-src], img.lazy-img[data-src]');
-if (!targets.length) return;
-function load(img) {
-var picture = img.closest('picture');
-if (picture) {
-picture.querySelectorAll('source[data-srcset]').forEach(function (source) {
-source.srcset = source.getAttribute('data-srcset');
-source.removeAttribute('data-srcset');
-});
-}
-img.src = img.getAttribute('data-src');
-img.removeAttribute('data-src');
-}
-if (!('IntersectionObserver' in window)) {
-targets.forEach(load);
-return;
-}
-var io = new IntersectionObserver(function (entries) {
-entries.forEach(function (entry) {
-if (entry.isIntersecting) {
-load(entry.target);
-io.unobserve(entry.target);
-}
-});
-}, { rootMargin: '300px 0px' });
-targets.forEach(function (img) { io.observe(img); });
-}
 function initHeroTexture() {
 var layers = document.querySelectorAll('.hero-wave-layer');
 if (!layers.length) return;
@@ -319,7 +291,8 @@ imgEl.alt = item.alt || '';
 captionEl.textContent = item.caption || '';
 }
 gallery.querySelectorAll('[data-gallery-index]').forEach(function (trigger) {
-trigger.addEventListener('click', function () {
+trigger.addEventListener('click', function (e) {
+e.preventDefault();
 show(parseInt(trigger.getAttribute('data-gallery-index'), 10) || 0);
 openDialog(overlay);
 });
@@ -369,7 +342,6 @@ function init() {
 initHeader();
 initMotion();
 initHeroTexture();
-initLazyMedia();
 initCounters();
 initDialogs();
 initPhoneMasks();

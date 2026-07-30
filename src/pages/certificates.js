@@ -29,11 +29,27 @@ function render(ctx) {
   // the original is a dense bare grid of thumbnails, not a grid of
   // white cards. `.thumb-bare` replaces `.thumb-card` for exactly
   // that: same button/image/caption structure, no box styling.
-  const cards = p.items.map((it, idx) => `<button type="button" class="thumb-bare reveal" data-gallery-index="${idx}">
+  //
+  // BLOCKER-IMG2 (round 9): was `<button type="button">` — with JS
+  // disabled, `initLightbox()` (src/js/main.js) never attaches its
+  // click handler, so a plain `<button>` with no form to submit does
+  // nothing at all: the thumbnail is visible (it always had a real
+  // `src`) but the full-size scan behind it was completely
+  // unreachable. Now a real `<a href>` straight to the full-size image
+  // — with JS enabled, `initLightbox()` calls `preventDefault()` on
+  // this same click and opens the on-page lightbox instead (unchanged
+  // UX); without JS, the browser just navigates to the image, which is
+  // exactly "показывать картинку/ссылку" per the brief. `.thumb-bare`'s
+  // CSS needs no changes for this (`a{color:inherit;text-decoration:
+  // none}` is already a sitewide reset, 02-base.css).
+  const cards = p.items.map((it, idx) => {
+    const fullSrc = `${ctx.assets}certificates/full/${it.file.replace('.jpg', '.webp')}`;
+    return `<a class="thumb-bare reveal" href="${escAttr(fullSrc)}" data-gallery-index="${idx}">
         <img src="${escAttr(ctx.assets)}certificates/thumbs/${escAttr(it.file.replace('.jpg', '.webp'))}" alt="${escAttr(it.name)} — ${escAttr(it.caption)}"${idx === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} width="220" height="293">
         <div class="thumb-bare-title">${esc(it.name)}</div>
         <div class="thumb-bare-caption">${esc(it.caption)}</div>
-      </button>`).join('\n      ');
+      </a>`;
+  }).join('\n      ');
 
   const body = `${renderHeader(ctx)}
   <main id="main">

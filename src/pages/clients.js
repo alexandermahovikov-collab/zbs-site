@@ -59,10 +59,16 @@ function render(ctx) {
 
   // V18a's ruling (round 3) applies here too — captions stay, card
   // chrome goes; see the identical comment in src/pages/certificates.js.
-  const cards = p.letters.items.map((it, idx) => `<button type="button" class="thumb-bare reveal" data-gallery-index="${idx}">
+  // BLOCKER-IMG2 (round 9): real `<a href>` to the full-size scan
+  // instead of an inert `<button type="button">` — see the matching
+  // comment in src/pages/certificates.js for why.
+  const cards = p.letters.items.map((it, idx) => {
+    const fullSrc = `${ctx.assets}letters/full/${it.file.replace('.jpg', '.webp')}`;
+    return `<a class="thumb-bare reveal" href="${escAttr(fullSrc)}" data-gallery-index="${idx}">
         <img src="${escAttr(ctx.assets)}letters/thumbs/${escAttr(it.file.replace('.jpg', '.webp'))}" alt="${escAttr(it.org)}" loading="lazy" width="220" height="293">
         <div class="thumb-bare-title">${esc(it.org)}</div>
-      </button>`).join('\n      ');
+      </a>`;
+  }).join('\n      ');
 
   const body = `${renderHeader(ctx)}
   <main id="main">

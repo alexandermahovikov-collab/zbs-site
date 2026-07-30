@@ -51,6 +51,24 @@ function buildCSP(cssContent, extraStyleBlocks) {
   ].join('; ');
 }
 
+// Perf (review round 4): the no-JS fallback for the deferred wave
+// texture (used by every `.hero-wave-layer` on the site, including the
+// 404 page's — see BLOCKER-IMG2, round 9) — built once here so the
+// exact same string is both hashed into the CSP (buildCSP's
+// extraStyleBlocks) and rendered into the page; the two must be
+// byte-identical or the browser blocks its own inline style. Extracted
+// to a standalone export (previously inlined only in renderPage()
+// below) because build.js's renderPage404() needs the identical
+// mechanism for the 404 page, which uses its own minimal document
+// shell rather than renderPage() (root-level file, no lang subfolder,
+// no header/footer) — round 9 found that page's `.hero-wave-layer` had
+// NO fallback of any kind (worse: no `<script>` tag either, so the
+// texture never appeared even with JS enabled) and had apparently
+// never rendered since the deferred-load mechanism was introduced.
+function buildWaveNoscriptCss(assets) {
+  return `.hero-wave-layer{opacity:.45!important;background-image:image-set(url('${assets}patterns/wave_texture.avif') 1x,url('${assets}patterns/wave_texture.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}@media(max-width:900px){.hero-wave-layer{background-image:image-set(url('${assets}patterns/wave_texture_tablet.avif') 1x,url('${assets}patterns/wave_texture_tablet.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}}@media(max-width:560px){.hero-wave-layer{background-image:image-set(url('${assets}patterns/wave_texture_mobile.avif') 1x,url('${assets}patterns/wave_texture_mobile.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}}`;
+}
+
 const HREFLANG_CODE = { ru: 'ru', kz: 'kk', en: 'en' };
 
 // The source CSS (src/styles/01-tokens.css, 04-hero.css) references
@@ -96,12 +114,7 @@ function renderPage(opts) {
   const assets = assetsRel(dir);
   const canonical = canonicalUrl(lang, pageKey);
   const cssContent = rewriteCssAssetPaths(opts.cssContent, assets);
-  // Perf (review round 4): the no-JS fallback for the deferred wave
-  // texture (see the <noscript> block below) — built once here so the
-  // exact same string is both hashed into the CSP (buildCSP call
-  // below) and rendered into the page; the two must be byte-identical
-  // or the browser blocks its own inline style.
-  const waveNoscriptCss = `.hero-wave-layer{opacity:.45!important;background-image:image-set(url('${assets}patterns/wave_texture.avif') 1x,url('${assets}patterns/wave_texture.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}@media(max-width:900px){.hero-wave-layer{background-image:image-set(url('${assets}patterns/wave_texture_tablet.avif') 1x,url('${assets}patterns/wave_texture_tablet.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}}@media(max-width:560px){.hero-wave-layer{background-image:image-set(url('${assets}patterns/wave_texture_mobile.avif') 1x,url('${assets}patterns/wave_texture_mobile.webp') 1x,url('${assets}patterns/wave_texture.png') 1x)!important}}`;
+  const waveNoscriptCss = buildWaveNoscriptCss(assets);
 
   const alternates = LANGS.map((l) => {
     return `<link rel="alternate" hreflang="${HREFLANG_CODE[l]}" href="${escAttr(canonicalUrl(l, pageKey))}">`;
@@ -216,4 +229,4 @@ ${bodyHtml}
 </html>`;
 }
 
-module.exports = { renderPage, buildCSP, rewriteCssAssetPaths };
+module.exports = { renderPage, buildCSP, rewriteCssAssetPaths, buildWaveNoscriptCss };

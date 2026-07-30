@@ -40,14 +40,38 @@ function activePage(ctx, key) {
 }
 
 function renderSectionLabel(ctx, text, iconFile) {
-  // These GIFs are purely decorative (section-label markers) and not
-  // needed for first paint, so they're loaded via IntersectionObserver
-  // (src set only once the label nears the viewport) rather than eagerly
-  // — the biggest single lever for first-screen byte weight on a page
-  // with 5-7 of these per view. <noscript> keeps them visible with JS off.
+  // These GIFs are purely decorative (section-label markers), always
+  // below the first screen (see BLOCKER-IMG2 note below) — native
+  // `loading="lazy"` defers the fetch the same way the old custom
+  // IntersectionObserver loader did, but the browser handles it itself
+  // instead of requiring `data-src` + JS to ever run first.
+  //
+  // BLOCKER-IMG2 (round 9): this used to ship as `<img class="lazy-gif"
+  // data-src="...">` (NO `src` at all) plus a separate `<noscript><img
+  // src="..."></noscript>` fallback, populated only by
+  // `initLazyMedia()` (src/js/main.js, removed this round). Any
+  // pathway where that script didn't run — JS disabled, blocked, or
+  // erroring before it reached this call — left the primary `<img>`
+  // permanently broken (no src to decode, browser renders its "missing
+  // image" box). The `<noscript>` sibling was meant to cover exactly
+  // that case but turned out not to: verified directly (Playwright,
+  // file://, javaScriptEnabled:false, see
+  // docs/review_evidence/builder_r9/before/) that its `<img>` DOES get
+  // parsed as real DOM and DOES finish loading (`naturalWidth` > 0),
+  // but renders at a 0x0 box — the two `<img>`s are siblings inside a
+  // `display:flex` parent (`.section-label`), and the flex algorithm's
+  // default `flex-shrink` divides the row's width between both
+  // children; the broken stub (rendered at the UA's default
+  // broken-image intrinsic size) ate the available space and squeezed
+  // its sibling to 0. So the two mechanisms didn't just duplicate
+  // effort, they visually fought each other: broken icon shown, real
+  // fallback invisible. A single native-loading `<img src>` — no
+  // sibling to collide with — can't reproduce that class of bug at
+  // all. See docs/review_evidence/builder_r9/ for the full evidence
+  // trail and ROOT_CAUSE.md (round 8) for why CSP was never the cause.
   const url = iconFile ? `${escAttr(ctx.assets)}icons/${escAttr(iconFile)}` : '';
   const icon = iconFile
-    ? `<img class="lazy-gif" data-src="${url}" alt="" width="28" height="28"><noscript><img src="${url}" alt="" width="28" height="28"></noscript>`
+    ? `<img src="${url}" alt="" width="28" height="28" loading="lazy" decoding="async">`
     : '';
   return `<div class="section-label">${icon}<span>${esc(text)}</span></div>`;
 }
@@ -292,20 +316,28 @@ function renderInlineRequestForm(ctx, idSuffix) {
 // pattern_spiral as a stand-in because the real asset wasn't available
 // yet. Now sourced 1:1 from the live original (sanctioned per
 // ORCHESTRATION/A4 — see docs/improvements.md for provenance) —
-// assets/patterns/cta_brochure.png, natural size 815x636. Same
-// lazy-load + <noscript> treatment as every other decorative pattern
-// on the site. Shared helper so both renderCtaFormBlock (the common
-// bottom-of-page panel, now used sitewide including the homepage —
-// V19) and the Contacts page's own inline panel get the same
-// decoration.
+// assets/patterns/cta_brochure.png, natural size 815x636. Shared
+// helper so both renderCtaFormBlock (the common bottom-of-page panel,
+// now used sitewide including the homepage — V19) and the Contacts
+// page's own inline panel get the same decoration.
+//
+// BLOCKER-IMG2 (round 9): native `<picture><source srcset>...<img
+// src loading="lazy">` replaces the old `data-srcset`/`data-src` +
+// `<noscript>` pair that only worked once `initLazyMedia()` (src/js/
+// main.js, removed this round) had run — see the long note on
+// renderSectionLabel() above for the concrete failure mode (verified
+// with Playwright, javaScriptEnabled:false: the noscript fallback DID
+// load but rendered at 0x0, squeezed out by its broken sibling in the
+// shared flex row). This block is below the fold on every page it
+// appears on (bottom-of-page CTA panel, or mid-page on /contacts/), so
+// `loading="lazy"` is correct here, same as the original intent.
 function ctaPanelPattern(ctx) {
   const pngUrl = `${ctx.assets}patterns/cta_brochure.png`;
   const webpUrl = `${ctx.assets}patterns/cta_brochure.webp`;
   return `<picture>
-          <source data-srcset="${escAttr(webpUrl)}" type="image/webp">
-          <img class="cta-panel-pattern lazy-img" data-src="${escAttr(pngUrl)}" alt="" width="815" height="636">
-        </picture>
-        <noscript><img class="cta-panel-pattern" src="${escAttr(pngUrl)}" alt="" width="815" height="636"></noscript>`;
+          <source srcset="${escAttr(webpUrl)}" type="image/webp">
+          <img class="cta-panel-pattern" src="${escAttr(pngUrl)}" alt="" width="815" height="636" loading="lazy" decoding="async">
+        </picture>`;
 }
 
 // R4-3 (review round 4, major): five separate drifts from the live

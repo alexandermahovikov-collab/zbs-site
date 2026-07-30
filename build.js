@@ -21,7 +21,7 @@ const SRC_JS = path.join(ROOT, 'src', 'js');
 const ASSETS_SRC = path.join(ROOT, 'assets');
 
 const { LANGS, PAGE_SLUGS, urlDir, canonicalUrl } = require('./src/templates/util');
-const { renderPage, buildCSP, rewriteCssAssetPaths } = require('./src/templates/layout');
+const { renderPage, buildCSP, rewriteCssAssetPaths, buildWaveNoscriptCss } = require('./src/templates/layout');
 const { makeCtx } = require('./src/templates/context');
 
 const home = require('./src/pages/home');
@@ -411,20 +411,37 @@ function renderPage404(bodyHtml, dictByLang, cssContent) {
   // its asset prefix is './assets/' — same rewrite as renderPage()
   // needs (see rewriteCssAssetPaths's doc comment in layout.js).
   const pageCss = rewriteCssAssetPaths(cssContent, './assets/');
+  // BLOCKER-IMG2 (round 9): this hand-rolled shell (404.html doesn't
+  // go through renderPage() — it's root-level with no lang subfolder
+  // or header/footer) was missing BOTH halves of the wave-texture
+  // mechanism every other page has: no `<script src="site.js">` at
+  // all (so `initHeroTexture()` never ran even with JS enabled — the
+  // `.hero-wave-layer` div in notfound.js's markup had genuinely never
+  // painted anything, on any browser, since the deferred-load
+  // mechanism was introduced in round 4) and no `<noscript>` fallback
+  // for when it doesn't. Fixed with the same two pieces renderPage()
+  // uses: buildWaveNoscriptCss(assets) fed into both the CSP hash
+  // allowlist (buildCSP's second arg) and the <noscript><style> block
+  // itself (byte-identical, same reasoning as layout.js), plus the
+  // `<script defer>` tag so JS-on visitors get the normal deferred
+  // fade-in instead of nothing.
+  const waveNoscriptCss = buildWaveNoscriptCss('./assets/');
   return `<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${buildCSP(pageCss).replace(/"/g, '&quot;')}">
+<meta http-equiv="Content-Security-Policy" content="${buildCSP(pageCss, [waveNoscriptCss]).replace(/"/g, '&quot;')}">
 <title>404 — ${seoTitles}</title>
 <meta name="description" content="${seoDescriptions.replace(/"/g, '&quot;')}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="./assets/favicon/favicon.ico" sizes="any">
+<noscript><style>${waveNoscriptCss}</style></noscript>
 <style>${pageCss}</style>
 </head>
 <body>
 ${bodyHtml}
+<script src="./assets/js/site.js" defer></script>
 </body>
 </html>`;
 }

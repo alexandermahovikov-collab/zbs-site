@@ -175,42 +175,27 @@
   }
 
   /* ---------------------------------------------------------
-     Lazy-load decorative images: section-label GIFs and service-card /
-     hero pattern art (data-src / data-srcset -> real attributes once
-     near viewport). Purely a byte-weight optimization — none of this
-     content is needed for first paint. <noscript> in the markup (GIFs)
-     and the plain <img src> the <picture> already falls back to (no-JS
-     browsers just download the fallback eagerly, which is correct
-     progressive degradation) cover the no-JS case.
+     BLOCKER-IMG2 (round 9): initLazyMedia() used to live here — a
+     custom IntersectionObserver loader that swapped `data-src`/
+     `data-srcset` into real `src`/`srcset` on section-label GIFs and
+     service-card/hero pattern art. Removed entirely: every one of
+     those images now ships with a real `src`/`srcset` plus native
+     `loading="lazy"` directly in the markup (src/templates/
+     components.js's renderSectionLabel()/ctaPanelPattern(), src/pages/
+     home.js's trust-logo/service-card blocks, src/pages/about.js's
+     value-icon block), so the browser does the same deferral itself,
+     without this script needing to run first. This closes a real gap:
+     with the old approach, any path where this code never executed —
+     JS disabled, blocked by an extension, erroring earlier in the
+     script — left those `<img>` elements with no `src` at all
+     (permanently broken, not just unstyled), because the `<noscript>`
+     fallback that was meant to cover that case turned out not to
+     (verified with Playwright, javaScriptEnabled:false: the fallback
+     `<img>` loaded fine as a resource but rendered at 0x0, squeezed to
+     nothing by its sibling in the shared flex row — see
+     docs/review_evidence/builder_r9/ and the comment on
+     renderSectionLabel() in components.js for the full trail).
      --------------------------------------------------------- */
-  function initLazyMedia() {
-    var targets = document.querySelectorAll('img.lazy-gif[data-src], img.lazy-img[data-src]');
-    if (!targets.length) return;
-    function load(img) {
-      var picture = img.closest('picture');
-      if (picture) {
-        picture.querySelectorAll('source[data-srcset]').forEach(function (source) {
-          source.srcset = source.getAttribute('data-srcset');
-          source.removeAttribute('data-srcset');
-        });
-      }
-      img.src = img.getAttribute('data-src');
-      img.removeAttribute('data-src');
-    }
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach(load);
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          load(entry.target);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '300px 0px' });
-    targets.forEach(function (img) { io.observe(img); });
-  }
 
   /* ---------------------------------------------------------
      Decorative hero wave texture — deferred load (perf, review round 4
@@ -446,8 +431,16 @@
         captionEl.textContent = item.caption || '';
       }
 
+      // BLOCKER-IMG2 (round 9): triggers are real `<a href="full-size
+      // image">` elements now (src/pages/certificates.js, src/pages/
+      // clients.js), not inert `<button type="button">`s — that's what
+      // makes the gallery work at all without JS (the browser just
+      // navigates to the full-size scan). With JS running, prevent
+      // that default navigation and open the in-page lightbox instead,
+      // same UX as before.
       gallery.querySelectorAll('[data-gallery-index]').forEach(function (trigger) {
-        trigger.addEventListener('click', function () {
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
           show(parseInt(trigger.getAttribute('data-gallery-index'), 10) || 0);
           openDialog(overlay);
         });
@@ -506,7 +499,6 @@
     initHeader();
     initMotion();
     initHeroTexture();
-    initLazyMedia();
     initCounters();
     initDialogs();
     initPhoneMasks();
