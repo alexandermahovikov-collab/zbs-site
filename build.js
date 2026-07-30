@@ -15,6 +15,10 @@ const path = require('path');
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
+// BLOCKER-IMG3 (round 10): offline artifact — same pipeline, CSP meta
+// tag omitted (see the long comment on build() below). This is what a
+// zip mailed to a colleague should be built from, not `dist/`.
+const DIST_OFFLINE = path.join(ROOT, 'dist-offline');
 const SRC_CONTENT = path.join(ROOT, 'src', 'content');
 const SRC_STYLES = path.join(ROOT, 'src', 'styles');
 const SRC_JS = path.join(ROOT, 'src', 'js');
@@ -94,10 +98,33 @@ function writeFile(outPath, content) {
   fs.writeFileSync(outPath, content);
 }
 
-function build() {
-  console.log('== zbs-site build ==');
-  rmrf(DIST);
-  fs.mkdirSync(DIST, { recursive: true });
+// BLOCKER-IMG3 (round 10): two artifacts, one build function. `dist/`
+// (hosted target, GitHub Pages) keeps the strict meta CSP exactly as
+// before. `dist-offline/` (source for the zip a colleague double-clicks
+// locally) omits the CSP <meta> tag entirely — see docs/security.md for
+// the full rationale; short version: GitHub Pages can't set custom HTTP
+// headers at all, so the meta-CSP was always a `file://`/no-server
+// compromise in the first place, and different browsers are known to
+// treat a `file://` document's CSP differently around its `null` origin
+// (verified files: docs/review_evidence/builder_r8/ROOT_CAUSE.md,
+// docs/review_evidence/builder_r9/ROOT_CAUSE.md — Chromium and Playwright's
+// WebKit build both run `site.js` identically whether the CSP meta is
+// present or stripped, but neither of those is literally Safari.app,
+// which this project has no way to drive under automation; dropping the
+// meta tag for the emailed-zip artifact removes that whole axis of
+// uncertainty for a low-stakes, already-zero-external-requests static
+// page instead of relying on an unverifiable claim about one specific
+// browser's exact behavior). `outDir`/`emitCsp`/`label` are the only
+// knobs — everything else in this function runs unchanged for both
+// calls at the bottom of the file, so there is exactly one rendering
+// pipeline, not two.
+function build(opts) {
+  const dist = (opts && opts.outDir) || DIST;
+  const emitCsp = !opts || opts.emitCsp !== false;
+  const label = (opts && opts.label) || path.basename(dist);
+  console.log(`== zbs-site build (${label}, CSP meta: ${emitCsp ? 'on' : 'OFF'}) ==`);
+  rmrf(dist);
+  fs.mkdirSync(dist, { recursive: true });
 
   // --- Load content ---
   const dictByLang = {
@@ -140,10 +167,11 @@ function build() {
         seo,
         bodyHtml: body,
         jsonLd,
-        cssContent: cssMin
+        cssContent: cssMin,
+        emitCsp
       });
       const dir = urlDir(lang, pageKey);
-      const outPath = path.join(DIST, dir.replace(/^\//, ''), 'index.html');
+      const outPath = path.join(dist, dir.replace(/^\//, ''), 'index.html');
       writeFile(outPath, minifyHtml(html));
       pageCount++;
     }
@@ -152,8 +180,8 @@ function build() {
 
   // --- 404 page (site root, language-agnostic) ---
   const notfoundBody = notfound.render(dictByLang);
-  const notfoundHtml = renderPage404(notfoundBody, dictByLang, cssMin);
-  writeFile(path.join(DIST, '404.html'), minifyHtml(notfoundHtml));
+  const notfoundHtml = renderPage404(notfoundBody, dictByLang, cssMin, emitCsp);
+  writeFile(path.join(dist, '404.html'), minifyHtml(notfoundHtml));
   console.log('Rendered 404.html');
 
   // --- JS: minify (n7, review round 2 — unminified-javascript audit,
@@ -168,31 +196,31 @@ function build() {
   // tokenizer mistake as a loud build failure instead of a silent
   // broken site.js). Doesn't execute the code, just parses it.
   try {
-    new (require('vm').Script)(jsMin, { filename: 'dist/assets/js/site.js (minified)' });
+    new (require('vm').Script)(jsMin, { filename: `${label}/assets/js/site.js (minified)` });
   } catch (err) {
     throw new Error(`minifyJs() produced invalid JS — aborting build: ${err.message}`);
   }
-  writeFile(path.join(DIST, 'assets', 'js', 'site.js'), jsMin);
+  writeFile(path.join(dist, 'assets', 'js', 'site.js'), jsMin);
   console.log(`Copied + minified JS (${(js.length / 1024).toFixed(1)} KB -> ${(jsMin.length / 1024).toFixed(1)} KB, syntax-checked).`);
 
   // --- Static assets (fonts, patterns, icons, logos, certificates, letters, brand, favicons, og) ---
   if (fs.existsSync(ASSETS_SRC)) {
-    copyDir(ASSETS_SRC, path.join(DIST, 'assets'), true);
+    copyDir(ASSETS_SRC, path.join(dist, 'assets'), true);
     console.log('Copied assets/.');
   } else {
     console.warn('WARNING: assets/ not found — run scripts/prepare_assets.js first.');
   }
 
   // --- sitemap.xml ---
-  writeFile(path.join(DIST, 'sitemap.xml'), buildSitemap());
+  writeFile(path.join(dist, 'sitemap.xml'), buildSitemap());
   console.log('Wrote sitemap.xml');
 
   // --- robots.txt ---
-  writeFile(path.join(DIST, 'robots.txt'), buildRobots());
+  writeFile(path.join(dist, 'robots.txt'), buildRobots());
   console.log('Wrote robots.txt');
 
   // --- site.webmanifest ---
-  writeFile(path.join(DIST, 'assets', 'site.webmanifest'), buildManifest());
+  writeFile(path.join(dist, 'assets', 'site.webmanifest'), buildManifest());
   console.log('Wrote site.webmanifest');
 
   // --- .nojekyll (GitHub Pages deploy marker) ---
@@ -202,11 +230,11 @@ function build() {
   // CLAUDE.md), it was silently deleted by every subsequent build and
   // had to be re-added by hand each time, or (worse) simply forgotten
   // before a deploy. Writing it here means it survives every build
-  // automatically.
-  writeFile(path.join(DIST, '.nojekyll'), '');
+  // automatically. Harmless (ignored) in dist-offline/ too.
+  writeFile(path.join(dist, '.nojekyll'), '');
   console.log('Wrote .nojekyll');
 
-  console.log('== build complete ==');
+  console.log(`== build complete (${label}) ==`);
 }
 
 function buildSitemap() {
@@ -397,7 +425,7 @@ function buildManifest() {
   }, null, 2);
 }
 
-function renderPage404(bodyHtml, dictByLang, cssContent) {
+function renderPage404(bodyHtml, dictByLang, cssContent, emitCsp) {
   // Minimal standalone shell (root-level, no lang subfolder assumptions).
   const seoTitles = ['ru', 'kz', 'en'].map((l) => dictByLang[l].pages.notfound.seo.title).join(' / ');
   // m1 (review round 1): the 404 page had no <meta name="description">
@@ -426,13 +454,18 @@ function renderPage404(bodyHtml, dictByLang, cssContent) {
   // `<script defer>` tag so JS-on visitors get the normal deferred
   // fade-in instead of nothing.
   const waveNoscriptCss = buildWaveNoscriptCss('./assets/');
+  // BLOCKER-IMG3 (round 10): same emitCsp flag as renderPage() (layout.js)
+  // — the offline artifact (dist-offline/, see build()) omits this meta
+  // tag entirely, everything else about the shell is identical.
+  const cspMeta = emitCsp
+    ? `<meta http-equiv="Content-Security-Policy" content="${buildCSP(pageCss, [waveNoscriptCss]).replace(/"/g, '&quot;')}">\n`
+    : '';
   return `<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${buildCSP(pageCss, [waveNoscriptCss]).replace(/"/g, '&quot;')}">
-<title>404 — ${seoTitles}</title>
+${cspMeta}<title>404 — ${seoTitles}</title>
 <meta name="description" content="${seoDescriptions.replace(/"/g, '&quot;')}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="./assets/favicon/favicon.ico" sizes="any">
@@ -446,4 +479,5 @@ ${bodyHtml}
 </html>`;
 }
 
-build();
+build({ outDir: DIST, emitCsp: true, label: 'dist' });
+build({ outDir: DIST_OFFLINE, emitCsp: false, label: 'dist-offline' });

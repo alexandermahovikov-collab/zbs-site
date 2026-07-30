@@ -107,9 +107,16 @@ function rewriteCssAssetPaths(cssContent, assetsPrefix) {
  * @param {Object} [opts.jsonLd] - array of JSON-LD objects to embed
  * @param {boolean} [opts.noindex]
  * @param {string} opts.cssContent - the full bundled+minified site.css, inlined (B4)
+ * @param {boolean} [opts.emitCsp] - defaults true. BLOCKER-IMG3 (round 10):
+ *   the one deliberate difference between the hosted `dist/` and the
+ *   offline `dist-offline/` (see build.js) — set false to omit the CSP
+ *   <meta> tag entirely for the offline artifact meant for a zip
+ *   double-clicked locally. See docs/security.md for the rationale;
+ *   nothing else about page rendering changes based on this flag.
  */
 function renderPage(opts) {
   const { lang, pageKey, seo, bodyHtml, jsonLd } = opts;
+  const emitCsp = opts.emitCsp !== false;
   const dir = urlDir(lang, pageKey);
   const assets = assetsRel(dir);
   const canonical = canonicalUrl(lang, pageKey);
@@ -143,8 +150,7 @@ function renderPage(opts) {
      (BUILD_SPEC §6.6) — nothing to opt out of, nothing tracking visitors. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${escAttr(buildCSP(cssContent, [waveNoscriptCss]))}">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
+${emitCsp ? `<meta http-equiv="Content-Security-Policy" content="${escAttr(buildCSP(cssContent, [waveNoscriptCss]))}">\n` : ''}<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(seo.title)}</title>
 <meta name="description" content="${escAttr(seo.description)}">

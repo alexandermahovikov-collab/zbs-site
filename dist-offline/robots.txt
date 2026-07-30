@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alexandermahovikov-collab.github.io/zbs-site/sitemap.xml
