@@ -210,6 +210,21 @@ combination — WebKit/file:// and Chromium/http:// both pass) is intact.
   changes image` / `lightbox closes on Escape` — confirms the new
   `e.preventDefault()` in `initLightbox()` didn't change the JS-on UX at
   all) (`logs/interaction_after.txt`).
+- **WebKit, JS-on, file://, all 37 pages** (`selfcheck.js` itself is
+  Chromium-only by design; ad-hoc verification using the same
+  `scrollFullPage`/`checkRendering`/`renderingOk` primitives directly):
+  image/reveal rendering clean on **37/37** — 0 broken images, 0 stuck
+  lazy-loads, 0 empty `<picture>`s, 0 stuck `.reveal`s on every page.
+  A first pass also asserted zero console errors and "failed" all 37 —
+  every one of those was the *already-documented* round-8 finding
+  (`docs/review_evidence/builder_r8/ROOT_CAUSE.md`, "What was actually
+  wrong" #2): WebKit's `file://`-only CORS console error for the
+  `<link rel="manifest">` fetch (`Origin null is not allowed by
+  Access-Control-Allow-Origin`), pre-existing, unrelated to images, and
+  already accepted in `docs/security.md`. Re-run isolating just the
+  image/reveal assertions (dropping the console check) confirms 37/37
+  clean — this round didn't touch the manifest tag or introduce any new
+  console activity.
 
 ## `<noscript>` fallback audit — removed where redundant, kept where still needed
 
