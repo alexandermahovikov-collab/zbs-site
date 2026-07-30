@@ -14,13 +14,19 @@
  * way the shipped `<noscript>` fallback didn't actually cover).
  *
  * Usage:
- *   node scripts/nojs_check.js [urls...]                       # file://, Chromium, all default pages
+ *   node scripts/nojs_check.js [urls...]                       # dist/, file://, Chromium, all default pages
  *   NOJS_ENGINE=webkit node scripts/nojs_check.js [urls...]     # WebKit instead
  *   SELFCHECK_BASE=http://localhost:8123 node scripts/nojs_check.js [urls...]  # http:// instead of file://
+ *   DIST_DIR=dist-offline node scripts/nojs_check.js [urls...]  # BLOCKER-IMG3 (round 10):
+ *     check the offline artifact (dist-offline/, no CSP meta tag) instead
+ *     of dist/ — file:// mode only makes sense for this artifact, but the
+ *     flag doesn't forbid http mode, it just wouldn't reflect the real
+ *     use case (nobody serves the offline zip over http).
  *
  * Same page-list convention as selfcheck.js: no args = DEFAULT_PAGES;
  * `$(find dist -name index.html -o -name 404.html)` for the full
- * 37-page sweep, with a leading `dist/` stripped automatically.
+ * 37-page sweep, with a leading `dist/`/`dist-offline/` stripped
+ * automatically.
  */
 const path = require('path');
 const playwright = require('playwright');
@@ -47,16 +53,17 @@ const DEFAULT_PAGES = [
     process.exit(2);
   }
   const HTTP_BASE = process.env.SELFCHECK_BASE || null;
+  const DIST_NAME = process.env.DIST_DIR || 'dist';
   const pages = (process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_PAGES)
-    .map((p) => p.replace(/^dist\//, ''));
+    .map((p) => p.replace(/^dist(-offline)?\//, ''));
 
-  console.log(`JS-OFF render guard — engine=${engineName} mode=${HTTP_BASE ? 'http (' + HTTP_BASE + ')' : 'file://'} pages=${pages.length}`);
+  console.log(`JS-OFF render guard — dist=${DIST_NAME} engine=${engineName} mode=${HTTP_BASE ? 'http (' + HTTP_BASE + ')' : 'file://'} pages=${pages.length}`);
 
   const browser = await engine.launch();
   let anyFail = false;
 
   for (const rel of pages) {
-    const url = HTTP_BASE ? `${HTTP_BASE.replace(/\/$/, '')}/${rel}` : 'file://' + path.join(ROOT, 'dist', rel);
+    const url = HTTP_BASE ? `${HTTP_BASE.replace(/\/$/, '')}/${rel}` : 'file://' + path.join(ROOT, DIST_NAME, rel);
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
 

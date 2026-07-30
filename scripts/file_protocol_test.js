@@ -10,6 +10,10 @@ const { chromium } = require('playwright');
 const { scrollFullPage, checkRendering, renderingOk } = require('./lib/render_check');
 
 const ROOT = path.resolve(__dirname, '..');
+// BLOCKER-IMG3 (round 10): DIST_DIR=dist-offline runs this exact
+// double-click-and-click-through journey against the CSP-meta-free
+// offline artifact instead of dist/ — see build.js and docs/security.md.
+const DIST_NAME = process.env.DIST_DIR || 'dist';
 let failures = 0;
 function check(label, cond) {
   console.log(`${cond ? 'OK  ' : 'FAIL'} ${label}`);
@@ -50,8 +54,9 @@ async function verifyRendering(page, label) {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => consoleErrors.push(e.message));
 
+  console.log(`file:// click-through journey — dist=${DIST_NAME}`);
   // Hop 1: double-click equivalent — open dist/index.html directly.
-  await page.goto('file://' + path.join(ROOT, 'dist', 'index.html'), { waitUntil: 'load' });
+  await page.goto('file://' + path.join(ROOT, DIST_NAME, 'index.html'), { waitUntil: 'load' });
   await verifyPageLoaded(page, 'hop1 (index.html direct open)');
   await verifyRendering(page, 'hop1');
 

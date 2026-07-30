@@ -11,6 +11,11 @@ const { chromium } = require('playwright');
 const { scrollFullPage, checkRendering, checkInteractiveSmoke, renderingOk } = require('./lib/render_check');
 
 const ROOT = path.resolve(__dirname, '..');
+// BLOCKER-IMG3 (round 10): DIST_DIR=dist-offline runs every guard below
+// against the CSP-meta-free offline artifact instead of dist/ — file://
+// mode only (http mode doesn't reflect how the offline artifact is
+// actually used). See build.js and docs/security.md.
+const DIST_NAME = process.env.DIST_DIR || 'dist';
 const DEFAULT_PAGES = [
   'index.html',
   'kz/index.html',
@@ -269,7 +274,7 @@ async function runUpscaleGuard(page) {
 // non-PROD-TODO "TODO"/"NOTE" left in `src/` that leaks through) fails
 // the build instead of shipping silently again.
 function runCommentGuard(rel) {
-  const filePath = path.join(ROOT, 'dist', rel);
+  const filePath = path.join(ROOT, DIST_NAME, rel);
   const html = fs.readFileSync(filePath, 'utf8');
   const comments = html.match(/<!--[\s\S]*?-->/g) || [];
   return comments.filter((c) => !/PROD TODO/i.test(c));
@@ -378,8 +383,11 @@ async function runContrastGuard(page) {
   // write it), each CLI arg is normalized here to strip a leading
   // `dist/` if present — DEFAULT_PAGES (used with no args) already omit
   // it and are unaffected.
+  // BLOCKER-IMG3 (round 10): also strips a leading `dist-offline/`, same
+  // reasoning — `find dist-offline ...` naturally returns paths already
+  // prefixed with it.
   const pages = (process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_PAGES)
-    .map((p) => p.replace(/^dist\//, ''));
+    .map((p) => p.replace(/^dist(-offline)?\//, ''));
   const browser = await chromium.launch();
   let anyFail = false;
 
@@ -394,7 +402,7 @@ async function runContrastGuard(page) {
   const HTTP_BASE = process.env.SELFCHECK_BASE || null;
 
   for (const rel of pages) {
-    const url = HTTP_BASE ? `${HTTP_BASE.replace(/\/$/, '')}/${rel}` : 'file://' + path.join(ROOT, 'dist', rel);
+    const url = HTTP_BASE ? `${HTTP_BASE.replace(/\/$/, '')}/${rel}` : 'file://' + path.join(ROOT, DIST_NAME, rel);
     const page = await browser.newPage();
     const consoleErrors = [];
     const externalRequests = [];
