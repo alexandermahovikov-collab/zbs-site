@@ -23,6 +23,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dialog-overlay { transition: none; }
+  /* C-3 (review round 6, minor): only the backdrop was muted here —
+     `.dialog` itself (the panel, `scale(.96)→scale(1)`) and
+     `.lightbox-overlay` further down this file kept animating under
+     `prefers-reduced-motion: reduce`, an oversight (the sibling overlay is
+     covered, the thing inside it wasn't). `!important` because both
+     selectors are defined *after* this block in source order (`.dialog` at
+     line 33, `.lightbox-overlay` at line 127) — at equal specificity the
+     later plain rule would otherwise win the cascade and this override
+     would silently do nothing. */
+  .dialog, .lightbox-overlay { transition: none !important; }
 }
 
 .dialog {

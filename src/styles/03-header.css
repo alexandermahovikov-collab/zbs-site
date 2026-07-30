@@ -90,7 +90,11 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
-  transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s linear .2s;
+  /* C-2 (review round 6, minor): MOTION_SPEC §4 splits open/close timing —
+     ~0.2s ease-out to open, 0.15s to close. This is the closed state's own
+     transition (used when `.is-open` is removed, i.e. the closing
+     animation); the open state below keeps 0.2s. */
+  transition: opacity .15s ease-out, transform .15s ease-out, visibility 0s linear .15s;
 }
 .nav-item.is-open .nav-dropdown {
   opacity: 1;
@@ -99,7 +103,14 @@
   transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s linear 0s;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-dropdown { transition: none; }
+  .nav-dropdown, .nav-link .chev { transition: none; }
+  /* C-3 (review round 6, minor): `.mobile-menu` (defined later in this
+     file, line 219) kept its opacity fade under
+     `prefers-reduced-motion: reduce` — `!important` because at equal
+     specificity the later plain rule would otherwise win the cascade and
+     this override would silently do nothing (same reasoning as the
+     `.dialog`/`.lightbox-overlay` fix in 07-modal.css). */
+  .mobile-menu { transition: none !important; }
 }
 
 .nav-dropdown a {

@@ -124,15 +124,11 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
 .bg-dark .check-list li, .section-dark-texture .check-list li, .hero .check-list li, .cta-inline .check-list li {
   color: rgba(255,255,255,.85);
 }
-.bg-dark .btn-outline, .section-dark-texture .btn-outline, .hero .btn-outline, .cta-inline .btn-outline {
-  color: #fff;
-  border-color: var(--c-border-dark);
-}
-.bg-dark .btn-outline:hover, .section-dark-texture .btn-outline:hover, .hero .btn-outline:hover, .cta-inline .btn-outline:hover {
-  background: var(--c-yellow);
-  color: var(--c-navy);
-  border-color: var(--c-yellow);
-}
+/* `.btn-outline`'s dark-context override rules that used to live here
+   were removed in review round 6 (dead-CSS finding) — `.btn-outline`
+   itself is never used in any of the 37 built pages' markup (see
+   05-components.css, where the base `.btn-outline` rules were removed
+   for the same reason). */
 
 /* V33 (review round 3): two-tone heading accent span — see
    twoToneHeading() in components.js ("Наш портфель"/"Наши

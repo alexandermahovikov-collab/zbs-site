@@ -21,14 +21,12 @@
   box-shadow: var(--shadow-button);
 }
 .btn-primary:hover { background: var(--c-yellow); color: var(--c-navy); }
-.btn-outline {
-  background: transparent;
-  color: var(--c-navy);
-  border: 1.5px solid var(--c-border);
-}
-.btn-outline:hover { background: var(--c-navy); color: #fff; border-color: var(--c-navy); }
-.on-dark .btn-outline { color: #fff; border-color: var(--c-border-dark); }
-.on-dark .btn-outline:hover { background: var(--c-yellow); color: var(--c-navy); border-color: var(--c-yellow); }
+/* `.btn-outline` (dead CSS, review round 6): 0 uses of
+   class="…btn-outline…" across all 37 built HTML files — every ghost/
+   outline button the original design called for was already converted
+   to a filled `.btn-primary` pill during round 3 (V16/V21, see
+   src/pages/service.js's portfolio-card "Подробнее" comment). Removed
+   here and its dark-context override in 02-base.css. */
 .btn-yellow {
   background: var(--c-yellow);
   color: var(--c-navy);

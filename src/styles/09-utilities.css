@@ -13,8 +13,27 @@
    `style-src 'self'` in src/templates/layout.js. Runtime JS still sets
    individual CSSOM properties (e.g. `el.style.display = 'none'`) in a
    few places (src/js/main.js) — that's unaffected by style-src, which
-   only restricts style *attributes*/`<style>` elements parsed from
+   only restricts style attributes and `<style>` elements parsed from
    markup, not the CSSOM property-setter API.
+
+   Internal note (fixed round 7, C-internal): the line above used to
+   read "...style attributes" immediately followed by a slash and a
+   backtick-quoted "<style>" — i.e. an asterisk-word immediately
+   followed by a forward slash, which spells out a CSS comment
+   terminator by accident. CSS comments end at the *first* asterisk-
+   slash pair no matter what, there's no escaping it, so that pairing
+   closed this whole comment block early in EVERY CSS parser, not just
+   this project's own minifier. Everything from there to the real end
+   of this comment block ("====...") was being parsed as literal
+   (garbage) CSS, and `minifyCss()` in build.js then swallowed that
+   garbage together with the next real rule (`.u-mt-10`) as one broken
+   selector, dropping `.u-mt-10` from the shipped bundle entirely.
+   Reworded above to avoid the collision; verified `.u-mt-10` (and
+   every other rule in this file) survives into
+   `dist/assets/css/site.css` after a rebuild. (This explanatory note
+   itself briefly reintroduced the exact same collision by quoting the
+   offending text verbatim — caught by re-checking every new comment in
+   this repair round against the same failure mode before shipping.)
    ============================================================ */
 
 /* Spacing */

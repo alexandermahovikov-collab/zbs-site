@@ -15,12 +15,59 @@
   transform: scale(.9);
   transition: opacity var(--dur-entrance) var(--ease-entrance),
               transform var(--dur-entrance) var(--ease-entrance);
+}
+
+/* Perf hygiene (review round 6 observation): `will-change` used to sit on
+   the rule above unconditionally, which put a persistent compositor layer
+   on all 33 `.reveal` elements on the homepage forever, long after each
+   one had already played its entrance and settled. Scoped to `:not(.is-
+   visible)` instead — the hint is live only while an element is actually
+   waiting to (or in the middle of) animating in; once `.is-visible` lands
+   the layer promotion is dropped, same as any other "only during the
+   animation" `will-change` use. */
+.js-motion .reveal:not(.is-visible) {
   will-change: opacity, transform;
 }
 
 .js-motion .reveal.is-visible {
   opacity: 1;
   transform: scale(1);
+}
+
+/* C-1 (review round 6, blocker): `.js-motion .reveal.is-visible` above
+   (specificity 0,3,0) was overriding both `transform` and `transition` on
+   every card that also carries the `.reveal` class — which is all of them,
+   since `.reveal` is what gives cards their entrance animation in the first
+   place. That silently killed the 2-4px hover-lift + animated shadow
+   MOTION_SPEC §3 requires: `.service-card:hover{transform:translateY(-4px)}`
+   (0,2,0) always lost to `.reveal.is-visible`'s `transform:scale(1)`
+   regardless of source order (same cascade-collision class as V1/the
+   footer bug — same class, specificity decides, not order), and
+   `.service-card`'s own `transition` (0,1,0) always lost to
+   `.js-motion .reveal`'s `transition` (0,2,0), which doesn't even list
+   `box-shadow` and runs `transform` at the 1s entrance easing instead of
+   the card's own 0.2s ease-in-out.
+   Fix: rather than touch the shared `.reveal`/`.reveal.is-visible` rules
+   above (every entrance element on the site depends on their exact
+   1s/cubic-bezier timing, independently measured and passing), each
+   hover-liftable card type gets its own rule at equal-or-higher
+   specificity, scoped to "post-entrance and hovered," that restores the
+   card's own transform/opacity value *and* its own 0.2s transition — so
+   the hover interaction composes with the entrance state instead of being
+   silently overridden by it. */
+.js-motion .reveal.is-visible.service-card:hover,
+.js-motion .reveal.is-visible.solution-card:hover,
+.js-motion .reveal.is-visible.portfolio-card:hover,
+.js-motion .reveal.is-visible.thumb-card:hover {
+  transition: transform var(--dur-hover) ease-in-out, box-shadow var(--dur-hover) ease-in-out;
+}
+.js-motion .reveal.is-visible.service-card:hover { transform: translateY(-4px); }
+.js-motion .reveal.is-visible.solution-card:hover { transform: translateY(-4px); }
+.js-motion .reveal.is-visible.portfolio-card:hover { transform: translateY(-3px); }
+.js-motion .reveal.is-visible.thumb-card:hover { transform: translateY(-3px); }
+.js-motion .reveal.is-visible.thumb-bare:hover {
+  transition: opacity var(--dur-hover) ease-in-out;
+  opacity: .82;
 }
 
 /* Stagger delays for grid children, 0.1s step up to 0.9s */
