@@ -29,12 +29,21 @@ function render(ctx) {
   // would have mismatched icons/text) — assets/icons/value_1..5.svg
   // (yellow outline, static) + value_6 (gear, animated GIF, same
   // lazy-load treatment as every other decorative icon on the site).
+  // R6-1 (review round 6): content items 3/5 ("Высокий стандарт" /
+  // "Гибкий подход") were swapped in src/content/{ru,kz,en}.json to
+  // match the live DOM order (docs/review_evidence/builder_r6/
+  // about_values_dom_pitch.json). This array is indexed positionally
+  // against that same items array, so the two icons below are swapped
+  // to match — star stays paired with "Высокий стандарт" (now index
+  // 4) and the two-people icon stays paired with "Гибкий подход" (now
+  // index 2), preserving the icon↔meaning pairing the reviewer
+  // confirmed was already correct before this reorder.
   const VALUE_ICON_FILES = [
     'value_1.svg', // wallet+check — "price/quality ratio"
     'value_2.svg', // crown — "business reputation"
-    'value_3.svg', // star — "quality standard"
-    'value_6.gif', // gear — "technical support" (animated)
     'value_5.svg', // two people — "flexible approach to clients"
+    'value_6.gif', // gear — "technical support" (animated)
+    'value_3.svg', // star — "quality standard"
     'value_4.svg'  // thumbs-up — "reliable relationships"
   ];
   // R5-3 (review round 5): the original renders each value-card icon

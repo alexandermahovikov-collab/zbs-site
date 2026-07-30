@@ -581,6 +581,26 @@
    900px (the exact width where the cut-off is visible). `x mandatory`
    snaps the resting scroll position to a card start, and the hint now
    shows at every breakpoint instead of only ≤900px. */
+/* R5-26 (review round 6, repeat): the round-5 fix above only ever
+   touched *where the strip snaps after a scroll gesture* — it did
+   nothing for the untouched resting frame at page load, where
+   `scrollLeft` starts at 0 regardless of snap-type and the 5th card
+   was still sliced mid-word. Root cause (measured live, DOM
+   properties not boundingClientRect — see session notes): track
+   `clientWidth` at 1440/768/390 is 1136/720/350px, but the pitch
+   (220px card + 36px gap = 256px) doesn't divide evenly into any of
+   them (4.4 / 2.8 / 1.37 cards), so the last visible slot always
+   lands mid-card. Fixed by giving the card width its own value per
+   breakpoint so `track width ÷ (card + gap)` lands just past a whole
+   number of cards, with the next card's start pushed a few px beyond
+   the track edge (rounding safety margin, since the live original
+   itself isn't pixel-exact either — its 4th milestone at 1440 ends
+   at ~1427, comfortably short of the 1440 edge, not touching it):
+   252px → 4 full cards at 1440 (last ends 1116/1136, next starts
+   1152), 208px → 3 full cards at 768 (last ends 696/720, next starts
+   732), 328px → 1 full card at 390 (ends 328/350, next starts 364).
+   Gap stays 36px unchanged at every breakpoint — only the card's own
+   width moves. */
 .timeline-scroll-hint { display: block; font-size: 13px; color: rgba(255,255,255,.55); margin-top: 8px; }
 .timeline-dark {
   display: flex;
@@ -592,7 +612,7 @@
   -webkit-overflow-scrolling: touch;
 }
 .timeline-item-dark {
-  flex: 0 0 220px;
+  flex: 0 0 252px;
   scroll-snap-align: start;
   position: relative;
   padding-top: 76px;
@@ -642,9 +662,19 @@
    breakpoint now (R5-26), not mobile/tablet-only. Reverted the earlier
    (wrong) 3-column tablet assumption to match. */
 @media (max-width: 900px) {
-  .timeline-item-dark { padding-top: 68px; }
+  .timeline-item-dark { padding-top: 68px; flex-basis: 208px; }
   .timeline-item-dark::before { top: 24px; }
   .timeline-dot { width: 48px; height: 48px; }
+}
+/* R5-26 (round 6): 390px resting-frame card width — see the flex-basis
+   comment above `.timeline-item-dark` for the full derivation. At this
+   width a single card nearly fills the track on purpose (measured
+   track clientWidth 350px); that's the only way to get a *whole*
+   number of cards (1) with none of the next one sliced, matching the
+   "one card per swipe" pattern already implied by the horizontal-
+   scroll + "Листайте, чтобы увидеть больше" hint at this breakpoint. */
+@media (max-width: 480px) {
+  .timeline-item-dark { flex-basis: 328px; }
 }
 
 /* Vacancies */
