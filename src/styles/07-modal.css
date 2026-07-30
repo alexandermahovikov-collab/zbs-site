@@ -171,6 +171,12 @@
 .vendor-modal-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
 .vendor-modal-header img { max-height: 40px; max-width: 160px; object-fit: contain; }
 .vendor-modal-body { font-size: 15px; line-height: 1.7; color: var(--c-text-soft); white-space: pre-line; }
+/* A-R6-3 (review round 6): real heading/list structure for modal bodies
+   that need it (THALES) instead of flattening everything to prose — see
+   renderModalBlock() in src/pages/service.js for the `@H3@`/`@OL@` markers. */
+.vendor-modal-heading { font-size: 24px; line-height: 1.3; font-weight: 700; color: var(--c-navy); margin: 0 0 8px; }
+.vendor-modal-list { margin: 0 0 1em; padding-left: 22px; }
+.vendor-modal-list li { margin-bottom: 4px; }
 
 /* 404 page */
 .notfound-page {

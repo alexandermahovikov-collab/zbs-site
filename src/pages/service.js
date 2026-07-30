@@ -2,6 +2,36 @@
 const { esc, escAttr } = require('../templates/util');
 const { renderHeader, renderFooter, renderRequestModal, renderCtaFormBlock, renderSectionLabel, breadcrumbHero, chip, checkList, twoToneHeading, ICONS } = require('../templates/components');
 
+// A-R6-3 (review round 6, blocker): vendor-modal `item.modal` strings are
+// plain text split on blank lines into `<p>` tags — fine for running prose,
+// but the live THALES modal genuinely has three 24px sub-headings (one
+// two-tone, "Что это значит для бизнеса?") plus a real numbered `<ol>`,
+// which the old renderer flattened into more prose paragraphs, losing the
+// structure entirely. Two opt-in markers let a `modal` block ask for real
+// markup without turning the whole field into raw HTML (which `esc()`
+// would mangle): a block starting with `@H3@` becomes a heading — three
+// pipe-separated parts (`before|accent|after`) render as a two-tone heading
+// matching `twoToneParts()` elsewhere, anything else renders as a plain
+// heading; a block starting with `@OL@` (each line already numbered
+// "N. ...") becomes a real `<ol>`. Everything else keeps the existing plain
+// `<p>` treatment, including the established em-dash bullet-line convention
+// for simple lists (`.vendor-modal-body` is `white-space: pre-line`, see
+// docs/improvements.md #20).
+function renderModalBlock(para) {
+  if (para.startsWith('@H3@')) {
+    const parts = para.slice(4).split('|');
+    if (parts.length === 3) {
+      return `<h3 class="vendor-modal-heading">${esc(parts[0])}<span class="heading-accent">${esc(parts[1])}</span>${esc(parts[2])}</h3>`;
+    }
+    return `<h3 class="vendor-modal-heading">${esc(para.slice(4))}</h3>`;
+  }
+  if (para.startsWith('@OL@')) {
+    const liItems = para.slice(4).split('\n').map((line) => line.replace(/^\d+\.\s*/, ''));
+    return `<ol class="vendor-modal-list">${liItems.map((i) => `<li>${esc(i)}</li>`).join('')}</ol>`;
+  }
+  return `<p>${esc(para)}</p>`;
+}
+
 /** Generic renderer shared by information / servers / storage / backup pages. */
 function render(ctx) {
   const p = ctx.dict.pages[ctx.pageKey];
@@ -127,7 +157,7 @@ function render(ctx) {
     const v = ctx.vendors[item.vendor];
     const modalId = `vendor-modal-${ctx.pageKey}-${idx}`;
     const logoImg = v && v.logo ? `<img src="${escAttr(ctx.assets)}logos_vendors/${escAttr(v.logo)}" alt="${escAttr(item.name)}" width="${v.w}" height="${v.h}">` : '';
-    const paragraphs = item.modal.split('\n\n').map((para) => `<p>${esc(para)}</p>`).join('\n');
+    const paragraphs = item.modal.split('\n\n').map(renderModalBlock).join('\n');
     return `<div class="dialog-overlay" id="${escAttr(modalId)}" role="dialog" aria-modal="true" aria-labelledby="${escAttr(modalId)}-title">
       <div class="dialog dialog--wide">
         <button class="dialog-close" type="button" data-modal-close aria-label="Close">${ICONS.close}</button>
