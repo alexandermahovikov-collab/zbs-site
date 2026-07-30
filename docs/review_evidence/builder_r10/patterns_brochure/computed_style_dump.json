@@ -1,0 +1,81 @@
+{
+  "note": "Verified on dist-offline/ (round 10 artifact, no CSP meta), Chromium, javaScriptEnabled:false, viewport 1280x900. .service-card-pattern computedBackgroundImage is expected to be \"none\" -- it is a real <img> element (src attribute carries the pattern art), not a CSS background-image element like .hero-wave-layer is. The pattern content comes through naturalWidth/src, both non-zero/populated below.",
+  "servicaCardPatterns": [
+    {
+      "i": 0,
+      "src": "./assets/patterns/pattern_sphere.png",
+      "naturalWidth": 900,
+      "complete": true,
+      "computedBackgroundImage": "none",
+      "computedOpacity": "0.9",
+      "computedDisplay": "block",
+      "rect": {
+        "w": 310.515625,
+        "h": 310.515625
+      }
+    },
+    {
+      "i": 1,
+      "src": "./assets/patterns/pattern_rose.png",
+      "naturalWidth": 900,
+      "complete": true,
+      "computedBackgroundImage": "none",
+      "computedOpacity": "0.9",
+      "computedDisplay": "block",
+      "rect": {
+        "w": 310.515625,
+        "h": 310.515625
+      }
+    },
+    {
+      "i": 2,
+      "src": "./assets/patterns/pattern_spiral.png",
+      "naturalWidth": 900,
+      "complete": true,
+      "computedBackgroundImage": "none",
+      "computedOpacity": "0.9",
+      "computedDisplay": "block",
+      "rect": {
+        "w": 310.53125,
+        "h": 310.53125
+      }
+    },
+    {
+      "i": 3,
+      "src": "./assets/patterns/pattern_pyramid.png",
+      "naturalWidth": 900,
+      "complete": true,
+      "computedBackgroundImage": "none",
+      "computedOpacity": "0.9",
+      "computedDisplay": "block",
+      "rect": {
+        "w": 310.515625,
+        "h": 310.515625
+      }
+    },
+    {
+      "i": 4,
+      "src": "./assets/patterns/pattern_sphere.png",
+      "naturalWidth": 900,
+      "complete": true,
+      "computedBackgroundImage": "none",
+      "computedOpacity": "0.9",
+      "computedDisplay": "block",
+      "rect": {
+        "w": 310.515625,
+        "h": 310.515625
+      }
+    }
+  ],
+  "ctaPanelPattern": {
+    "src": "./assets/patterns/cta_brochure.png",
+    "naturalWidth": 815,
+    "complete": true,
+    "computedOpacity": "1",
+    "computedDisplay": "block",
+    "rect": {
+      "w": 300,
+      "h": 234.109375
+    }
+  }
+}

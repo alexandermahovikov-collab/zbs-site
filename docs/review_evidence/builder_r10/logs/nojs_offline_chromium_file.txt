@@ -1,0 +1,77 @@
+JS-OFF render guard — dist=dist-offline engine=chromium mode=file:// pages=37
+OK   index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   404.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+
+JS-OFF RENDER GUARD: ALL PASSED

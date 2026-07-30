@@ -1,0 +1,162 @@
+OK   index.html
+     title: Zerde Business Solutions — системная интеграция и IT-решения в Казахстане
+     h1 count: 1, body text length: 3704
+     geometry: 6349px vs 6349px baseline (100%)
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   404.html
+     title: 404 — Страница не найдена — Zerde Business Solutions / Бет табылмады — Zerde Business Solutions / Page Not Found — Zerde Business Solutions
+     h1 count: 1, body text length: 247
+     render guard: 0 reveal ok, all images loaded, no empty pictures
+OK   clients/index.html
+     title: Клиенты — Zerde Business Solutions
+     h1 count: 1, body text length: 1194
+     geometry: 3349px vs 3358px baseline (100%)
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   information/index.html
+     title: Информационная безопасность — Zerde Business Solutions
+     h1 count: 1, body text length: 3467
+     geometry: 4732px vs 4732px baseline (100%)
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   contacts/index.html
+     title: Контакты — Zerde Business Solutions
+     h1 count: 1, body text length: 1046
+     geometry: 1624px vs 1624px baseline (100%)
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   about/index.html
+     title: О компании — Zerde Business Solutions
+     h1 count: 1, body text length: 3224
+     geometry: 2558px vs 2598px baseline (98%)
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   certificates/index.html
+     title: Сертификаты — Zerde Business Solutions
+     h1 count: 1, body text length: 1872
+     geometry: 3410px vs 3427px baseline (100%)
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   storage/index.html
+     title: Системы хранения данных — Zerde Business Solutions
+     h1 count: 1, body text length: 3940
+     geometry: 4964px vs 4964px baseline (100%)
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   kz/index.html
+     title: Zerde Business Solutions — Қазақстандағы жүйелік интеграция және IT-шешімдер
+     h1 count: 1, body text length: 3733
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   data-protection/index.html
+     title: Защита корпоративных данных — Zerde Business Solutions
+     h1 count: 1, body text length: 3094
+     geometry: 4353px vs 4343px baseline (100%)
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   en/index.html
+     title: Zerde Business Solutions — Systems Integration and IT Solutions in Kazakhstan
+     h1 count: 1, body text length: 3524
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   backup/index.html
+     title: Системы резервного копирования — Zerde Business Solutions
+     h1 count: 1, body text length: 2969
+     geometry: 4542px vs 4542px baseline (100%)
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   servers/index.html
+     title: Серверные решения — Zerde Business Solutions
+     h1 count: 1, body text length: 3227
+     geometry: 4509px vs 4509px baseline (100%)
+     render guard: 11 reveal ok, all images loaded, no empty pictures
+OK   policy/index.html
+     title: Политика конфиденциальности — Zerde Business Solutions
+     h1 count: 1, body text length: 10711
+     geometry: 5550px vs 5550px baseline (100%)
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   vacancies/index.html
+     title: Вакансии — Zerde Business Solutions
+     h1 count: 1, body text length: 1859
+     geometry: 2552px vs 2552px baseline (100%)
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+OK   kz/clients/index.html
+     title: Клиенттер — Zerde Business Solutions
+     h1 count: 1, body text length: 1204
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   kz/information/index.html
+     title: Ақпараттық қауіпсіздік — Zerde Business Solutions
+     h1 count: 1, body text length: 3495
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   kz/contacts/index.html
+     title: Байланыс — Zerde Business Solutions
+     h1 count: 1, body text length: 1080
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   kz/about/index.html
+     title: Компания туралы — Zerde Business Solutions
+     h1 count: 1, body text length: 3210
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   kz/certificates/index.html
+     title: Сертификаттар — Zerde Business Solutions
+     h1 count: 1, body text length: 1852
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   kz/storage/index.html
+     title: Деректерді сақтау жүйелері — Zerde Business Solutions
+     h1 count: 1, body text length: 3986
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   kz/data-protection/index.html
+     title: Корпоративтік деректерді қорғау — Zerde Business Solutions
+     h1 count: 1, body text length: 3121
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   kz/backup/index.html
+     title: Сақтық көшірме жүйелері — Zerde Business Solutions
+     h1 count: 1, body text length: 3014
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/servers/index.html
+     title: Серверлік шешімдер — Zerde Business Solutions
+     h1 count: 1, body text length: 3157
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/policy/index.html
+     title: Құпиялылық саясаты — Zerde Business Solutions
+     h1 count: 1, body text length: 10107
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/vacancies/index.html
+     title: Бос орындар — Zerde Business Solutions
+     h1 count: 1, body text length: 1971
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+OK   en/clients/index.html
+     title: Clients — Zerde Business Solutions
+     h1 count: 1, body text length: 1082
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   en/information/index.html
+     title: Information Security — Zerde Business Solutions
+     h1 count: 1, body text length: 3326
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   en/contacts/index.html
+     title: Contacts — Zerde Business Solutions
+     h1 count: 1, body text length: 970
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   en/about/index.html
+     title: About the Company — Zerde Business Solutions
+     h1 count: 1, body text length: 3026
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   en/certificates/index.html
+     title: Certificates — Zerde Business Solutions
+     h1 count: 1, body text length: 1760
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   en/storage/index.html
+     title: Data Storage Systems — Zerde Business Solutions
+     h1 count: 1, body text length: 3676
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   en/data-protection/index.html
+     title: Corporate Data Protection — Zerde Business Solutions
+     h1 count: 1, body text length: 2998
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   en/backup/index.html
+     title: Backup Systems — Zerde Business Solutions
+     h1 count: 1, body text length: 2723
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   en/servers/index.html
+     title: Server Solutions — Zerde Business Solutions
+     h1 count: 1, body text length: 3039
+     render guard: 11 reveal ok, all images loaded, no empty pictures
+OK   en/policy/index.html
+     title: Privacy Policy — Zerde Business Solutions
+     h1 count: 1, body text length: 10107
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   en/vacancies/index.html
+     title: Careers — Zerde Business Solutions
+     h1 count: 1, body text length: 1796
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+
+SELF-CHECK: ALL PASSED
