@@ -166,7 +166,13 @@
   --c-bg-light: #F4F7FB;
   --c-card: #FFFFFF;
   --c-border: #E4EAF3;
-  --c-text: #1B2733;
+  /* Round 13: headings previously shared --c-navy with structural fills
+     (buttons, footer, dark sections). Giving display type its own,
+     deeper ink separates "type" from "surface" and lets headings sit
+     with more authority against the light background without changing
+     the brand navy anywhere it is used as a fill. */
+  --c-ink: #0B1B33;
+  --c-text: #243449;
   --c-text-soft: #55637A;
   --c-on-dark: rgba(255, 255, 255, .78);
   --c-on-dark-strong: #FFFFFF;
@@ -238,18 +244,53 @@
   --container: none;
   --gutter: max(24px, 3.75%);
   --gutter-mobile: 20px;
-  --section-y: 96px;
+  /* Round 13: fixed 96px made every section weigh exactly the same and
+     left wide screens under-breathing next to now-larger type. Fluid,
+     with dark sections taking the extra air (see .bg-dark in 02-base). */
+  --section-y: clamp(68px, 5.2vw + 20px, 128px);
   --section-y-mobile: 56px;
-  --card-gap: 20px;
+  --card-gap: 24px;
   /* V26 (review round 3): must always match .header-spacer's own
      height (03-header.css) — see the .hero/.section-page-head
      margin-pull comment in 04-hero.css for why. */
   --header-clearance: 96px;
 
-  /* Type */
+  /* ============================================================
+     Type — REDESIGN PASS (round 13, "frontend-design")
+     ------------------------------------------------------------
+     Alexandr released the build from 1:1 fidelity ("должен выглядеть
+     так же, но лучше") because the site read as «непрофессионально и
+     куце». The diagnosis was typographic, and it was inverted from
+     how type is actually set:
+
+       before            measured from            effect
+       h2 lh 1.5556      Tilda's own line box     headings float, no
+                                                  relationship to their
+                                                  own text
+       body lh 1.25      Tilda's own line box     copy cramped, hard to
+       body weight 300   (Light)                  read, looks thin/cheap
+       fixed 52/45/24px  desktop-only sample      timid on wide screens
+
+     Good practice is the opposite on both axes: display type sets
+     TIGHT (headings are shapes, not paragraphs — 1.05-1.15) and body
+     sets OPEN (1.55-1.65 for comfortable measure). Light 300 is a
+     display weight; body copy wants Book 400. That single inversion
+     is what made an otherwise correct layout read as unfinished.
+
+     Sizes are now fluid (clamp with a vw term) so the page scales with
+     the uncapped container from round 12 instead of leaving 52px type
+     stranded on a 2560px screen. Type still does not "zoom" — each
+     step has a hard ceiling, so the relationship between levels holds.
+     The old @media font-size overrides at 900/480 are gone: clamp's
+     own minimum covers phones, and keeping both produced two competing
+     sources of truth for the same value.
+     ============================================================ */
   --font: 'Gill Sans Nova', 'Gill Sans Nova Fallback', Arial, sans-serif;
-  --fs-h1: 52px;
-  --lh-h1: 1.15;
+  --fs-h1: clamp(34px, 2.6vw + 26px, 76px);
+  --lh-h1: 1.06;
+  --tracking-display: -0.022em;
+  --tracking-h2: -0.018em;
+  --tracking-h3: -0.008em;
   /* n6 (review round 2): the live original does NOT use one H1 size
      site-wide — the homepage hero measures 52px/60px (--fs-h1/--lh-h1
      above, correct per M9), but every inner-page hero measures smaller
@@ -266,23 +307,27 @@
      call the reviewer already made and accepted for m14's "Регистр"
      casing). data-protection has no live original at all (pure ТЗ
      page) and gets the majority default like everything else. */
-  --fs-h1-inner: 46px;
-  --lh-h1-inner: 1.1957;
+  --fs-h1-inner: clamp(30px, 1.6vw + 25px, 56px);
+  --lh-h1-inner: 1.08;
   /* M7 (review round 1): live site measured 45px/70px (lh 1.5556),
      weight 500, color rgb(18,46,86) — matches --c-navy already; we
      shipped 40px/48px (lh 1.2), an 11% smaller size and 31% tighter
      line-height than the paspport. */
-  --fs-h2: 45px;
-  --lh-h2: 1.5556;
-  --fs-h3: 24px;
-  --lh-h3: 1.3;
-  --fs-stat: 88px;
-  --fs-body: 16px;
-  /* M7: see body{} in 02-base.css — live dominant body copy is
-     16px/20px (lh 1.25), we shipped 16px/25.6px (lh 1.6). */
-  --lh-body: 1.25;
-  --fs-small: 14px;
+  --fs-h2: clamp(26px, 1.1vw + 24px, 46px);
+  --lh-h2: 1.12;
+  --fs-h3: clamp(19px, 0.4vw + 17px, 24px);
+  --lh-h3: 1.28;
+  --fs-stat: clamp(46px, 3.6vw + 24px, 104px);
+  --fs-body: 17px;
+  /* Round 13: was 1.25 (Tilda's measured line box). Body copy at 1.25
+     is a caption setting, not a reading setting — restored to a normal
+     reading measure. Paired with weight 400 in 02-base.css. */
+  --lh-body: 1.62;
+  --fs-small: 14.5px;
+  --lh-small: 1.55;
   --fs-chip: 13px;
+  --fs-eyebrow: 12px;
+  --tracking-eyebrow: 0.16em;
 
   /* Motion */
   --ease-entrance: cubic-bezier(0.19, 1, 0.22, 1);
@@ -293,10 +338,10 @@
 
 @media (max-width: 900px) {
   :root {
-    --fs-h1: 38px;
-    --fs-h2: 30px;
-    --fs-h3: 21px;
-    --fs-stat: 56px;
+    /* Round 13: the --fs-* overrides that used to live here are gone —
+       every type token is now a clamp() whose own minimum covers this
+       range. Two sources of truth for one value is how the n6/R5-36
+       H1-size confusion happened in the first place. */
     --section-y: 64px;
     /* UX-FIX (round 12): `--gutter: 24px` used to be pinned here. It is
        now dropped so the `max(24px, 3.75%)` base rule stays in force
@@ -306,29 +351,13 @@
        the original's proportional gutter (24 -> 33.75px) instead of a
        flat 24px. The ≤480 override below still wins for phones. */
     --header-clearance: 84px;
-    /* n6: css_passport.json "tablet" (768px) breakpoint for inner
-       pages measures 45px/54px — close enough to the desktop pair
-       that this is mostly a rounding step, unlike the home hero's
-       larger jump above. */
-    --fs-h1-inner: 45px;
   }
 }
 
 @media (max-width: 480px) {
   :root {
-    --fs-h1: 30px;
-    --fs-h2: 25px;
-    --fs-stat: 44px;
     --gutter: var(--gutter-mobile);
     --section-y: var(--section-y-mobile);
-    /* R5-36 (review round 5, minor): the n6 passport measurement above
-       (36px) reproduced a Tilda rendering artifact rather than the
-       live original's real mobile H1 size — the reviewer's own direct
-       measurement of "Контакты" at this same 390px viewport found our
-       H1 render box ~35% smaller than the live original's. Bumped
-       toward that gap; not matched exactly (this token also drives
-       every other light-page-head H1) to avoid introducing new
-       wrapping regressions this late in the review cycle. */
-    --fs-h1-inner: 41px;
+    --fs-body: 16.5px;
   }
 }

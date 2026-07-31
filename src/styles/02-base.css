@@ -13,13 +13,13 @@ body {
   font-family: var(--font);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  /* M7 (review round 1): the live site's dominant body-copy style,
-     measured directly (histogram of every leaf text node > 60 chars on
-     the homepage) is 16px/20px/weight 300 — we shipped 16px/25.6px
-     (lh 1.6)/weight 400, a 28% taller line box and one weight class
-     heavier than the original. --lh-body/this font-weight now match
-     the live paspport. */
-  font-weight: 300;
+  /* Round 13 (redesign pass): was weight 300 to match the live site's
+     measured body copy. Light 300 is a display weight — at 17px over a
+     long Cyrillic paragraph it reads thin and washed out, which was a
+     direct contributor to the "куце/непрофессионально" verdict. Book
+     400 is what this family is drawn for at text sizes. Paired with
+     --lh-body 1.62 in 01-tokens.css. */
+  font-weight: 400;
   color: var(--c-text);
   background: var(--c-bg-light);
   -webkit-font-smoothing: antialiased;
@@ -44,16 +44,19 @@ p:last-child { margin-bottom: 0; }
 h1, h2, h3, h4 {
   margin: 0;
   font-weight: 500;
-  color: var(--c-navy);
-  /* m6 (review round 1): live site measured letter-spacing "normal" on
-     both h1 and h2; -0.01em (=-0.52px at 52px) had no basis in the
-     passport and was visibly tighter-tracked than the original. */
-  letter-spacing: normal;
+  color: var(--c-ink);
+  /* Round 13: `letter-spacing: normal` was correct while sizes were
+     small and fixed (m6, round 1). Now that display sizes run up to
+     76px, normal tracking opens visible gaps between letterforms —
+     large type needs negative tracking to hold together as a shape.
+     Applied per level (tighter the larger it gets), not globally. */
+  letter-spacing: var(--tracking-h3);
+  text-wrap: balance;
   overflow-wrap: break-word;
 }
-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 500; }
-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 500; }
-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 500; letter-spacing: var(--tracking-display); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 500; letter-spacing: var(--tracking-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; letter-spacing: var(--tracking-h3); }
 
 .on-dark h1, .on-dark h2, .on-dark h3, .on-dark { color: var(--c-on-dark-strong); }
 
@@ -136,6 +139,19 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
    историю"). Brighter on dark backgrounds for the same contrast
    reasons as everything else in this block. */
 .heading-accent { color: var(--c-blue); }
+/* Round 13: --c-blue on white is 3.36:1 — fine for LARGE text (WCAG AA
+   allows 3:1 at >=24px) and that is the only place it was used while
+   heading sizes were fixed at 45/24px. Making h3 fluid dropped the
+   small-heading step to 19-24px, which flips those same words into the
+   4.5:1 normal-text bracket and made them a genuine AA failure on the
+   vacancies pages (caught by selfcheck's contrast guard, all three
+   languages). Small headings therefore take the deeper blue, which
+   clears 4.5:1; display-size headings keep the lighter one, where it
+   both passes and reads better. Sizes and threshold are tied together
+   deliberately — if the h3 clamp changes, re-check this pair. */
+h3 .heading-accent,
+h4 .heading-accent,
+.heading--h3-size .heading-accent { color: var(--c-blue-deep); }
 .hero .heading-accent, .bg-dark .heading-accent, .section-dark-texture .heading-accent {
   color: var(--c-blue-soft);
 }
@@ -198,30 +214,51 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
   position: relative;
 }
 .section--tight { padding: calc(var(--section-y) * .6) 0; }
+/* Round 13: dark sections need more air than light ones to read as
+   deliberate rather than boxed-in — the texture behind them is part
+   of the composition and needs room to be seen around the content.
+   1.18x, applied once here rather than per-section. */
+.section.bg-dark,
+.section.section-dark-texture { padding: calc(var(--section-y) * 1.18) 0; }
 
+/* Round 13: the eyebrow is the one element repeated on every section,
+   so its setting establishes the page's discipline. Was 14px/.06em —
+   close enough to body size that it competed with the heading instead
+   of introducing it. Now small, widely tracked and firmly weighted:
+   it reads as a label, and the size gap to the heading below does the
+   hierarchical work. */
 .section-label {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: var(--fs-small);
+  gap: 11px;
+  font-size: var(--fs-eyebrow);
   font-weight: 600;
-  letter-spacing: .06em;
+  letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   /* c-blue-deep, not c-blue: at 14px/600 this text needs WCAG AA 4.5:1
      contrast on white/#F4F7FB backgrounds — c-blue (#3B8EEB) only hits
      ~3.3:1. c-blue-deep hits 6.37:1 / 5.93:1, comfortably AA. */
   color: var(--c-blue-deep);
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 .on-dark .section-label { color: var(--c-blue-soft); }
-.section-label img { width: 28px; height: 28px; object-fit: contain; border-radius: 50%; }
+.section-label img { width: 26px; height: 26px; object-fit: contain; border-radius: 50%; }
 
+/* Round 13: 48px below a 45px heading was a near-1:1 ratio, so heading
+   and body read as one undifferentiated block. Opened up and made
+   proportional to the section rhythm; the measure went from 720px to
+   a character-based one so it holds at any type size. */
 .section-head {
-  max-width: 720px;
-  margin-bottom: 48px;
+  max-width: 58ch;
+  margin-bottom: clamp(40px, 3vw + 16px, 72px);
 }
-.section-head--wide { max-width: 900px; }
-.section-head p { color: var(--c-text-soft); font-size: 17px; margin-top: 16px; }
+.section-head--wide { max-width: 72ch; }
+.section-head p {
+  color: var(--c-text-soft);
+  font-size: clamp(16.5px, 0.35vw + 15px, 19px);
+  line-height: 1.6;
+  margin-top: 20px;
+}
 
 /* Grids */
 .grid {

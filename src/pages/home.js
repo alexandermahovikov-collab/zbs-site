@@ -244,7 +244,7 @@ function render(ctx) {
              side effect, gives each card ~35% more width, addressing
              the same finding's "cards read smaller than the
              original's" half. -->
-        <div class="grid grid--3 reveal-stagger u-mt-40">
+        <div class="grid grid--3 services-grid reveal-stagger u-mt-40">
           ${serviceCards}
         </div>
       </div>

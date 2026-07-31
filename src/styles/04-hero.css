@@ -317,11 +317,15 @@
 @media (max-width: 900px) {
   .hero-lead { border-left: none; padding-left: 0; }
 }
+/* Round 13: same reasoning as .hero-subtitle — this is the inner-page
+   hero's lead column. Was 16px at 78% opacity, which on a dark field
+   reads as greyed-out/secondary; enterprise copy that the page is
+   actually making its case with should not look disabled. */
 .hero-lead p {
-  font-size: 16px;
-  line-height: 1.65;
-  color: rgba(255,255,255,.78);
-  margin-bottom: 16px;
+  font-size: clamp(16px, 0.35vw + 14px, 18.5px);
+  line-height: 1.6;
+  color: rgba(255,255,255,.88);
+  margin-bottom: 18px;
 }
 
 /* V5 (review round 3): live measurement — the original's homepage
@@ -330,15 +334,39 @@
    max-width switched from a ch-unit (which computes off font-size, so
    it silently shrank when the font-size was a step off) to a literal
    px figure matching the live measurement. */
+/* Round 13 (redesign pass): the V5 measurement above is preserved in
+   spirit — full-opacity white, its own measure, not a dim narrow
+   column — but the size no longer copies the original's 16px. With
+   the H1 now running to 76px, a 16px lead left a 4.75x jump between
+   the two, so the hero read as one huge line followed by fine print.
+   A lead paragraph sits between display and body: it scales with the
+   headline (fluid) and tops out at 22px. Measure moves from a fixed
+   586px to ch units so it tracks the size instead of going stale the
+   moment the font-size changes — the exact failure the V5 comment
+   describes, just from the other direction. */
 .hero-subtitle {
-  margin-top: 22px;
-  max-width: 586px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #fff;
+  margin-top: clamp(20px, 1.4vw + 8px, 34px);
+  max-width: 54ch;
+  font-size: clamp(17px, 0.5vw + 14px, 22px);
+  line-height: 1.55;
+  color: rgba(255,255,255,.92);
+  font-weight: 300;
 }
 
-.hero-actions { margin-top: 34px; }
+/* Round 13: 34px under a lead that is itself now larger read as the
+   button being tacked on. The CTA is the hero's single action — it
+   gets real separation and, via .hero .btn below, real size. */
+.hero-actions { margin-top: clamp(32px, 2.6vw + 12px, 52px); }
+
+/* Round 13: the primary hero CTA was the same 15px/16-30 pill used for
+   every minor action on the site. At hero scale that is timid. This is
+   the only place the button grows — the size increase is what marks it
+   as the page's primary action, so it stays scoped to .hero. */
+.hero .btn {
+  padding: 19px 38px;
+  font-size: 16.5px;
+  letter-spacing: 0.005em;
+}
 
 /* UX-FIX (round 12, customer report #2). The row now lives inside
    .hero-lead (see the markup note in src/pages/service.js), so it sits at

@@ -96,11 +96,19 @@
    corner ornament (docs/review_evidence/round3/crops/
    CMP_services_stacked.png) — min-height and pattern width both
    increased to match. */
+/* Round 13: padding 34 -> fluid 38-44 and radius up to the large token.
+   At the previous values the 3D pattern (85% of the card width, bleeding
+   past two edges) crowded the heading and chips, so the cards read as
+   busy rather than composed — the pattern is the brand's own artwork and
+   should sit under the content, not compete with it. A hairline border
+   replaces pure shadow-on-white: on the #F4F7FB section background the
+   card edge was doing nothing, so the cards floated without definition. */
 .service-card {
   position: relative;
   background: var(--c-card);
-  border-radius: var(--r-card);
-  padding: 34px;
+  border-radius: var(--r-card-lg);
+  border: 1px solid var(--c-border);
+  padding: clamp(30px, 1.6vw + 18px, 44px);
   min-height: 380px;
   display: flex;
   flex-direction: column;
@@ -124,6 +132,28 @@
   transition: transform var(--dur-hover) ease-in-out, box-shadow var(--dur-hover) ease-in-out;
 }
 .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+
+/* Round 13: the services grid holds exactly FIVE cards (the ТЗ's five
+   service sections — BUILD_SPEC §1), which in a 3-column grid leaves
+   row 2 as two cards plus a card-sized hole. That hole was the single
+   most "unfinished"-looking thing on the homepage.
+
+   Fixed by composing to the real content count instead of dropping five
+   items into a generic 3-up: a 6-track grid where row 1 is 3x2 tracks
+   and row 2 is 2x3 tracks. Nothing is stretched or invented — the two
+   remaining cards simply take the full width they are owed, and the
+   layout reads as deliberate rather than short. Selector is scoped to
+   the services section's own grid so no other `.grid--3` is affected
+   (there is none today, but that was also true of `.grid--4` before
+   R5-15 had to untangle it). */
+@media (min-width: 981px) {
+  .services-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .services-grid > .service-card { grid-column: span 2; }
+  .services-grid > .service-card:nth-last-child(2):nth-child(4),
+  .services-grid > .service-card:last-child:nth-child(5) { grid-column: span 3; }
+}
 .service-card.card-accent {
   background: var(--grad-accent);
   color: #fff;
@@ -160,16 +190,24 @@
    proportional-gap-splitting mechanism the extra 0-sized item was
    throwing off, not its mere presence as a flex item. */
 .service-card > picture { display: contents; }
+/* Round 13: the pattern was 85% of the card at 90% opacity — visually
+   the loudest thing in the card, above its own heading. Pulled back to
+   a corner accent that the eye reads after the content, not before it.
+   The artwork is unchanged (BUILD_SPEC §9 forbids substituting it);
+   only its scale and weight in the composition move. */
 .service-card-pattern {
   position: absolute;
-  right: -16%;
-  bottom: -20%;
-  width: 85%;
-  opacity: .9;
+  right: -12%;
+  bottom: -16%;
+  width: 68%;
+  opacity: .72;
   pointer-events: none;
+  transition: transform .5s var(--ease-entrance), opacity var(--dur-hover) ease-in-out;
 }
+.service-card:hover .service-card-pattern { transform: scale(1.05); opacity: .85; }
+.card-accent .service-card-pattern { opacity: .5; }
 .service-card-top { position: relative; z-index: 1; }
-.service-card-top h3 { margin-bottom: 10px; }
+.service-card-top h3 { margin-bottom: 12px; }
 .service-card-link {
   color: inherit;
   text-decoration: none;
@@ -182,9 +220,12 @@
   inset: 0;
   z-index: 0;
 }
-.service-card-desc { font-size: 14.5px; color: var(--c-text-soft); max-width: 32ch; }
-.card-accent .service-card-desc { color: rgba(255,255,255,.85); }
-.service-card-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; position: relative; z-index: 1; }
+/* Round 13: 14.5px was below the site's small-text size, so card copy
+   was the smallest text on the page while sitting inside its largest
+   component. Raised to the small-text step with a real line-height. */
+.service-card-desc { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--c-text-soft); max-width: 34ch; }
+.card-accent .service-card-desc { color: rgba(255,255,255,.9); }
+.service-card-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; position: relative; z-index: 1; }
 .service-card-bottom {
   position: relative;
   z-index: 1;
@@ -265,25 +306,44 @@
 }
 .card-accent .benefits-title { color: rgba(255,255,255,.75); }
 
-/* Check lists */
-.check-list { display: flex; flex-direction: column; gap: 10px; }
+/* Check lists
+   Round 13 (redesign pass): this component carries the homepage's
+   "Почему компании выбирают ZBS" — five substantial claims that are
+   the page's actual argument. It was set at 15px/1.5 with a 10px gap,
+   i.e. denser than body copy, so the site's most persuasive content
+   was also its least readable block and read as filler. Each item is
+   now a proper paragraph-weight line with real separation, and a
+   hairline rule between items turns a run-on list into a scannable
+   set without adding any decoration that isn't structural. */
+.check-list { display: flex; flex-direction: column; gap: 0; }
 .check-list li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 15px;
-  line-height: 1.5;
+  gap: 14px;
+  font-size: clamp(15.5px, 0.25vw + 14.5px, 17px);
+  line-height: 1.55;
   color: var(--c-text);
+  padding: 15px 0;
+  border-top: 1px solid var(--c-border);
 }
+.check-list li:first-child { border-top: none; padding-top: 0; }
+.check-list li:last-child { padding-bottom: 0; }
+.on-dark .check-list li { border-top-color: rgba(255,255,255,.14); }
 .check-list .check-icon {
   flex: 0 0 auto;
-  width: 20px; height: 20px;
+  width: 22px; height: 22px;
   border-radius: 50%;
   background: var(--c-blue);
   display: flex; align-items: center; justify-content: center;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 .check-list .check-icon svg { width: 11px; height: 11px; stroke: #fff; }
+/* Inside a card the rules would fight the card's own edges — cards are
+   already a container, so the list reverts to plain spacing there. */
+.card .check-list li,
+.solution-card .check-list li,
+.value-card .check-list li { border-top: none; padding: 6px 0; }
+.card .check-list, .solution-card .check-list, .value-card .check-list { gap: 4px; }
 .on-dark .check-list li { color: rgba(255,255,255,.85); }
 
 /* Bullet list (simple, hero bullets on data-protection page) */
@@ -298,22 +358,48 @@
 /* Stat counters */
 .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
 @media (max-width: 760px) { .stats-grid { grid-template-columns: 1fr; } }
+/* Round 13 — SIGNATURE MOMENT.
+   "25+ лет / 1000+ проектов / 25+ вендоров" is the company's actual
+   credential, and it was rendered as three identical translucent
+   boxes — the most generic possible treatment of the page's strongest
+   content. This is the one place the design spends its boldness.
+
+   What changed and why each part is structural rather than decorative:
+   - the box is gone. Three floating cards on a dark field fought the
+     wave texture behind them; removing the fill lets the numerals sit
+     directly on the brand's own texture, which is the thing that makes
+     this section feel like ZBS and not a template.
+   - a hairline rule above each figure replaces the card border. It
+     does the same grouping job with a fraction of the visual noise,
+     and it is what makes three items read as one measured set.
+   - the numerals get tighter tracking and a lower line-height so they
+     read as a display element, plus tabular figures so the three
+     columns align on the digit, not on the glyph.
+   Deliberately NOT a gradient-accented stat card — that is the default
+   answer, and it appears on every enterprise page on the internet. */
 .stat-card {
-  background: rgba(255,255,255,.06);
-  border: 1px solid var(--c-border-dark);
-  border-radius: var(--r-card-lg);
-  padding: 40px 32px;
+  border-top: 1px solid rgba(255,255,255,.28);
+  padding: 26px 0 0;
   text-align: left;
 }
 .stat-value {
   font-size: var(--fs-stat);
   font-weight: 500;
-  line-height: 1;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
   color: #fff;
   font-variant-numeric: tabular-nums;
+  display: block;
 }
 .stat-suffix { color: var(--c-yellow); }
-.stat-label { margin-top: 14px; font-size: 15px; color: rgba(255,255,255,.65); }
+.stat-label {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(255,255,255,.72);
+  max-width: 26ch;
+}
+.stats-grid { column-gap: clamp(28px, 4vw, 72px); }
 
 /* Trust / logo strip */
 /* Same minmax(0,1fr) fix as B3/M11 (see .testimonial-grid/.values-grid
@@ -324,14 +410,22 @@
 .trust-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--card-gap); align-items: stretch; }
 @media (max-width: 900px) { .trust-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Round 13: same edge-definition fix as .service-card — a white tile
+   with only a soft shadow disappears into the light section behind it.
+   Taller box + more padding gives each mark its own breathing room, so
+   a row of logos at different intrinsic proportions still reads as an
+   even rhythm rather than as tiles of mismatched content. */
 .trust-logo {
   background: #fff;
   border-radius: var(--r-card);
-  box-shadow: var(--shadow-card);
+  border: 1px solid var(--c-border);
+  box-shadow: 0 4px 14px rgba(18, 46, 86, .05);
   display: flex; align-items: center; justify-content: center;
-  padding: 22px;
-  min-height: 100px;
+  padding: 26px 22px;
+  min-height: 116px;
+  transition: border-color var(--dur-hover) ease-in-out, box-shadow var(--dur-hover) ease-in-out, transform var(--dur-hover) ease-in-out;
 }
+.trust-logo:hover { border-color: #CFDCF0; box-shadow: var(--shadow-card); transform: translateY(-2px); }
 .trust-logo img { max-width: 100%; max-height: 48px; object-fit: contain; }
 /* R5-17 (review round 5, minor): manual optical-size correction, see
    the comment above TRUST_LOGO_SCALE_CLASS in src/pages/home.js. */
@@ -347,18 +441,23 @@
 .trust-stat-card .stat-value { font-size: 30px; color: #fff; }
 .trust-stat-card .stat-label { color: rgba(255,255,255,.9); font-size: 13px; margin-top: 4px; }
 
+/* Round 13: the vendor wall is a credibility exhibit, and it was set
+   as a tight centred cluster with 30px marks — cramped, and the
+   uneven intrinsic proportions of thirteen wordmarks read as a
+   jumble. Wider gaps and a taller cap give each mark its own space,
+   which is what makes a row of mismatched logos scan as a set. */
 .partners-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 36px;
+  gap: clamp(32px, 3.4vw, 64px);
   align-items: center;
   justify-content: center;
-  padding: 32px 0;
+  padding: clamp(32px, 2.4vw, 48px) 0 8px;
 }
-.partners-strip img { height: 30px; width: auto; max-width: 130px; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; transition: opacity var(--dur-hover) ease-in-out; }
+.partners-strip img { height: 36px; width: auto; max-width: 150px; object-fit: contain; filter: brightness(0) invert(1); opacity: .82; transition: opacity var(--dur-hover) ease-in-out; }
 /* R5-17 (review round 5, minor): manual optical-size correction, see
    the comment above LOGO_SCALE_CLASS in src/pages/home.js. */
-.partners-strip img.partner-logo--boost { height: 42px; }
+.partners-strip img.partner-logo--boost { height: 50px; }
 .partners-strip a:hover img { opacity: 1; }
 .partners-strip .logo-text { color: rgba(255,255,255,.85); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
 
