@@ -1,0 +1,4 @@
+== Lighthouse spot (before) ==
+home_ru            perf 89  bp 100  seo 100  a11y 96
+about_en           perf 99  bp 100  seo 100  a11y 100
+certificates_kz    perf 96  bp 100  seo 100  a11y 100

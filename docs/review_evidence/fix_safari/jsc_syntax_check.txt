@@ -1,0 +1,13 @@
+JavaScriptCore engine: WebKit 26.5
+
+PASS  src/js/main.js (unminified control)  (23139 bytes)
+      JSC parse: clean
+      JSC execute: clean (0 errors)
+PASS  dist/assets/js/site.js (minified)  (12552 bytes)
+      JSC parse: clean
+      JSC execute: clean (0 errors)
+PASS  dist-offline/assets/js/site.js (minified)  (12552 bytes)
+      JSC parse: clean
+      JSC execute: clean (0 errors)
+
+OK — JavaScriptCore accepts every bundle.

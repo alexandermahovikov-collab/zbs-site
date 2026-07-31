@@ -16,11 +16,12 @@ style-src 'self' 'sha256-<hash of this page's inlined CSS>' 'sha256-<hash of the
 script-src 'self';
 base-uri 'self';
 form-action 'self';
-object-src 'none';
-upgrade-insecure-requests
+object-src 'none'
 ```
 
 Notes:
+
+- **`upgrade-insecure-requests` was here until round 11 and is deliberately gone — see §11.** In short: it made the entire site dead in real Safari on any `http://` origin (it upgraded `http://localhost:8123/...` subresources to `https://`, where nothing listens), while Chrome showed nothing wrong; and it was protecting nothing, because the site has no absolute `http://` subresource anywhere. Two build gates now keep both halves of that statement true.
 
 - **No external origins anywhere.** `default-src 'self'` alone would block all third-party fetches; the only broadening is `img-src ... data:` (needed for nothing at the moment, kept as a safe, narrow allowance if a future inline SVG data-URI is needed).
 - **`style-src 'self'` plus per-page SHA-256 hashes, no `unsafe-inline` (round 2, M10 — corrected in round 6, R5-23).** Round 1 shipped with `'unsafe-inline'` to cover ~40 static `style="..."` attributes; round 2 moved every one of those into a named class in `src/styles/09-utilities.css` and dropped `unsafe-inline`. **What changed since round 2 and wasn't reflected here until now:** round 2's follow-up (B4) inlined the *entire* CSS bundle into a `<style>` tag on every page (eliminating a render-blocking external request — this is the single biggest lever behind the Performance jump from the 70s in early rounds to 94–99 today) and switched `style-src` to hash sources instead, computed at build time in `buildCSP()` (`src/templates/layout.js`) — the opposite of a nonce (a nonce baked into a static file isn't a nonce at all, and round 1's rejection of that idea still stands). This doc used to say the opposite of the actual mechanism (line "wasn't a nonce/hash exercise" — false as of round 2) and gave a `style-src 'self'` nginx snippet with **no hashes at all**, which would have **blocked every inline `<style>` and shipped a completely unstyled site** if anyone actually deployed it — the exact opposite of hardening. §2 below no longer prints literal hashes at all — review round 6 found the round-5 list had already gone stale one code commit later (3 of 6 values no longer in `dist/`), so the snippet now carries a `<HASHES>` placeholder plus the command that regenerates it. See §2 for the reasoning and the recommendation to skip that header entirely.
@@ -61,8 +62,10 @@ add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; prelo
 
 ```nginx
 # Regenerate <HASHES> before use — see the command in §1. Never paste this line as-is.
-add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' <HASHES>; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
+add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' <HASHES>; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" always;
 ```
+
+**`upgrade-insecure-requests` is deliberately absent from this snippet too (round 11, §11).** It is not merely unnecessary here (the site has no absolute `http://` subresource for it to upgrade — enforced by a build gate), it is actively dangerous to paste into a server config: the moment that config is reused for an `http://` staging or preview host, Safari takes the whole site down there exactly as it did on `localhost`. Transport security belongs in the `Strict-Transport-Security` header above, which is the right tool for it and has no such failure mode. If you ever do introduce a third-party `http://` asset, fix the asset (use `https://`, or vendor it locally) rather than reaching for this directive.
 
 `<HASHES>` must expand to the **complete** set of `'sha256-…'` values the current build emits — as of review round 6 that is **six** distinct hashes across the 37 pages (two per depth level: root, one-deep, two-deep), but treat the count itself as build-dependent, not fixed. One-liner to produce the exact replacement text from the current `dist/`:
 
@@ -264,3 +267,35 @@ exclusion list didn't know about yet) and the fix.
 - Lighthouse mobile spot-check, `dist/` homepage: Performance 92, LCP 3.3s, FCP 1.5s — within the same range documented in round 9's evidence (Lantern's request-count sensitivity to the now-native-lazy images, unrelated to this round), consistent with `dist/` being byte-identical to before.
 
 Full logs/evidence: `docs/review_evidence/builder_r10/`.
+
+## 11. Round 11 (SAFARI-FIX) — `upgrade-insecure-requests` removed: it killed the whole site in real Safari on every `http://` origin
+
+**The report.** The site was dead in the customer's real Safari — no images at all *and* no working JavaScript (dropdowns, modals, lightbox, counters, burger, language switcher all inert) — while CSS and text rendered normally. Chrome and Firefox were fine on the identical bytes, and every automated check this project had was green.
+
+**The cause, reproduced rather than assumed.** The meta CSP carried `upgrade-insecure-requests`. WebKit — unlike Chrome and Firefox — deliberately does **not** treat loopback as a trustworthy origin (WebKit bug [250776](https://bugs.webkit.org/show_bug.cgi?id=250776), *"upgrade-insecure-requests should not be applied to localhost"*, still NEW; and bug [171934](https://bugs.webkit.org/show_bug.cgi?id=171934), *"don't treat loopback addresses as mixed content"*, open since 2017). So Safari applied the directive to `http://localhost:8123` too, rewriting **every** subresource request to `https://localhost:8123/...` — a port with no TLS listener (`scripts/serve.js` is a plain `http.createServer`). The single `<script src>` and all 45 `<img src>` therefore failed *together*, which is exactly why the symptom looked like two unrelated bugs at once. The inline `<style>` and the HTML survived because they are not separate requests — hence "styled but dead".
+
+Measured directly with `scripts/safari_probe.js`, same build, same server, same moment:
+
+| | requests scheme-upgraded to `https` | failed requests | `site.js` executed | broken images (homepage) |
+|---|---|---|---|---|
+| **WebKit**, `http://localhost:8123/` | **15 / 16** | **15** (*"A TLS error caused the secure connection to fail"*) | **no** | **45 / 45** |
+| **Chromium**, same URL | 0 | 0 | yes | 0 |
+
+Raw logs: `docs/review_evidence/fix_safari/probe_BEFORE_http.txt` / `.json`. Chrome's opposite behaviour is itself deliberate and documented — Chromium shipped an explicit intent to [treat `http://localhost` as a secure context](https://chromestatus.com/feature/6269417340010496), which is precisely why the directive is inert there. The same failure has been reported independently against other stacks ([Drupal #3436735](https://www.drupal.org/project/nuxtify/issues/3436735), [DFINITY dev forum](https://forum.dfinity.org/t/if-your-local-development-environment-isnt-working-on-safari/25295)).
+
+**Why removal is the right fix, not a workaround.** The directive only ever affects subresources written as absolute `http://` URLs — and this site has **none**. Every image, script, style, font and manifest is a relative path; the only absolute URLs in the build are `https://` navigational `<a href>`s to vendor sites plus `https://` canonical/hreflang/JSON-LD metadata, none of which are subresources and none of which are affected. Verified by grep across all 37 built pages: **zero** occurrences of the string `http://` in any built HTML file. So the directive bought exactly zero security while costing the site every non-`https` origin — not just `localhost`, but any http preview host or corporate staging box a reviewer might use. On the real `https://` GitHub Pages deploy its absence changes nothing: there is nothing left to upgrade.
+
+Transport security on the production host is `Strict-Transport-Security`'s job (§2), which is the correct tool and has no such failure mode.
+
+**What was NOT removed.** The rest of the meta CSP stays exactly as §1 describes. On GitHub Pages a `<meta>` CSP is the *only* CSP that can be delivered at all (no custom response headers), so dropping the whole tag would be a genuine regression in XSS mitigation for the hosted artifact in exchange for nothing — the remaining directives are all `'self'` / SHA-256-hash / `'none'` sources, none of which carry any scheme-rewriting behaviour. Every one of them was re-verified clean in WebKit across `file://`, `http://` and both build artifacts (matrix below). `dist-offline/` keeps its no-CSP-meta form from round 10 (§10) — unchanged by this round.
+
+**Two build gates now hold the fix in place** (`build.js`, run automatically on every build for **both** artifacts — no separate command to remember):
+
+1. `assertNoSchemeUpgradeDirectives()` — fails the build if `upgrade-insecure-requests` or `block-all-mixed-content` appears in any built HTML. It is a string check on the *artifact*, not a unit test of `buildCSP()`, so it also catches reintroduction via a hand-edited template, a second CSP tag, or a pasted snippet. Proven to fire: re-adding the directive fails the build with exit code 1 and names all 37 offending files (`docs/review_evidence/fix_safari/gate_proof.txt`).
+2. `assertNoInsecureAbsoluteUrls()` — fails the build if any absolute `http://` URL appears in a *fetched subresource* position (`src`/`srcset`/`poster`/`data-src`, `<link href>`, CSS `url()`). This is the standing justification for gate 1: removing the directive is only free while that premise holds, so if someone ever pastes in an `http://` CDN URL the build stops and forces a conscious choice (use `https://`, or vendor the asset locally) instead of silently shipping mixed content. Navigational `<a href>` is intentionally out of scope — it is not a subresource.
+
+**The test gap that let this ship, and how it is closed.** Every guard the project had was effectively speaking for Chrome on `http://`, or for WebKit on `file://` — never WebKit on `http://`, which is the exact cell the bug lived in. `scripts/safari_http_test.js` (new) drives Playwright WebKit over real `http://` and asserts: zero scheme-upgraded requests, zero failed requests, zero console errors, `site.js` genuinely executed (`<html data-zbs-js="ready">`, an unconditional marker added to `init()` for this purpose), zero broken images after a real paced scroll, and that the interactive surface actually responds (dropdown, request modal, count-up animating mid-flight, burger, vendor modal, certificate lightbox incl. Escape-to-close, language switcher). **It reproduces the original bug**: run against a deliberately poisoned build it fails on 8+ assertions including "site.js executed :: got null" (`gate_proof.txt`). `scripts/full_matrix.sh` runs the whole engine × protocol × JS × artifact matrix as one unit.
+
+**Hypothesis 4 from `docs/research_safari.md` (hand-written JS minifier vs. JavaScriptCore) — checked and cleared.** `build.js` validated its minifier output with Node's `vm.Script`, i.e. with **V8**, the same engine as Chrome — structurally blind to a bundle that V8 accepts and JavaScriptCore rejects. `scripts/jsc_syntax_check.js` (new) now parses *and* executes the shipped bundles inside real JavaScriptCore: `dist/assets/js/site.js`, `dist-offline/assets/js/site.js`, and the un-minified `src/js/main.js` as a control all come back **clean parse, clean execution, zero errors** (`docs/review_evidence/fix_safari/jsc_syntax_check.txt`). The minifier is exonerated on this engine, and the check is now part of the matrix so the V8-only blind spot does not return.
+
+**Full verification matrix, after the fix** — Chromium × WebKit, `file://` × `http://`, JS-on × JS-off, `dist/` × `dist-offline/`: see `docs/review_evidence/fix_safari/matrix_after.txt`. Lighthouse mobile before/after (home RU, about EN, certificates KZ): `lh_before.txt` / `lh_after.txt`.

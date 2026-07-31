@@ -1,0 +1,31 @@
+=== PROOF A: build.js gate rejects a reintroduced upgrade-insecure-requests ===
+--- layout.js temporarily patched to re-add the directive ---
+build.js exit code: 1  (non-zero = gate held)
+Error: SAFARI-FIX gate: scheme-upgrading CSP directive found in 37 built file(s) — this breaks the site in real Safari on every http:// origin (see docs/security.md §11):
+  dist/404.html: upgrade-insecure-requests
+  dist/about/index.html: upgrade-insecure-requests
+  dist/backup/index.html: upgrade-insecure-requests
+--- layout.js restored ---
+
+=== PROOF B: scripts/safari_http_test.js (WebKit/http) FAILS on that same poisoned dist ===
+SAFARI-FIX http regression test — engine=webkit 26.5 base=http://localhost:8123
+
+FAIL home: 0 requests scheme-upgraded to https :: https://localhost:8123/assets/site.webmanifest, https://localhost:8123/assets/brand/zerde_logo_color.svg, https://localhost:8123/assets/icons/icon_phone_call.gif
+FAIL home: 0 failed requests :: https://localhost:8123/assets/site.webmanifest :: A TLS error caused the secure connection to fail., https://localhost:8123/assets/brand/zerde_logo_color.svg :: A TLS error caused the secure connection to fail., https://localhost:8123/assets/js/site.js :: A TLS error caused the secure connection to fail.
+FAIL home: 0 console errors :: Failed to load resource: A TLS error caused the secure connection to fail., Failed to load resource: A TLS error caused the secure connection to fail., Failed to load resource: A TLS error caused the secure connection to fail.
+FAIL home: site.js executed (html[data-zbs-js="ready"]) :: got null
+FAIL home: dropdown opens on hover
+FAIL home: count-up animates (mid 25+ != 25+)
+OK   home: count-up reaches target (25+)
+FAIL home: request modal opens
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#request-modal [data-modal-close]').first()
+    - locator resolved to <button type="button" aria-label="Close" data-modal-close="" class="dialog-close">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+safari_http_test.js exit code: 

@@ -234,7 +234,106 @@ function build(opts) {
   writeFile(path.join(dist, '.nojekyll'), '');
   console.log('Wrote .nojekyll');
 
+  // --- SAFARI-FIX gates: refuse to ship the two things that together
+  // killed the site in real Safari (see docs/security.md §11). Cheap,
+  // deterministic, and they run on every single build for BOTH artifacts,
+  // so no one has to remember to run a separate checker. ---
+  assertNoSchemeUpgradeDirectives(dist, label);
+  assertNoInsecureAbsoluteUrls(dist, label);
+
   console.log(`== build complete (${label}) ==`);
+}
+
+/** Collect every file under `dir` matching `ext`. */
+function walkFiles(dir, ext, acc) {
+  acc = acc || [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkFiles(p, ext, acc);
+    else if (p.endsWith(ext)) acc.push(p);
+  }
+  return acc;
+}
+
+/**
+ * SAFARI-FIX gate 1 — no scheme-upgrading CSP directive may ship in a
+ * <meta> tag, ever.
+ *
+ * `upgrade-insecure-requests` (and its sibling `block-all-mixed-content`)
+ * are the only CSP directives that change *how a URL is fetched* rather
+ * than *whether it is allowed*. WebKit applies them to http://localhost as
+ * well, because it deliberately does not trust loopback (WebKit bug 250776
+ * / 171934) — so the directive silently rewrote every subresource to an
+ * https:// URL with no listener behind it and took the whole site down in
+ * Safari, on localhost and on any other http origin, while Chrome showed
+ * nothing wrong. That asymmetry is exactly why it survived every automated
+ * check the project had: they all effectively spoke for Chrome.
+ *
+ * This gate is deliberately a *static string check on the built artifact*
+ * rather than a unit test of buildCSP(): it fails even if someone
+ * reintroduces the directive by a different route (hand-edited template,
+ * a second CSP tag, a copy-pasted snippet).
+ */
+function assertNoSchemeUpgradeDirectives(dist, label) {
+  const BANNED = ['upgrade-insecure-requests', 'block-all-mixed-content'];
+  const offenders = [];
+  for (const file of walkFiles(dist, '.html')) {
+    const html = fs.readFileSync(file, 'utf8');
+    for (const directive of BANNED) {
+      if (html.includes(directive)) offenders.push(`${path.relative(ROOT, file)}: ${directive}`);
+    }
+  }
+  if (offenders.length) {
+    throw new Error(
+      `SAFARI-FIX gate: scheme-upgrading CSP directive found in ${offenders.length} built file(s) — this breaks the site in real Safari on every http:// origin (see docs/security.md §11):\n  ` +
+      offenders.slice(0, 10).join('\n  ')
+    );
+  }
+  console.log(`Gate OK (${label}): no upgrade-insecure-requests / block-all-mixed-content in any built HTML.`);
+}
+
+/**
+ * SAFARI-FIX gate 2 — the standing justification for gate 1.
+ *
+ * Removing `upgrade-insecure-requests` is only free because this site has
+ * no absolute `http://` subresource for it to have protected: every image,
+ * script, style, font and manifest is a relative path. If someone ever
+ * pastes in an `http://` CDN URL, that premise breaks and the mixed-content
+ * problem becomes real — so the build fails here and forces the choice to
+ * be made consciously (use https, or vendor the asset locally).
+ *
+ * Scope note: only *fetched subresource* attributes are checked. Plain
+ * navigational `<a href>` to an external site is a different thing
+ * entirely — it is not a subresource, is not mixed content, and is not
+ * affected by the directive. (All of this site's outbound vendor links are
+ * https anyway.)
+ */
+function assertNoInsecureAbsoluteUrls(dist, label) {
+  // src=, srcset=, poster=, data-src= anywhere; href= only on the tags
+  // where it denotes a fetched subresource (<link>), never on <a>.
+  const PATTERNS = [
+    /\b(?:src|srcset|poster|data-src|data-srcset)\s*=\s*["'][^"']*http:\/\//gi,
+    /<link\b[^>]*\bhref\s*=\s*["'][^"']*http:\/\//gi,
+    /url\(\s*["']?http:\/\//gi
+  ];
+  const offenders = [];
+  for (const file of walkFiles(dist, '.html').concat(walkFiles(dist, '.css'))) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const re of PATTERNS) {
+      re.lastIndex = 0;
+      const m = re.exec(text);
+      if (m) offenders.push(`${path.relative(ROOT, file)}: ${m[0].slice(0, 90)}`);
+    }
+  }
+  if (offenders.length) {
+    throw new Error(
+      `SAFARI-FIX gate: absolute http:// subresource URL(s) found in ${offenders.length} built file(s). ` +
+      `The site's CSP no longer carries upgrade-insecure-requests (it broke Safari — docs/security.md §11), ` +
+      `so these would ship as real mixed content. Use https:// or a local relative path:\n  ` +
+      offenders.slice(0, 10).join('\n  ')
+    );
+  }
+  console.log(`Gate OK (${label}): no absolute http:// subresource URLs in any built HTML/CSS.`);
 }
 
 function buildSitemap() {

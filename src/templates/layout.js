@@ -35,6 +35,38 @@ const { esc, escAttr, urlDir, linkTo, assetsRel, canonicalUrl, SITE_BASE, LANGS 
 // style block, page-specific only in its `assets/` path prefix — each
 // one gets its own hash appended to style-src the same way the main
 // inlined site.css does, rather than reaching for 'unsafe-inline'.
+// SAFARI-FIX: `upgrade-insecure-requests` used to be the last entry of this
+// list and it made the entire site dead in real Safari on any http:// origin
+// (localhost, an http preview host, a corporate staging box). WebKit — unlike
+// Chrome and Firefox — deliberately does NOT treat loopback as a trustworthy
+// origin (WebKit bug 250776, still NEW; bug 171934), so it applies the upgrade
+// to `http://localhost:8123/...` too, rewriting *every* subresource to
+// `https://localhost:8123/...`, where no TLS listener exists. Result: the one
+// `<script src>` and all 45 `<img src>` fail together with "A TLS error caused
+// the secure connection to fail" — images gone AND all interactivity gone,
+// while the inlined <style> and HTML still render, which is exactly the
+// customer's report. Reproduced here, not assumed: Playwright WebKit over
+// http://localhost:8123 showed 15/16 requests scheme-upgraded, 15 failed,
+// 45/45 images broken, site.js never executed; Chromium on the identical
+// bytes showed 0 upgraded, 0 failed. Evidence:
+// docs/review_evidence/fix_safari/probe_BEFORE_http.txt.
+//
+// It is removed rather than made conditional because it was never doing any
+// work: the directive only ever affects requests written as absolute
+// `http://` URLs, and this site has none — every subresource is a relative
+// path (verified by grep as a build gate, see assertNoInsecureAbsoluteUrls()
+// in build.js, and re-verified on every build). On the real https:// deploy
+// (GitHub Pages) its absence changes nothing, because there is nothing left
+// to upgrade. So the directive bought zero security and cost the site every
+// non-https origin. See docs/security.md §11.
+//
+// Everything else stays: on GitHub Pages a <meta> CSP is the *only* CSP that
+// can be delivered at all (no custom response headers), so dropping the whole
+// tag would be a real regression in XSS mitigation for the hosted artifact.
+// The remaining directives are all `'self'`/hash/`'none'` sources, none of
+// which carry scheme-rewriting behaviour, and all are verified clean in
+// WebKit on file://, http:// and https:// — see
+// docs/review_evidence/fix_safari/.
 function buildCSP(cssContent, extraStyleBlocks) {
   const hash = crypto.createHash('sha256').update(cssContent, 'utf8').digest('base64');
   const extraHashes = (extraStyleBlocks || []).map((s) => `'sha256-${crypto.createHash('sha256').update(s, 'utf8').digest('base64')}'`);
@@ -46,8 +78,7 @@ function buildCSP(cssContent, extraStyleBlocks) {
     "script-src 'self'",
     "base-uri 'self'",
     "form-action 'self'",
-    "object-src 'none'",
-    "upgrade-insecure-requests"
+    "object-src 'none'"
   ].join('; ');
 }
 

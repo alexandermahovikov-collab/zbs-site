@@ -348,6 +348,7 @@ initPhoneMasks();
 initForms();
 initLightbox();
 initPrefetch();
+document.documentElement.setAttribute('data-zbs-js', 'ready');
 }
 if (document.readyState === 'loading') {
 document.addEventListener('DOMContentLoaded', init);

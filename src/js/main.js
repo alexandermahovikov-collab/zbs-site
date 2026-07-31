@@ -505,6 +505,17 @@
     initForms();
     initLightbox();
     initPrefetch();
+    // SAFARI-FIX: an unconditional "this script reached the end of init()"
+    // marker. Before this existed, every automated check inferred "the JS
+    // ran" from a side effect that could be absent for innocent reasons
+    // (`js-motion` is skipped under prefers-reduced-motion; a revealed
+    // element could be revealed by CSS), so a bundle that never loaded at
+    // all looked similar to one that loaded and chose to do nothing. It is
+    // also the fastest manual check in a real browser: open the Web
+    // Inspector's Elements panel and look at the <html> tag — if
+    // data-zbs-js="ready" is not there, site.js did not run, and the
+    // Network tab will say why. Asserted by scripts/safari_http_test.js.
+    document.documentElement.setAttribute('data-zbs-js', 'ready');
   }
 
   if (document.readyState === 'loading') {

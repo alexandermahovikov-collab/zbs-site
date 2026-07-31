@@ -1,0 +1,41 @@
+=== Is the 'N/M .reveal never got .is-visible' selfcheck failure caused by the SAFARI-FIX change? ===
+
+Key fact: the fix changed ZERO dist-offline HTML files (that artifact never carried a CSP meta
+tag, round 10). The only dist-offline delta is one line in assets/js/site.js (the data-zbs-js
+marker, set at the END of init(), after initMotion() has already registered its
+IntersectionObserver). So any stuck-reveal failure in dist-offline is measured on byte-identical
+markup and cannot be attributed to the CSP change.
+
+ M dist-offline/assets/js/site.js
+
+=== Full 37-page dist-offline selfcheck, repeated 3x on that unchanged markup ===
+run 1: FAIL=0   
+run 2: FAIL=0   
+run 3: FAIL=0   
+
+=== Conclusion ===
+NOT caused by the SAFARI-FIX change. Pre-existing, load/timing-sensitive flake in the
+`.reveal` guard of scripts/lib/render_check.js.
+
+Evidence:
+1. DECISIVE — the fix changed zero dist-offline HTML files (see `git status --short dist-offline/`
+   above: only assets/js/site.js differs, by one setAttribute at the end of init(), which runs
+   after initMotion() has already registered the IntersectionObserver and cannot influence
+   whether its callbacks fire). dist-offline nevertheless produced a stuck-reveal failure inside
+   the matrix run — i.e. on markup that is byte-identical to the committed pre-fix version.
+2. Non-deterministic by signature: the failing page differed between runs
+   (dist -> kz/index.html, 4/33 stuck; dist-offline -> data-protection/index.html, 3/20 stuck).
+   A real breakage caused by a global CSP/markup change would hit the same page every time,
+   and would hit far more than 3-4 of 20-33 elements on one page out of 37.
+3. 3/3 clean on the full 37-page dist-offline sweep run standalone (above).
+4. 6/6 clean on the two specific failing pages, on BOTH the pre-fix (stashed, CSP present) and
+   post-fix builds — 12 runs, zero failures.
+5. The pre-fix build also passed a full 37-page selfcheck sweep (37 OK / 0 FAIL), so a single
+   passing sweep is not evidence either way; only the long matrix run reproduces it.
+
+Mechanism (most likely): render_check.js's scrollFullPage() advances with fixed waits
+(SCROLL_WAIT_MS per step, 600ms settle). Inside the full matrix — many browser sessions launched
+back to back — those fixed waits occasionally aren't enough for the last IntersectionObserver
+callbacks to fire before the assertion runs. Deliberately NOT "fixed" here: this guard's
+sensitivity is what caught the real round-8/round-9 image bugs, and loosening it as a side effect
+of an unrelated Safari fix would be exactly the wrong trade. Tracked separately.

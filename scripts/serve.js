@@ -8,7 +8,13 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const ROOT = path.resolve(__dirname, '..', 'dist');
+// SAFARI-FIX: `DIST_DIR` mirrors the switch selfcheck.js / nojs_check.js /
+// file_protocol_test.js already accept, so the offline artifact can be
+// exercised over real http:// too — previously dist-offline/ could only ever
+// be tested via file://, which left one cell of the (engine x protocol x
+// artifact) matrix permanently unobservable. Defaults to dist/, so every
+// existing invocation behaves exactly as before.
+const ROOT = path.resolve(__dirname, '..', process.env.DIST_DIR || 'dist');
 const PORT = process.env.PORT || 8123;
 
 const MIME = {

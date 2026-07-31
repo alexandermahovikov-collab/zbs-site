@@ -1,0 +1,43 @@
+SAFARI-FIX http regression test — engine=chromium 149.0.7827.55 base=http://localhost:8123
+
+OK   home: 0 requests scheme-upgraded to https
+OK   home: 0 failed requests
+OK   home: 0 console errors
+OK   home: site.js executed (html[data-zbs-js="ready"])
+OK   home: dropdown opens on hover
+OK   home: count-up animates (mid 18+ != 25+)
+OK   home: count-up reaches target (25+)
+OK   home: request modal opens
+OK   home: request modal closes
+OK   home: all images decoded after scroll (0 broken, 0/33 reveals stuck)
+OK   home: burger opens mobile menu
+OK   home: burger closes mobile menu
+OK   information: 0 requests scheme-upgraded to https
+OK   information: 0 failed requests
+OK   information: 0 console errors
+OK   information: site.js executed
+OK   information: vendor modal opens
+OK   information: vendor modal closes on Escape
+OK   information: all images decoded (0 broken)
+OK   certificates: 0 requests scheme-upgraded to https
+OK   certificates: 0 failed requests
+OK   certificates: 0 console errors
+OK   certificates: site.js executed
+OK   certificates: lightbox opens
+OK   certificates: lightbox image src populated
+OK   certificates: did not navigate away
+OK   certificates: lightbox image actually decoded
+OK   certificates: lightbox closes on Escape
+OK   certificates: all images decoded (0 broken)
+OK   lang switch RU->KZ lands on /kz/servers/ (http://localhost:8123/kz/servers/index.html)
+OK   lang switch KZ->EN lands on /en/servers/ (http://localhost:8123/en/servers/index.html)
+OK   lang switch: site.js executed on the landed page
+OK   lang-switch journey: 0 requests scheme-upgraded to https
+OK   lang-switch journey: 0 failed requests
+OK   lang-switch journey: 0 console errors
+OK   404: 0 requests scheme-upgraded to https
+OK   404: 0 failed requests
+OK   404: 0 console errors
+OK   404: site.js executed
+
+ALL SAFARI HTTP TESTS PASSED — engine=chromium

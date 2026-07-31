@@ -1,0 +1,26 @@
+== zbs-site build (dist, CSP meta: on) ==
+Bundled CSS from 9 files (128.2 KB -> 47.6 KB minified, inlined per-page, not written standalone).
+Rendered 36 pages (3 languages x 12 pages).
+Rendered 404.html
+Copied + minified JS (23.2 KB -> 12.2 KB, syntax-checked).
+Copied assets/.
+Wrote sitemap.xml
+Wrote robots.txt
+Wrote site.webmanifest
+Wrote .nojekyll
+Gate OK (dist): no upgrade-insecure-requests / block-all-mixed-content in any built HTML.
+Gate OK (dist): no absolute http:// subresource URLs in any built HTML/CSS.
+== build complete (dist) ==
+== zbs-site build (dist-offline, CSP meta: OFF) ==
+Bundled CSS from 9 files (128.2 KB -> 47.6 KB minified, inlined per-page, not written standalone).
+Rendered 36 pages (3 languages x 12 pages).
+Rendered 404.html
+Copied + minified JS (23.2 KB -> 12.2 KB, syntax-checked).
+Copied assets/.
+Wrote sitemap.xml
+Wrote robots.txt
+Wrote site.webmanifest
+Wrote .nojekyll
+Gate OK (dist-offline): no upgrade-insecure-requests / block-all-mixed-content in any built HTML.
+Gate OK (dist-offline): no absolute http:// subresource URLs in any built HTML/CSS.
+== build complete (dist-offline) ==
