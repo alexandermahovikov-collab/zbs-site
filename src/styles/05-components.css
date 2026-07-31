@@ -205,8 +205,29 @@
   transition: background-color var(--dur-hover) ease-in-out, transform var(--dur-hover) ease-in-out;
 }
 .card-arrow svg { width: 18px; height: 18px; }
-.service-card:hover .card-arrow { background: var(--c-navy); }
-.service-card:hover .card-arrow svg { stroke: #fff; }
+/* UX-FIX (round 12, customer report #4 "при наведении на круглую кнопку
+   стрелка пропадает"). The hover pair used to be
+   `background: var(--c-navy)` + `.card-arrow svg { stroke: #fff }`, and
+   the second half did nothing at all.
+
+   `ICONS.chevRight` (src/templates/components.js) is
+   `<path ... stroke="currentColor">`. That `stroke` is a PRESENTATION
+   ATTRIBUTE on the path itself, and a presentation attribute on an
+   element always beats a value inherited from an ancestor — so setting
+   `stroke` on the parent `<svg>` never reached the path. The path kept
+   resolving `currentColor` against `.card-arrow`'s `color`, which the
+   hover rule never touched, so it stayed `--c-navy` while the background
+   turned `--c-navy`: navy glyph on a navy plate, contrast ratio 1.00,
+   i.e. literally invisible. Measured before the fix (Playwright hover,
+   computed styles): backgroundColor `rgb(18, 46, 86)` / path stroke
+   `rgb(18, 46, 86)` — identical, on both the plain and the accent card.
+
+   The fix is to drive `color`, which is what `currentColor` actually
+   reads, and is the pattern every other icon in this codebase already
+   uses (see the `burger` icon's note in components.js). The old
+   `svg { stroke }` rules are deleted rather than kept alongside: leaving
+   an inert rule in place is what disguised the bug in the first place. */
+.service-card:hover .card-arrow { background: var(--c-navy); color: #fff; }
 /* R5-20 (review round 5): a translucent 20%-white square on the
    accent card was barely visible against the same blue it sits on;
    the live original uses the identical solid white square + navy
@@ -215,8 +236,10 @@
    (navy chevron inherited from the base `.card-arrow` rule), inverts
    to navy/white on hover — same interaction as every other card. */
 .card-accent .card-arrow { background: #fff; }
-.card-accent:hover .card-arrow { background: var(--c-navy); }
-.card-accent:hover .card-arrow svg { stroke: #fff; }
+/* Same currentColor fix as above — the accent card had an identical
+   inert `svg { stroke }` rule and measured the same 1.00 contrast on
+   hover. */
+.card-accent:hover .card-arrow { background: var(--c-navy); color: #fff; }
 
 /* Solution / benefit cards (service pages) */
 .solution-card {

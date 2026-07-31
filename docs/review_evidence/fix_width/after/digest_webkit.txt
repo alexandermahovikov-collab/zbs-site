@@ -1,0 +1,66 @@
+# after / webkit / http://localhost:8130
+
+## home
+  vw= 390 contentL=  20 ( 5.13%) contentW= 350 maxW=none h1L=20 h1fs=30px overflow=false
+  vw= 768 contentL=  29 ( 3.78%) contentW= 710 maxW=none h1L=29 h1fs=38px overflow=false
+  vw=1440 contentL=  54 ( 3.75%) contentW=1332 maxW=none h1L=54 h1fs=52px overflow=false
+  vw=1680 contentL=  63 ( 3.75%) contentW=1554 maxW=none h1L=63 h1fs=52px overflow=false
+  vw=1920 contentL=  72 ( 3.75%) contentW=1776 maxW=none h1L=72 h1fs=52px overflow=false
+  vw=2000 contentL=  75 ( 3.75%) contentW=1850 maxW=none h1L=75 h1fs=52px overflow=false
+  vw=2560 contentL=  96 ( 3.75%) contentW=2368 maxW=none h1L=96 h1fs=52px overflow=false
+
+## information
+  vw= 390 contentL=  20 ( 5.13%) contentW= 350 maxW=none h1L=20 h1fs=41px overflow=false badges=[l=20 t=542 w=350] leadP=[l=20 t=626 w=350]
+  vw= 768 contentL=  29 ( 3.78%) contentW= 710 maxW=none h1L=29 h1fs=45px overflow=false badges=[l=29 t=454 w=710] leadP=[l=29 t=538 w=710]
+  vw=1440 contentL=  54 ( 3.75%) contentW=1332 maxW=none h1L=54 h1fs=46px overflow=false badges=[l=866 t=334 w=520] leadP=[l=866 t=418 w=520]
+  vw=1680 contentL=  63 ( 3.75%) contentW=1554 maxW=none h1L=63 h1fs=46px overflow=false badges=[l=1000 t=334 w=616] leadP=[l=1000 t=418 w=617]
+  vw=1920 contentL=  72 ( 3.75%) contentW=1776 maxW=none h1L=72 h1fs=46px overflow=false badges=[l=1135 t=334 w=713] leadP=[l=1135 t=418 w=713]
+  vw=2000 contentL=  75 ( 3.75%) contentW=1850 maxW=none h1L=75 h1fs=46px overflow=false badges=[l=1180 t=334 w=745] leadP=[l=1180 t=418 w=745]
+  vw=2560 contentL=  96 ( 3.75%) contentW=2368 maxW=none h1L=96 h1fs=46px overflow=false badges=[l=1494 t=334 w=970] leadP=[l=1494 t=418 w=970]
+
+## servers
+  vw= 390 contentL=  20 ( 5.13%) contentW= 350 maxW=none h1L=20 h1fs=41px overflow=false badges=[l=20 t=591 w=350] leadP=[l=20 t=675 w=350]
+  vw= 768 contentL=  29 ( 3.78%) contentW= 710 maxW=none h1L=29 h1fs=45px overflow=false badges=[l=29 t=507 w=710] leadP=[l=29 t=591 w=710]
+  vw=1440 contentL=  54 ( 3.75%) contentW=1332 maxW=none h1L=54 h1fs=46px overflow=false badges=[l=866 t=334 w=520] leadP=[l=866 t=418 w=520]
+  vw=1680 contentL=  63 ( 3.75%) contentW=1554 maxW=none h1L=63 h1fs=46px overflow=false badges=[l=1000 t=334 w=616] leadP=[l=1000 t=418 w=617]
+  vw=1920 contentL=  72 ( 3.75%) contentW=1776 maxW=none h1L=72 h1fs=46px overflow=false badges=[l=1135 t=334 w=713] leadP=[l=1135 t=418 w=713]
+  vw=2000 contentL=  75 ( 3.75%) contentW=1850 maxW=none h1L=75 h1fs=46px overflow=false badges=[l=1180 t=334 w=745] leadP=[l=1180 t=418 w=745]
+  vw=2560 contentL=  96 ( 3.75%) contentW=2368 maxW=none h1L=96 h1fs=46px overflow=false badges=[l=1494 t=334 w=970] leadP=[l=1494 t=418 w=970]
+
+## backup
+  vw= 390 contentL=  20 ( 5.13%) contentW= 350 maxW=none h1L=20 h1fs=41px overflow=false badges=[l=20 t=591 w=350] leadP=[l=20 t=675 w=350]
+  vw= 768 contentL=  29 ( 3.78%) contentW= 710 maxW=none h1L=29 h1fs=45px overflow=false badges=[l=29 t=507 w=710] leadP=[l=29 t=591 w=710]
+  vw=1440 contentL=  54 ( 3.75%) contentW=1332 maxW=none h1L=54 h1fs=46px overflow=false badges=[l=866 t=334 w=520] leadP=[l=866 t=418 w=520]
+  vw=1680 contentL=  63 ( 3.75%) contentW=1554 maxW=none h1L=63 h1fs=46px overflow=false badges=[l=1000 t=334 w=616] leadP=[l=1000 t=418 w=617]
+  vw=1920 contentL=  72 ( 3.75%) contentW=1776 maxW=none h1L=72 h1fs=46px overflow=false badges=[l=1135 t=334 w=713] leadP=[l=1135 t=418 w=713]
+  vw=2000 contentL=  75 ( 3.75%) contentW=1850 maxW=none h1L=75 h1fs=46px overflow=false badges=[l=1180 t=334 w=745] leadP=[l=1180 t=418 w=745]
+  vw=2560 contentL=  96 ( 3.75%) contentW=2368 maxW=none h1L=96 h1fs=46px overflow=false badges=[l=1494 t=334 w=970] leadP=[l=1494 t=418 w=970]
+
+## clients
+  vw= 390 contentL=  20 ( 5.13%) contentW= 350 maxW=none h1L=20 h1fs=41px overflow=false
+  vw= 768 contentL=  29 ( 3.78%) contentW= 710 maxW=none h1L=29 h1fs=45px overflow=false
+  vw=1440 contentL=  54 ( 3.75%) contentW=1332 maxW=none h1L=54 h1fs=46px overflow=false
+  vw=1680 contentL=  63 ( 3.75%) contentW=1554 maxW=none h1L=63 h1fs=46px overflow=false
+  vw=1920 contentL=  72 ( 3.75%) contentW=1776 maxW=none h1L=72 h1fs=46px overflow=false
+  vw=2000 contentL=  75 ( 3.75%) contentW=1850 maxW=none h1L=75 h1fs=46px overflow=false
+  vw=2560 contentL=  96 ( 3.75%) contentW=2368 maxW=none h1L=96 h1fs=46px overflow=false
+
+## burger sweep (homepage)
+  vw=1440 visible=false pill=54..1386 burger=0..0 insetFromPillRight=undefined rightmost=undefined overflow=false
+  vw=1360 visible=false pill=51..1309 burger=0..0 insetFromPillRight=undefined rightmost=undefined overflow=false
+  vw=1280 visible=false pill=48..1232 burger=0..0 insetFromPillRight=undefined rightmost=undefined overflow=false
+  vw=1200 visible=false pill=45..1155 burger=0..0 insetFromPillRight=undefined rightmost=undefined overflow=false
+  vw=1180 visible=true pill=44..1136 burger=1080..1124 insetFromPillRight=12 rightmost=true overflow=false
+  vw=1100 visible=true pill=41..1059 burger=1003..1047 insetFromPillRight=12 rightmost=true overflow=false
+  vw=1024 visible=true pill=38..986 burger=930..974 insetFromPillRight=12 rightmost=true overflow=false
+  vw= 960 visible=true pill=36..924 burger=868..912 insetFromPillRight=12 rightmost=true overflow=false
+  vw= 900 visible=true pill=34..866 burger=810..854 insetFromPillRight=12 rightmost=true overflow=false
+  vw= 768 visible=true pill=29..739 burger=683..727 insetFromPillRight=12 rightmost=true overflow=false
+  vw= 600 visible=true pill=24..576 burger=520..564 insetFromPillRight=12 rightmost=true overflow=false
+  vw= 390 visible=true pill=24..366 burger=310..354 insetFromPillRight=12 rightmost=true overflow=false
+
+## card arrow hover
+  idle:    [{"sel":".service-card:not(.card-accent)","arrowBg":"rgb(244, 247, 251)","arrowColor":"rgb(18, 46, 86)","svgStroke":"none","pathStroke":"rgb(18, 46, 86)","pathStrokeAttr":"currentColor","pathFill":"none"},{"sel":".service-card.card-accent","arrowBg":"rgb(255, 255, 255)","arrowColor":"rgb(18, 46, 86)","svgStroke":"none","pathStroke":"rgb(18, 46, 86)","pathStrokeAttr":"currentColor","pathFill":"none"}]
+  hovered: [{"sel":".service-card:not(.card-accent)","arrowBg":"rgb(18, 46, 86)","arrowColor":"rgb(255, 255, 255)","svgStroke":"none","pathStroke":"rgb(255, 255, 255)","pathStrokeAttr":"currentColor","pathFill":"none"},{"sel":".service-card.card-accent","arrowBg":"rgb(255, 255, 255)","arrowColor":"rgb(18, 46, 86)","svgStroke":"none","pathStroke":"rgb(18, 46, 86)","pathStrokeAttr":"currentColor","pathFill":"none"}]
+  accentIdle:  {"sel":".service-card.card-accent","arrowBg":"rgb(255, 255, 255)","arrowColor":"rgb(18, 46, 86)","svgStroke":"none","pathStroke":"rgb(18, 46, 86)","pathStrokeAttr":"currentColor","pathFill":"none"}
+  accentHover: {"sel":".service-card.card-accent","arrowBg":"rgb(18, 46, 86)","arrowColor":"rgb(255, 255, 255)","svgStroke":"none","pathStroke":"rgb(255, 255, 255)","pathStrokeAttr":"currentColor","pathFill":"none"}

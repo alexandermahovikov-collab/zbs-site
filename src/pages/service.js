@@ -183,12 +183,24 @@ function render(ctx) {
         <div class="hero-grid">
           <h1>${esc(p.hero.h1)}</h1>
           <div class="hero-lead">
+            <!-- UX-FIX (round 12, customer report #2): the badge row used
+                 to be a sibling of .hero-grid, i.e. a full-container-width
+                 strip UNDER the h1 (measured on /information at 2000px:
+                 left=432, top=478, width=1136). On the live original the
+                 circles are a compact cluster at the TOP OF THE RIGHT
+                 COLUMN, above the intro paragraph and sharing its vertical
+                 divider — /information at 2000px: circles left=1194
+                 top=298, intro paragraph left=1194 top=435, divider x=1134
+                 spanning top=298..538, i.e. one rule covering both. Moving
+                 the markup inside .hero-lead (which already draws that
+                 divider as its border-left) reproduces the grouping
+                 structurally instead of re-positioning it by hand. -->
+            <div class="hero-badges reveal">
+            ${badges}
+            </div>
             <p>${esc(p.hero.subtitle)}</p>
             ${leadExtra}
           </div>
-        </div>
-        <div class="hero-badges reveal">
-        ${badges}
         </div>
       </div>
     </section>

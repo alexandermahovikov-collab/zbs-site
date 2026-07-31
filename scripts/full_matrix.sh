@@ -9,10 +9,14 @@
 #
 # Usage: bash scripts/full_matrix.sh [label]
 # Writes docs/review_evidence/fix_safari/matrix_<label>.txt and exits non-zero
-# if any cell fails. Manages its own dev server on :8123.
+# if any cell fails. Manages its own dev server on :8123, or on $PORT if set
+# (round 12: use PORT=8130 when someone is already watching :8123 — this
+# script must never bind over a server that is being looked at).
 set -u
 cd "$(dirname "$0")/.."
 LABEL="${1:-run}"
+PORT="${PORT:-8123}"
+BASE="http://localhost:${PORT}"
 OUT="docs/review_evidence/fix_safari/matrix_${LABEL}.txt"
 mkdir -p "$(dirname "$OUT")"
 : > "$OUT"
@@ -59,7 +63,7 @@ run_known () {
 
 start_server () {           # start_server <dist dir>
   stop_server
-  DIST_DIR="$1" node scripts/serve.js > /tmp/zbs_serve_$1.log 2>&1 &
+  DIST_DIR="$1" PORT="$PORT" node scripts/serve.js > /tmp/zbs_serve_$1.log 2>&1 &
   SERVER_PID=$!
   sleep 1.5
 }
@@ -95,16 +99,16 @@ run_known "interaction dist-offline file:// JS-on (webkit)" env DIST_DIR=dist-of
 
 echo "-- dist/ over http:// --"
 start_server dist
-run "selfcheck  dist http:// JS-on (chromium)"  env SELFCHECK_BASE=http://localhost:8123 node scripts/selfcheck.js $DIST_PAGES
-run "interaction_test dist http:// (chromium)"  node scripts/interaction_test.js
-run "SAFARI regression dist http:// (webkit)"   env SAFARI_ENGINE=webkit   node scripts/safari_http_test.js
-run "SAFARI regression dist http:// (chromium)" env SAFARI_ENGINE=chromium node scripts/safari_http_test.js
+run "selfcheck  dist http:// JS-on (chromium)"  env SELFCHECK_BASE="$BASE" node scripts/selfcheck.js $DIST_PAGES
+run "interaction_test dist http:// (chromium)"  env BASE_URL="$BASE" node scripts/interaction_test.js
+run "SAFARI regression dist http:// (webkit)"   env SAFARI_BASE="$BASE" SAFARI_ENGINE=webkit   node scripts/safari_http_test.js
+run "SAFARI regression dist http:// (chromium)" env SAFARI_BASE="$BASE" SAFARI_ENGINE=chromium node scripts/safari_http_test.js
 stop_server
 
 echo "-- dist-offline/ over http:// --"
 start_server dist-offline
-run "SAFARI regression dist-offline http:// (webkit)"   env SAFARI_ENGINE=webkit   node scripts/safari_http_test.js
-run "SAFARI regression dist-offline http:// (chromium)" env SAFARI_ENGINE=chromium node scripts/safari_http_test.js
+run "SAFARI regression dist-offline http:// (webkit)"   env SAFARI_BASE="$BASE" SAFARI_ENGINE=webkit   node scripts/safari_http_test.js
+run "SAFARI regression dist-offline http:// (chromium)" env SAFARI_BASE="$BASE" SAFARI_ENGINE=chromium node scripts/safari_http_test.js
 stop_server
 
 echo "==============================================================" | tee -a "$OUT"

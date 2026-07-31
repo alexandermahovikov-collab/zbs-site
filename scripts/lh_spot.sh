@@ -1,9 +1,10 @@
 #!/bin/bash
 # SAFARI-FIX: Lighthouse spot-check over 3 pages (home RU, about EN, certificates KZ).
 # Usage: scripts/lh_spot.sh <label>   -> writes docs/review_evidence/fix_safari/lh_<label>_*.json
-# Requires `node scripts/serve.js &` already running on :8123.
+# Requires `node scripts/serve.js &` already running on :8123 (or on $PORT).
 set -u
 LABEL="${1:-run}"
+PORT="${PORT:-8123}"
 OUT="docs/review_evidence/fix_safari"
 CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 export CHROME_PATH
@@ -26,6 +27,6 @@ run_one () {
 }
 
 echo "== Lighthouse spot ($LABEL) =="
-run_one "http://localhost:8123/"                  home_ru
-run_one "http://localhost:8123/en/about/"         about_en
-run_one "http://localhost:8123/kz/certificates/"  certificates_kz
+run_one "http://localhost:${PORT}/"                  home_ru
+run_one "http://localhost:${PORT}/en/about/"         about_en
+run_one "http://localhost:${PORT}/kz/certificates/"  certificates_kz

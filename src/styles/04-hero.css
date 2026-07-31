@@ -340,20 +340,60 @@
 
 .hero-actions { margin-top: 34px; }
 
+/* UX-FIX (round 12, customer report #2). The row now lives inside
+   .hero-lead (see the markup note in src/pages/service.js), so it sits at
+   the top of the hero's right column, above the intro paragraph, the way
+   the original does — `margin-top: 40px` became `margin-bottom`.
+
+   The other half of the report was "компактный ряд": the original's
+   circles OVERLAP rather than sit in a spaced row. Measured on
+   /information at 2000px — five circles, diameter 68px, left edges at
+   1194 / 1252 / 1310 / 1369 / 1427, i.e. a 58px pitch. 58/68 = 0.853, so
+   each circle covers 14.7% of the one before it. `--badge-overlap` below
+   is that ratio applied to our diameter (56 x 0.147 = 8.2px).
+
+   The hairline is not decoration, it is what makes an overlapping stack
+   legible — and it is the original's own value: computed style on those
+   circles is `border: 0.59988px solid rgb(38, 67, 108)` with
+   `box-shadow: none`. Our previous `box-shadow: 0 8px 20px rgba(0,0,0,.18)`
+   is dropped for the same reason it has to be: stacked drop shadows on
+   overlapping discs read as mud, and the original does not have one.
+
+   Diameter stays at a fixed 56px on purpose. The original scales its
+   circles with the viewport (3.4% of vw: 49px at 1440, 68px at 2000), but
+   ours carry the R4-6 / R5-13 badge marks and `badgeText` fallbacks,
+   which two review rounds tuned for this exact ~32px content box —
+   letting the circle shrink to the original's 49px at 1440 would walk
+   straight back into the "unreadable blob" defect those rounds fixed.
+   Fixed 56px sits between the original's 1440 and 2000 values and keeps
+   that sanctioned work intact; report #2 was about placement, not size. */
 .hero-badges {
-  margin-top: 40px;
+  --badge-size: 56px;
+  --badge-overlap: calc(var(--badge-size) * -0.147);
+  margin-bottom: 28px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-wrap: nowrap;
+  gap: 0;
 }
 .hero-badge {
-  width: 56px; height: 56px;
+  width: var(--badge-size); height: var(--badge-size);
+  flex: 0 0 auto;
   border-radius: 50%;
   background: #fff;
   display: flex; align-items: center; justify-content: center;
-  padding: 12px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+  /* 11px, not 12px: `box-sizing: border-box` means the new 1px border
+     eats into the same 56px box, and 56 - 2x12 - 2x1 left a 30px content
+     square instead of the 32px the R4-6 / R5-13 `badgeText` fallbacks
+     were tuned against — enough to wrap "Fortinet" onto two lines
+     ("Fortine/t"), caught in the after-screenshot review. 56 - 2x11 -
+     2x1 = 32px restores the exact content box those rounds sized for. */
+  padding: 11px;
+  border: 1px solid rgb(38, 67, 108);
 }
+/* Later siblings paint over earlier ones (natural DOM paint order),
+   which is the direction the original stacks in — leftmost circle at the
+   bottom of the pile. */
+.hero-badge + .hero-badge { margin-left: var(--badge-overlap); }
 .hero-badge img { max-width: 100%; max-height: 100%; object-fit: contain; }
 /* V20: dark-badge fallback for mono/white-only vendor logos with no
    color variant (currently just xFusion) — see the badges mapping in

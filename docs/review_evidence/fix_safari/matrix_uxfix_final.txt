@@ -1,0 +1,1242 @@
+--------------------------------------------------------------
+### build (both artifacts, incl. CSP + absolute-http gates)
+$ node build.js
+== zbs-site build (dist, CSP meta: on) ==
+Bundled CSS from 9 files (142.0 KB -> 47.9 KB minified, inlined per-page, not written standalone).
+Rendered 36 pages (3 languages x 12 pages).
+Rendered 404.html
+Copied + minified JS (23.2 KB -> 12.2 KB, syntax-checked).
+Copied assets/.
+Wrote sitemap.xml
+Wrote robots.txt
+Wrote site.webmanifest
+Wrote .nojekyll
+Gate OK (dist): no upgrade-insecure-requests / block-all-mixed-content in any built HTML.
+Gate OK (dist): no absolute http:// subresource URLs in any built HTML/CSS.
+== build complete (dist) ==
+== zbs-site build (dist-offline, CSP meta: OFF) ==
+Bundled CSS from 9 files (142.0 KB -> 47.9 KB minified, inlined per-page, not written standalone).
+Rendered 36 pages (3 languages x 12 pages).
+Rendered 404.html
+Copied + minified JS (23.2 KB -> 12.2 KB, syntax-checked).
+Copied assets/.
+Wrote sitemap.xml
+Wrote robots.txt
+Wrote site.webmanifest
+Wrote .nojekyll
+Gate OK (dist-offline): no upgrade-insecure-requests / block-all-mixed-content in any built HTML.
+Gate OK (dist-offline): no absolute http:// subresource URLs in any built HTML/CSS.
+== build complete (dist-offline) ==
+RESULT: PASS
+--------------------------------------------------------------
+### JavaScriptCore syntax/exec check of the shipped bundles
+$ node scripts/jsc_syntax_check.js
+JavaScriptCore engine: WebKit 26.5
+
+PASS  src/js/main.js (unminified control)  (23934 bytes)
+      JSC parse: clean
+      JSC execute: clean (0 errors)
+PASS  dist/assets/js/site.js (minified)  (12615 bytes)
+      JSC parse: clean
+      JSC execute: clean (0 errors)
+PASS  dist-offline/assets/js/site.js (minified)  (12615 bytes)
+      JSC parse: clean
+      JSC execute: clean (0 errors)
+
+OK — JavaScriptCore accepts every bundle.
+RESULT: PASS
+--------------------------------------------------------------
+### selfcheck  dist  file://  JS-on   (chromium)
+$ node scripts/selfcheck.js dist/clients/index.html dist/information/index.html dist/index.html dist/contacts/index.html dist/404.html dist/about/index.html dist/certificates/index.html dist/storage/index.html dist/kz/clients/index.html dist/kz/information/index.html dist/kz/index.html dist/kz/contacts/index.html dist/kz/about/index.html dist/kz/certificates/index.html dist/kz/storage/index.html dist/kz/data-protection/index.html dist/kz/backup/index.html dist/kz/servers/index.html dist/kz/policy/index.html dist/kz/vacancies/index.html dist/data-protection/index.html dist/en/clients/index.html dist/en/information/index.html dist/en/index.html dist/en/contacts/index.html dist/en/about/index.html dist/en/certificates/index.html dist/en/storage/index.html dist/en/data-protection/index.html dist/en/backup/index.html dist/en/servers/index.html dist/en/policy/index.html dist/en/vacancies/index.html dist/backup/index.html dist/servers/index.html dist/policy/index.html dist/vacancies/index.html
+OK   clients/index.html
+     title: Клиенты — Zerde Business Solutions
+     h1 count: 1, body text length: 1194
+     geometry: 3411px vs 3358px baseline (102%)
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   information/index.html
+     title: Информационная безопасность — Zerde Business Solutions
+     h1 count: 1, body text length: 3467
+     geometry: 4711px vs 4732px baseline (100%)
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   index.html
+     title: Zerde Business Solutions — системная интеграция и IT-решения в Казахстане
+     h1 count: 1, body text length: 3704
+     geometry: 6358px vs 6349px baseline (100%)
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   contacts/index.html
+     title: Контакты — Zerde Business Solutions
+     h1 count: 1, body text length: 1046
+     geometry: 1624px vs 1624px baseline (100%)
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   404.html
+     title: 404 — Страница не найдена — Zerde Business Solutions / Бет табылмады — Zerde Business Solutions / Page Not Found — Zerde Business Solutions
+     h1 count: 1, body text length: 247
+     render guard: 0 reveal ok, all images loaded, no empty pictures
+OK   about/index.html
+     title: О компании — Zerde Business Solutions
+     h1 count: 1, body text length: 3224
+     geometry: 2531px vs 2598px baseline (97%)
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   certificates/index.html
+     title: Сертификаты — Zerde Business Solutions
+     h1 count: 1, body text length: 1872
+     geometry: 3478px vs 3427px baseline (101%)
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   storage/index.html
+     title: Системы хранения данных — Zerde Business Solutions
+     h1 count: 1, body text length: 3940
+     geometry: 4952px vs 4964px baseline (100%)
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   kz/clients/index.html
+     title: Клиенттер — Zerde Business Solutions
+     h1 count: 1, body text length: 1204
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   kz/information/index.html
+     title: Ақпараттық қауіпсіздік — Zerde Business Solutions
+     h1 count: 1, body text length: 3495
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   kz/index.html
+     title: Zerde Business Solutions — Қазақстандағы жүйелік интеграция және IT-шешімдер
+     h1 count: 1, body text length: 3733
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   kz/contacts/index.html
+     title: Байланыс — Zerde Business Solutions
+     h1 count: 1, body text length: 1080
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   kz/about/index.html
+     title: Компания туралы — Zerde Business Solutions
+     h1 count: 1, body text length: 3210
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   kz/certificates/index.html
+     title: Сертификаттар — Zerde Business Solutions
+     h1 count: 1, body text length: 1852
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   kz/storage/index.html
+     title: Деректерді сақтау жүйелері — Zerde Business Solutions
+     h1 count: 1, body text length: 3986
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   kz/data-protection/index.html
+     title: Корпоративтік деректерді қорғау — Zerde Business Solutions
+     h1 count: 1, body text length: 3121
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   kz/backup/index.html
+     title: Сақтық көшірме жүйелері — Zerde Business Solutions
+     h1 count: 1, body text length: 3014
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/servers/index.html
+     title: Серверлік шешімдер — Zerde Business Solutions
+     h1 count: 1, body text length: 3157
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/policy/index.html
+     title: Құпиялылық саясаты — Zerde Business Solutions
+     h1 count: 1, body text length: 10107
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/vacancies/index.html
+     title: Бос орындар — Zerde Business Solutions
+     h1 count: 1, body text length: 1971
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+OK   data-protection/index.html
+     title: Защита корпоративных данных — Zerde Business Solutions
+     h1 count: 1, body text length: 3094
+     geometry: 4334px vs 4343px baseline (100%)
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   en/clients/index.html
+     title: Clients — Zerde Business Solutions
+     h1 count: 1, body text length: 1082
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   en/information/index.html
+     title: Information Security — Zerde Business Solutions
+     h1 count: 1, body text length: 3326
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   en/index.html
+     title: Zerde Business Solutions — Systems Integration and IT Solutions in Kazakhstan
+     h1 count: 1, body text length: 3524
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   en/contacts/index.html
+     title: Contacts — Zerde Business Solutions
+     h1 count: 1, body text length: 970
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   en/about/index.html
+     title: About the Company — Zerde Business Solutions
+     h1 count: 1, body text length: 3026
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   en/certificates/index.html
+     title: Certificates — Zerde Business Solutions
+     h1 count: 1, body text length: 1760
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   en/storage/index.html
+     title: Data Storage Systems — Zerde Business Solutions
+     h1 count: 1, body text length: 3676
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   en/data-protection/index.html
+     title: Corporate Data Protection — Zerde Business Solutions
+     h1 count: 1, body text length: 2998
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   en/backup/index.html
+     title: Backup Systems — Zerde Business Solutions
+     h1 count: 1, body text length: 2723
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   en/servers/index.html
+     title: Server Solutions — Zerde Business Solutions
+     h1 count: 1, body text length: 3039
+     render guard: 11 reveal ok, all images loaded, no empty pictures
+OK   en/policy/index.html
+     title: Privacy Policy — Zerde Business Solutions
+     h1 count: 1, body text length: 10107
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   en/vacancies/index.html
+     title: Careers — Zerde Business Solutions
+     h1 count: 1, body text length: 1796
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+OK   backup/index.html
+     title: Системы резервного копирования — Zerde Business Solutions
+     h1 count: 1, body text length: 2969
+     geometry: 4504px vs 4542px baseline (99%)
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   servers/index.html
+     title: Серверные решения — Zerde Business Solutions
+     h1 count: 1, body text length: 3227
+     geometry: 4497px vs 4509px baseline (100%)
+     render guard: 11 reveal ok, all images loaded, no empty pictures
+OK   policy/index.html
+     title: Политика конфиденциальности — Zerde Business Solutions
+     h1 count: 1, body text length: 10711
+     geometry: 5550px vs 5550px baseline (100%)
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   vacancies/index.html
+     title: Вакансии — Zerde Business Solutions
+     h1 count: 1, body text length: 1859
+     geometry: 2552px vs 2552px baseline (100%)
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+
+SELF-CHECK: ALL PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### nojs_check dist  file://  JS-off  (chromium)
+$ env NOJS_ENGINE=chromium node scripts/nojs_check.js dist/clients/index.html dist/information/index.html dist/index.html dist/contacts/index.html dist/404.html dist/about/index.html dist/certificates/index.html dist/storage/index.html dist/kz/clients/index.html dist/kz/information/index.html dist/kz/index.html dist/kz/contacts/index.html dist/kz/about/index.html dist/kz/certificates/index.html dist/kz/storage/index.html dist/kz/data-protection/index.html dist/kz/backup/index.html dist/kz/servers/index.html dist/kz/policy/index.html dist/kz/vacancies/index.html dist/data-protection/index.html dist/en/clients/index.html dist/en/information/index.html dist/en/index.html dist/en/contacts/index.html dist/en/about/index.html dist/en/certificates/index.html dist/en/storage/index.html dist/en/data-protection/index.html dist/en/backup/index.html dist/en/servers/index.html dist/en/policy/index.html dist/en/vacancies/index.html dist/backup/index.html dist/servers/index.html dist/policy/index.html dist/vacancies/index.html
+JS-OFF render guard — dist=dist engine=chromium mode=file:// pages=37
+OK   clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   404.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+
+JS-OFF RENDER GUARD: ALL PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### nojs_check dist  file://  JS-off  (webkit)
+$ env NOJS_ENGINE=webkit node scripts/nojs_check.js dist/clients/index.html dist/information/index.html dist/index.html dist/contacts/index.html dist/404.html dist/about/index.html dist/certificates/index.html dist/storage/index.html dist/kz/clients/index.html dist/kz/information/index.html dist/kz/index.html dist/kz/contacts/index.html dist/kz/about/index.html dist/kz/certificates/index.html dist/kz/storage/index.html dist/kz/data-protection/index.html dist/kz/backup/index.html dist/kz/servers/index.html dist/kz/policy/index.html dist/kz/vacancies/index.html dist/data-protection/index.html dist/en/clients/index.html dist/en/information/index.html dist/en/index.html dist/en/contacts/index.html dist/en/about/index.html dist/en/certificates/index.html dist/en/storage/index.html dist/en/data-protection/index.html dist/en/backup/index.html dist/en/servers/index.html dist/en/policy/index.html dist/en/vacancies/index.html dist/backup/index.html dist/servers/index.html dist/policy/index.html dist/vacancies/index.html
+JS-OFF render guard — dist=dist engine=webkit mode=file:// pages=37
+OK   clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   404.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+
+JS-OFF RENDER GUARD: ALL PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### file_protocol_test dist file:// (chromium)
+$ node scripts/file_protocol_test.js
+file:// click-through journey — dist=dist
+OK   hop1 (index.html direct open): exactly one h1, body has content
+OK   hop1: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+OK   hop1 interactive: burger opens mobile menu on file://
+OK   hop1 interactive: request modal opens on file://
+OK   hop2 url ends in information/index.html
+OK   hop2 (information page via nav click): exactly one h1, body has content
+OK   hop2: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+OK   hop3 url ends in kz/information/index.html
+OK   hop3 (KZ information page via lang switch): exactly one h1, body has content
+OK   hop3: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+OK   hop4 url ends in kz/index.html
+OK   hop4 (KZ home via logo click): exactly one h1, body has content
+OK   hop4: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+OK   hop5 url ends in kz/policy/index.html
+OK   hop5 (KZ policy via footer link): exactly one h1, body has content
+OK   hop5: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+console errors across all hops: none
+OK   zero console errors across the whole click-through
+
+ALL FILE:// NAVIGATION TESTS PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### interaction dist file:// JS-on (chromium)
+$ env DIST_DIR=dist ENGINE=chromium node scripts/offline_interaction_test.js
+Offline interaction smoke — dist=dist engine=chromium file://
+OK   dropdown opens on hover
+OK   count-up stat mid-animation differs from final value (18+ vs 25+)
+OK   count-up stat reaches its target after full duration (25+)
+OK   burger opens mobile menu
+OK   burger closes mobile menu
+OK   vendor modal opens (file://)
+OK   lightbox opens (file://)
+OK   lightbox image src populated
+OK   page did not navigate away (still certificates/index.html)
+OK   lang switch RU->KZ lands on kz/servers/
+OK   lang switch KZ->EN lands on en/servers/
+console errors across all checks: none
+OK   zero console errors
+
+ALL OFFLINE INTERACTION TESTS PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### interaction dist file:// JS-on (webkit)  [KNOWN pre-existing failure — see docs/security.md §9/§10]
+$ env DIST_DIR=dist ENGINE=webkit node scripts/offline_interaction_test.js
+Offline interaction smoke — dist=dist engine=webkit file://
+OK   dropdown opens on hover
+OK   count-up stat mid-animation differs from final value (18+ vs 25+)
+OK   count-up stat reaches its target after full duration (25+)
+OK   burger opens mobile menu
+OK   burger closes mobile menu
+OK   vendor modal opens (file://)
+OK   lightbox opens (file://)
+OK   lightbox image src populated
+OK   page did not navigate away (still certificates/index.html)
+OK   lang switch RU->KZ lands on kz/servers/
+OK   lang switch KZ->EN lands on en/servers/
+console errors across all checks: [
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0'
+]
+FAIL zero console errors
+
+1 FAILURE(S)
+RESULT: KNOWN-FAIL (expected: file:// manifest CORS console message only)
+--------------------------------------------------------------
+### selfcheck  dist-offline file:// JS-on (chromium)
+$ env DIST_DIR=dist-offline node scripts/selfcheck.js dist-offline/clients/index.html dist-offline/information/index.html dist-offline/index.html dist-offline/contacts/index.html dist-offline/404.html dist-offline/about/index.html dist-offline/certificates/index.html dist-offline/storage/index.html dist-offline/kz/clients/index.html dist-offline/kz/information/index.html dist-offline/kz/index.html dist-offline/kz/contacts/index.html dist-offline/kz/about/index.html dist-offline/kz/certificates/index.html dist-offline/kz/storage/index.html dist-offline/kz/data-protection/index.html dist-offline/kz/backup/index.html dist-offline/kz/servers/index.html dist-offline/kz/policy/index.html dist-offline/kz/vacancies/index.html dist-offline/data-protection/index.html dist-offline/en/clients/index.html dist-offline/en/information/index.html dist-offline/en/index.html dist-offline/en/contacts/index.html dist-offline/en/about/index.html dist-offline/en/certificates/index.html dist-offline/en/storage/index.html dist-offline/en/data-protection/index.html dist-offline/en/backup/index.html dist-offline/en/servers/index.html dist-offline/en/policy/index.html dist-offline/en/vacancies/index.html dist-offline/backup/index.html dist-offline/servers/index.html dist-offline/policy/index.html dist-offline/vacancies/index.html
+OK   clients/index.html
+     title: Клиенты — Zerde Business Solutions
+     h1 count: 1, body text length: 1194
+     geometry: 3411px vs 3358px baseline (102%)
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   information/index.html
+     title: Информационная безопасность — Zerde Business Solutions
+     h1 count: 1, body text length: 3467
+     geometry: 4711px vs 4732px baseline (100%)
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   index.html
+     title: Zerde Business Solutions — системная интеграция и IT-решения в Казахстане
+     h1 count: 1, body text length: 3704
+     geometry: 6358px vs 6349px baseline (100%)
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   contacts/index.html
+     title: Контакты — Zerde Business Solutions
+     h1 count: 1, body text length: 1046
+     geometry: 1624px vs 1624px baseline (100%)
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   404.html
+     title: 404 — Страница не найдена — Zerde Business Solutions / Бет табылмады — Zerde Business Solutions / Page Not Found — Zerde Business Solutions
+     h1 count: 1, body text length: 247
+     render guard: 0 reveal ok, all images loaded, no empty pictures
+OK   about/index.html
+     title: О компании — Zerde Business Solutions
+     h1 count: 1, body text length: 3224
+     geometry: 2531px vs 2598px baseline (97%)
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   certificates/index.html
+     title: Сертификаты — Zerde Business Solutions
+     h1 count: 1, body text length: 1872
+     geometry: 3478px vs 3427px baseline (101%)
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   storage/index.html
+     title: Системы хранения данных — Zerde Business Solutions
+     h1 count: 1, body text length: 3940
+     geometry: 4952px vs 4964px baseline (100%)
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   kz/clients/index.html
+     title: Клиенттер — Zerde Business Solutions
+     h1 count: 1, body text length: 1204
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   kz/information/index.html
+     title: Ақпараттық қауіпсіздік — Zerde Business Solutions
+     h1 count: 1, body text length: 3495
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   kz/index.html
+     title: Zerde Business Solutions — Қазақстандағы жүйелік интеграция және IT-шешімдер
+     h1 count: 1, body text length: 3733
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   kz/contacts/index.html
+     title: Байланыс — Zerde Business Solutions
+     h1 count: 1, body text length: 1080
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   kz/about/index.html
+     title: Компания туралы — Zerde Business Solutions
+     h1 count: 1, body text length: 3210
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   kz/certificates/index.html
+     title: Сертификаттар — Zerde Business Solutions
+     h1 count: 1, body text length: 1852
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   kz/storage/index.html
+     title: Деректерді сақтау жүйелері — Zerde Business Solutions
+     h1 count: 1, body text length: 3986
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   kz/data-protection/index.html
+     title: Корпоративтік деректерді қорғау — Zerde Business Solutions
+     h1 count: 1, body text length: 3121
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   kz/backup/index.html
+     title: Сақтық көшірме жүйелері — Zerde Business Solutions
+     h1 count: 1, body text length: 3014
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/servers/index.html
+     title: Серверлік шешімдер — Zerde Business Solutions
+     h1 count: 1, body text length: 3157
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/policy/index.html
+     title: Құпиялылық саясаты — Zerde Business Solutions
+     h1 count: 1, body text length: 10107
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/vacancies/index.html
+     title: Бос орындар — Zerde Business Solutions
+     h1 count: 1, body text length: 1971
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+OK   data-protection/index.html
+     title: Защита корпоративных данных — Zerde Business Solutions
+     h1 count: 1, body text length: 3094
+     geometry: 4334px vs 4343px baseline (100%)
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   en/clients/index.html
+     title: Clients — Zerde Business Solutions
+     h1 count: 1, body text length: 1082
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   en/information/index.html
+     title: Information Security — Zerde Business Solutions
+     h1 count: 1, body text length: 3326
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   en/index.html
+     title: Zerde Business Solutions — Systems Integration and IT Solutions in Kazakhstan
+     h1 count: 1, body text length: 3524
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   en/contacts/index.html
+     title: Contacts — Zerde Business Solutions
+     h1 count: 1, body text length: 970
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   en/about/index.html
+     title: About the Company — Zerde Business Solutions
+     h1 count: 1, body text length: 3026
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   en/certificates/index.html
+     title: Certificates — Zerde Business Solutions
+     h1 count: 1, body text length: 1760
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   en/storage/index.html
+     title: Data Storage Systems — Zerde Business Solutions
+     h1 count: 1, body text length: 3676
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   en/data-protection/index.html
+     title: Corporate Data Protection — Zerde Business Solutions
+     h1 count: 1, body text length: 2998
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   en/backup/index.html
+     title: Backup Systems — Zerde Business Solutions
+     h1 count: 1, body text length: 2723
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   en/servers/index.html
+     title: Server Solutions — Zerde Business Solutions
+     h1 count: 1, body text length: 3039
+     render guard: 11 reveal ok, all images loaded, no empty pictures
+OK   en/policy/index.html
+     title: Privacy Policy — Zerde Business Solutions
+     h1 count: 1, body text length: 10107
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   en/vacancies/index.html
+     title: Careers — Zerde Business Solutions
+     h1 count: 1, body text length: 1796
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+OK   backup/index.html
+     title: Системы резервного копирования — Zerde Business Solutions
+     h1 count: 1, body text length: 2969
+     geometry: 4504px vs 4542px baseline (99%)
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   servers/index.html
+     title: Серверные решения — Zerde Business Solutions
+     h1 count: 1, body text length: 3227
+     geometry: 4497px vs 4509px baseline (100%)
+     render guard: 11 reveal ok, all images loaded, no empty pictures
+OK   policy/index.html
+     title: Политика конфиденциальности — Zerde Business Solutions
+     h1 count: 1, body text length: 10711
+     geometry: 5550px vs 5550px baseline (100%)
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   vacancies/index.html
+     title: Вакансии — Zerde Business Solutions
+     h1 count: 1, body text length: 1859
+     geometry: 2552px vs 2552px baseline (100%)
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+
+SELF-CHECK: ALL PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### nojs_check dist-offline file:// JS-off (chromium)
+$ env DIST_DIR=dist-offline NOJS_ENGINE=chromium node scripts/nojs_check.js dist-offline/clients/index.html dist-offline/information/index.html dist-offline/index.html dist-offline/contacts/index.html dist-offline/404.html dist-offline/about/index.html dist-offline/certificates/index.html dist-offline/storage/index.html dist-offline/kz/clients/index.html dist-offline/kz/information/index.html dist-offline/kz/index.html dist-offline/kz/contacts/index.html dist-offline/kz/about/index.html dist-offline/kz/certificates/index.html dist-offline/kz/storage/index.html dist-offline/kz/data-protection/index.html dist-offline/kz/backup/index.html dist-offline/kz/servers/index.html dist-offline/kz/policy/index.html dist-offline/kz/vacancies/index.html dist-offline/data-protection/index.html dist-offline/en/clients/index.html dist-offline/en/information/index.html dist-offline/en/index.html dist-offline/en/contacts/index.html dist-offline/en/about/index.html dist-offline/en/certificates/index.html dist-offline/en/storage/index.html dist-offline/en/data-protection/index.html dist-offline/en/backup/index.html dist-offline/en/servers/index.html dist-offline/en/policy/index.html dist-offline/en/vacancies/index.html dist-offline/backup/index.html dist-offline/servers/index.html dist-offline/policy/index.html dist-offline/vacancies/index.html
+JS-OFF render guard — dist=dist-offline engine=chromium mode=file:// pages=37
+OK   clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   404.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+
+JS-OFF RENDER GUARD: ALL PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### nojs_check dist-offline file:// JS-off (webkit)
+$ env DIST_DIR=dist-offline NOJS_ENGINE=webkit node scripts/nojs_check.js dist-offline/clients/index.html dist-offline/information/index.html dist-offline/index.html dist-offline/contacts/index.html dist-offline/404.html dist-offline/about/index.html dist-offline/certificates/index.html dist-offline/storage/index.html dist-offline/kz/clients/index.html dist-offline/kz/information/index.html dist-offline/kz/index.html dist-offline/kz/contacts/index.html dist-offline/kz/about/index.html dist-offline/kz/certificates/index.html dist-offline/kz/storage/index.html dist-offline/kz/data-protection/index.html dist-offline/kz/backup/index.html dist-offline/kz/servers/index.html dist-offline/kz/policy/index.html dist-offline/kz/vacancies/index.html dist-offline/data-protection/index.html dist-offline/en/clients/index.html dist-offline/en/information/index.html dist-offline/en/index.html dist-offline/en/contacts/index.html dist-offline/en/about/index.html dist-offline/en/certificates/index.html dist-offline/en/storage/index.html dist-offline/en/data-protection/index.html dist-offline/en/backup/index.html dist-offline/en/servers/index.html dist-offline/en/policy/index.html dist-offline/en/vacancies/index.html dist-offline/backup/index.html dist-offline/servers/index.html dist-offline/policy/index.html dist-offline/vacancies/index.html
+JS-OFF render guard — dist=dist-offline engine=webkit mode=file:// pages=37
+OK   clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   404.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   kz/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   kz/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   kz/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/clients/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/information/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/contacts/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/about/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/certificates/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (0 layer(s) checked)
+OK   en/storage/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/data-protection/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   en/policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   en/vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   backup/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   servers/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (2 layer(s) checked)
+OK   policy/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+OK   vacancies/index.html
+     all content <img> real+decoded, no data-src remnants, hero texture ok (1 layer(s) checked)
+
+JS-OFF RENDER GUARD: ALL PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### file_protocol_test dist-offline file://
+$ env DIST_DIR=dist-offline node scripts/file_protocol_test.js
+file:// click-through journey — dist=dist-offline
+OK   hop1 (index.html direct open): exactly one h1, body has content
+OK   hop1: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+OK   hop1 interactive: burger opens mobile menu on file://
+OK   hop1 interactive: request modal opens on file://
+OK   hop2 url ends in information/index.html
+OK   hop2 (information page via nav click): exactly one h1, body has content
+OK   hop2: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+OK   hop3 url ends in kz/information/index.html
+OK   hop3 (KZ information page via lang switch): exactly one h1, body has content
+OK   hop3: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+OK   hop4 url ends in kz/index.html
+OK   hop4 (KZ home via logo click): exactly one h1, body has content
+OK   hop4: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+OK   hop5 url ends in kz/policy/index.html
+OK   hop5 (KZ policy via footer link): exactly one h1, body has content
+OK   hop5: all images rendered (naturalWidth>0), no stuck lazy-loads, no empty <picture>, all .reveal visible
+console errors across all hops: none
+OK   zero console errors across the whole click-through
+
+ALL FILE:// NAVIGATION TESTS PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### interaction dist-offline file:// JS-on (chromium)
+$ env DIST_DIR=dist-offline ENGINE=chromium node scripts/offline_interaction_test.js
+Offline interaction smoke — dist=dist-offline engine=chromium file://
+OK   dropdown opens on hover
+OK   count-up stat mid-animation differs from final value (18+ vs 25+)
+OK   count-up stat reaches its target after full duration (25+)
+OK   burger opens mobile menu
+OK   burger closes mobile menu
+OK   vendor modal opens (file://)
+OK   lightbox opens (file://)
+OK   lightbox image src populated
+OK   page did not navigate away (still certificates/index.html)
+OK   lang switch RU->KZ lands on kz/servers/
+OK   lang switch KZ->EN lands on en/servers/
+console errors across all checks: none
+OK   zero console errors
+
+ALL OFFLINE INTERACTION TESTS PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### interaction dist-offline file:// JS-on (webkit)  [KNOWN pre-existing failure — see docs/security.md §9/§10]
+$ env DIST_DIR=dist-offline ENGINE=webkit node scripts/offline_interaction_test.js
+Offline interaction smoke — dist=dist-offline engine=webkit file://
+OK   dropdown opens on hover
+OK   count-up stat mid-animation differs from final value (18+ vs 25+)
+OK   count-up stat reaches its target after full duration (25+)
+OK   burger opens mobile menu
+OK   burger closes mobile menu
+OK   vendor modal opens (file://)
+OK   lightbox opens (file://)
+OK   lightbox image src populated
+OK   page did not navigate away (still certificates/index.html)
+OK   lang switch RU->KZ lands on kz/servers/
+OK   lang switch KZ->EN lands on en/servers/
+console errors across all checks: [
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0',
+  'Failed to load resource: Origin null is not allowed by Access-Control-Allow-Origin. Status code: 0'
+]
+FAIL zero console errors
+
+1 FAILURE(S)
+RESULT: KNOWN-FAIL (expected: file:// manifest CORS console message only)
+--------------------------------------------------------------
+### selfcheck  dist http:// JS-on (chromium)
+$ env SELFCHECK_BASE=http://localhost:8130 node scripts/selfcheck.js dist/clients/index.html dist/information/index.html dist/index.html dist/contacts/index.html dist/404.html dist/about/index.html dist/certificates/index.html dist/storage/index.html dist/kz/clients/index.html dist/kz/information/index.html dist/kz/index.html dist/kz/contacts/index.html dist/kz/about/index.html dist/kz/certificates/index.html dist/kz/storage/index.html dist/kz/data-protection/index.html dist/kz/backup/index.html dist/kz/servers/index.html dist/kz/policy/index.html dist/kz/vacancies/index.html dist/data-protection/index.html dist/en/clients/index.html dist/en/information/index.html dist/en/index.html dist/en/contacts/index.html dist/en/about/index.html dist/en/certificates/index.html dist/en/storage/index.html dist/en/data-protection/index.html dist/en/backup/index.html dist/en/servers/index.html dist/en/policy/index.html dist/en/vacancies/index.html dist/backup/index.html dist/servers/index.html dist/policy/index.html dist/vacancies/index.html
+OK   clients/index.html
+     title: Клиенты — Zerde Business Solutions
+     h1 count: 1, body text length: 1194
+     geometry: 3411px vs 3358px baseline (102%)
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   information/index.html
+     title: Информационная безопасность — Zerde Business Solutions
+     h1 count: 1, body text length: 3467
+     geometry: 4711px vs 4732px baseline (100%)
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   index.html
+     title: Zerde Business Solutions — системная интеграция и IT-решения в Казахстане
+     h1 count: 1, body text length: 3704
+     geometry: 6358px vs 6349px baseline (100%)
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   contacts/index.html
+     title: Контакты — Zerde Business Solutions
+     h1 count: 1, body text length: 1046
+     geometry: 1624px vs 1624px baseline (100%)
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   404.html
+     title: 404 — Страница не найдена — Zerde Business Solutions / Бет табылмады — Zerde Business Solutions / Page Not Found — Zerde Business Solutions
+     h1 count: 1, body text length: 247
+     render guard: 0 reveal ok, all images loaded, no empty pictures
+OK   about/index.html
+     title: О компании — Zerde Business Solutions
+     h1 count: 1, body text length: 3224
+     geometry: 2531px vs 2598px baseline (97%)
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   certificates/index.html
+     title: Сертификаты — Zerde Business Solutions
+     h1 count: 1, body text length: 1872
+     geometry: 3478px vs 3427px baseline (101%)
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   storage/index.html
+     title: Системы хранения данных — Zerde Business Solutions
+     h1 count: 1, body text length: 3940
+     geometry: 4952px vs 4964px baseline (100%)
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   kz/clients/index.html
+     title: Клиенттер — Zerde Business Solutions
+     h1 count: 1, body text length: 1204
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   kz/information/index.html
+     title: Ақпараттық қауіпсіздік — Zerde Business Solutions
+     h1 count: 1, body text length: 3495
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   kz/index.html
+     title: Zerde Business Solutions — Қазақстандағы жүйелік интеграция және IT-шешімдер
+     h1 count: 1, body text length: 3733
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   kz/contacts/index.html
+     title: Байланыс — Zerde Business Solutions
+     h1 count: 1, body text length: 1080
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   kz/about/index.html
+     title: Компания туралы — Zerde Business Solutions
+     h1 count: 1, body text length: 3210
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   kz/certificates/index.html
+     title: Сертификаттар — Zerde Business Solutions
+     h1 count: 1, body text length: 1852
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   kz/storage/index.html
+     title: Деректерді сақтау жүйелері — Zerde Business Solutions
+     h1 count: 1, body text length: 3986
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   kz/data-protection/index.html
+     title: Корпоративтік деректерді қорғау — Zerde Business Solutions
+     h1 count: 1, body text length: 3121
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   kz/backup/index.html
+     title: Сақтық көшірме жүйелері — Zerde Business Solutions
+     h1 count: 1, body text length: 3014
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/servers/index.html
+     title: Серверлік шешімдер — Zerde Business Solutions
+     h1 count: 1, body text length: 3157
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/policy/index.html
+     title: Құпиялылық саясаты — Zerde Business Solutions
+     h1 count: 1, body text length: 10107
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   kz/vacancies/index.html
+     title: Бос орындар — Zerde Business Solutions
+     h1 count: 1, body text length: 1971
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+OK   data-protection/index.html
+     title: Защита корпоративных данных — Zerde Business Solutions
+     h1 count: 1, body text length: 3094
+     geometry: 4334px vs 4343px baseline (100%)
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   en/clients/index.html
+     title: Clients — Zerde Business Solutions
+     h1 count: 1, body text length: 1082
+     render guard: 35 reveal ok, all images loaded, no empty pictures
+OK   en/information/index.html
+     title: Information Security — Zerde Business Solutions
+     h1 count: 1, body text length: 3326
+     render guard: 15 reveal ok, all images loaded, no empty pictures
+OK   en/index.html
+     title: Zerde Business Solutions — Systems Integration and IT Solutions in Kazakhstan
+     h1 count: 1, body text length: 3524
+     render guard: 33 reveal ok, all images loaded, no empty pictures
+OK   en/contacts/index.html
+     title: Contacts — Zerde Business Solutions
+     h1 count: 1, body text length: 970
+     render guard: 2 reveal ok, all images loaded, no empty pictures
+OK   en/about/index.html
+     title: About the Company — Zerde Business Solutions
+     h1 count: 1, body text length: 3026
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   en/certificates/index.html
+     title: Certificates — Zerde Business Solutions
+     h1 count: 1, body text length: 1760
+     render guard: 17 reveal ok, all images loaded, no empty pictures
+OK   en/storage/index.html
+     title: Data Storage Systems — Zerde Business Solutions
+     h1 count: 1, body text length: 3676
+     render guard: 14 reveal ok, all images loaded, no empty pictures
+OK   en/data-protection/index.html
+     title: Corporate Data Protection — Zerde Business Solutions
+     h1 count: 1, body text length: 2998
+     render guard: 20 reveal ok, all images loaded, no empty pictures
+OK   en/backup/index.html
+     title: Backup Systems — Zerde Business Solutions
+     h1 count: 1, body text length: 2723
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   en/servers/index.html
+     title: Server Solutions — Zerde Business Solutions
+     h1 count: 1, body text length: 3039
+     render guard: 11 reveal ok, all images loaded, no empty pictures
+OK   en/policy/index.html
+     title: Privacy Policy — Zerde Business Solutions
+     h1 count: 1, body text length: 10107
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   en/vacancies/index.html
+     title: Careers — Zerde Business Solutions
+     h1 count: 1, body text length: 1796
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+OK   backup/index.html
+     title: Системы резервного копирования — Zerde Business Solutions
+     h1 count: 1, body text length: 2969
+     geometry: 4504px vs 4542px baseline (99%)
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   servers/index.html
+     title: Серверные решения — Zerde Business Solutions
+     h1 count: 1, body text length: 3227
+     geometry: 4497px vs 4509px baseline (100%)
+     render guard: 11 reveal ok, all images loaded, no empty pictures
+OK   policy/index.html
+     title: Политика конфиденциальности — Zerde Business Solutions
+     h1 count: 1, body text length: 10711
+     geometry: 5550px vs 5550px baseline (100%)
+     render guard: 12 reveal ok, all images loaded, no empty pictures
+OK   vacancies/index.html
+     title: Вакансии — Zerde Business Solutions
+     h1 count: 1, body text length: 1859
+     geometry: 2552px vs 2552px baseline (100%)
+     render guard: 7 reveal ok, all images loaded, no empty pictures
+
+SELF-CHECK: ALL PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### interaction_test dist http:// (chromium)
+$ env BASE_URL=http://localhost:8130 node scripts/interaction_test.js
+OK   desktop dropdown opens on hover
+OK   dropdown item visible
+OK   dropdown closes on mouse-away
+OK   dropdown parent link navigates correctly
+OK   request modal opens
+OK   empty-name validation error shown
+OK   phone mask formats input
+OK   form shows success state after valid submit
+OK   modal closes
+OK   vendor modal opens
+OK   vendor modal has body text
+OK   lightbox opens
+OK   lightbox image src populated
+OK   lightbox next changes image
+OK   lightbox closes on Escape
+OK   burger visible on mobile
+OK   mobile menu opens
+OK   mobile menu closes
+OK   lang switch RU->KZ lands on /kz/servers/
+OK   lang switch KZ->EN lands on /en/servers/
+OK   first Tab focuses skip-link
+
+ALL INTERACTION TESTS PASSED
+RESULT: PASS
+--------------------------------------------------------------
+### SAFARI regression dist http:// (webkit)
+$ env SAFARI_BASE=http://localhost:8130 SAFARI_ENGINE=webkit node scripts/safari_http_test.js
+SAFARI-FIX http regression test — engine=webkit 26.5 base=http://localhost:8130
+
+OK   home: 0 requests scheme-upgraded to https
+OK   home: 0 failed requests
+OK   home: 0 console errors
+OK   home: site.js executed (html[data-zbs-js="ready"])
+OK   home: dropdown opens on hover
+OK   home: count-up animates (mid 18+ != 25+)
+OK   home: count-up reaches target (25+)
+OK   home: request modal opens
+OK   home: request modal closes
+OK   home: all images decoded after scroll (0 broken, 0/33 reveals stuck)
+OK   home: burger opens mobile menu
+OK   home: burger closes mobile menu
+OK   information: 0 requests scheme-upgraded to https
+OK   information: 0 failed requests
+OK   information: 0 console errors
+OK   information: site.js executed
+OK   information: vendor modal opens
+OK   information: vendor modal closes on Escape
+OK   information: all images decoded (0 broken)
+OK   certificates: 0 requests scheme-upgraded to https
+OK   certificates: 0 failed requests
+OK   certificates: 0 console errors
+OK   certificates: site.js executed
+OK   certificates: lightbox opens
+OK   certificates: lightbox image src populated
+OK   certificates: did not navigate away
+OK   certificates: lightbox image actually decoded
+OK   certificates: lightbox closes on Escape
+OK   certificates: all images decoded (0 broken)
+OK   lang switch RU->KZ lands on /kz/servers/ (http://localhost:8130/kz/servers/index.html)
+OK   lang switch KZ->EN lands on /en/servers/ (http://localhost:8130/en/servers/index.html)
+OK   lang switch: site.js executed on the landed page
+OK   lang-switch journey: 0 requests scheme-upgraded to https
+OK   lang-switch journey: 0 failed requests
+OK   lang-switch journey: 0 console errors
+OK   404: 0 requests scheme-upgraded to https
+OK   404: 0 failed requests
+OK   404: 0 console errors
+OK   404: site.js executed
+
+ALL SAFARI HTTP TESTS PASSED — engine=webkit
+RESULT: PASS
+--------------------------------------------------------------
+### SAFARI regression dist http:// (chromium)
+$ env SAFARI_BASE=http://localhost:8130 SAFARI_ENGINE=chromium node scripts/safari_http_test.js
+SAFARI-FIX http regression test — engine=chromium 149.0.7827.55 base=http://localhost:8130
+
+OK   home: 0 requests scheme-upgraded to https
+OK   home: 0 failed requests
+OK   home: 0 console errors
+OK   home: site.js executed (html[data-zbs-js="ready"])
+OK   home: dropdown opens on hover
+OK   home: count-up animates (mid 18+ != 25+)
+OK   home: count-up reaches target (25+)
+OK   home: request modal opens
+OK   home: request modal closes
+OK   home: all images decoded after scroll (0 broken, 0/33 reveals stuck)
+OK   home: burger opens mobile menu
+OK   home: burger closes mobile menu
+OK   information: 0 requests scheme-upgraded to https
+OK   information: 0 failed requests
+OK   information: 0 console errors
+OK   information: site.js executed
+OK   information: vendor modal opens
+OK   information: vendor modal closes on Escape
+OK   information: all images decoded (0 broken)
+OK   certificates: 0 requests scheme-upgraded to https
+OK   certificates: 0 failed requests
+OK   certificates: 0 console errors
+OK   certificates: site.js executed
+OK   certificates: lightbox opens
+OK   certificates: lightbox image src populated
+OK   certificates: did not navigate away
+OK   certificates: lightbox image actually decoded
+OK   certificates: lightbox closes on Escape
+OK   certificates: all images decoded (0 broken)
+OK   lang switch RU->KZ lands on /kz/servers/ (http://localhost:8130/kz/servers/index.html)
+OK   lang switch KZ->EN lands on /en/servers/ (http://localhost:8130/en/servers/index.html)
+OK   lang switch: site.js executed on the landed page
+OK   lang-switch journey: 0 requests scheme-upgraded to https
+OK   lang-switch journey: 0 failed requests
+OK   lang-switch journey: 0 console errors
+OK   404: 0 requests scheme-upgraded to https
+OK   404: 0 failed requests
+OK   404: 0 console errors
+OK   404: site.js executed
+
+ALL SAFARI HTTP TESTS PASSED — engine=chromium
+RESULT: PASS
+--------------------------------------------------------------
+### SAFARI regression dist-offline http:// (webkit)
+$ env SAFARI_BASE=http://localhost:8130 SAFARI_ENGINE=webkit node scripts/safari_http_test.js
+SAFARI-FIX http regression test — engine=webkit 26.5 base=http://localhost:8130
+
+OK   home: 0 requests scheme-upgraded to https
+OK   home: 0 failed requests
+OK   home: 0 console errors
+OK   home: site.js executed (html[data-zbs-js="ready"])
+OK   home: dropdown opens on hover
+OK   home: count-up animates (mid 18+ != 25+)
+OK   home: count-up reaches target (25+)
+OK   home: request modal opens
+OK   home: request modal closes
+OK   home: all images decoded after scroll (0 broken, 0/33 reveals stuck)
+OK   home: burger opens mobile menu
+OK   home: burger closes mobile menu
+OK   information: 0 requests scheme-upgraded to https
+OK   information: 0 failed requests
+OK   information: 0 console errors
+OK   information: site.js executed
+OK   information: vendor modal opens
+OK   information: vendor modal closes on Escape
+OK   information: all images decoded (0 broken)
+OK   certificates: 0 requests scheme-upgraded to https
+OK   certificates: 0 failed requests
+OK   certificates: 0 console errors
+OK   certificates: site.js executed
+OK   certificates: lightbox opens
+OK   certificates: lightbox image src populated
+OK   certificates: did not navigate away
+OK   certificates: lightbox image actually decoded
+OK   certificates: lightbox closes on Escape
+OK   certificates: all images decoded (0 broken)
+OK   lang switch RU->KZ lands on /kz/servers/ (http://localhost:8130/kz/servers/index.html)
+OK   lang switch KZ->EN lands on /en/servers/ (http://localhost:8130/en/servers/index.html)
+OK   lang switch: site.js executed on the landed page
+OK   lang-switch journey: 0 requests scheme-upgraded to https
+OK   lang-switch journey: 0 failed requests
+OK   lang-switch journey: 0 console errors
+OK   404: 0 requests scheme-upgraded to https
+OK   404: 0 failed requests
+OK   404: 0 console errors
+OK   404: site.js executed
+
+ALL SAFARI HTTP TESTS PASSED — engine=webkit
+RESULT: PASS
+--------------------------------------------------------------
+### SAFARI regression dist-offline http:// (chromium)
+$ env SAFARI_BASE=http://localhost:8130 SAFARI_ENGINE=chromium node scripts/safari_http_test.js
+SAFARI-FIX http regression test — engine=chromium 149.0.7827.55 base=http://localhost:8130
+
+OK   home: 0 requests scheme-upgraded to https
+OK   home: 0 failed requests
+OK   home: 0 console errors
+OK   home: site.js executed (html[data-zbs-js="ready"])
+OK   home: dropdown opens on hover
+OK   home: count-up animates (mid 18+ != 25+)
+OK   home: count-up reaches target (25+)
+OK   home: request modal opens
+OK   home: request modal closes
+OK   home: all images decoded after scroll (0 broken, 0/33 reveals stuck)
+OK   home: burger opens mobile menu
+OK   home: burger closes mobile menu
+OK   information: 0 requests scheme-upgraded to https
+OK   information: 0 failed requests
+OK   information: 0 console errors
+OK   information: site.js executed
+OK   information: vendor modal opens
+OK   information: vendor modal closes on Escape
+OK   information: all images decoded (0 broken)
+OK   certificates: 0 requests scheme-upgraded to https
+OK   certificates: 0 failed requests
+OK   certificates: 0 console errors
+OK   certificates: site.js executed
+OK   certificates: lightbox opens
+OK   certificates: lightbox image src populated
+OK   certificates: did not navigate away
+OK   certificates: lightbox image actually decoded
+OK   certificates: lightbox closes on Escape
+OK   certificates: all images decoded (0 broken)
+OK   lang switch RU->KZ lands on /kz/servers/ (http://localhost:8130/kz/servers/index.html)
+OK   lang switch KZ->EN lands on /en/servers/ (http://localhost:8130/en/servers/index.html)
+OK   lang switch: site.js executed on the landed page
+OK   lang-switch journey: 0 requests scheme-upgraded to https
+OK   lang-switch journey: 0 failed requests
+OK   lang-switch journey: 0 console errors
+OK   404: 0 requests scheme-upgraded to https
+OK   404: 0 failed requests
+OK   404: 0 console errors
+OK   404: site.js executed
+
+ALL SAFARI HTTP TESTS PASSED — engine=chromium
+RESULT: PASS
+==============================================================
+MATRIX: ALL CELLS PASS

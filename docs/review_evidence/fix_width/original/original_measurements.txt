@@ -1,0 +1,10 @@
+# live original (zbs.kz) — UX-FIX reference measurements
+
+## https://zbs.kz/information
+  vw=1440 h1L=  54 (3.75%) h1fs=46px pill=54..1386 (92.5%) burger=false circles=5 pitch=42 overlap=0.143 circleL=859 circleT=215 introL=859 introT=313
+  vw=1200 h1L=  45 (3.75%) h1fs=46px pill=45..1155 (92.5%) burger=false circles=5 pitch=35 overlap=0.146 circleL=716 circleT=179 introL=716 introT=261
+  vw=1199 h1L= 130 (10.84%) h1fs=46px pill=130..1070 (78.4%) burger=true circles=5 pitch=35 overlap=0.146 circleL=713 circleT=179 introL=713 introT=261
+  vw=1024 h1L=  42 (4.1%) h1fs=46px pill=42..982 (91.8%) burger=true circles=5 pitch=35 overlap=0.146 circleL=625 circleT=179 introL=625 introT=261
+  vw= 768 h1L=  74 (9.64%) h1fs=45px pill=74..694 (80.73%) burger=true circles=5 pitch=46 overlap=0.132 circleL=74 circleT=398
+  vw= 390 h1L=  24 (6.15%) h1fs=36px pill=- burger=true circles=5 pitch=54 overlap=0.129 circleL=24 circleT=492
+

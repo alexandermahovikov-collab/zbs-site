@@ -35,7 +35,26 @@
   border-radius: var(--r-pill);
   box-shadow: var(--shadow-header);
   padding: 10px 12px 10px 24px;
-  width: min(calc(100% - 40px), 1240px);
+  /* UX-FIX (round 12, customer report #1): the pill was capped at 1240px
+     like `.container` was, so on a wide monitor it floated as a short bar
+     in the middle of the screen while the original's spans the viewport.
+     Measured on the live original (same run as the `--gutter` table in
+     01-tokens.css) — the pill's own box:
+
+       viewport  1440        1680        1920        2000
+       pill      54..1386    63..1617    72..1848    75..1925
+       width     1332        1554        1776        1850
+       % of vw   92.5        92.5        92.5        92.5
+
+     i.e. the pill obeys the same 3.75%/92.5% rule as the content box,
+     which is why it is expressed as the same proportion rather than a
+     second, independently-drifting number.
+
+     `min()` keeps the phone floor: below 640px the 48px term wins
+     (24px each side, matching both the original's mobile gutters and
+     `--gutter`'s own floor); above it, 92.5% wins. The crossover is
+     exact — 0.075 x 640 = 48 — so there is no step at the boundary. */
+  width: min(calc(100% - 48px), 92.5%);
 }
 
 .header-logo {
@@ -212,15 +231,132 @@
    phone-text collapse into its own, much narrower threshold means it
    only disappears once logo+phone+burger alone are tight — which in
    practice is true real mobile widths, not 768/1024. */
-@container (max-width: 900px) {
-  .header-nav, .lang-switch, .header-cta { display: none; }
+/* UX-FIX (round 12, customer report #3 "бургер появляется не в том
+   месте") — two separate defects, one of placement and one of timing.
+
+   (a) PLACEMENT — the reported one.
+
+   Root cause: `.header-pill` is a flex row and `.header-nav` was the
+   only child with `flex: 1 1 auto`. While the nav is visible it absorbs
+   all free space and everything after it is pushed to the pill's right
+   edge, which is correct. But this very rule sets `.header-nav` to
+   `display: none` — removing the one growing item — so the survivors
+   (logo, phone, burger) are all `flex: 0 0 auto` and simply pack against
+   the left edge with the pill's 28px gap. The burger was therefore
+   stranded mid-pill exactly in the range where it is the primary control.
+
+   Measured before (homepage, Chromium, `.header-burger` box vs. the
+   pill's right edge):
+
+     viewport   pill        burger      gap to pill's right edge
+     900        20..880     425..469    411px
+     768        20..748     425..469    279px
+     600        20..580     425..469    111px
+
+   — note the burger box is literally identical at all three widths: it
+   was not tracking the pill at all.
+
+   The live original groups phone + burger at the right end (768px:
+   pill 74..694, phone 438..616, burger 632..688 — 6px from the pill's
+   inner right edge), so the free space is given to `.header-phone`
+   rather than to the burger alone. That reproduces the original's
+   grouping and puts the burger flush right in one move; `margin-left`
+   on the burger instead would have left the phone orphaned next to the
+   logo. After: burger sits 12px from the pill's right edge at every
+   width, which is the pill's own `padding-right` — flush by
+   construction, not by a hand-tuned offset.
+
+   (b) TIMING — found while reproducing (a), and the reason the stage-1
+   threshold below moved 900px -> 1199px.
+
+   §6.8's rule is "collapse once something truly doesn't fit". It wasn't
+   being honoured: `.header-nav` is `flex: 1 1 auto; min-width: 0`, so
+   instead of forcing a collapse it silently shrank below its content
+   width, and the nav links — `white-space: nowrap`, so they do not
+   shrink — spilled straight out of the nav box and printed ON TOP of
+   the phone number. Measured (homepage, Chromium, gap between the last
+   nav item's right edge and `.header-phone`'s left edge):
+
+     viewport   1240   1220   1200   1190   1160   1080   1024    960
+     gap (px)   +42.7  +24.2   +5.7   -3.5  -31.3  -105   -157   -216
+
+   i.e. real text-on-text overlap from 1190px down to the old 900px
+   collapse — a ~290px band covering common laptop widths, wrong in the
+   build the customer is looking at now and NOT introduced here (the
+   pre-change build overlapped from 1120px; it is measured on both in
+   docs/review_evidence/fix_width/). Making the pill fluid for report #1
+   widened that existing band by ~40px, which is what surfaced it.
+
+   1199px is not a guess and not a round number chosen for looks — it is
+   where the live original itself switches, verified by bisection:
+   burger absent at 1200px, present at 1199px (and the original's pill
+   goes from fluid 1110px at 1200 to a fixed 940px at 1199). Our own
+   measured overflow point is 1190px, so 1199 also clears it with 9px to
+   spare. Two independent lines of evidence landing on the same value.
+
+   Consequently the collapse is now the original's own three-stage one,
+   rather than nav+lang+cta all vanishing together:
+
+     >=1200      logo | nav lang cta phone      (full)
+     901-1199    logo | phone cta burger        (original: 1180px shows
+                                                 exactly these four)
+     461-900     logo | phone burger            (original at 900/768: same)
+     <=460       logo | phone-icon burger       (V13's stage, untouched)
+
+   The CTA staying visible through stage 2 is deliberate and matches the
+   original (measured at 1180px: cta 871..993, burger 1003..1049) — it
+   also keeps the primary conversion button on screen across the whole
+   laptop range instead of burying it in the menu. Fit check at the
+   tightest point (1199px, pill 1109px): logo 156 + phone 169 + cta 141
+   + burger 44 + 3 gaps 84 + padding 36 = 630px, i.e. 479px of slack.
+
+   V13's phone-text stage (460px) is untouched and still splits from
+   this one, which was V13's whole point. */
+@container (max-width: 1199px) {
+  .header-nav, .lang-switch { display: none; }
   .header-burger { display: flex; }
+  .header-phone { margin-left: auto; }
 }
-@container (max-width: 460px) {
+@container (max-width: 900px) {
+  .header-cta { display: none; }
+}
+/* UX-FIX (round 12), stages 3-5. These thresholds were 460px and 360px
+   and were simply too low — the pill overflowed its own rounded edge
+   (burger hanging outside the white shape) in two bands that the review
+   cycle happened to step over: it sampled 390px and 768px, and both sit
+   in the healthy gaps between them. Measured on the PRE-CHANGE build,
+   so this is a latent defect being closed, not one introduced here:
+   broken at 461/480/500 and at 320/375/380.
+
+   Derived rather than guessed. Each stage has a fixed intrinsic width
+   (measured: sum of visible children + gaps + padding), and the
+   available width below 640px is `viewport - 48`:
+
+     stage                                   needs   so requires vw >=
+     phone text on,  gap 28, pad 24/12       461px         509px
+     phone text off, gap 28, pad 24/12       342px         390px
+     phone text off, gap 10, pad 16/12       298px         346px
+     ...plus 30px logo                       265px         313px
+
+   Each threshold below is set at or just above the width where the NEXT
+   stage down becomes necessary, giving a few px of slack: 520 > 509,
+   400 > 390, 360 > 346. The last stage adds the logo step so a 320px
+   viewport (iPhone SE 1st gen — the width BUILD_SPEC §6.8 names
+   explicitly) fits with 7px to spare instead of hanging 26px out.
+
+   R5-21 raised `.header-logo img` to 38px on the strength of a live
+   measurement at 1376px; that is untouched. This overrides it only
+   inside the ≤360px container stage, which is the stage §6.8 already
+   reserves for tightening rather than hiding — and the only remaining
+   alternative there was to drop the phone icon, which V13 ruled out. */
+@container (max-width: 520px) {
   .header-phone .phone-text { display: none; }
 }
-@container (max-width: 360px) {
+@container (max-width: 400px) {
   .header-pill { gap: 10px; padding-left: 16px; }
+}
+@container (max-width: 360px) {
+  .header-logo img { height: 30px; }
 }
 
 .mobile-menu {

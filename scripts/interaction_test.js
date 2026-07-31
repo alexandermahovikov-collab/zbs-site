@@ -7,7 +7,11 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const BASE = 'http://localhost:8123';
+// BASE_URL override (round 12): the default port is often already taken by a
+// server someone is actively looking at, and this script must never be the
+// reason that one gets restarted or bound over. Same override as
+// scripts/serve.js's PORT and full_matrix.sh's PORT.
+const BASE = (process.env.BASE_URL || 'http://localhost:8123').replace(/\/$/, '');
 
 let failures = 0;
 function check(label, cond) {

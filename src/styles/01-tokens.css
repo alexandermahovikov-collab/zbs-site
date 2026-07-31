@@ -199,8 +199,44 @@
   --shadow-button: 0 8px 24px rgba(59, 142, 235, .35);
 
   /* Layout */
-  --container: 1240px;
-  --gutter: 52px;
+  /* UX-FIX (round 12, customer report #1 "сайт не занимает всю ширину
+     экрана"): the old pair was `--container: 1240px` + `--gutter: 52px`,
+     i.e. a hard 1240px ceiling. Past ~1344px the layout stopped growing
+     and the surplus turned into empty margins — 432px of dead space per
+     side at 2000px, 712px at 2560px. STYLE_REFERENCE.md called 1240px a
+     "стартовое значение", and its own truth hierarchy puts the live site
+     above starting values, so it was measured rather than guessed.
+
+     Measured on https://zbs.kz/information (Playwright, Chromium, h1's
+     left edge; scripts/ux_measure_orig.js reproduces this):
+
+       viewport   1440  1680  1920  2000  2560  3200  3840
+       h1 left      54    63    72    75    96   120   144
+       % of vw    3.75  3.75  3.75  3.75  3.75  3.75  3.75
+
+     Exactly 3.75% at every width — the original's Tilda artboard is a
+     percentage layout with no max-width at all, so the content box is a
+     constant 92.5% of the viewport. Note what does NOT scale: the h1
+     stays 46px/55px from 1440 all the way to 3840. So the rule is
+     "fluid box, fixed type", not "zoom the whole page".
+
+     Deliberately NO upper cap, because the original demonstrably has
+     none: the ratio was checked out to 3840px (4K) and held to the
+     pixel. A cap would reintroduce exactly the empty-margin complaint
+     at whatever width we chose. Long-form text is protected
+     independently of layout width and always was — `.section-head`
+     (720px), `.u-mw-900` (the policy/legal body), `.cta-inline p`
+     (56ch), `.service-card-desc` (32ch) — so removing the ceiling
+     cannot produce unreadable full-width paragraphs.
+
+     The 24px floor matters below 640px: 3.75% of a 390px phone is
+     14.6px, too tight to read against the screen edge. `max()` crosses
+     over at exactly 640px (0.075 x 640 = 48 = 2 x 24), which is also
+     where the live original switches to its own fixed 24px mobile
+     gutters — the floor lands on the original's real breakpoint rather
+     than an invented one. */
+  --container: none;
+  --gutter: max(24px, 3.75%);
   --gutter-mobile: 20px;
   --section-y: 96px;
   --section-y-mobile: 56px;
@@ -262,7 +298,13 @@
     --fs-h3: 21px;
     --fs-stat: 56px;
     --section-y: 64px;
-    --gutter: 24px;
+    /* UX-FIX (round 12): `--gutter: 24px` used to be pinned here. It is
+       now dropped so the `max(24px, 3.75%)` base rule stays in force
+       through this range — it already floors at 24px below 640px, which
+       is where 3.75% would otherwise dip under 24px, so the floor this
+       line used to provide is preserved exactly while 641-900px gets
+       the original's proportional gutter (24 -> 33.75px) instead of a
+       flat 24px. The ≤480 override below still wins for phones. */
     --header-clearance: 84px;
     /* n6: css_passport.json "tablet" (768px) breakpoint for inner
        pages measures 45px/54px — close enough to the desktop pair
