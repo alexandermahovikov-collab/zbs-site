@@ -122,7 +122,27 @@ function build(opts) {
   const dist = (opts && opts.outDir) || DIST;
   const emitCsp = !opts || opts.emitCsp !== false;
   const label = (opts && opts.label) || path.basename(dist);
-  console.log(`== zbs-site build (${label}, CSP meta: ${emitCsp ? 'on' : 'OFF'}) ==`);
+  /* NOINDEX mode (`NOINDEX=1 node build.js`) — for publishing a private
+     demo to GitHub Pages that colleagues can open by link but search
+     engines will not list.
+
+     Why the meta tag and NOT `robots.txt: Disallow: /`, which is the
+     usual first instinct: Disallow blocks the *fetch*, so a crawler
+     never reads the page and therefore never sees a noindex
+     instruction. Google's documented behaviour is that a disallowed
+     URL can still be listed (URL only, no snippet) when it is linked
+     from anywhere else — precisely the failure mode being avoided
+     here. `noindex` requires the crawler to be ALLOWED in so it can
+     read the directive and then drop the page. So: robots.txt stays
+     permissive, every page carries noindex+nofollow, and the sitemap
+     reference is dropped (nothing left worth advertising).
+
+     Expect Lighthouse SEO to fall from 100 to ~70-90 in this mode —
+     it correctly reports "page is blocked from indexing". That is the
+     mode working, not a regression. Build the public version later
+     with a plain `node build.js`. */
+  const noindex = !!(opts && opts.noindex);
+  console.log(`== zbs-site build (${label}, CSP meta: ${emitCsp ? 'on' : 'OFF'}, indexing: ${noindex ? 'BLOCKED (noindex)' : 'allowed'}) ==`);
   rmrf(dist);
   fs.mkdirSync(dist, { recursive: true });
 
@@ -168,7 +188,8 @@ function build(opts) {
         bodyHtml: body,
         jsonLd,
         cssContent: cssMin,
-        emitCsp
+        emitCsp,
+        noindex
       });
       const dir = urlDir(lang, pageKey);
       const outPath = path.join(dist, dir.replace(/^\//, ''), 'index.html');
@@ -216,7 +237,7 @@ function build(opts) {
   console.log('Wrote sitemap.xml');
 
   // --- robots.txt ---
-  writeFile(path.join(dist, 'robots.txt'), buildRobots());
+  writeFile(path.join(dist, 'robots.txt'), buildRobots(noindex));
   console.log('Wrote robots.txt');
 
   // --- site.webmanifest ---
@@ -352,8 +373,16 @@ function buildSitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
 }
 
-function buildRobots() {
+function buildRobots(noindex) {
   const { SITE_BASE } = require('./src/templates/util');
+  if (noindex) {
+    /* Deliberately still `Allow: /` — see the NOINDEX comment in build().
+       A crawler has to be let in to read the per-page noindex directive;
+       Disallow would block the read and leave the URL eligible for a
+       bare listing. The Sitemap line is dropped: there is nothing to
+       advertise when every page is marked noindex. */
+    return `User-agent: *\nAllow: /\n`;
+  }
   return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_BASE}/sitemap.xml\n`;
 }
 
@@ -578,5 +607,13 @@ ${bodyHtml}
 </html>`;
 }
 
-build({ outDir: DIST, emitCsp: true, label: 'dist' });
-build({ outDir: DIST_OFFLINE, emitCsp: false, label: 'dist-offline' });
+/* `NOINDEX=1 node build.js` marks every page noindex,nofollow — used for
+   the private GitHub Pages demo. Applies to both artifacts so the zip and
+   the hosted copy can never disagree about it. */
+const NOINDEX = process.env.NOINDEX === '1' || process.env.NOINDEX === 'true';
+build({ outDir: DIST, emitCsp: true, label: 'dist', noindex: NOINDEX });
+build({ outDir: DIST_OFFLINE, emitCsp: false, label: 'dist-offline', noindex: NOINDEX });
+if (NOINDEX) {
+  console.log('\n!! NOINDEX BUILD: every page carries <meta name="robots" content="noindex, nofollow">.');
+  console.log('   Rebuild with a plain `node build.js` before any public launch.');
+}
