@@ -1,17 +1,23 @@
 {
   "name": "zbs-site",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
-  "description": "Zerde Business Solutions (zbs.kz) — static site build",
+  "type": "module",
+  "description": "Zerde Business Solutions — production site (Astro, static)",
   "scripts": {
-    "build": "node build.js",
-    "passport": "node scripts/passport.js",
-    "scrape": "node scripts/scrape_content.js"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:scroll": "node tests/scroll/run.mjs",
+    "test:behaviour": "node tests/behaviour/run.mjs",
+    "test:compare": "node tests/compare/run.mjs",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.0"
   },
   "devDependencies": {
-    "gifsicle": "^7.0.1",
-    "playwright": "^1.61.1",
-    "sharp": "^0.35.3",
-    "wawoff2": "^2.0.1"
+    "playwright": "^1.65.2",
+    "sharp": "^0.34.0"
   }
 }

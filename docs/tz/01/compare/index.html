@@ -1,0 +1,80 @@
+<!doctype html><meta charset=utf-8><title>TZ-01 visual comparison</title>
+<style>body{font:14px system-ui,sans-serif;margin:24px;background:#f4f4f4}table{border-collapse:collapse;background:#fff}td,th{border:1px solid #ccc;padding:4px 8px;text-align:right}
+td:first-child{text-align:left}.bad{color:#c00}figure{margin:0 0 28px;background:#fff;padding:8px}img{max-width:100%;display:block}</style>
+<h1>Site vs prototype reference — side by side</h1>
+<p>Generated 2026-12-10T16:40:42.066Z. Score = % of pixels whose colour differs by more than 40 in any channel.
+<b>full</b>: the page as seen. <b>dom</b>: the same frame captured again with every &lt;canvas&gt; hidden — text, layout and images only
+(the effects run on a frozen, pumped clock with a seeded Math.random on both sides, so they are deterministic as long as both sides
+call them identically; a difference only in full points at an effect). Pairs are sorted by max(dom, full/2), worst first (worst 30 of 323 shown).</p>
+<table><tr><th>page</th><th>viewport</th><th>doc height site / ref</th><th>shots</th><th>worst dom %</th><th>worst full %</th><th>mean dom %</th><th>site errors</th></tr>
+<tr><td>home</td><td>1440×900</td><td>7821 / 7821</td><td>21</td><td>1.72</td><td>2.16</td><td>0.21</td><td class=>0</td></tr>
+<tr><td>home</td><td>1024×768</td><td>6831 / 6831</td><td>20</td><td>0.52</td><td>1.69</td><td>0.10</td><td class=>0</td></tr>
+<tr><td>home</td><td>390×844</td><td>8736 / 8736</td><td>17</td><td>1.13</td><td>3.80</td><td>0.18</td><td class=>0</td></tr>
+<tr><td>storage</td><td>1440×900</td><td>2965 / 2965</td><td>5</td><td>0.01</td><td>0.01</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>storage</td><td>1024×768</td><td>2656 / 2656</td><td>5</td><td>0.13</td><td>0.13</td><td>0.05</td><td class=>0</td></tr>
+<tr><td>storage</td><td>390×844</td><td>3506 / 3506</td><td>6</td><td>0.13</td><td>0.13</td><td>0.07</td><td class=>0</td></tr>
+<tr><td>personal-data</td><td>1440×900</td><td>2965 / 2965</td><td>5</td><td>0.01</td><td>0.04</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>personal-data</td><td>1024×768</td><td>2656 / 2656</td><td>5</td><td>0.03</td><td>0.04</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>personal-data</td><td>390×844</td><td>3494 / 3494</td><td>6</td><td>0.06</td><td>0.07</td><td>0.06</td><td class=>0</td></tr>
+<tr><td>payment-security</td><td>1440×900</td><td>2965 / 2965</td><td>5</td><td>0.01</td><td>0.01</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>payment-security</td><td>1024×768</td><td>2656 / 2656</td><td>5</td><td>0.03</td><td>0.03</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>payment-security</td><td>390×844</td><td>3478 / 3478</td><td>6</td><td>0.06</td><td>0.06</td><td>0.06</td><td class=>0</td></tr>
+<tr><td>information-security</td><td>1440×900</td><td>3002 / 3002</td><td>5</td><td>0.07</td><td>0.16</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>information-security</td><td>1024×768</td><td>2696 / 2696</td><td>5</td><td>0.03</td><td>0.89</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>information-security</td><td>390×844</td><td>3643 / 3643</td><td>6</td><td>0.06</td><td>0.06</td><td>0.06</td><td class=>0</td></tr>
+<tr><td>servers</td><td>1440×900</td><td>2871 / 2871</td><td>4</td><td>0.01</td><td>1.74</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>servers</td><td>1024×768</td><td>2650 / 2650</td><td>5</td><td>0.03</td><td>3.08</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>servers</td><td>390×844</td><td>3493 / 3493</td><td>6</td><td>0.16</td><td>0.97</td><td>0.08</td><td class=>0</td></tr>
+<tr><td>telecom</td><td>1440×900</td><td>2935 / 2935</td><td>5</td><td>0.01</td><td>0.03</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>telecom</td><td>1024×768</td><td>2640 / 2640</td><td>5</td><td>0.03</td><td>4.81</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>telecom</td><td>390×844</td><td>3450 / 3450</td><td>6</td><td>0.20</td><td>0.70</td><td>0.08</td><td class=>0</td></tr>
+<tr><td>virtualization</td><td>1440×900</td><td>2900 / 2900</td><td>4</td><td>0.01</td><td>0.04</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>virtualization</td><td>1024×768</td><td>2609 / 2609</td><td>5</td><td>0.03</td><td>0.03</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>virtualization</td><td>390×844</td><td>3464 / 3464</td><td>6</td><td>0.13</td><td>0.12</td><td>0.07</td><td class=>0</td></tr>
+<tr><td>datacenter</td><td>1440×900</td><td>2900 / 2900</td><td>4</td><td>0.01</td><td>0.02</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>datacenter</td><td>1024×768</td><td>2609 / 2609</td><td>5</td><td>0.11</td><td>0.13</td><td>0.04</td><td class=>0</td></tr>
+<tr><td>datacenter</td><td>390×844</td><td>3410 / 3410</td><td>6</td><td>0.06</td><td>0.69</td><td>0.06</td><td class=>0</td></tr>
+<tr><td>support</td><td>1440×900</td><td>2814 / 2814</td><td>4</td><td>0.01</td><td>0.02</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>support</td><td>1024×768</td><td>2523 / 2523</td><td>5</td><td>0.03</td><td>0.04</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>support</td><td>390×844</td><td>3382 / 3382</td><td>5</td><td>0.06</td><td>0.06</td><td>0.06</td><td class=>0</td></tr>
+<tr><td>about</td><td>1440×900</td><td class=bad>102884 / 8830</td><td>17</td><td>65.70</td><td>65.70</td><td>10.65</td><td class=>0</td></tr>
+<tr><td>about</td><td>1024×768</td><td class=bad>103280 / 9109</td><td>21</td><td>62.05</td><td>62.04</td><td>10.08</td><td class=>0</td></tr>
+<tr><td>about</td><td>390×844</td><td class=bad>103641 / 7295</td><td>14</td><td>50.71</td><td>50.70</td><td>11.58</td><td class=>0</td></tr>
+<tr><td>partners</td><td>1440×900</td><td>3927 / 3927</td><td>6</td><td>0.01</td><td>0.01</td><td>0.01</td><td class=>0</td></tr>
+<tr><td>partners</td><td>1024×768</td><td>4158 / 4158</td><td>7</td><td>0.34</td><td>0.34</td><td>0.07</td><td class=>0</td></tr>
+<tr><td>partners</td><td>390×844</td><td>5423 / 5423</td><td>9</td><td>1.32</td><td>1.34</td><td>0.20</td><td class=>0</td></tr>
+<tr><td>contacts</td><td>1440×900</td><td>1452 / 1452</td><td>2</td><td>83.01</td><td>83.00</td><td>71.94</td><td class=>0</td></tr>
+<tr><td>contacts</td><td>1024×768</td><td>1426 / 1426</td><td>3</td><td>89.66</td><td>89.65</td><td>76.71</td><td class=>0</td></tr>
+<tr><td>contacts</td><td>390×844</td><td>2899 / 2899</td><td>5</td><td>0.06</td><td>0.06</td><td>0.06</td><td class=>0</td></tr>
+<tr><td>privacy</td><td>1440×900</td><td>7541 / 7541</td><td>11</td><td>0.01</td><td>0.01</td><td>0.02</td><td class=>0</td></tr>
+<tr><td>privacy</td><td>1024×768</td><td>7444 / 7444</td><td>13</td><td>0.03</td><td>0.03</td><td>0.03</td><td class=>0</td></tr>
+<tr><td>privacy</td><td>390×844</td><td>11488 / 11488</td><td>18</td><td>0.06</td><td>0.06</td><td>0.06</td><td class=>0</td></tr></table><h2>Pairs</h2><figure id="contacts_1024_02"><figcaption><b>contacts</b> 1024×768 · y=658 (end) · <b>dom 89.657%</b> · full 89.653% · rows 24–767</figcaption><a href="img/contacts_1024_02.jpg"><img loading="lazy" src="img/contacts_1024_02.jpg"></a></figure>
+<figure id="contacts_1024_01"><figcaption><b>contacts</b> 1024×768 · y=576 (0.75 vh) · <b>dom 84.358%</b> · full 84.354% · rows 24–767</figcaption><a href="img/contacts_1024_01.jpg"><img loading="lazy" src="img/contacts_1024_01.jpg"></a></figure>
+<figure id="contacts_1440_01"><figcaption><b>contacts</b> 1440×900 · y=552 (end) · <b>dom 83.007%</b> · full 83.002% · rows 24–899</figcaption><a href="img/contacts_1440_01.jpg"><img loading="lazy" src="img/contacts_1440_01.jpg"></a></figure>
+<figure id="about_1440_15"><figcaption><b>about</b> 1440×900 · y=7425 (8.25 vh) · <b>dom 65.702%</b> · full 65.698% · rows 24–899</figcaption><a href="img/about_1440_15.jpg"><img loading="lazy" src="img/about_1440_15.jpg"></a></figure>
+<figure id="about_1024_19"><figcaption><b>about</b> 1024×768 · y=8064 (10.50 vh) · <b>dom 62.048%</b> · full 62.04% · rows 24–767</figcaption><a href="img/about_1024_19.jpg"><img loading="lazy" src="img/about_1024_19.jpg"></a></figure>
+<figure id="about_1440_16"><figcaption><b>about</b> 1440×900 · y=7930 (end) · <b>dom 61.924%</b> · full 61.922% · rows 24–899</figcaption><a href="img/about_1440_16.jpg"><img loading="lazy" src="img/about_1440_16.jpg"></a></figure>
+<figure id="contacts_1440_00"><figcaption><b>contacts</b> 1440×900 · y=0 (top) · <b>dom 60.867%</b> · full 60.869% · rows 24–899</figcaption><a href="img/contacts_1440_00.jpg"><img loading="lazy" src="img/contacts_1440_00.jpg"></a></figure>
+<figure id="contacts_1024_00"><figcaption><b>contacts</b> 1024×768 · y=0 (top) · <b>dom 56.122%</b> · full 56.126% · rows 24–767</figcaption><a href="img/contacts_1024_00.jpg"><img loading="lazy" src="img/contacts_1024_00.jpg"></a></figure>
+<figure id="about_390_11"><figcaption><b>about</b> 390×844 · y=5697 (6.75 vh) · <b>dom 50.711%</b> · full 50.703% · rows 24–843</figcaption><a href="img/about_390_11.jpg"><img loading="lazy" src="img/about_390_11.jpg"></a></figure>
+<figure id="about_1024_20"><figcaption><b>about</b> 1024×768 · y=8341 (end) · <b>dom 46.837%</b> · full 46.837% · rows 24–767</figcaption><a href="img/about_1024_20.jpg"><img loading="lazy" src="img/about_1024_20.jpg"></a></figure>
+<figure id="about_1024_18"><figcaption><b>about</b> 1024×768 · y=7488 (9.75 vh) · <b>dom 46.654%</b> · full 46.692% · rows 24–767</figcaption><a href="img/about_1024_18.jpg"><img loading="lazy" src="img/about_1024_18.jpg"></a></figure>
+<figure id="about_390_10"><figcaption><b>about</b> 390×844 · y=5064 (6.00 vh) · <b>dom 42.926%</b> · full 42.959% · rows 24–843</figcaption><a href="img/about_390_10.jpg"><img loading="lazy" src="img/about_390_10.jpg"></a></figure>
+<figure id="about_1440_14"><figcaption><b>about</b> 1440×900 · y=6750 (7.50 vh) · <b>dom 40.578%</b> · full 40.792% · rows 24–899</figcaption><a href="img/about_1440_14.jpg"><img loading="lazy" src="img/about_1440_14.jpg"></a></figure>
+<figure id="about_1024_17"><figcaption><b>about</b> 1024×768 · y=6912 (9.00 vh) · <b>dom 33.736%</b> · full 34% · rows 24–767</figcaption><a href="img/about_1024_17.jpg"><img loading="lazy" src="img/about_1024_17.jpg"></a></figure>
+<figure id="about_390_08"><figcaption><b>about</b> 390×844 · y=4176 (certificates viewer) · hot spot · <b>dom 17.52%</b> · full 17.513% · rows 24–831</figcaption><a href="img/about_390_08.jpg"><img loading="lazy" src="img/about_390_08.jpg"></a></figure>
+<figure id="about_390_09"><figcaption><b>about</b> 390×844 · y=4431 (5.25 vh) · <b>dom 16.928%</b> · full 16.919% · rows 24–843</figcaption><a href="img/about_390_09.jpg"><img loading="lazy" src="img/about_390_09.jpg"></a></figure>
+<figure id="about_390_13"><figcaption><b>about</b> 390×844 · y=6451 (end) · <b>dom 12.629%</b> · full 12.629% · rows 24–843</figcaption><a href="img/about_390_13.jpg"><img loading="lazy" src="img/about_390_13.jpg"></a></figure>
+<figure id="about_390_12"><figcaption><b>about</b> 390×844 · y=6330 (7.50 vh) · <b>dom 11.708%</b> · full 11.708% · rows 24–843</figcaption><a href="img/about_390_12.jpg"><img loading="lazy" src="img/about_390_12.jpg"></a></figure>
+<figure id="about_1024_16"><figcaption><b>about</b> 1024×768 · y=6424 (certificates viewer) · hot spot · <b>dom 9.577%</b> · full 9.615% · rows 24–767</figcaption><a href="img/about_1024_16.jpg"><img loading="lazy" src="img/about_1024_16.jpg"></a></figure>
+<figure id="about_1024_15"><figcaption><b>about</b> 1024×768 · y=6336 (8.25 vh) · <b>dom 9.005%</b> · full 9.035% · rows 24–767</figcaption><a href="img/about_1024_15.jpg"><img loading="lazy" src="img/about_1024_15.jpg"></a></figure>
+<figure id="about_390_07"><figcaption><b>about</b> 390×844 · y=3798 (4.50 vh) · <b>dom 8.525%</b> · full 8.525% · rows 24–843</figcaption><a href="img/about_390_07.jpg"><img loading="lazy" src="img/about_390_07.jpg"></a></figure>
+<figure id="about_1440_13"><figcaption><b>about</b> 1440×900 · y=6070 (certificates viewer) · hot spot · <b>dom 8.262%</b> · full 8.236% · rows 24–899</figcaption><a href="img/about_1440_13.jpg"><img loading="lazy" src="img/about_1440_13.jpg"></a></figure>
+<figure id="about_1440_12"><figcaption><b>about</b> 1440×900 · y=5400 (6.00 vh) · <b>dom 2.477%</b> · full 2.492% · rows 24–899</figcaption><a href="img/about_1440_12.jpg"><img loading="lazy" src="img/about_1440_12.jpg"></a></figure>
+<figure id="telecom_1024_00"><figcaption><b>telecom</b> 1024×768 · y=0 (top) · <b>dom 0.025%</b> · full 4.81% · rows 24–34</figcaption><a href="img/telecom_1024_00.jpg"><img loading="lazy" src="img/telecom_1024_00.jpg"></a></figure>
+<figure id="home_390_07"><figcaption><b>home</b> 390×844 · y=3165 (3.75 vh) · <b>dom 0.06%</b> · full 3.804% · rows 24–34</figcaption><a href="img/home_390_07.jpg"><img loading="lazy" src="img/home_390_07.jpg"></a></figure>
+<figure id="home_1440_01"><figcaption><b>home</b> 1440×900 · y=675 (0.75 vh) · <b>dom 1.72%</b> · full 2.156% · rows 24–494</figcaption><a href="img/home_1440_01.jpg"><img loading="lazy" src="img/home_1440_01.jpg"></a></figure>
+<figure id="servers_1024_00"><figcaption><b>servers</b> 1024×768 · y=0 (top) · <b>dom 0.025%</b> · full 3.085% · rows 24–34</figcaption><a href="img/servers_1024_00.jpg"><img loading="lazy" src="img/servers_1024_00.jpg"></a></figure>
+<figure id="about_1024_10"><figcaption><b>about</b> 1024×768 · y=3456 (4.50 vh) · <b>dom 1.491%</b> · full 1.487% · rows 24–724</figcaption><a href="img/about_1024_10.jpg"><img loading="lazy" src="img/about_1024_10.jpg"></a></figure>
+<figure id="home_1440_00"><figcaption><b>home</b> 1440×900 · y=0 (top) · <b>dom 1.336%</b> · full 1.335% · rows 24–841</figcaption><a href="img/home_1440_00.jpg"><img loading="lazy" src="img/home_1440_00.jpg"></a></figure>
+<figure id="partners_390_00"><figcaption><b>partners</b> 390×844 · y=0 (partners filter) · hot spot · <b>dom 1.322%</b> · full 1.337% · rows 24–421</figcaption><a href="img/partners_390_00.jpg"><img loading="lazy" src="img/partners_390_00.jpg"></a></figure>

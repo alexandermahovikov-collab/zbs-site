@@ -1,0 +1,10 @@
+/* Production additions on top of the prototype's site.css (loaded after it). */
+
+/* Language switcher (TZ-01 invariant 6): KZ and EN are visible but inactive. Dimmed, default cursor, and none of
+   the hover/press feedback of the active control, so they never look clickable. */
+.lang button[aria-disabled="true"]{opacity:.45;cursor:default}
+.lang button[aria-disabled="true"]:hover,
+.lang button[aria-disabled="true"]:active{color:var(--ink);scale:1}
+
+/* 404 page: the message and its two buttons on one centred axis (the prototype's .actions are centred). */
+.sec--404 .doc{text-align:center}

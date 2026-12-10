@@ -1,0 +1,90 @@
+---
+import '../styles/site.css';
+import '../styles/additions.css';
+// The clients grid CSS (prototype: Main and about only) is linked just on the pages that pass `clients`
+import clientsCss from '../styles/clients.css?url';
+// The certificates viewer CSS (prototype: a second style block of the about page, after the clients CSS)
+import certsCss from '../styles/certs.css?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { u, canonical, absolute } from '../lib/url';
+import { organization, ORG_NAME } from '../data/org';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;          // the page's URL path, e.g. "/about/"
+  current?: string;      // the nav item to mark as the current page
+  pw?: string;           // extra class on the page wrapper
+  exts?: string[];       // page-logic extensions from the prototype: clients, about, partners
+  crumb?: string;        // the page's name in the breadcrumb trail (inner pages; default: the title before " | ")
+  clients?: boolean;     // the page carries the clients grid (Main, about)
+  certs?: boolean;       // the page carries the certificates viewer (about)
+  noCta?: boolean;       // the page has no «Обсудим вашу задачу» form: the header button leads to the contacts page's
+}
+const { title, description, path, current, pw = '', exts = [], crumb, clients = false, certs = false, noCta = false } = Astro.props;
+const url = canonical(path);
+const ogImage = absolute('/og/zbs.png');
+// JSON-LD: the Organization on every page; a BreadcrumbList (Главная → page) on inner pages
+const graph: object[] = [organization];
+if (path !== '/' && path !== '/404/') {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: canonical('/') },
+      { '@type': 'ListItem', position: 2, name: crumb ?? title.split(' | ')[0], item: url },
+    ],
+  });
+}
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+// The github.io copy is a preview: kept out of search engines so it never competes with zbs.kz (NOINDEX=0 lifts it)
+const noindex = import.meta.env.PUBLIC_NOINDEX !== '0' || path === '/404/';
+---
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+{path !== '/404/' && <link rel="canonical" href={url}>}
+{noindex && <meta name="robots" content="noindex, nofollow">}
+<meta name="theme-color" content="#0A4677">
+<link rel="icon" href={u('/favicon.svg')} type="image/svg+xml">
+<link rel="apple-touch-icon" href={u('/apple-touch-icon.png')}>
+<link rel="preload" href={u('/assets/fonts/alegreya-sans-400.woff2')} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={u('/assets/fonts/alegreya-sans-500.woff2')} as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content={ORG_NAME}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zerde Business Solutions. Инфраструктура и защита данных">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<script type="application/ld+json" is:inline set:html={jsonld} />
+<slot name="head" />
+</head>
+<body data-exts={exts.join(' ')}>
+{/* after site.css, as in the prototype (Astro puts its bundled CSS last in <head>, so this link sits in <body>) */}
+{clients && <link rel="stylesheet" href={clientsCss}>}
+{certs && <link rel="stylesheet" href={certsCss}>}
+<div class={('pw ' + pw).trim()} style="width: 100%;">
+<Header current={current} cta={noCta ? u('/contacts/') + '#cta' : undefined} />
+<div class="scrim" aria-hidden="true"></div>
+<slot name="ground" />
+<main id="top" class="page-main">
+<slot />
+</main>
+<Footer />
+</div>
+<script src="../scripts/main.js"></script>
+</body>
+</html>

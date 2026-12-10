@@ -1,0 +1,33 @@
+/* ---- «Нам доверяют»: the plain grid (20.11) ---- */
+.vctx-top{height:150px;min-height:0;padding:0}
+.vctx-bot{max-height:330px;min-height:0;overflow:hidden}
+.cg{display:grid;margin:0;padding:0;list-style:none}
+.cg > li{display:flex;align-items:center;justify-content:center;min-width:0}
+.cg img{display:block;width:auto;height:auto;max-height:50px;max-width:min(170px,70%);object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+/* the logos are drawn for white tiles: multiplied onto the ground, their white drops out (as in the marquee) */
+.cg--blend{mix-blend-mode:multiply}
+/* 5 across */
+.cg--plain{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cg--plain > li{height:108px}
+/* the sector filter (after avec-paris.com's client logos): a row of text buttons over the grid. A chosen sector keeps
+   its logos in colour; the others turn black-and-white and step back */
+.cl-h{margin-bottom:28px}
+.cf{display:flex;flex-wrap:nowrap;column-gap:36px;margin:0 0 28px}
+.cf__b{appearance:none;flex:none;border:0;background:none;padding:0;min-height:44px;cursor:pointer;font-weight:500;font-size:17px;line-height:1.3;letter-spacing:.005em;white-space:nowrap;color:var(--ink-2);transition:color .2s ease}
+.cf__b span{display:inline-block;transition:transform .16s ease-out}
+.cf__b[aria-pressed="true"]{color:var(--ink)}
+.cf__b:active span{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.cf__b:hover{color:var(--ink)}}
+.cg--plain img{transition:filter .32s ease,opacity .32s ease}
+.cg--plain[data-f="fin"] > li:not([data-s="fin"]) img,.cg--plain[data-f="gov"] > li:not([data-s="gov"]) img,.cg--plain[data-f="edu"] > li:not([data-s="edu"]) img,
+.cg--plain[data-f="ext"] > li:not([data-s="ext"]) img,.cg--plain[data-f="prv"] > li:not([data-s="prv"]) img{filter:grayscale(1);opacity:.42}
+@media (prefers-reduced-motion:reduce){.cg--plain img,.cf__b,.cf__b span{transition:none}}
+@media (max-width:759px){
+  .vctx-top{height:96px}
+  .cf{column-gap:24px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}
+  .cf::-webkit-scrollbar{display:none}
+  .cf__b{font-size:16px}
+  .cg--plain{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cg--plain > li{height:84px}
+  .cg img{max-height:36px;max-width:76%}
+}

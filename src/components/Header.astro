@@ -1,0 +1,36 @@
+---
+import { u } from "../lib/url";
+import { solutions, solutionPath } from "../data/solutions";
+interface Props {
+  current?: string;
+  cta?: string;   // where «Обсудить задачу» leads: the page's own form, or the contacts page on a page without one
+}
+const { current } = Astro.props;
+const cta = Astro.props.cta ?? '#cta';
+---
+<header class="nav">
+<div class="wrap">
+<a class="skip" href="#top">Перейти к содержанию</a>
+<a class="nav__logo" href={u("/")} aria-label="Zerde Business Solutions — на главную"><img src={u("/assets/logos/logo-zerde-business-solutions.svg")} alt="Zerde Business Solutions" width="131" height="34"></a>
+<nav class="nav__words" aria-label="Основное меню">
+<div class="nav__w"><button class="nav__a nav__sol" type="button" aria-expanded="false" aria-controls="flyout" aria-current={current === "solutions" ? "page" : undefined}><span class="nav__t" data-t="Решения">Решения</span></button></div>
+<div class="nav__w"><a class="nav__a" href={u("/partners/")} aria-current={current === "partners" ? "page" : undefined}><span class="nav__t" data-t="Партнёры">Партнёры</span></a></div>
+<div class="nav__w"><a class="nav__a" href={u("/about/")} aria-current={current === "about" ? "page" : undefined}><span class="nav__t" data-t="О нас">О нас</span></a></div>
+<div class="nav__w"><a class="nav__a" href={u("/contacts/")} aria-current={current === "contacts" ? "page" : undefined}><span class="nav__t" data-t="Контакты">Контакты</span></a></div>
+</nav>
+<div class="nav__end">
+<div class="lang" role="group" aria-label="Язык сайта"><button type="button" aria-pressed="true" data-t="RU">RU</button><button type="button" aria-pressed="false" aria-disabled="true" disabled title="Скоро" data-t="KZ">KZ</button><button type="button" aria-pressed="false" aria-disabled="true" disabled title="Скоро" data-t="EN">EN</button></div>
+<a class="btn btn--line btn--small" href={cta}>Обсудить задачу</a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Открыть меню"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path class="b1" d="M12.39 22h19.22" stroke="currentColor" stroke-width="1.88"/><path class="b2" d="M12.39 22h19.22" stroke="currentColor" stroke-width="1.88"/><path class="b3" d="M12.39 22h19.22" stroke="currentColor" stroke-width="1.88"/></svg></button>
+</div>
+</div>
+<div class="flyout" id="flyout"><div class="flyout__in"><div class="flyout__grid">{solutions.map((x, i) => <a href={u(solutionPath(x.slug))} style={`--i:${i}`}>{x.title}</a>)}</div></div></div>
+<div class="mnav" id="mnav"><div class="mnav__in"><div class="wrap mnav__grid">
+<nav class="mnav__g mnav__g--sol" aria-label="Решения"><span class="mnav__h" style="--i:1">Решения</span>{solutions.map((x, i) => <a href={u(solutionPath(x.slug))} style={`--i:${i + 2}`}>{x.title}</a>)}</nav>
+<nav class="mnav__g mnav__g--co" aria-label="Компания"><span class="mnav__h" style="--i:11">Компания</span><a href={u("/partners/")} style="--i:12" aria-current={current === "partners" ? "page" : undefined}>Партнёры</a><a href={u("/about/")} style="--i:13" aria-current={current === "about" ? "page" : undefined}>О нас</a><a href={u("/contacts/")} style="--i:14" aria-current={current === "contacts" ? "page" : undefined}>Контакты</a></nav>
+<div class="mnav__g mnav__g--ct"><span class="mnav__h" style="--i:15">Связаться</span><a href="tel:+77273132720" style="--i:16">+7 (727) 313-27-20</a><a href="mailto:info@zbs.kz" style="--i:17">info@zbs.kz</a>
+<div class="mnav__end" style="--i:18"><a class="btn btn--line btn--small" href={cta}>Обсудить задачу</a></div>
+</div>
+</div></div></div>
+</header>
+
