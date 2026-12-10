@@ -1,0 +1,51 @@
+---
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { u, canonical } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;          // the page's URL path, e.g. "/about/"
+  current?: string;      // the nav item to mark as the current page
+  pw?: string;           // extra class on the page wrapper
+  exts?: string[];       // page-logic extensions from the prototype: clients, about, partners
+}
+const { title, description, path, current, pw = '', exts = [] } = Astro.props;
+// The github.io copy is a preview: kept out of search engines so it never competes with zbs.kz (NOINDEX=0 lifts it)
+const noindex = import.meta.env.PUBLIC_NOINDEX !== '0';
+---
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical(path)}>
+{noindex && <meta name="robots" content="noindex, nofollow">}
+<meta name="theme-color" content="#0A4677">
+<link rel="icon" href={u('/favicon.svg')} type="image/svg+xml">
+<link rel="preload" href={u('/assets/fonts/alegreya-sans-400.woff2')} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={u('/assets/fonts/alegreya-sans-500.woff2')} as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Zerde Business Solutions">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical(path)}>
+<slot name="head" />
+</head>
+<body data-exts={exts.join(' ')}>
+<div class={('pw ' + pw).trim()} style="width: 100%;">
+<Header current={current} />
+<div class="scrim" aria-hidden="true"></div>
+<main id="top" class="page-main">
+<slot />
+</main>
+<Footer />
+</div>
+<script src="../scripts/main.js"></script>
+</body>
+</html>

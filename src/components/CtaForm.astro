@@ -1,0 +1,56 @@
+---
+import { u } from "../lib/url";
+interface Props { id: string }
+const p = Astro.props.id;
+---
+<section class="sec cta dark" id="cta" aria-labelledby="cta-h"><canvas class="glow" data-glow="dark" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="wrap">
+<div class="cta__col">
+<h2 class="h2" id="cta-h" data-in="">Обсудим вашу задачу</h2>
+<div class="stage" data-stage="" data-state="form">
+<form class="form" data-form="" action="mailto:info@zbs.kz" method="post" enctype="text/plain" novalidate="">
+<div class="field field--wide" data-in="">
+<label class="sr" for={`${p}-task`}>Задача</label>
+<div class="field__box"><textarea id={`${p}-task`} name="task" placeholder="Задача. Расскажите, что нужно спроектировать, поставить или защитить" aria-describedby={`${p}-task-o`}></textarea><span class="field__opt" id={`${p}-task-o`}>необязательно</span></div>
+</div>
+<div class="field" data-in="">
+<label class="sr" for={`${p}-name`}>Имя</label>
+<div class="field__box"><input id={`${p}-name`} name="name" type="text" autocomplete="name" placeholder="Имя" data-req="Укажите имя" aria-describedby={`${p}-name-e`}><svg class="field__ok" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.6"></path></svg></div>
+<div class="field__err"><span id={`${p}-name-e`}></span></div>
+</div>
+<div class="field" data-in="">
+<label class="sr" for={`${p}-co`}>Компания</label>
+<div class="field__box"><input id={`${p}-co`} name="company" type="text" autocomplete="organization" placeholder="Компания" data-req="Укажите компанию" aria-describedby={`${p}-co-e`}><svg class="field__ok" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.6"></path></svg></div>
+<div class="field__err"><span id={`${p}-co-e`}></span></div>
+</div>
+<div class="field" data-in="">
+<label class="sr" for={`${p}-mail`}>Рабочая почта</label>
+<div class="field__box"><input id={`${p}-mail`} name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="Рабочая почта" data-req="Укажите рабочую почту" data-bad="Проверьте адрес: в нём чего-то не хватает" aria-describedby={`${p}-mail-e`}><svg class="field__ok" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.6"></path></svg></div>
+<div class="field__err"><span id={`${p}-mail-e`}></span></div>
+</div>
+<div class="field" data-in="">
+<label class="sr" for={`${p}-tel`}>Телефон</label>
+<div class="field__box"><input id={`${p}-tel`} name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" aria-describedby={`${p}-tel-o`}><span class="field__opt" id={`${p}-tel-o`}>необязательно</span></div>
+</div>
+<p class="consent" data-in="">Отправляя форму, вы соглашаетесь с <a class="link link--u" href={u("/privacy/")}>политикой обработки персональных данных</a></p>
+<div class="form__foot" data-in="">
+<button class="btn btn--primary send" type="submit" data-send="" data-state="idle"><span class="send__l" data-l="idle">Обсудить задачу</span><span class="send__l" data-l="busy" aria-hidden="true"><svg class="spin" viewBox="0 0 18 18"><path d="M9 2.2a6.8 6.8 0 1 0 6.8 6.8"></path></svg>Отправляем</span><span class="send__l" data-l="done" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 5.6"></path></svg>Отправлено</span></button>
+<span class="form__note">Ответим в течение рабочего дня</span>
+</div>
+<p class="sr" role="status" data-form-status=""></p>
+</form>
+<div class="done" data-done="" aria-hidden="true">
+<svg class="done__mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><path d="M15 24.6l6.4 6.4L33.4 18"></path></svg>
+<h3 class="h3">Заявка отправлена</h3>
+<p class="done__p"><span data-done-hi="">Спасибо.</span> Менеджер ответит <span data-done-mail="">вам</span> в течение рабочего дня.</p>
+<button class="btn btn--secondary" type="button" data-again="">Отправить ещё одну</button>
+</div>
+</div>
+<div class="cta__direct" data-in="">
+<p class="label" style="margin-bottom:14px">Или напрямую</p>
+<div class="direct"><a class="link" href="mailto:info@zbs.kz">info@zbs.kz</a><a class="link" href="tel:+77273132720">+7 (727) 313-27-20</a></div>
+</div>
+</div>
+</div>
+</section>
+

@@ -1,0 +1,1212 @@
+@font-face{font-family:"Alegreya Sans";src:url(/assets/fonts/alegreya-sans-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/assets/fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/assets/fonts/alegreya-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+/* (10.12) Alegreya Sans has no SemiBold: weight 600 is drawn with its Bold (700) */
+@font-face{font-family:"Alegreya Sans";src:url(/assets/fonts/alegreya-sans-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
+/* (10.12) Alegreya Sans draws old-style figures by default; the site keeps lining figures, as Gill Sans Nova had */
+html{font-variant-numeric:lining-nums}
+/* (10.12) every measure in ch is x0.922: Alegreya Sans' «0» is wider (.528 vs .500 em) and its text narrower (.456 vs .468 em
+   a letter), so lines keep the number of letters they had in Gill Sans Nova */
+:root{
+  --glass:rgba(255,255,255,.86);--glass-blur:blur(24px);
+  /* P17: every colour from P3 (blueprint / tracing sheet), mapped onto P5's roles */
+  --night:#0A4677;--night-2:#06345B;--night-3:#11598F;
+  --hi:#EAF2F8;--steel:#EAF2F8;--steel-2:rgba(234,242,248,.74);--line-d:rgba(234,242,248,.2);--line-d2:rgba(234,242,248,.42);
+  --paper:#EDF1F3;--paper-2:#F6F8F9;--white:#FFFFFF;
+  /* grey on white: the grey of P9 */
+  --ink:#0D2131;--ink-2:#7A8594;--line-l:rgba(13,33,49,.16);--line-l2:rgba(13,33,49,.38);
+  --amber:#EEBA44;--amber-2:#E0A62A;--blue:#055D9E;--sky:80,160,220;--deep:3,30,56;
+  --ease-out:cubic-bezier(.32,.72,0,1);
+  --font:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  --nav:60px;--gut:24px; /* (24.11, Alexandr: «the left and right fields can be made much smaller») the one edge margin, 24px on every screen (was 80 / 48 / 24) */
+  --padt:120px;--padb:96px;
+  --H:clamp(640px,100svh,1000px);
+  --r-s:12px;--r-l:22px;--r-cap:22px; /* (24.11, Alexandr) the only two radii on the site: 12 and 22 (see the smooth corners below) */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+/* (24.11, Alexandr: «the join of the straight edge and the rounding is crooked — make it flawless, on every rounded
+   element»; later: «filled, I still see the kink») A circular corner meets the straight edge with a jump in curvature
+   (zero on the line, 1/r on the arc), and the eye reads it as a kink — most of all on a filled shape. Every corner is
+   drawn instead as a smooth corner, the way Apple's and Figma's «corner smoothing» do it: a superellipse (exponent
+   2^1.3 ≈ 2.5, whose curvature grows from zero at the edge) set in a corner box 1.28× the radius, so the turn starts a
+   little earlier on the straight edge and flows into it. The corner keeps the depth of the circular 12 / 22 (at 45° it
+   cuts in 3.7 / 6.9 px, the circle 3.5 / 6.4), so the radii still read as 12 and 22. A capsule (the buttons, 44px high)
+   cannot grow its corner up and down, only along: 28px along, 22 up and down. Where a browser has no corner-shape
+   (Safari for now) everything stays on the plain circular 12 / 22 */
+@supports (corner-shape: superellipse(1.3)){
+  :root{--r-s:15px;--r-l:28px;--r-cap:28px / 22px}
+  *,*::before,*::after{corner-shape:superellipse(1.3)}
+}
+html{scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--steel);font-family:var(--font);font-size:18px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.light :focus-visible{outline-color:var(--blue)}
+.wrap{width:min(100% - 2*var(--gut),1280px);margin-inline:auto;position:relative;z-index:1}
+.skip{position:absolute;left:-9999px;top:8px;z-index:30;background:var(--amber);color:var(--night);padding:10px 16px;border-radius:var(--r-s);font-weight:500;text-decoration:none}
+.skip:focus{left:var(--gut)}
+
+/* grounds */
+.dark{background:var(--night);color:var(--steel)}
+.dark-2{background:var(--night-2);color:var(--steel)}
+.light{background:var(--paper);color:var(--ink)}
+.light-2{background:var(--paper-2);color:var(--ink)}
+.live{background:var(--night);color:var(--steel)}
+/* P17 10.11: the moving ground. Every blue and light-blue ground carries one low-resolution canvas, stretched to the
+   section and smoothed by the browser: soft silk folds, lighter blue (or white on the sheet) on the crests and a
+   deeper tone in the troughs. The field lives in page coordinates, so neighbouring sections join without a seam;
+   it moves slower than the page on scroll, flows on with the scroll, and the pointer stirs it (see js.py). */
+.glow{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+:where(.glow ~ *){position:relative;z-index:1}
+.scene__pin > .glow{z-index:0}
+/* 10.11 (second take, after Alexandr: «too strong, dirty, visibly tiled»). How people who do this well do it:
+   grain is felt at arm's length and seen only up close; it is monochrome and centred on mid-grey and BLENDED
+   (soft-light), so it nudges the gradient's own light and shade instead of laying grey specks on top; it must not tile
+   visibly. Two still tiles of fine Gaussian grain, 111 and 146 px (coprime, shown at half their pixels: one grain per
+   device pixel on a retina screen), overlaid on each other, repeat only every ~16 000 px. Drawn once, then only composited */
+.grain{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(/assets/img/grain-a.png) 0 0/111px 111px repeat,url(/assets/img/grain-b.png) 37px 53px/146px 146px repeat;background-blend-mode:overlay;mix-blend-mode:soft-light;opacity:var(--grain,.18)}
+.light > .grain,.light-2 > .grain{--grain:.22}
+/* (19.11) tiles in page coordinates (--gy is set by the page script), so the grain of neighbouring sections joins */
+.grain{background-position:0 var(--gy,0px),37px calc(53px + var(--gy,0px))}
+/* in the hero the grain lies over the darkening too (and, very lightly, over the effect) */
+.hero > .grain{z-index:3}
+/* in the solutions scene the grain lies over the cards too, as in the hero over its effect; the heading stays above it */
+.scene__pin > .grain{z-index:2}
+.scene__pin > .scene__head{z-index:3}
+.white{background:var(--white);color:var(--ink)}
+
+/* sections */
+.sec{position:relative;min-height:var(--H);padding:var(--padt) 0 var(--padb)}
+.sec--2{min-height:calc(var(--H)*2)}
+.sec--auto{min-height:0}
+.sec--fit{min-height:0;padding-top:96px;padding-bottom:96px}
+/* (20.11, Alexandr) the rule «one section, one screen» is lifted on screens above Full HD (wider than 1920 px or
+   taller than 1200 px): a section is as tall as its content plus its padding. Only the home hero keeps the whole
+   screen on every screen (.hero--home, 100svh) */
+@media (min-width:1921px),(min-height:1201px){.sec,.sec--2,.sec--doc{min-height:0}}
+
+/* type */
+.h1{font-weight:500;font-size:clamp(40px,4.3vw,64px);line-height:1.04;letter-spacing:-.022em;max-width:18.4ch;color:var(--hi)}
+.light .h1,.white .h1{color:var(--ink)}
+.h1--doc{font-size:clamp(36px,3.6vw,52px);max-width:22.1ch}
+.h2{font-weight:500;font-size:clamp(32px,3.1vw,46px);line-height:1.08;letter-spacing:-.018em;max-width:22.1ch;color:var(--hi)}
+.light .h2,.light-2 .h2,.white .h2{color:var(--ink)}
+.h2 .mute{color:var(--steel-2)}
+.light .h2 .mute,.light-2 .h2 .mute,.white .h2 .mute{color:var(--ink-2)}
+.h3{font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.008em;color:var(--hi)}
+.light .h3,.light-2 .h3,.tile .h3,.white .h3{color:var(--ink)}
+.lead{font-size:21px;line-height:1.5;max-width:42.4ch;color:var(--steel)}
+.light .lead,.light-2 .lead,.white .lead{color:var(--ink)}
+.body{font-size:18px;line-height:1.6;max-width:57.2ch}
+.small{font-size:15px;line-height:1.5}
+/* 10.11: the monospace is gone — every former mono role is the site font, a size up (its x-height is small; 10.12: Alegreya Sans, x-height .46 em, sizes kept) */
+.label{font-size:15px;font-weight:500;line-height:1.3;letter-spacing:.01em;color:var(--steel-2)}
+.light .label,.light-2 .label,.tile .label,.white .label{color:var(--ink-2)}
+.amber{color:var(--amber)}
+.mute{color:var(--steel-2)}
+.light .mute,.light-2 .mute,.white .mute{color:var(--ink-2)}
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px;margin-bottom:56px;align-items:end}
+.head > .h2{grid-column:1 / span 7}
+.head > .head__aside{grid-column:8 / -1;font-size:18px;line-height:1.55;max-width:42.4ch}
+.head--stack > .h2,.head--stack > .head__aside{grid-column:1 / span 8}
+
+/* buttons */
+/* (10.12, Alegreya Sans) the font sits in its box almost exactly where Gill Sans Nova sat after the old .22em bottom pad
+   (ascent 900, descent 300 per 1000: the lowercase body lands .075em below the middle, as Gill's did), so the pad is gone.
+   Cancels the .22em pad / .11em lift written for Gill Sans Nova. */
+/* 10.11: every button takes the proportions of the bar's «Обсудить задачу»: 20px, height 2.2em, sides 1.1em; colour stays
+   each button's own. (24.11, Alexandr: «a wave from the bar's button through the whole site») every button is now Medium
+   like the bar's, and every outline as thick as Medium's stem: .094em — Alegreya Sans Medium's vertical stem is 94 units of 1000 (measured on
+   «l», «н», «т», 10.12; Gill Sans Nova's was 89), 1.88px at 20px, so the frame is exactly as heavy as the letters inside it (was Book and .07em) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:2.2em;padding:0 1.1em;border-radius:var(--r-cap);border:0;font-size:20px;font-weight:500;line-height:1;letter-spacing:-.005em;text-decoration:none;cursor:pointer;transition:transform .12s ease-out,background-color .2s ease,color .2s ease,box-shadow .2s ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn--primary{background:var(--amber);color:var(--ink)}
+.btn--primary:hover{background:var(--amber-2);color:var(--ink)}
+.btn--secondary{background:transparent;color:var(--hi);box-shadow:inset 0 0 0 .094em var(--line-d2)}
+.btn--secondary:hover{background:rgba(234,242,248,.1)}
+.light .btn--secondary,.light-2 .btn--secondary,.white .btn--secondary{color:var(--ink);box-shadow:inset 0 0 0 .094em var(--line-l2)}
+.light .btn--secondary:hover,.light-2 .btn--secondary:hover,.white .btn--secondary:hover{background:rgba(13,33,49,.06)}
+.btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 .094em var(--ink),inset 0 0 0 30px rgba(13,33,49,0)}
+/* (24.11, Alexandr: «filled, there is a barely visible unfilled edge where the fill meets the frame») the hover fill is
+   a second inset shadow of the frame's own shape (same shape, same edge as the frame), not a background laid under the
+   frame, whose two anti-aliased edges left a faint seam. (later: «don't animate the filling, please») the fill is
+   always there at full size and only its colour changes, from clear to ink — nothing grows inward */
+.btn--line:hover{box-shadow:inset 0 0 0 .094em var(--ink),inset 0 0 0 30px var(--ink);color:var(--white)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+/* (24.11, Alexandr: «on hover, don't animate the underline in or out — show it some other way; the plain underline of
+   the footer links is fine») A link answers the pointer the way the menu does: its colour moves to the accent (blue on
+   light ground, amber on dark), no line drawn or taken away. A link standing alone (an address, a phone) has no line; a
+   link inside running text (.link--u) keeps a plain, still underline so it reads as a link, and the line takes the
+   colour with the text */
+.link{color:inherit;text-decoration:none;transition:color .2s ease}
+.link--u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.link:hover,.light .link:hover,.light-2 .link:hover{color:var(--blue)}
+.dark .link:hover,.dark-2 .link:hover{color:var(--amber)}
+/* (24.11, Alexandr: «remove the links with arrows everywhere too») no arrow links on the site any more */
+
+/* nav — P17 10.11: white bar, ink words, the page still blurs under it; current section and language in bold */
+/* (24.11, Alexandr: «make the bar's height follow the button»; later: «far too tall, make it much lower — a logical
+   value») the bar is its 44px button with an 8px field above and below — 60px on every screen, the same as the phone's
+   bar, where the 44px menu toggle stands in for the button. Was 72 (inherited from P5 with no reason recorded), then 76 */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:20;color:var(--ink)}
+/* 10.11: the bar and the solutions menu are one material — white .86, blur 24px. The bar's glass sits on a pseudo-element:
+   a backdrop-filter on .nav itself made it a backdrop root, and the menu nested in it could not blur the page at all */
+.nav::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + var(--drop,0px));z-index:-1;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 -1px 0 rgba(13,33,49,.08);transition:height .32s var(--ease-out),box-shadow .32s ease}
+/* (21.11, Alexandr: the bar, the solutions menu and the toggle menu must be one material) all three use --glass; while
+   either menu is open the bar's hairline goes, so bar and menu read as one sheet */
+/* (21.11, Alexandr: «if they are one transparency, why do I see where the bar ends and the menu begins?») Two blurred
+   layers side by side never meet cleanly: each blurs only what lies under its own box, so along their common edge
+   the two blurs differ and a seam shows. Now there is one layer: while a menu is open the bar's own glass grows down
+   over it (--drop = the menu's height, set by js), with the menu's shadow; the menus themselves are clear */
+.nav-open .nav::before,.nav.is-fly::before{box-shadow:0 24px 48px rgba(3,30,56,.14);transition-duration:.48s}
+.nav.is-fly::before{transition-duration:.42s}
+.nav :focus-visible{outline-color:var(--blue)}
+/* (10.12, Alegreya Sans) no optical lift any more (see .btn): words, languages and the button still share one baseline */
+/* 10.11 (Alexandr, Apple's bar as the reference): one centred row, every item an equal step apart — logo, five words,
+   languages, button — spread over a measure narrower than the page; the words much larger */
+/* (24.11, Alexandr: «the bar is always one whole bar, the pill is dropped; the logo on the left at the page margin, the
+   words together in the middle of the page, languages and the button in the top right corner at the same margin») Three
+   columns: the outer two equal (1fr), so the words sit on the page's centre whatever the logo and the right group
+   measure; where the screen is too narrow for that (1240–1320px) the outer columns keep their content's width and the
+   words give way a few px to the left rather than run into the languages. The margin is the site's one edge value, --gut (24px on every screen since 24.11, later): the same margin as the
+   page content where it meets the screen edge */
+.nav > .wrap{height:100%;width:auto;max-width:none;margin:0;padding:0 var(--gut);display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:24px;align-items:center}
+.nav__logo{justify-self:start}
+.nav__words{display:flex;align-items:center;gap:40px;height:100%}
+.nav__end{display:flex;align-items:center;justify-self:end;gap:24px}
+/* (24.11, Alexandr: «add +1 to every weight in the top bar») one step heavier: the words Book → Medium, the current page
+   Medium → SemiBold. The languages (here and in the phone menu) and every button on the site went the same way — see
+   .lang and .btn. Each word still reserves its heavier width, so nothing shifts */
+.nav__words .nav__a{font-weight:500}
+.nav__words .nav__a[aria-current="page"]{font-weight:600}
+.nav__words .nav__t::after{font-weight:600}
+
+.nav__logo{display:block;flex:0 0 auto}
+.nav__logo img{height:32px;width:auto;display:block}
+.nav__w{position:static;height:100%;display:flex;align-items:center}
+.nav__a{font-size:20px;font-weight:400;letter-spacing:-.005em;color:var(--ink);text-decoration:none;white-space:nowrap;padding:6px 0;display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-family:inherit;transition:color .2s ease}
+.nav__t{display:inline-grid}
+.nav__t::after{content:attr(data-t);font-weight:500;height:0;overflow:hidden;visibility:hidden;user-select:none;pointer-events:none}
+.nav__a:hover{color:var(--blue)}
+.nav__a[aria-current="page"]{font-weight:500}
+.lang{display:flex;gap:2px;font-size:17px}
+.lang button{display:inline-grid;font-family:inherit;font-size:inherit;background:none;border:0;padding:6px 4px;min-height:32px;font-weight:500;color:var(--ink);cursor:pointer;border-radius:var(--r-s);transition:color .2s ease}
+.lang button[aria-pressed="true"]{font-weight:600}
+.lang button::after{content:attr(data-t);font-weight:600;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.lang button:hover{color:var(--blue)}
+/* 10.11: the bar's button is the site's button (see .btn): the words' size (20px), Book, an outline as thick as Book's stem
+   (68–75 units per 1000 ≈ .07em, ~1.4px at 20px) */
+/* solutions menu — P9: grows down out of the bar in the same white material; everything else blurs */
+.flyout{position:absolute;left:0;right:0;top:var(--nav);display:grid;grid-template-rows:0fr;background:none;transition:grid-template-rows .42s var(--ease-out);pointer-events:none}
+.flyout.is-open{grid-template-rows:1fr;pointer-events:auto}
+.flyout__in{overflow:hidden}
+/* 10.11: one column, in the order of the solution pages; its left edge lines up with the word «Решения» (js sets --fly-x) */
+.flyout__grid{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:22px 24px 40px var(--fly-x,80px);opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .42s var(--ease-out)}
+.flyout.is-open .flyout__grid{opacity:1;transform:none;transition-delay:.06s}
+.flyout__grid a{justify-self:start;display:block;padding:8px 0;color:var(--ink);font-size:24px;font-weight:500;letter-spacing:-.01em;line-height:1.2;text-decoration:none;transition:color .2s ease}
+.flyout__grid a:hover{color:var(--blue)}
+/* the scrim runs under the bar too, so with the menu open the bar and the menu sit on the same darkened page */
+.scrim{position:fixed;inset:0;z-index:19;background:rgba(var(--deep),.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.scrim.is-open{opacity:1;pointer-events:auto}
+/* (21.11, Alexandr) no frame: three rounded strokes as large as the old framed button (44px across, the strokes run
+   edge to edge of where the frame was, its right edge on the page margin), folding into a rounded cross */
+/* (21.11, later: «too wide, the strokes too thin — strokes as thick as the gaps between them, the whole icon square; the
+   cross it turns into sized and weighted to match») a 24px square: three rounded strokes (21.11, latest: «too thick — as thick as the bar's type»: 1.4px, the Book stem
+   at 20px = .07em, as the bar button's outline; the 4.8px strokes with 4.8px gaps are cancelled). The cross
+   is the outer two strokes turned ±45° and stretched √2 along their own length (the stroke keeps its weight:
+   vector-effect non-scaling-stroke), so it fills the same 24px square in the same weight. The 44px hit area stays,
+   pulled right so the icon's right edge is on the page margin */
+.nav__toggle{display:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-l);background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.nav__toggle svg{width:44px;height:44px;overflow:visible}
+/* (24.11, Alexandr: the menu icon's strokes and its cross as heavy as the button's frame; was 1.4px) — see below */
+.nav__toggle path{stroke-linecap:round;stroke-width:1.78;vector-effect:non-scaling-stroke}
+.nav__toggle path{transform-box:view-box;transform-origin:22px 22px;transition:transform .42s var(--ease-out),opacity .2s ease}
+/* (24.11, Alexandr: «measured, the burger is exactly the button's height, yet it looks much wider — an optical illusion;
+   do what designers who know recommend») What the design systems say: a solid, square-ish shape reads bigger than a
+   round or open one of the same measured size (the capsule button is mostly empty inside, its rounded ends eat its
+   corners; three full-width bars make a dense square); an icon is sized to the text it stands with, not to the button
+   box — on a 24 grid with a 20 live area and 2 padding (Material), 20–24 for 20px text — its stroke matching the text's
+   weight, centred on the text, and the 44px target made up with padding. So: the bars are 18 × 14 (Material's «menu»),
+   in the 24 box at the 44 target's centre, 1.88px (10.12, Alegreya Sans; was 1.78) — the Medium stem of the button's 20px label; the cross is 14 × 14
+   (Material's «close»). The bars' right end stands on the page margin (the toggle reaches 13px past it, the empty part
+   of its target), and they keep the bar's 24px gap from the button */
+/* (24.11, later: «let's make it bigger») the top of that range: the icon in a 28 box instead of 24 — the same drawing
+   scaled 28/24: bars 21 × 16 (7px apart), the cross 16 × 16; the stroke stays the label's 1.88px */
+.nav__toggle .b1{transform:translateY(-7px)}
+.nav__toggle .b3{transform:translateY(7px)}
+.nav-open .nav__toggle .b1{transform:rotate(45deg) scaleX(1.1)}
+.nav-open .nav__toggle .b2{opacity:0}
+.nav-open .nav__toggle .b3{transform:rotate(-45deg) scaleX(1.1)}
+/* (20.11, Alexandr: rebuild the menu under the toggle completely, after the solutions menu and Apple's Mac menu) It grows
+   down out of the bar in the bar's white material, over the darkened, blurred page (the solutions menu's scrim), and is
+   only as tall as its content (scrolls inside when the screen is shorter). (20.11, later: as transparent as the solutions menu,
+   .86 — Alexandr; an earlier denser .94 is cancelled.) (25.11: the languages, once in its top left corner, now stay in the bar on every screen.) The groups:
+   all links one size, close under their labels. Three groups under small grey labels and no
+   rules: «Решения», «Компания», «Связаться»; the button (phone only) closes the last group. The links come in one after another (a short cascade); closing is one quick fold */
+.mnav{display:none;position:absolute;left:0;right:0;top:var(--nav);grid-template-rows:0fr;background:none;transition:grid-template-rows .32s var(--ease-out);pointer-events:none}
+.nav-open .mnav{grid-template-rows:1fr;pointer-events:auto;transition-duration:.48s}
+.mnav__in{overflow:hidden;min-height:0}
+.nav-open .mnav__in{overflow:auto;max-height:calc(100svh - var(--nav));overscroll-behavior:contain}
+.mnav__grid{display:grid;grid-template-columns:max-content max-content max-content;grid-template-areas:"sol co ct";column-gap:clamp(56px,6vw,112px);row-gap:36px;align-items:start;padding:40px 0 72px}
+.mnav__g--sol{grid-area:sol}.mnav__g--co{grid-area:co}.mnav__g--ct{grid-area:ct}
+.mnav__g{display:flex;flex-direction:column;align-items:flex-start}
+.mnav__h{font-size:15px;line-height:1.3;color:var(--ink-2);margin-bottom:4px}
+.mnav__g > a{display:block;white-space:nowrap;color:var(--ink);text-decoration:none;font-size:26px;font-weight:500;line-height:1.2;letter-spacing:-.015em;padding:6px 0;transition:color .2s ease}
+.mnav__g > a:hover,.mnav__g > a[aria-current="page"]{color:var(--blue)}
+.mnav__end{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:20px}
+/* the bar shows «Обсудить задачу» down to 640px; the menu repeats it only where the bar has no room for it */
+.mnav__end{display:none}
+.mnav__h,.mnav__g > a,.mnav__end{opacity:0;transform:translateY(-8px);transition:opacity .16s ease,transform .32s var(--ease-out)}
+.nav-open .mnav__h,.nav-open .mnav__g > a,.nav-open .mnav__end{opacity:1;transform:none;transition:opacity .36s ease,transform .56s var(--ease-out);transition-delay:calc(60ms + var(--i,0) * 16ms)}
+@media (max-width:1159px){
+  .mnav__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"sol sol" "co ct"}
+}
+@media (max-width:639px){
+  .mnav__grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"sol" "co" "ct";row-gap:28px;padding:32px 0 56px}
+  .mnav__g > a{font-size:21px;white-space:normal}
+  .mnav__end{display:flex}
+}
+html.nav-open{overflow:hidden}
+
+/* hero — P10's solution hero (effect fills the section, text at the bottom over it, darkened under the text)
+   carrying P9's composition (centred: bold heading, lead, actions) */
+.hero{position:relative;min-height:clamp(620px,92vh,920px);display:flex;align-items:flex-end;overflow:hidden;background:var(--night)}
+.hero > .fx-host{position:absolute;inset:0;z-index:1}
+/* 10.11: P10's darkening under the text. P10 darkened toward near-black; the night-blue scrim this replaced did not darken
+   the night-blue ground at all. Now it deepens to P3's shade, lightly, so the text sits in a quieter, darker pool */
+.hero__scrim{position:absolute;left:0;right:0;bottom:0;height:72%;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(var(--deep),.78) 0%,rgba(var(--deep),.42) 45%,rgba(var(--deep),0) 100%)}
+/* 10.11: the space under the actions is one step of the hero's own rhythm (lead → actions is 32px, a button 48px):
+   56px, not the 80px that left the actions floating above the edge */
+.hero > .wrap{position:relative;z-index:3;padding:140px 0 clamp(40px,3.9vw,56px);pointer-events:none}
+/* 10.11: the effect under the hero text must keep answering the pointer: the text lets the pointer through,
+   only the button and the link catch it (and js hands their moves on to the effect) */
+.hero__text{max-width:900px;margin:0 auto;text-align:center;pointer-events:none}
+/* (22.11) the solution hero: between a company header and the old hero — lower, the text on the left, the effect in the
+   field beside it, the scrim from the left; vendor tiles under the button */
+/* (22.11, Alexandr: «add light drop shadows to all the text that stands over the effects, so it reads better») the
+   heading, the lead, the text link and the vendors' caption of every hero (home and solutions): a tight dark shadow for
+   the letter edges and a wide soft one that darkens the effect behind the line. Buttons and logo tiles keep none */
+.hero .hx,.hero .hx-lead,.hero .actions .more{text-shadow:0 1px 2px rgba(3,20,38,.5),0 2px 18px rgba(3,20,38,.55)}
+.hero--sol{min-height:clamp(560px,70vh,760px);align-items:flex-start} /* (26.11) the text at the top: the page title's place (--ttl, the end of this sheet) */
+.hero--sol > .wrap{padding:calc(var(--nav,60px) + var(--ttl)) 0 64px}
+.hero--sol .hero__text{max-width:none;margin:0;text-align:left}
+/* (26.11) title, lead and button, as wide as the title needs (up to 18.4ch, so «Телекоммуникационное оборудование» keeps
+   the full size in two lines); the vendor logos below run on to the page's right edge and wrap only there */
+.hero--sol .hero__main{width:fit-content;max-width:100%}
+.hero--sol .hx{max-width:18.4ch}
+.hero--sol .hx-lead{margin:20px 0 0;max-width:42.4ch;font-size:clamp(18px,1.45vw,21px)}
+.hero--sol .actions{justify-content:flex-start}
+/* (26.11, Alexandr: the section after a solution header is blue too, and the header's effect ends on its own at the
+   bottom of the header) The header and the first section are one blue section (.sol-top, pages.py sol_page): its ground,
+   glow and grain run under both; the header block has no ground of its own. No scrim under the header text (26.11,
+   Alexandr: removed for now, to be rethought) */
+.hero--sol{background:none}
+.hvend{margin-top:40px;pointer-events:auto}
+.hvend ul{display:flex;flex-wrap:wrap;align-items:center;gap:20px 44px;list-style:none;margin:0;padding:0}
+/* (24.11, Alexandr: «they are no longer logos on plates — just solid white logos, not coloured») the same white as the
+   home page's vendor row: dark ink to white, a light ground drops out (#vend-white); logos drawn white already go white whole */
+.hvend__i{display:flex;align-items:center;height:44px}
+.hvend__i img{display:block;height:24px;width:auto;max-width:140px;object-fit:contain;filter:url(#vend-white)}
+.hvend__i img.mono-ink{filter:brightness(0) invert(1)}
+.hvend__tall img{height:31px}
+.hvend__t{font-size:17px;font-weight:600;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+@media (max-width:639px){
+  .hvend{margin-top:32px}
+  .hvend ul{gap:16px 32px}
+  .hvend__i{height:36px}
+  .hvend__i img{height:20px;max-width:116px}
+  .hvend__tall img{height:26px}
+}
+.hero__text a,.hero__text button{pointer-events:auto}
+/* 19.11: a step smaller in every hero (was clamp(44px,6.2vw,88px)) */
+.hx{margin:0;font-weight:600;font-size:clamp(40px,5.5vw,78px);line-height:1.03;letter-spacing:-.028em;color:var(--hi)}
+.hx-lead{max-width:760px;margin:22px auto 0;font-size:clamp(20px,1.8vw,24px);line-height:1.42;letter-spacing:-.004em;color:var(--steel-2)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;margin-top:32px}
+.more{display:inline-flex;align-items:center;gap:4px;font-weight:500;font-size:20px;color:var(--amber);text-decoration:none;padding-bottom:0;transition:color .2s ease}
+.more:hover{color:var(--hi)}
+/* the short page hero of «О нас» — P9: centred heading and lead on the live gradient, no effect */
+.phero{position:relative;padding:calc(var(--nav) + clamp(64px,10vh,104px)) 0 clamp(72px,10vh,112px);text-align:center}
+.phero .hero__text{pointer-events:auto}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.enter > *{animation:rise .8s var(--ease) both}
+.enter > *:nth-child(2){animation-delay:.08s}
+.enter > *:nth-child(3){animation-delay:.16s}
+.enter > *:nth-child(4){animation-delay:.24s}
+.enter > *:nth-child(5){animation-delay:.32s}
+
+/* effect hosts */
+.fx-host{position:relative;touch-action:pan-y}
+.fx-host canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.band{position:relative;width:100%;height:calc(6 * var(--cube))}
+.band canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* (19.11) a band into the scene with the scene's own ground under its cubes: night + glow at the bottom, the pixel
+   canvas above them (it paints only the light cells), the grain over all (light cells get it as the section above does) */
+/* (19.11, Alexandr: «a barely visible line in the white part») the canvas viewer scales the page, so the edge between
+   «О компании» and the band falls inside a device pixel row that each of the two layers covers only in part; the
+   page's night background showed through it as a dark hairline. The band now starts 3px higher, over the section's
+   last 3px: its top edge lies over the section itself, where its light cells paint the same field. Its own ground
+   (night, glow, grain) starts at the section's bottom, as before, so the cubes stand where they stood */
+.band--ground{margin-top:-3px;background:linear-gradient(transparent 3px,var(--night) 3px)}
+/* (20.11) the band inside the scene panel: no ground of its own — under its navy cubes lie the panel's glow and grain.
+   «О компании» reaches 2.5px over the top of the scene and is painted above it, so the edge between them lies over the
+   scene's own interior: a viewer-scaled edge then blends the section with the cells under it, never with the page's
+   night background (the hairline of 19.11). Over its last 1.5px the section fades out as one layer (a mask), so its own
+   layers — ground, gradient, grain — never meet the edge one by one. The cubes start 1px below the scene top, where
+   the fade starts (opts.top), so the first row is as tall as the others; light cells of that row fill the 1px above. 4 rows of the fx cell (--cube, 21.11) */
+#about-short{z-index:1;margin-bottom:-2.5px;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.5px),transparent);mask-image:linear-gradient(#000 calc(100% - 1.5px),transparent)}
+.band--in{position:absolute;left:0;right:0;top:0;width:auto;aspect-ratio:auto;height:calc(var(--band-h) + 1px);margin:0;background:none;z-index:1;pointer-events:none}
+.band--in > canvas.glow{visibility:hidden}
+/* (20.11) the band from the hero into «О компании», at the top of that section. The section reaches 2.5px up over the
+   hero; its own ground (paper, glow, grain) starts at the hero's edge, the band's canvas at the section's top, so its
+   dark cells (the hero's continuation) lie over the hero's last 2.5px and blend with the hero itself. The grain lies
+   over the band (the dark cells get it too). The text starts 72px below the cubes, as «Решения» does */
+#about-short{margin-top:-2.5px;background:linear-gradient(transparent calc(var(--band-h) + 2.5px),var(--paper) calc(var(--band-h) + 2.5px));padding-top:calc(var(--band-h) + 2.5px + 72px)}
+/* (20.11, later) a canvas is a replaced element: with height:auto its top/bottom do not stretch it, it keeps its
+   bitmap's aspect, so on a narrow screen the glow stopped short of the section's bottom and left a hard edge. Its
+   height is spelled out */
+#about-short > canvas.glow,#about-short > .grain{top:calc(var(--band-h) + 2.5px);height:calc(100% - var(--band-h) - 2.5px);bottom:auto}
+/* (20.11, later) the home hero runs on under that band: it is a band taller, the band's height of it lies under
+   «О компании» (negative bottom margin), and its content keeps its place (bottom padding). The band's dark cubes are
+   see-through, so they ARE the hero — its gradient, scrim, grain and effect — while «О компании»'s own ground (paper,
+   glow, grain) starts under the band; the band paints the light cells from the light field */
+.hero--home{min-height:calc(100svh + var(--band-h));padding-bottom:var(--band-h);margin-bottom:calc(-1 * var(--band-h))}
+/* its scrim keeps its old shape over the screen-tall part (72% of it, .78 at the old edge, .42 at 45% up) and stays at
+   .78 over the band's height below */
+.hero--home > .hero__scrim{height:calc((100% - var(--band-h)) * .72 + var(--band-h));background:linear-gradient(to top,rgba(var(--deep),.78) 0,rgba(var(--deep),.78) var(--band-h),rgba(var(--deep),.42) calc(var(--band-h) + (100% - var(--band-h)) * .45),rgba(var(--deep),0) 100%)}
+#about-short > .grain{z-index:1}
+/* the hero's scrim, text and grain carry z-indexes 2–3; isolated, the whole hero stays under «О компании» (z 1), so its
+   scrim does not darken the band's top strip a second time */
+.hero--home{z-index:0}
+.band--dark{height:calc(var(--band-h) + 4.5px);z-index:0} /* 2px into the light ground below: see fx.js, opts.see */
+/* (21.11, Alexandr: «the cubes' size must follow the screen's height, not its width») one cube = 3.2% of the small
+   viewport height (28.8px on a 900px-tall screen, as the width rule gave at 1440px), a whole number of px, at least 14px;
+   fx.js reads it (cubePx) and fills each band's width with as many columns as it needs. The home bands are 4 cubes tall,
+   the others 6. In the canvas overview (a frame 3× taller than wide) the height means nothing: there the width rule */
+:root{--cube:max(14px,3.2vh);--band-h:calc(4 * var(--cube))}
+@supports (height:1svh) and (width:round(1.5px,1px)){:root{--cube:max(14px,round(3.2svh,1px))}}
+@media (max-aspect-ratio:1/3){:root{--cube:max(14px,2vw)}}
+@supports (width:round(1.5px,1px)){@media (max-aspect-ratio:1/3){:root{--cube:max(14px,round(2vw,1px))}}}
+
+/* cards & tiles */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:1 / -1}
+/* (21.11) the service centres on «Техническая поддержка»: their columns were inline styles, which beat the narrow-screen
+   rules — on a phone the four cells stayed in 3-column slots of a 12-column grid and ran off the right edge */
+.svc--l{grid-column:6 / span 3}.svc--r{grid-column:10 / span 3}
+@media (max-width:1023px){.svc--l,.svc--r{grid-column:span 6}}
+@media (max-width:639px){.svc--l,.svc--r{grid-column:1 / -1}.svc{margin-top:0 !important}}
+.st7{grid-column:7 / span 6}.st8{grid-column:8 / span 5}
+.card{background:var(--paper-2);border-radius:var(--r-l);padding:32px;display:flex;flex-direction:column;gap:14px;color:var(--ink)}
+.dark .card,.live .card{background:var(--night-2);color:var(--steel)}
+.card .h3{margin-bottom:2px}
+.ticks{display:grid;gap:8px;margin-top:6px}
+.ticks li{position:relative;padding-left:22px;font-size:16px;line-height:1.5}
+.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:1px;background:currentColor;opacity:.6}
+.rows{border-top:1px solid var(--line-l)}
+.dark .rows,.live .rows{border-top-color:var(--line-d)}
+.rows > li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line-l);align-items:baseline}
+.dark .rows > li,.live .rows > li{border-bottom-color:var(--line-d)}
+.rows b{font-weight:500;font-size:19px}
+.rows span{font-size:17px;line-height:1.55}
+.rows--one > li{grid-template-columns:1fr}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:st}
+.step{border-top:1px solid var(--line-l);padding-top:22px;counter-increment:st}
+.dark .step,.live .step{border-top-color:var(--line-d)}
+.step::before{content:counter(st,decimal-leading-zero);display:block;font-size:20px;font-weight:500;font-variant-numeric:lining-nums tabular-nums;margin-bottom:28px;color:var(--ink-2)}
+.dark .step::before,.live .step::before{color:var(--amber)}
+.step .h3{margin-bottom:10px}
+.step p{font-size:17px;line-height:1.55}
+
+.tile{background:var(--white);border-radius:var(--r-l);display:flex;align-items:center;justify-content:center;padding:22px 26px;min-height:112px;text-decoration:none;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+a.tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px -16px rgba(13,33,49,.5)}
+.tile img{max-height:46px;max-width:100%;width:auto;object-fit:contain}
+.tile--name{font-size:20px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.mono-ink{filter:brightness(0)}
+
+/* (19.11) the vendor carousel inside the home hero — P1's carousel: one row of white logos straight on the blue,
+   P1's sizes (28 px, 36 for the logos whose mark is small for their box), P1's 72 px step and soft edges.
+   The logos are whitened by an SVG filter (#vend-white): every pixel darker than near-white becomes white, near-white
+   ones drop out, so a logo drawn on its own white box still comes out as a clean white mark */
+.hero--home{flex-direction:column;align-items:stretch;justify-content:flex-end}
+/* the canvas overview shows a page as one very tall frame, where 100svh is the whole frame: there the hero takes a
+   laptop's height. A real screen is never three times taller than it is wide at 700 px and more */
+@media (min-width:700px) and (max-aspect-ratio:1/3){.hero--home{min-height:calc(900px + var(--band-h))}}
+/* above the home text there is only the sphere: the text keeps clear of the bar, not 140 px, so the hero fits a
+   small phone (375×667) without running past the screen */
+.hero--home > .wrap{width:100%;padding-top:calc(var(--nav,60px) + 28px);padding-bottom:0}
+/* 19.11: with the «Все партнёры» link gone, the row sits in the hero's own inset (clamp(40px,3.9vw,56px), the
+   button-to-edge inset of every other hero) on both sides: as far from the buttons as from the screen's bottom */
+.vend{position:relative;z-index:3;padding:clamp(40px,3.9vw,56px) 0}
+.vend__defs{position:absolute;width:0;height:0;overflow:hidden}
+.vend__view{display:block;overflow:hidden;cursor:pointer;text-decoration:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.vend__track{display:flex;width:max-content;will-change:transform}
+.vend__set{display:flex;align-items:center;gap:72px;margin:0;padding:0 72px 0 0;list-style:none}
+.vend__logo{display:flex;align-items:center;height:40px;flex:none;opacity:.66;transition:opacity .2s ease}
+.vend__logo img{display:block;height:28px;width:auto;max-width:170px;object-fit:contain;filter:url(#vend-white);pointer-events:none;-webkit-user-drag:none}
+.vend__logo--tall img{height:36px}
+/* logos drawn in white already would drop out under the filter: these go white the way P1 whitened every logo */
+.vend__logo--solid img{filter:brightness(0) invert(1)}
+@media (hover:hover) and (pointer:fine){.vend__logo:hover{opacity:1}}
+/* (20.11) «Нам доверяют» is «Чистая сетка» (variants.py: VCSS). Its logos are multiplied onto the ground; the wrap must
+   not be a stacking context here, or they would blend with its empty backdrop instead of the ground */
+#clients > .wrap{z-index:auto}
+/* statement moment */
+.stmt{font-weight:500;font-size:clamp(46px,7.2vw,112px);line-height:1;letter-spacing:-.035em;color:var(--hi);max-width:12ch}
+.stmt .w{display:inline-block;white-space:nowrap}
+.stmt .l{display:inline-block;--t:clamp(0,calc(var(--p,1)*1.55 - var(--i)*.55),1);transform:translate(calc(var(--dx)*(1 - var(--t))),calc(var(--dy)*(1 - var(--t)))) rotate(calc(var(--r)*(1 - var(--t))));opacity:calc(.12 + .88*var(--t))}
+.stmt-under{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:64px}
+.stmt-under p{grid-column:span 5;font-size:20px;line-height:1.5}
+.stmt-under p + p{grid-column:7 / span 5}
+.big-num{font-weight:500;color:var(--hi);font-size:28px;letter-spacing:-.01em}
+
+/* scene */
+.scene{position:relative;background:var(--night);overflow-x:clip}
+/* 10.11: the pin is sticky, so it is a stacking context of its own: the grain's soft-light can only blend with what is
+   painted inside it. Without its own ground the grain blended with nothing and showed as raw grey noise */
+.scene__pin{position:relative;background:var(--night)}
+.scene__head{padding:calc(var(--nav) + 48px) 0 24px}
+/* (20.11, Alexandr: too much empty space between the cubes and «Решения») the heading stands 72px below the cubes
+   (never closer to the top than under the nav when the panel is pinned) and right above the carousel */
+#solutions .scene__head{padding:max(calc(var(--nav) + 48px),calc(var(--band-h) + 72px)) 0 0}
+/* (21.11, Alexandr: «чуть увеличь расстояние от заголовка „Решения“ до карусели») +24px above the cards, all widths */
+.track{display:flex;flex-direction:column;gap:56px;padding:48px var(--gut) 96px}
+.slot{min-width:0}
+.panel{position:relative;width:100%;aspect-ratio:1/1;touch-action:pan-y}
+/* (21.11) each card's drawing ends on the same line above its caption: the panel is moved down by --ink-dy box heights
+   (pages.py home(), INK_BOTTOM); the move is visual only, the caption keeps its place */
+.panel[style*="--ink-dy"]{translate:0 calc(var(--ink-dy) * 100%)}
+/* (22.11) and scaled about its drawing's bottom middle so every drawing is about one height (pages.py INK_H) */
+.panel[style*="--ink-k"]{scale:var(--ink-k);transform-origin:var(--ink-ox) var(--ink-oy)}
+.panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panel .hit{position:absolute;inset:0}
+.slot__cap{margin-top:14px;text-align:center}
+/* (20.11) the card effects draw past their box (opts.spill): the caption stays above the drawing */
+.slot__cap{position:relative;z-index:1}
+.slot__bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+/* (20.11) title and text centred under the card's effect, no arrow */
+.slot__cap a{display:inline;text-decoration:none;color:var(--hi);font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.slot__cap p{margin:6px auto 0;font-size:16px;line-height:1.45;color:var(--steel-2);max-width:31.3ch}
+@media (min-width:760px){
+  .scene__pin{position:sticky;top:0;height:var(--H);overflow:hidden;display:flex;flex-direction:column}
+  .scene__head{flex:0 0 auto}
+  /* (20.11) the first card starts at 80% of the page margin; the cards are placed by the script (gaps vary) */
+  .track{flex:1 1 auto;flex-direction:row;align-items:flex-start;width:max-content;padding:32px 0 0 calc(0.8 * max(var(--gut),calc((100% - 1280px)/2)));will-change:transform}
+  .slot{flex:0 0 clamp(250px,min(26vw,44vh),400px);transform-origin:left top;will-change:transform}
+}
+
+/* history scene */
+/* (23.11, Alexandr) «Наш путь»: a white section, the steps as blue cards in one row; ≥1024px with a mouse the row is
+   turned by the wheel while the cursor is on the section (js.py history()), below that or by touch it is swiped */
+.hist{position:relative}
+.hist__pin{position:relative;padding:var(--padt) 0 var(--padb);overflow:hidden}
+.hist .h2{margin-bottom:48px}
+.hist__line{position:relative}
+.hist__track{display:flex;gap:0;width:max-content;position:relative;will-change:transform;align-items:stretch;padding:8px 0 92px;margin:0;list-style:none}
+/* (24.11) the time axis under the row (js.py histAxis() places it): a hairline from the first step to the last, a dot
+   under each card's year with a fine stem up to the card, a tick and the year at every New Year between two steps, and
+   a dashed stretch with its length in years where the gap is too long to draw */
+.hist__axis{position:absolute;left:0;right:0;bottom:44px;height:0;list-style:none;pointer-events:none}
+.ha__line{position:absolute;top:0;height:1px;background:var(--line-l2)}
+.ha__brk{position:absolute;top:0;height:1px;background:repeating-linear-gradient(90deg,var(--line-l2) 0 6px,transparent 6px 12px)}
+.ha__brk span{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.ha__stem{position:absolute;bottom:0;width:1px;background:linear-gradient(transparent,var(--line-l2))}
+.ha__dot{position:absolute;top:-5px;width:11px;height:11px;margin-left:-5px;border-radius:var(--r-l);background:var(--night);box-shadow:0 0 0 3px var(--paper)}
+.ha__tick{position:absolute;top:-4px;width:1px;height:9px;background:var(--line-l2)}
+.ha__y{position:absolute;top:8px;margin-left:6px;font-size:14px;font-weight:500;color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
+/* the card: the night ground of «Решения» — navy, the moving glow, the grain — cut to a card */
+.ms{position:relative;isolation:isolate;overflow:hidden;flex:0 0 auto;transform-origin:50% 50%;box-shadow:var(--ms-sh,0 1px 2px rgba(13,33,49,.10),0 12px 36px -6px rgba(13,33,49,.22));width:360px;min-height:452px;padding:32px 32px 36px;border-radius:var(--r-l);background:var(--night);color:var(--steel);display:flex;flex-direction:column}
+.ms > .grain{--grain:.2}
+/* (24.11, Alexandr: «the cards float a little above the page: they tilt toward the page under the cursor, their shadow
+   follows the tilt, and their edges catch a glint that follows the tilt too; size the glint from the radius») The rim:
+   a 1.5px ring on the card's edge, lit by a spot of light 66px across (three radii: the 22px corner's quarter arc, ~35px,
+   and about one radius of straight edge on each side of it), which slides to the edge the tilt raises; a faint even
+   light on the top edge at rest. js.py msFloat() sets --gx, --gy (the spot) and --ga (its strength) */
+.ms::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:radial-gradient(circle 66px at var(--gx,24%) var(--gy,-4%),rgba(255,255,255,var(--ga,.34)),rgba(255,255,255,0)),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 40%,rgba(255,255,255,0));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* 1 · the kind of step: a yellow icon in a fine yellow ring */
+.ms__node{width:44px;height:44px;border-radius:var(--r-l);border:1px solid rgba(238,186,68,.42);color:var(--amber);display:grid;place-items:center}
+.ms__node svg{width:24px;height:24px}
+/* 2 · where on the path: the year, the largest thing on the card */
+.ms__year{margin-top:64px;font-size:64px;font-weight:500;line-height:.9;letter-spacing:-.035em;color:var(--hi);font-variant-numeric:lining-nums tabular-nums}
+/* 3 · the exact date, small and pale (an empty line where the year says it all, so the row stays aligned) */
+.ms__date{margin-top:14px;min-height:22px;font-size:15px;font-weight:500;line-height:22px;color:var(--steel-2);font-variant-numeric:lining-nums tabular-nums}
+/* 4 · what happened, under a hairline */
+.ms__text{margin-top:24px;padding-top:24px;border-top:1px solid var(--line-d);font-size:16px;line-height:1.55;color:var(--steel)}
+.hist__hint{display:none;margin-top:24px}
+@media (min-width:1024px) and (hover:none){
+  .hist__line{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:calc(-1*var(--gut));margin-left:calc(-1*var(--gut));padding-left:var(--gut);scrollbar-width:none}
+  .hist__hint{display:block}
+}
+
+/* scans */
+.scans{display:grid;gap:24px}
+.scan{display:block;text-decoration:none;color:inherit}
+.scan__img{background:var(--white);border-radius:var(--r-s);overflow:hidden;aspect-ratio:1/1.414;box-shadow:0 1px 0 rgba(13,33,49,.08)}
+.scan__img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s var(--ease)}
+.scan:hover .scan__img img{transform:scale(1.03)}
+.scan__t{margin-top:14px;font-size:17px;font-weight:500;line-height:1.35}
+.scan__s{margin-top:4px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+
+/* split */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.split > .a{grid-column:1 / span 5}
+.split > .b{grid-column:7 / span 6}
+.split > .a6{grid-column:1 / span 6}
+.split > .b6{grid-column:7 / span 6}
+
+/* form / cta — (20.11, Alexandr) the «один столбец» artboard of the canvas «Обсудим вашу задачу Emil»: heading,
+   form, direct contacts in one column; the column takes the middle six of twelve columns */
+.cta .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.cta__col{grid-column:4 / span 6;display:flex;flex-direction:column;align-items:stretch}
+.cta__col .h2{margin-bottom:40px}
+.cta__direct{margin-top:56px}
+.direct{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px;font-size:20px}
+.direct a{text-decoration:none;color:var(--hi)}
+/* motion tokens: one strong ease-out for everything that enters or answers */
+.cta{--ease-ui:cubic-bezier(.23,1,.32,1);--t-press:.14s;--t-fast:.16s;--t-ui:.2s;--t-swap:.32s;--bad:#FF8A7A;--bad-text:#FFB4A8}
+.cta .btn{transition:transform var(--t-press) ease-out,background-color var(--t-ui) ease,box-shadow var(--t-ui) ease}
+/* the stage holds the form and the confirmation in one cell, so the section never changes height between them */
+.stage{display:grid}
+.stage > *{grid-area:1 / 1}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;transition:opacity var(--t-ui) ease,filter var(--t-ui) ease,visibility 0s linear 0s}
+.stage[data-state="sent"] .form{opacity:0;filter:blur(4px);visibility:hidden;pointer-events:none;transition:opacity var(--t-ui) ease,filter var(--t-ui) ease,visibility 0s linear var(--t-ui)}
+.field{display:flex;flex-direction:column;min-width:0}
+.field--wide{grid-column:1 / -1}
+.field__box{position:relative;display:flex}
+/* white fields, the label is the ghost text inside; corners 12 (--r-s; 24.11, Alexandr: fields 12) */
+.field input[type="text"],.field input[type="email"],.field input[type="tel"],.field textarea{width:100%;height:56px;padding:.11em 44px 0 16px;border-radius:var(--r-s);border:0;background:var(--white);color:var(--ink);font-size:18px;caret-color:var(--blue);outline:none;-webkit-appearance:none;appearance:none;transition:box-shadow var(--t-fast) ease}
+.field textarea{height:132px;min-height:132px;padding:calc(14px + .12em) 16px 30px;resize:none;line-height:1.5;display:block;overflow:hidden}
+.field ::placeholder{color:var(--ink-2);opacity:1}
+.field input:focus,.field textarea:focus{box-shadow:0 0 0 3px var(--amber)}
+.field input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 1000px var(--white) inset;transition:box-shadow var(--t-fast) ease}
+.field input:-webkit-autofill:focus{box-shadow:0 0 0 1000px var(--white) inset,0 0 0 3px var(--amber)}
+.field.is-bad input,.field.is-bad textarea{box-shadow:0 0 0 2px var(--bad)}
+.field.is-bad input:focus,.field.is-bad textarea:focus{box-shadow:0 0 0 3px var(--bad)}
+/* the quiet tick of a field that passed */
+.field__ok{position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:0;transform:scale(.9);transition:opacity var(--t-fast) ease,transform var(--t-ui) var(--ease-ui)}
+.field.is-ok .field__ok{opacity:1;transform:none}
+/* an optional field says so in a small note in its bottom-right corner (20.11: --night) */
+.field__opt{position:absolute;right:12px;bottom:7px;font-size:13px;line-height:1;letter-spacing:.01em;color:var(--night);pointer-events:none}
+/* the error opens its own row, so nothing below jumps */
+.field__err{display:grid;grid-template-rows:0fr;opacity:0;font-size:15px;line-height:1.35;color:var(--bad-text);transition:grid-template-rows var(--t-ui) var(--ease-ui),opacity var(--t-fast) ease}
+.field__err > span{overflow:hidden;min-height:0}
+.field__err > span:not(:empty){padding-top:8px}
+.field.is-bad .field__err{grid-template-rows:1fr;opacity:1}
+/* consent: one quiet line of terms under the fields, no checkbox; the link in the line's own grey */
+.consent{grid-column:1 / -1;margin-top:12px;font-size:15px;line-height:1.45;color:var(--steel-2)}
+.consent a{color:inherit}
+.form__foot{grid-column:1 / -1;display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:20px}
+.form__note{font-size:15px;color:var(--steel-2)}
+.send{display:inline-grid;place-items:center}
+.send__l{grid-area:1 / 1;display:inline-flex;align-items:center;gap:8px;transition:opacity var(--t-ui) ease,filter var(--t-ui) ease,transform var(--t-ui) var(--ease-ui)}
+.send__l svg{width:18px;height:18px;flex:0 0 auto;position:relative;top:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.send:not([data-state="idle"]) .send__l[data-l="idle"],.send:not([data-state="busy"]) .send__l[data-l="busy"],.send:not([data-state="done"]) .send__l[data-l="done"]{opacity:0;filter:blur(2px);transform:scale(.96)}
+.send:not([data-state="idle"]){pointer-events:none}
+.send .spin{animation:spin .6s linear infinite}
+.send:not([data-state="busy"]) .spin{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* the confirmation: same cell as the form, comes in a beat after the form has gone */
+.done{align-self:start;display:flex;flex-direction:column;align-items:flex-start;padding-top:4px;opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:left top;transition:opacity var(--t-fast) ease,transform var(--t-fast) ease,visibility 0s linear var(--t-fast)}
+.stage[data-state="sent"] .done{opacity:1;visibility:visible;transform:none;transition:opacity var(--t-swap) ease .12s,transform var(--t-swap) var(--ease-ui) .12s,visibility 0s linear 0s}
+.done__mark{width:56px;height:56px;margin-bottom:28px;fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.done__mark circle{stroke-dasharray:139;stroke-dashoffset:139;transform:rotate(-90deg);transform-origin:center}
+.done__mark path{stroke-dasharray:27;stroke-dashoffset:27}
+.stage[data-state="sent"] .done__mark circle{stroke-dashoffset:0;transition:stroke-dashoffset .5s cubic-bezier(.77,0,.175,1) .18s}
+.stage[data-state="sent"] .done__mark path{stroke-dashoffset:0;transition:stroke-dashoffset .26s var(--ease-ui) .56s}
+.done .h3{font-size:28px;margin-bottom:12px}
+.done__p{font-size:21px;line-height:1.5;max-width:27.7ch;color:var(--steel);margin-bottom:36px;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* hover belongs to a mouse only */
+@media (hover:hover) and (pointer:fine){
+  .field input:hover:not(:focus),.field textarea:hover:not(:focus){box-shadow:0 0 0 3px rgba(234,242,248,.22)}
+  .field.is-bad input:hover:not(:focus),.field.is-bad textarea:hover:not(:focus){box-shadow:0 0 0 2px var(--bad)}
+}
+/* between 1024 and 1279 the column widens to eight columns so the fields stay roomy; below 1024 full width */
+@media (max-width:1279px){.cta__col{grid-column:3 / span 8}}
+@media (max-width:1023px){.cta__col{grid-column:1 / -1}}
+@media (max-width:639px){.done .btn{width:100%}.cta__direct{margin-top:48px}}
+@media (prefers-reduced-motion:reduce){
+  .cta .btn{transition:none}
+  .field__ok,.send__l,.done,.stage[data-state="sent"] .done{transform:none}
+  .field__err{transition:opacity var(--t-fast) ease}
+  .send .spin{animation-duration:1.6s}
+  .stage[data-state="sent"] .done__mark circle,.stage[data-state="sent"] .done__mark path{transition:none}
+}
+
+/* (20.11) a carousel and its two neighbours (pinset() in pages.py and js.py): a flex column (no margin collapsing, so
+   the measured offsets js.py works with hold) */
+.pinset{display:flex;flex-direction:column}
+.pinset > *{flex:0 0 auto}
+/* (23.11) Inside a set the carousel's own pin (.scene__pin) is not sticky: the set holds it (js.py
+   pinset(): position:fixed through the still middle), and a sticky box inside a fixed one is placed against a parent that
+   does not scroll. isolation keeps the stacking context sticky gave it (the grain's soft-light blends only inside the
+   panel, 10.11) */
+.pinset .scene__pin{position:relative;top:auto;isolation:isolate}
+
+/* footer — P9's footer: off-white, its greys and weights; it lies under the page and is uncovered as the page
+   scrolls off it (P7's curtain) */
+.page-main{position:relative;z-index:1;background:var(--night);overflow-x:clip}
+/* (21.11, Alexandr: on a phone the page could be dragged sideways) nothing in the page may widen it: whatever reaches
+   past the screen's sides (an effect's spill, a timeline's negative margin) is cut at the page's edge. clip, not
+   hidden — it makes no scroll container, so the sticky pins keep working */
+.foot{position:relative;z-index:0;padding:56px 0 40px;background:#F4F6F9;color:#4F5B6B;font-size:15px;line-height:1.5}
+@media (min-width:1000px) and (min-height:640px){.foot{position:sticky;bottom:0}}
+.foot__wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.foot__top{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(14,22,38,.10)}
+.foot img{height:30px;width:auto;margin-bottom:16px}
+.foot h2{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:.01em;color:#0E1626}
+.foot li{margin:0 0 7px}
+.foot a{color:#4F5B6B;text-decoration:none}
+.foot a:hover{color:#0E1626;text-decoration:underline;text-underline-offset:.18em}
+.foot p + p{margin-top:12px}
+.foot__top ul + p{margin-top:12px}
+.foot__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:22px;font-size:13px;color:#7A8594}
+.foot__bottom a{color:#7A8594}
+
+/* doc text */
+.end-strip{min-height:0 !important;height:64px;padding:0 !important}
+.doc{max-width:720px;margin-left:auto;margin-right:auto} /* (25.11) the policy: one column in the middle of the page */
+/* the policy's heading: centred over the text column; it may run wider than the 720px text (up to 960) so the long
+   title sets in two balanced lines rather than three */
+.pol__h{max-width:960px;margin:0 auto}
+.pol__h .h1{max-width:none;margin:0;text-align:center;text-wrap:balance}
+.pw .sec--pol{min-height:0 !important;padding-top:calc(var(--nav) + clamp(56px,6vw,96px)) !important;padding-bottom:clamp(56px,6vw,96px) !important}
+.doc h2{font-size:26px;font-weight:500;letter-spacing:-.01em;margin:56px 0 18px;color:var(--ink)}
+.doc p{font-size:18px;line-height:1.65;margin-bottom:14px}
+
+/* (24.11, Alexandr: «remove all such framed tags, I don't like them») no tags on the site: «Среды применения» is a plain list */
+
+/* offices */
+.office{background:var(--night-2);border-radius:var(--r-l);padding:40px;display:flex;flex-direction:column;gap:18px}
+.office .h3{font-size:30px}
+.office a{color:var(--hi);text-decoration:none}
+/* (25.11, Alexandr) Контакты: two columns. Left — Алматы, Астана, Email, Телефон, Работа у нас, Соцсети: small grey
+   labels over plain text, no large type; the list starts level with the card's heading. Right — a blue card (the dark
+   ground with its glow and grain) holding the form «Обсудим вашу задачу» without «Или напрямую»; corners 22 on the
+   site's smooth corners (--r-l), so no kink where the edge turns. Cancels the columns «Связаться» / «Офисы» (22.11) */
+.ct__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.ct__side{grid-column:1 / span 5}
+/* (26.11, later) the heading's capitals start exactly at the card's top edge: the line box is trimmed to the cap height
+   (text-box; where a browser lacks it — Firefox for now — the letters sit a few px lower) */
+.ct__side .h1{max-width:20.3ch;margin:0 0 clamp(40px,4vw,56px);text-box:trim-start cap alphabetic}
+.ct__dl{display:grid;gap:32px;margin:0}
+.ct__dl dt{margin-bottom:8px}
+.ct__dl dd{margin:0;font-size:18px;line-height:1.55;color:var(--ink)}
+.ct__dl .link{color:var(--ink)}
+.ct__dl .link:hover{color:var(--blue)}
+.ct{--ctc-pad:clamp(28px,3.4vw,48px)}
+.ctc{grid-column:7 / span 6;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);padding:var(--ctc-pad);background:var(--night);color:var(--steel)}
+.ctc > .grain{--grain:.2}
+/* the card is a piece of blue ground inside a light section: its type, focus ring and secondary button take the blue
+   ground's colours back from the .light rules */
+.ctc .h2,.ctc .h3{color:var(--hi)}
+.ctc .label{color:var(--steel-2)}
+.ctc :focus-visible{outline-color:var(--amber)}
+.ctc .btn--secondary{color:var(--hi);box-shadow:inset 0 0 0 .094em var(--line-d2)}
+.ctc .btn--secondary:hover{background:rgba(234,242,248,.1)}
+@media (max-width:1279px){.ct__side{grid-column:1 / span 5}.ctc{grid-column:6 / span 7}}
+/* (26.11, Alexandr) the page opens on the light section: no blue header, «Контакты» heads the left column in the
+   heading's font and size, in the light ground's black (--ink).
+   The heading and the card start on one line (the capitals and the card's top), at the page title's place (--ttl,
+   the end of this sheet) */
+.ct-ground{display:none}
+/* (26.11, Alexandr) two columns: no blue strip at the bottom; the footer does not roll out from under the page, it simply
+   follows it, on the light ground of the section. The ground is ONE layer (paper, the light field, the grain) laid under
+   the whole page and the footer, so the gradient and the grain cannot break where the section ends and the footer
+   begins; the section and the footer are transparent over it */
+/* (26.11, later) scoped to the contacts page (.pw--ct): as `.pw` it made every page's main and footer transparent, and
+   the footer showed whatever lay under it (dark on some pages) */
+@media (min-width:1024px){
+  .pw--ct{position:relative}
+  .ct-ground{display:block;position:absolute;inset:0;z-index:0;background:var(--paper)}
+  .pw--ct .page-main{background:transparent}
+  .pw--ct .ct{background:transparent}
+  .pw--ct .ct > .glow,.pw--ct .ct > .grain{display:none}
+  .pw--ct .foot{position:relative;z-index:1;background:transparent}
+  .ctc .cta__direct{display:none}
+}
+/* (26.11, Alexandr) one column: the left column as it is, then «Обсудим вашу задачу» and the footer exactly as on every
+   other page — the card opens out into the full-width blue section (edge to edge, no corners, the section's padding and
+   height, «Или напрямую» under the form), and the footer rolls out as everywhere */
+@media (max-width:1023px){
+  .pw .ct{padding-bottom:0}
+  .ct__grid{row-gap:0}
+  .ct__side,.ctc{grid-column:1 / -1}
+  .ct__side{padding-bottom:var(--padb)}
+  .ctc{margin-inline:calc(-1 * var(--gut));border-radius:0;min-height:var(--H);padding:var(--padt) var(--gut) var(--padb)}
+  .ctc > .grain{--grain:.18}
+}
+@media (max-width:1023px) and (min-height:1201px){.ctc{min-height:0}}
+.soc{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0 0 0 -10px;padding:0}
+/* (22.11) icon links: zbs.kz's glyphs, 24px, in a 44px hit area */
+.soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink);border-radius:var(--r-l);transition:color .2s ease,background-color .2s ease}
+.soc a:hover{color:var(--hi);background:rgba(10,70,119,.06)}
+.light .soc a:hover{color:#0A4677}
+.soc svg{width:24px;height:24px;display:block}
+.foot__soc{margin:8px 0 0 -12px}
+.foot .foot__soc a{width:40px;height:40px;color:#4F5B6B}
+.foot .foot__soc a:hover{color:#0E1626;text-decoration:none}
+.foot__soc svg{width:20px;height:20px}
+.req{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);border-top:1px solid var(--line-l)}
+.req dt,.req dd{margin:0;padding:18px 0;border-bottom:1px solid var(--line-l);font-size:18px}
+.req dt{color:var(--ink-2);font-size:16px;padding-right:24px}
+
+/* responsive */
+@media (max-width:1023px){
+  :root{--padt:104px;--padb:80px}
+  .head > .h2,.head > .head__aside{grid-column:1 / -1}
+  .s3{grid-column:span 6}.s4{grid-column:span 6}.s5,.s6,.s7,.s8,.st7,.st8{grid-column:1 / -1}
+  .split > .a,.split > .b,.split > .a6,.split > .b6{grid-column:1 / -1}
+  .steps{grid-template-columns:1fr}
+  .foot__top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stmt-under p,.stmt-under p + p{grid-column:1 / -1}
+}
+/* the row needs ~1180px: below that the bar is logo, languages, button and the menu toggle, the rest goes to the sheet.
+   (25.11, Alexandr: «let the language switch always be visible, even on a narrow phone screen — there is room for it»)
+   The languages stay in the bar on every screen (on a phone: logo, languages, menu toggle); their copy at the top of
+   the phone menu is gone. Cancels: the languages hidden from the bar below 1240px and shown in the menu instead */
+@media (max-width:1239px){
+  .nav__words > *{display:none}
+  /* with the words gone the bar is two columns, logo and the right group: the empty middle column and its two gaps
+     (48px) would push the menu toggle past the page margin on a 320px phone */
+  .nav > .wrap{grid-template-columns:max-content minmax(0,1fr)}
+  .nav__words{display:none}
+  .nav__toggle{display:inline-flex;margin:0 -11.5px}
+  .nav__end .btn{margin-left:auto}
+  .flyout{display:none}
+  .mnav{display:grid}
+}
+@media (max-width:639px){
+  :root{--padt:96px;--padb:64px}
+}
+/* the narrowest phones (320–374px): the languages and the toggle closer together, so logo, languages and toggle fit
+   inside the page margins */
+@media (max-width:374px){
+  .nav__end{gap:12px}
+}
+@media (max-width:639px){
+  body{font-size:17px}
+  .nav__end .btn{display:none}
+  .nav__logo img{height:28px}
+  .s3,.s4{grid-column:1 / -1}
+  .card{padding:24px}
+  .form{grid-template-columns:1fr}
+  .btn-row .btn,.form__foot .btn{width:100%}
+  .rows > li{grid-template-columns:1fr;gap:6px}
+  .req{grid-template-columns:1fr}
+  .req dt{border-bottom:0;padding-bottom:0}
+  .ms{width:296px;min-height:420px;padding:28px 24px 30px}
+  .ms__year{margin-top:48px;font-size:52px}
+  .hist__hint{display:block}
+  .hist__line{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:calc(-1*var(--gut));margin-left:calc(-1*var(--gut));padding-left:var(--gut)}
+  .foot__top{grid-template-columns:minmax(0,1fr)}
+  /* (21.11, night, Alexandr: «on the phone make the vendor logos in the carousel smaller») about 70% of the desktop
+     size: 20px (tall marks 26px, was 28 / 36), row 32px, gaps 40px */
+  .vend__set{gap:40px;padding-right:40px}
+  .vend__logo{height:32px}
+  .vend__logo img{height:20px;max-width:120px}
+  .vend__logo--tall img{height:26px}
+  .office{padding:28px}
+}
+@media (max-width:1023px){
+  .tiles-2 > li{grid-column:span 4 !important}
+  .scans{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}
+@media (max-width:639px){
+  .tiles-2 > li{grid-column:span 6 !important}
+  .scans{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px}
+  .tiles-2 .tile{min-height:88px;padding:14px}
+  .steps[style]{grid-template-columns:1fr !important}
+  .steps > .s3,.steps > .s4{grid-column:1 / -1 !important}
+}
+@media (max-width:1023px) and (min-width:640px){
+  .hist__line{overflow-x:auto;margin-right:calc(-1*var(--gut));margin-left:calc(-1*var(--gut));padding-left:var(--gut)}
+  .hist__hint{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  .enter > *{animation:none}
+  .stmt .l{transform:none;opacity:1}
+  .btn,.tile,.scan__img img,.link,.nav__a::after,.nav::before,.flyout,.flyout__grid,.scrim,.mnav,.mnav__h,.mnav__g > a,.mnav__end,.nav__toggle path{transition:none}
+}
+
+/* accent text — P9: one paragraph, the first sentence in full ink, the rest in the grey */
+.statement{font-weight:600;font-size:clamp(28px,3.3vw,44px);line-height:1.18;letter-spacing:-.018em;color:var(--ink-2);max-width:1080px;margin-bottom:56px}
+.statement b{font-weight:600;color:var(--ink)}
+/* (26.11) on a blue ground (the first section of a solution page now shares the header's ground) */
+.dark .statement{color:var(--steel-2)}
+.dark .statement b{color:var(--hi)}
+/* 19.11: a section that is only the statement (home, «О компании» after the hero) keeps the section's own padding below */
+#about-short .statement{margin-bottom:0}
+.nobr{white-space:nowrap}
+
+/* partners — the list of P2: logo, name with its directions, number */
+/* (22.11, Alexandr: «on Партнёры use the colour logos, remove the rules and the numbering») the logos in their own
+   colours (multiplied onto the ground, so a logo's white box drops out; xFusion and Imperva, drawn white, darkened),
+   rows without rules, no numbers */
+.tl{list-style:none;margin:0;padding:0}
+/* the section's .wrap is its own layer over the glow: the blend has to be on it to reach the ground */
+.tl-wrap{mix-blend-mode:multiply}
+.tl > li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;padding:18px 0}
+.tl__logo{display:flex;align-items:center;height:40px}
+.tl__logo img{height:30px;width:150px;object-fit:contain;object-position:left center}
+.tl__logo img.mono-ink{filter:brightness(0)}
+.tl b{display:block;font-weight:500;font-size:17px;color:var(--ink)}
+.tl__dirs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:14px;color:var(--ink-2)}
+.tl__dirs a{color:var(--ink-2)}
+.tl__dirs a:hover{color:var(--ink)}
+/* (25.11, Alexandr: «I was wrong to pick variant 2 — do variant 3, but so that on a giant screen with enough room the
+   vendor table gets 2 columns») From 1240px (below that the list column was too narrow: at 1024
+   Huawei's directions ran to three lines) the section is two columns: the heading on the left (4/12), held under the
+   bar while the list scrolls past (sticky, as «Нам доверяют» on wide screens), the list on the right (8/12). The list is
+   one column; once its own column is 1320px wide (a screen of ~2050px and up, e.g. 2560) it splits into two, 13 rows each, read down the
+   first column and then the second (alphabetical order kept), the two columns sharing their rows so a row whose
+   directions wrap keeps its neighbour level with it. Below 1240px: heading above, one column, as before.
+   Cancels (25.11): the list in two columns from 1024px under the heading (variant 2) */
+@media (min-width:1240px){
+  .tl-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(48px,4vw,120px);align-items:start}
+  .tl-wrap > .head{display:block;margin:0;position:sticky;top:calc(var(--nav) + var(--ttl))}
+  .tl-box{container-type:inline-size}
+  /* the first row's name lines up with the heading's first line */
+  .tl{margin-top:-18px}
+}
+/* at 1320 each half leaves the directions ~420px, so even Huawei's and Thales's three wrap to two lines (at 1180, a
+   1920 screen, they wrapped to three and the rows went uneven) */
+@container (min-width:1320px){
+  .tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--tl-rows),auto);column-gap:clamp(40px,4vw,96px)}
+  .tl > li{grid-template-columns:168px minmax(0,1fr);gap:24px}
+}
+
+/* (25.11, Alexandr: «under «Вендоры, с которыми мы работаем» a list of directions to pick, as in the clients
+   section; only here the vendors that don't match simply drop out of the table — just a filter») Five directions,
+   chosen so none holds one vendor or none; «Все» first, as in «Нам доверяют». A vendor stays when one of its own
+   direction tags is the chosen direction; the tags beside the vendors are unchanged. Vendors whose tags are none of
+   the five (Commvault, Veeam, SUSE, VMware) show under «Все» only. The buttons are those of «Нам доверяют» */
+.cf{display:flex;flex-wrap:nowrap;column-gap:24px;margin:0 0 28px}
+.cf__b{appearance:none;flex:none;border:0;background:none;padding:0;min-height:44px;cursor:pointer;font-weight:500;font-size:17px;line-height:1.3;letter-spacing:.005em;white-space:nowrap;color:var(--ink-2);transition:color .2s ease}
+.cf__b span{display:inline-block;transition:transform .16s ease-out}
+.cf__b[aria-pressed="true"]{color:var(--ink)}
+.cf__b:active span{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.cf__b:hover{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.cf__b,.cf__b span{transition:none}}
+.head > .pv-f{grid-column:1 / -1}
+.pv-f{margin-top:0;margin-bottom:0;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}
+.pv-f::-webkit-scrollbar{display:none}
+.tl[data-f="sto"] > li:not([data-d~="sto"]),.tl[data-f="sec"] > li:not([data-d~="sec"]),.tl[data-f="srv"] > li:not([data-d~="srv"]),.tl[data-f="tel"] > li:not([data-d~="tel"]),.tl[data-f="dc"] > li:not([data-d~="dc"]){display:none}
+@media (max-width:759px){.cf__b{font-size:16px}}
+
+/* (26.11, Alexandr: «remove the blue section with the heading entirely; the light section starts the page at once, as
+   it is now, but in the left column «Партнёры» the size and weight it has on the blue section, and a lead») The page
+   heading H1 and the lead live in the list's left column, above the direction filter; the section takes the page's
+   header padding under the bar. Cancels the dark company header (doc_hero) on this page and the H2 «Вендоры, с
+   которыми мы работаем» */
+/* (26.11, Alexandr: «Партнёры» must not move up when I start scrolling) the section's top padding equals the sticky
+   offset of the left column — both are the page title's place (--ttl, the end of this sheet) */
+/* (26.11, Alexandr: «when I scroll, «Партнёры» sometimes flickers») The sticky left column sat inside the multiplied
+   wrap (.tl-wrap, the blend that drops the logos' white boxes into the ground), so Safari re-blended the whole wrap,
+   heading included, on every scroll step. Now only the list is multiplied, as the logos of «Нам доверяют» are: the
+   wrap is no stacking context (z-index:auto), so the list still blends with the ground, and the sticky heading,
+   lead and filter are plain layers outside the blend */
+.pv .tl-wrap{mix-blend-mode:normal;z-index:auto}
+.pv .tl-box{mix-blend-mode:multiply}
+.pv .tl-wrap > .head{display:block}
+.pv .head > .h1{margin:0 0 28px}
+.pv .pv-lead{margin:0;max-width:42.4ch}
+.pv .pv-f{margin-top:40px}
+/* beside the list, under the heading: one direction a line, as the sector list of «Нам доверяют» on wide screens */
+@media (min-width:1240px){
+  .pv-f{flex-direction:column;align-items:flex-start;row-gap:0;margin:24px 0 0;padding:0;overflow:visible}
+  .pv-f .cf__b{font-size:19px;min-height:40px}
+}
+
+/* «О нас» — the arrangement of P6 */
+.industry{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:32px 0;border-top:1px solid var(--line-l)}
+.industry h3{grid-column:1 / 4;font-weight:500;font-size:20px;line-height:1.3;color:var(--ink)}
+.industry ul{grid-column:4 / 13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.industry li{height:96px;display:flex;align-items:center;justify-content:center;background:var(--white);border:1px solid var(--line-l);border-radius:var(--r-l);padding:18px}
+.industry li img{max-height:44px;max-width:150px;width:auto;height:auto}
+.sub-h{margin:64px 0 24px}
+/* «Наш путь» on white: the heading in ink, the cards keep their own night */
+
+@media (max-width:1023px){
+  .industry h3,.industry ul{grid-column:1 / -1}
+  .industry ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:639px){
+  .tl > li{grid-template-columns:1fr;gap:10px}
+  .actions .btn{width:100%}
+  /* (20.11, Alexandr) the home hero's wrap runs edge to edge (for the vendor row), so its full-width button touched
+     both screen edges: it is as wide as the «Обсудить задачу» form button instead — the screen minus the gutters */
+  .hero--home .actions{padding-inline:var(--gut)}
+}
+
+/* ==== (21.11, Alexandr) «Главная Wide», the home page measured on the screen (wrapper .pw). 21.11, night: it is the
+   only home page (Main.dc.html) and every page has the .pw wrapper ==== */
+/* (24.11, Alexandr: «the bar is always one whole bar, the pill is dropped») the floating pill on wide screens is gone */
+/* «О компании»: the statement runs the screen's width, inside the page margins */
+.pw #about-short > .wrap{width:calc(100% - 2 * var(--gut));max-width:none}
+.pw #about-short .statement{max-width:35em;text-wrap:pretty} /* (21.11, Alexandr: try it limited) ~60–64 characters a line in 4 lines at 44px, no lone last word, from the left margin; was full width (max-width:none) */
+/* «Решения»: the heading and the row take the screen's margins, not the 1280px page (the first card starts 15% into
+   the content width, the row ends with the last card 15% of it from the right; js.py scene()) */
+.pw #solutions .scene__head .wrap{width:calc(100% - 2 * var(--gut));max-width:none}
+@media (min-width:760px){.pw #solutions .track{padding-left:calc(.8 * var(--gut))}}
+/* «Нам доверяют»: the heading on the left margin; as many logos to a row as the width holds */
+.pw #clients > .wrap{width:calc(100% - 2 * var(--gut));max-width:none}
+@media (min-width:760px){.pw .cg--plain{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+/* (21.11, night, Alexandr: «on a giant screen the section looks awkward» → two columns combined with «the 1440
+   composition, only larger», tried on its own canvas and taken). Below 1600 unchanged. 1600-1919: 6 across, rows full
+   (auto-fill gave 7, last row of 2). From 1920: heading + sector list in a left column (3/12, sticky under the pill),
+   the grid on the right (9/12), 5 across, 6 from 2400 ((23.11) 34 logos: the last row is short by one or two); the cell and the logo keep the
+   1440 proportions (cell 256 x 108, logo box 50 x 170) and grow with the cell's width. Heading and filter not scaled */
+@media (min-width:1600px) and (max-width:1919px){.pw .cg--plain{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:1920px){
+  .pw #clients > .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:clamp(48px,3vw,120px);align-items:start}
+  .pw #clients .cl-side{position:sticky;top:calc(var(--nav) + 40px)} /* (24.11) under the full bar; 68px was the old floating pill's bottom */
+  .pw #clients .cl-h{margin-bottom:24px}
+  .pw #clients .cf{flex-direction:column;align-items:flex-start;row-gap:0;margin:0}
+  .pw #clients .cf__b{font-size:19px;min-height:40px}
+  .pw .cg--plain{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .pw .cg--plain > li{height:auto;aspect-ratio:256 / 108;container-type:inline-size}
+  .pw .cg--plain img{max-height:19.53cqw;max-width:66.4cqw}
+}
+@media (min-width:2400px){.pw .cg--plain{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ==== (21.11, night, Alexandr: «move all the other pages to the Wide philosophy of adapting to wide screens») every
+   section's content is measured on the screen — the screen minus its margins, not a 1280px column — while text keeps a
+   readable measure and grids take as many columns as fit. The form «Обсудим вашу задачу» and the footer stay as they
+   are (as on the home page) ==== */
+.pw :is(section, .hist__pin, .hero--sol) > .wrap{width:calc(100% - 2 * var(--gut));max-width:none} /* (26.11) .hero--sol: the solution header is a block inside its section now, and keeps the page's left edge */
+.pw .cta > .wrap{width:min(100% - 2*var(--gut),1280px)}
+/* text keeps a readable measure however wide its column gets (~70 characters; Bringhurst/Butterick, WCAG 1.4.8) */
+.pw section :is(p, dd, .rows li > span){max-width:64.5ch}
+/* galleries take as many columns as fit: the scans of letters and certificates (about), the clients' logo tiles
+   (about). From 1600px only, so 1440 keeps its layout. The scans' column count is set inline per gallery, hence !important */
+@media (min-width:1600px){
+  .pw .scans{grid-template-columns:repeat(auto-fill,minmax(280px,1fr)) !important}
+  .pw .industry ul{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+
+/* ==== (21.11, night, Alexandr: «look at the whole site from a phone, find the problems in that view and update the logic
+   of how elements resize and move so they are gone») Display headings shrink to fit their longest word (js.py wire(),
+   fit()); everything below is CSS ==== */
+/* a word longer than its column breaks instead of running out of it («АО «Мангистаумунайгаз»» under a letter scan);
+   the scans' captions, two narrow columns on a phone, are hyphenated (Russian, html lang="ru") */
+body{overflow-wrap:break-word}
+/* …but not the display headings: those shrink to fit instead (a heading broken mid-word read «Телекоммуникац / ионное») */
+.hx,.h1,.h2,.statement{overflow-wrap:normal}
+.scan__t,.scan__s{-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:639px){
+  /* a phone's rhythm: sections and lists closer together (sections were 96 + 64px apart, steps 48px) */
+  :root{--padt:80px;--padb:56px}
+  .steps[style],.grid[style*="row-gap"]{row-gap:28px !important}
+  .step{padding-top:16px}
+  .step::before{margin-bottom:12px;font-size:17px}
+  /* the accent paragraphs («О компании», «Почему шифрования недостаточно», …) were 28px bold: 15 lines on a phone */
+  .statement{font-size:clamp(21px,6vw,26px);line-height:1.24;margin-bottom:40px}
+  /* the solutions carousel, a column on a phone: a card at full width made the column ~4700px long */
+  .slot .panel{width:78%;margin-inline:auto}
+  /* logo tiles: three to a row and lower («О нас» clients: two to a row, 96px each, 30 tiles; product tiles 112px) */
+  .industry ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .industry li{height:64px;padding:10px}
+  .industry li img{max-height:28px;max-width:100%}
+  .tile{min-height:72px !important;padding:14px 18px}
+  .tile img{max-height:34px}
+  .cg--plain > li{height:64px}
+  /* small links get a finger-sized hit area (44px) without moving anything */
+  .nav__logo,.more,.cta .link,.tl__dirs a{position:relative}
+  .nav__logo::before,.more::before,.cta .link::before,.tl__dirs a::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+  .tl__dirs{gap:12px 16px}
+  /* the hero text covers most of a phone's hero and sits on the effect's middle (the lead over the fingerprint's
+     letters read badly): the scrim under it is taller and denser there. The home hero keeps its own scrim */
+  .hero:not(.hero--home) > .hero__scrim{height:90%;background:linear-gradient(to top,rgba(var(--deep),.86) 0%,rgba(var(--deep),.7) 55%,rgba(var(--deep),0) 100%)}
+}
+
+:root{--ttl:clamp(40px,4.3vw,62px)}
+.pw :is(.hero--sol,.ab-head,.pv,.ct) #h1{font-size:var(--ttl);font-weight:600;line-height:1.05;letter-spacing:-.028em;text-box:trim-start cap alphabetic;margin-top:0}
+.pw :is(.ab-head,.pv,.ct){padding-top:calc(var(--nav) + var(--ttl))}
+.ab-head .h1{margin:0 0 28px}
+.ab-lead{margin:0;max-width:42.4ch}
+
+.foot__top{border-bottom:0}
+.pw .foot__wrap{width:calc(100% - 2 * var(--gut));max-width:none;padding:0}
+
+.hero--sol{min-height:0}
+.hero--sol > .wrap{padding-bottom:clamp(64px,7vw,104px)}
+
+.light > .grain,.light-2 > .grain,.foot > .grain{--grain:.5}
+.foot__wrap{position:relative;z-index:1}
+.pw--ct .foot > .grain{display:none}
+
+.hero--sol .actions .btn:not(.btn--secondary){box-shadow:0 1px 2px rgba(3,20,38,.5),0 2px 18px rgba(3,20,38,.55)}
+.hero--sol .actions .btn--secondary{box-shadow:inset 0 0 0 .094em var(--line-d2),0 1px 2px rgba(3,20,38,.5),0 2px 18px rgba(3,20,38,.55)}
+.hero--sol .hvend__i img{filter:url(#vend-white) drop-shadow(0 1px 2px rgba(3,20,38,.5)) drop-shadow(0 2px 18px rgba(3,20,38,.55))}
+.hero--sol .hvend__i img.mono-ink{filter:brightness(0) invert(1) drop-shadow(0 1px 2px rgba(3,20,38,.5)) drop-shadow(0 2px 18px rgba(3,20,38,.55))}
+.hero--sol .hvend__t{text-shadow:0 1px 2px rgba(3,20,38,.5),0 2px 18px rgba(3,20,38,.55)}
+
+.hero--sol > .wrap{padding-bottom:calc(var(--ttl) * 1.6 + 28px)}
+
+.pw{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.pw > .page-main{flex:1 0 auto;display:flex;flex-direction:column}
+.pw > .page-main > :last-child:not(.end-strip),.pw > .page-main > :nth-last-child(2):has(+ .end-strip){flex-grow:1}
+.pw > .foot{flex:none}
+
+.nav::before{box-shadow:0 1px 2px rgba(3,30,56,.06),0 6px 20px rgba(3,30,56,.08)}
+.nav-open .nav::before,.nav.is-fly::before{box-shadow:0 24px 48px rgba(3,30,56,.14)}
+
+.flyout__grid,.flyout.is-open .flyout__grid{opacity:1;transform:none}
+.flyout__grid a{opacity:0;transform:scale(1.1);transform-origin:0 50%;transition:opacity .16s ease,transform .16s ease,color .2s ease}
+.flyout.is-open .flyout__grid a{opacity:1;transform:none;transition:opacity .34s ease calc(.08s + var(--i,0) * .045s),transform .46s var(--ease-out) calc(.08s + var(--i,0) * .045s),color .2s ease}
+@media (prefers-reduced-motion:reduce){.flyout__grid a,.flyout.is-open .flyout__grid a{transform:none;transition:opacity .2s ease}}
+
+.mnav__h,.mnav__g > a,.mnav__end{opacity:0;transform:scale(1.1);transform-origin:0 50%;transition:opacity .16s ease,transform .16s ease,scale .32s var(--ease-out),color .2s ease}
+.nav-open .mnav__h,.nav-open .mnav__g > a,.nav-open .mnav__end{opacity:1;transform:none;transition:opacity .34s ease calc(.08s + var(--i,0) * .045s),transform .46s var(--ease-out) calc(.08s + var(--i,0) * .045s),scale .32s var(--ease-out),color .2s ease}
+.flyout__grid a{transition:opacity .16s ease,transform .16s ease,scale .32s var(--ease-out),color .2s ease}
+.flyout.is-open .flyout__grid a{transition:opacity .34s ease calc(.08s + var(--i,0) * .045s),transform .46s var(--ease-out) calc(.08s + var(--i,0) * .045s),scale .32s var(--ease-out),color .2s ease}
+.mnav__g > a,.flyout__grid a{-webkit-tap-highlight-color:transparent}
+.mnav__g > a:active,.flyout__grid a:active{scale:.96;color:var(--blue);transition-duration:.34s,.46s,.18s,.12s}
+.flyout.is-open .flyout__grid a:active,.nav-open .mnav__g > a:active{transition:opacity .34s ease,transform .46s var(--ease-out),scale .22s ease,color .12s ease}
+@media (prefers-reduced-motion:reduce){.mnav__h,.mnav__g > a,.mnav__end,.nav-open .mnav__h,.nav-open .mnav__g > a,.nav-open .mnav__end{transform:none;transition:opacity .2s ease}.mnav__g > a:active,.flyout__grid a:active{scale:1}}
+
+.hero--sol::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse var(--rg-w,60%) var(--rg-h,100%) at var(--rg-x,0) var(--rg-y,0),rgba(0,0,0,.3) 0%,rgba(0,0,0,.3) 56%,rgba(0,0,0,.23) 70%,rgba(0,0,0,.11) 84%,rgba(0,0,0,.03) 94%,rgba(0,0,0,0) 100%)}
+
+.hero--sol{z-index:auto}
+.sol-top > .grain{z-index:3}
+.hero--sol > .wrap,.sol-top > .sol-offer{z-index:4}
+
+.hist__track{gap:32px;padding:0 0 28px;align-items:stretch}
+.hist__track::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:var(--line-l2);pointer-events:none}
+.hs{flex:0 0 auto;width:360px;display:flex;flex-direction:column;list-style:none}
+/* only the disc sits on the line; the year and the date stand under it, clear of the line */
+.hs__head{position:relative;display:flex;flex-direction:column;align-items:flex-start;margin-bottom:24px}
+.hs__head .ms__node{border:0}
+.hs__head .ms__year{margin:20px 0 0;font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.hs__head .ms__date{margin:8px 0 0;min-height:22px;color:var(--ink-2)}
+.hs .ms{width:auto;flex:1 1 auto;min-height:0;padding:32px}
+.hs .ms__text{margin:0;padding:0;border:0;font-size:17px}
+
+.hist__line{scrollbar-width:none}
+.hist__line::-webkit-scrollbar{display:none}
+.hist__pin{overflow:clip}
+
+@media (min-width:1920px){.pw #clients .cl-side{position:static}}
+
+/* (28.11, Alexandr) «Наш путь»: five steps carry the marks from zbs.kz/about in their own colours — a white disc with a
+   hairline instead of the navy one, the mark inset so the round ones do not touch the edge */
+/* (30.11, Alexandr: «the icons you drew yourself — make them blue on white, so they sit better beside the others»)
+   every head is now one kind of disc: white, the hairline; Claude's line icons in the navy of the old disc. Cancels the
+   navy disc with the amber icon (.hs__head .ms__node, 28.11) */
+.hs__head .ms__node,.hs__head .ms__node--logo{background:#fff;color:var(--night);box-shadow:0 0 0 6px var(--paper),inset 0 0 0 1px var(--line-l);overflow:hidden}
+.hs__head .ms__node--logo img{width:34px;height:34px;object-fit:contain;display:block}
+
+/* (30.11, Alexandr: «on top the date, then the icons with the line running through them, then the cards») the head
+   reads year → day/month → icon; the line runs through the icons' middle: year 40 + 8 + date 22 + 20 + half the icon 22
+   = 112px from the top of the row. Cancels the icon-first head and the line at 22px (28.11) */
+.hs__head .ms__year{margin:0}
+.hs__head .ms__node{margin-top:20px}
+.hist__track::before{top:112px}
+
+/* (30.11) the solutions stop's two detents are the browser's own scroll snap (see pinset in js): the page snaps only
+   while the set is on (html.snap-y), to two invisible marks that cannot be passed in one gesture */
+html.snap-y{scroll-snap-type:y proximity}
+.pinset__snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+.pinset__snap--grid{scroll-snap-stop:normal}
+
+/* (02.12, Alexandr: vendor logos with the same area of the figure itself — across all the solution pages; on the
+   partners page among themselves; the same horizontal distance between logos on the solution pages, the same vertical
+   distance on the partners page) The generator measured each logo's ink (common.py LOGO_M) and gives every logo the
+   size that makes its ink area LOGO_AREA_SOL / LOGO_AREA_PV. Each logo's box is its ink's own box (--w × --h); the image
+   sits in it offset by its own margins (--il, --it), so gaps are measured between the figures, not their rectangles.
+   Cancels: the 24 / 31px heights and the 140px cap of the solution headers (24.11), the 30 × 150 box of the partners
+   list (25.11) */
+.hvend ul{gap:20px 40px}
+.hvend__i{--vs:1;position:relative;width:calc(var(--w) * var(--vs));height:46px;flex:none}
+.hvend__i img{position:absolute;max-width:none;object-fit:fill;left:calc(var(--il) * var(--vs));top:calc(50% - var(--h) * var(--vs) / 2 + var(--it) * var(--vs));width:calc(var(--iw) * var(--vs));height:calc(var(--ih) * var(--vs))}
+@media (max-width:639px){
+  .hvend ul{gap:16px 32px}
+  .hvend__i{--vs:.83;height:38px}
+}
+/* partners: a row is its logo's height plus one gap (64px), the logo in its middle — so from one logo to the next it is
+   always 64px (56 let Huawei's and Thales's two-line directions push their rows apart on a giant screen); a row whose text is taller grows (min-height). On a giant screen the two columns stand on their own
+   (CSS columns), each keeping that distance — cancels the rows shared by the two columns (25.11), which would have
+   spread one column's logos by the other's text. Under 640px, where the logo stands above its text, nothing of this */
+.tl{--lg:64px}
+.tl > li{padding:0;min-height:calc(var(--lh) + var(--lg));grid-template-columns:200px minmax(0,1fr)}
+.tl__logo{position:relative;height:var(--h);width:var(--w)}
+/* (02.12, Alexandr: «in the table on the partners page there are two columns, logos and text — let every logo stand in
+   the middle of its column») each logo's figure is centred in the logo column (200px; 184px in the giant screen's two
+   halves). Cancels the logos set to the column's left edge (25.11). Under 640px, where the logo stands above its text,
+   it stays at the left edge with the text */
+@media (min-width:640px){ .tl__logo{justify-self:center} }
+.tl__logo img{position:absolute;max-width:none;object-fit:fill;left:var(--il);top:var(--it);width:var(--iw);height:var(--ih)}
+@media (min-width:1240px){ .tl{margin-top:-24px} }
+@container (min-width:1320px){
+  .tl{display:block;columns:2;column-gap:clamp(40px,4vw,96px);column-fill:balance}
+  .tl > li{break-inside:avoid;grid-template-columns:184px minmax(0,1fr);gap:24px}
+}
+@media (max-width:639px){
+  .tl > li{min-height:0;padding:16px 0}
+}
+
+/* (02.12, Alexandr: «in the «Нам доверяют» sections do the same») client logos: every logo's figure has the same area
+   (common.py LOGO_AREA_CL, 1812px² at the base scale); each sits as its ink's own box (--w × --h) in the middle of its
+   grid cell. --cs scales them with the cells: the grid's cells are 220–260px wide from 760px up, wider on a giant
+   screen, a third of a phone. Cancels the 50px / 170px / 70% caps of the client logos (20.11) and their cqw sizes on
+   the giant screen (21.11) */
+.cg{--cs:1}
+@media (min-width:1920px){.cg{--cs:1.1}}   /* cells ~272px */
+@media (min-width:2400px){.cg{--cs:1.2}}   /* cells ~304px */
+@media (max-width:759px){.cg{--cs:.52}}    /* three across: cells ~114 × 84px */
+.cg .cg__b{position:relative;display:block;flex:none;width:calc(var(--w) * var(--cs));height:calc(var(--h) * var(--cs))}
+.pw .cg--plain .cg__b img,.cg .cg__b img{position:absolute;max-width:none;max-height:none;object-fit:fill;left:calc(var(--il) * var(--cs));top:calc(var(--it) * var(--cs));width:calc(var(--iw) * var(--cs));height:calc(var(--ih) * var(--cs))}
+
+.sol-top > .sol-offer:has(.sol-intro){min-height:0;padding-top:clamp(56px,9vh,104px);padding-bottom:clamp(96px,14vh,160px)}
+.sol-intro{margin-bottom:0;max-width:35em;text-wrap:pretty}
+.cta__col .h2:has(+ .cta__lead){margin-bottom:18px}
+.cta__lead{font-size:18px;line-height:1.55;color:var(--steel-2);max-width:47.9ch;margin-bottom:40px}
+.sol-say .h2{margin-bottom:28px}
+.sol-say .body{max-width:55.3ch}
+.sol-cards .card .small{font-size:16px;line-height:1.55}
+
+.sol-top{position:relative}
+
+.sol-top--cubes{z-index:0;padding-bottom:var(--band-h);margin-bottom:calc(-1 * var(--band-h))}
+.sec--cubes{z-index:1;margin-top:-2.5px;min-height:calc(var(--H) + var(--band-h) + 2.5px);background:linear-gradient(transparent calc(var(--band-h) + 2.5px),var(--paper) calc(var(--band-h) + 2.5px));padding-top:calc(var(--band-h) + 2.5px + var(--padt))}
+.sec--cubes > canvas.glow,.sec--cubes > .grain{top:calc(var(--band-h) + 2.5px);height:calc(100% - var(--band-h) - 2.5px);bottom:auto}
+.sec--cubes > .grain{z-index:1}
+@media (min-width:1921px),(min-height:1201px){.sec--cubes{min-height:0}}
+
+.dark .sol-intro{color:var(--steel-2)}
+.dark .sol-intro b{color:var(--amber)}
+
+.h2,.doc h2,.stmt{font-weight:600}
+
+.nav__logo,.nav__a,.lang button,.nav .btn,.nav__toggle{-webkit-tap-highlight-color:transparent;transform-origin:50% 50%}
+.nav__logo,.nav__a,.lang button,.nav__toggle{transition:color .2s ease,scale .32s var(--ease-out)}
+.nav .btn{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,scale .32s var(--ease-out)}
+.nav__logo:active,.nav__a:active,.lang button:active,.nav__toggle:active{scale:.96;color:var(--blue);transition:color .12s ease,scale .22s ease}
+.nav .btn:active{scale:.96;transform:none;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,scale .22s ease}
+@media (prefers-reduced-motion:reduce){.nav__logo:active,.nav__a:active,.lang button:active,.nav__toggle:active,.nav .btn:active{scale:1}}
+
+.sol-top > .sol-offer:has(.sol-intro){padding-top:56px;padding-bottom:96px}
+@media (max-width:639px){.sol-top > .sol-offer:has(.sol-intro){padding-top:40px;padding-bottom:72px}}
+
+.sol-top--cubes,.sec--cubes{--cube:max(12px,2.2vh);--band-h:calc(4 * var(--cube))}
+@supports (height:1svh) and (width:round(1.5px,1px)){.sol-top--cubes,.sec--cubes{--cube:max(12px,round(2.2svh,1px))}}
+@media (max-aspect-ratio:1/3){.sol-top--cubes,.sec--cubes{--cube:max(12px,1.4vw)}}
+@supports (width:round(1.5px,1px)){@media (max-aspect-ratio:1/3){.sol-top--cubes,.sec--cubes{--cube:max(12px,round(1.4vw,1px))}}}
+
+@media (min-width:1024px){
+  .ct__grid{grid-template-columns:clamp(392px,38vw,540px) minmax(0,1fr);column-gap:0}
+  .ct__side,.ctc{grid-column:auto}
+  .ctc{justify-self:center;align-self:center;width:min(720px,100% - 2 * clamp(40px,4vw,64px))}
+  .ctc{box-shadow:0 1px 2px rgba(13,33,49,.10),0 12px 36px -6px rgba(13,33,49,.22)}
+  .ctc::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;
+    background:radial-gradient(circle 66px at 24% -4%,rgba(255,255,255,.34),rgba(255,255,255,0)),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 40%,rgba(255,255,255,0));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+}
