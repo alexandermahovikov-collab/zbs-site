@@ -7,9 +7,17 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:scroll": "node tests/scroll/run.mjs",
+    "test:behaviour": "node tests/behaviour/run.mjs",
+    "test:compare": "node tests/compare/run.mjs",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "sharp": "^0.34.0"
   }
 }

@@ -1,12 +1,13 @@
 ---
 import { u } from "../lib/url";
+import { solutions, solutionPath } from "../data/solutions";
 ---
 <footer class="foot">
 <div class="grain" aria-hidden="true"></div>
 <div class="foot__wrap">
 <div class="foot__top">
 <div><img src={u("/assets/logos/logo-zerde-business-solutions.svg")} alt="Zerde Business Solutions" width="116" height="30"><p>Системная интеграция и внедрение проектных IT решений</p></div>
-<nav aria-labelledby="ft-sol"><h2 id="ft-sol">Решения</h2><ul><li><a href={u("/solutions/storage/")}>Системы хранения данных</a></li><li><a href={u("/solutions/personal-data/")}>Защита персональных данных</a></li><li><a href={u("/solutions/payment-security/")}>Защита платёжных систем</a></li><li><a href={u("/solutions/information-security/")}>Информационная безопасность</a></li><li><a href={u("/solutions/servers/")}>Серверные решения</a></li><li><a href={u("/solutions/telecom/")}>Телекоммуникационное оборудование</a></li><li><a href={u("/solutions/virtualization/")}>Виртуализация</a></li><li><a href={u("/solutions/datacenter/")}>Решения для ЦОДов</a></li><li><a href={u("/solutions/support/")}>Техническая поддержка</a></li></ul></nav>
+<nav aria-labelledby="ft-sol"><h2 id="ft-sol">Решения</h2><ul>{solutions.map((x) => <li><a href={u(solutionPath(x.slug))}>{x.title}</a></li>)}</ul></nav>
 <nav aria-labelledby="ft-co"><h2 id="ft-co">Компания</h2><ul><li><a href={u("/about/")}>О нас</a></li><li><a href={u("/partners/")}>Партнёры</a></li><li><a href={u("/contacts/")}>Контакты</a></li></ul></nav>
 <div><h2>Контакты</h2><ul><li><a href="tel:+77273132720">+7 (727) 313-27-20</a></li><li><a href="mailto:info@zbs.kz">info@zbs.kz</a></li></ul>
 <p>Алматы, проспект Нұрсұлтан Назарбаев, 103, 7 этаж</p><p>Астана, район «Есиль», проспект Мәңгілік Ел, здание 11/1, н.п. 601</p>

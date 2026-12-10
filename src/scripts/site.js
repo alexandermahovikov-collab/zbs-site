@@ -1,11 +1,18 @@
 import { DCLogic } from './dc.js';
 
+// The window's height for laying out the pinned stops: the initial containing block's (the layout viewport's) height.
+// It is window.innerHeight on a desktop; on iOS it stays the small viewport's while Safari's toolbar shows and hides,
+// where innerHeight changes, so a stop does not move under the finger when the toolbar collapses mid-scroll
+const vph = () => document.documentElement.clientHeight || window.innerHeight;
+
 export class Component extends DCLogic {
   // (30.11, Alexandr: «the reaction to the scroll must be thought through anew; remove all springs and easings for now,
   // I will look at how it reacts and we go from there») One switch for every eased reaction to the scroll: the
   // solutions scene's spring and its sideways run-in / run-out around the stop, the stop's slow-in / slow-out (pinset
   // E), and in «Наш путь» the cards' spring, the smoothing of the wheel and the eased stop. Off: the rows follow the
   // scroll 1:1 and the stops start and end at once. The eased code stays, behind this switch
+  // (production) except the eased stop itself: the pin set is held by position:sticky now (see pinset), which has no
+  // slow-in / slow-out, so pinset's E is 0 whatever this switch says
   get ease() { return false; }
   // (30.11, Alexandr: «the moment the vertical page scroll turns into the carousel's sideways scroll: the page stops
   // dead and the carousel flies off — very disorienting»; he chose variant 1 of three: «a turn instead of a stop»)
@@ -756,7 +763,35 @@ export class Component extends DCLogic {
     // pinned travel starts with S.lift px in which the heading and the row go on up with the scroll, 1:1 and rigid, until
     // their middle is the panel's middle; the sideways travel follows. The lift fades in between a window as tall as the
     // panel (none: there the panel is the window and its layout stays as it was) and 120px taller
-    const lifted = v => { v = Math.round(v); if (v === S.v) return; S.v = v; const t = v ? `translate3d(0,${-v}px,0)` : ''; if (head) head.style.transform = t; track.style.transform = t; };
+    // (production) the heading and the row keep one compositing layer for as long as the scene is on — a transform
+    // that comes and goes would add and drop a layer mid-scroll, which the nav's backdrop blur shows for a frame
+    const lifted = v => { v = Math.round(v); const k = S.on ? v : null; if (k === S.v) return; S.v = k; const t = S.on ? `translate3d(0,${-v}px,0)` : ''; if (head) head.style.transform = t; track.style.transform = t; };
+    // (production — the shake around the stop on a tall window) The lift is tied to the scroll. Written from the
+    // scroll event it lands a frame after the compositor has drawn that scroll, so the heading and the row shook
+    // against their section on the way in. Where the browser has scroll-driven animations (Chrome 115+, Safari 26+)
+    // the lift is an animation on the page's own scroll timeline instead, computed by the browser from the scroll of
+    // the very frame it draws: from 0 at S.lr px before the stop to −S.lift at the stop (animation-range in px of
+    // page scroll), held on both sides by its fill. The script then writes nothing on scroll for it; pinset() moves
+    // the range when the stop moves (onPlace). Older browsers keep the scripted lift (lifted above)
+    const SDA = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: scroll(root block)') && CSS.supports('animation-range: 0px 1px');
+    const liftRange = () => {
+      if (!S.liftCss) return;
+      const s0 = Math.round((window.scrollY - PS.raw()) * 100) / 100, r = `${s0 - S.lr}px ${s0}px`;
+      [head, track].forEach(e => { if (e && e.style.animationRange !== r) e.style.animationRange = r; });
+    };
+    const liftAnim = on => {
+      if (S.liftCss) { S.liftCss.remove(); S.liftCss = null; }
+      [head, track].forEach(e => { if (e) Object.assign(e.style, { animationName:'', animationTimeline:'', animationRange:'', animationDuration:'', animationTimingFunction:'', animationFillMode:'' }); });
+      if (!on || !SDA || !PS || !S.lift) return;
+      const name = 'lift' + Math.random().toString(36).slice(2, 8);
+      S.liftCss = document.createElement('style');
+      S.liftCss.textContent = `@keyframes ${name}{from{translate:0 0px}to{translate:0 ${-S.lift}px}}`;
+      document.head.appendChild(S.liftCss);
+      const dur = CSS.supports('animation-duration: auto') ? 'auto' : '1ms';
+      [head, track].forEach(e => { if (e) Object.assign(e.style, { animationTimeline:'scroll(root block)', animationDuration:dur, animationTimingFunction:'linear', animationFillMode:'both', animationName:name }); });
+      liftRange();
+    };
+    if (PS) PS.onPlace = liftRange;
     // the row's progress through the sideways travel at page scroll raw: with the turn (30.11) the share of the scroll
     // the set does not take, (raw − G(raw)) / L; otherwise the earlier straight mapping with its run-in / run-out
     const prog = raw => {
@@ -789,7 +824,7 @@ export class Component extends DCLogic {
         // (21.11, later: «let it start moving a bit earlier, so that when it reaches the middle of the screen it is
         // already in the middle and ready to go sideways») the lift is spread over the last S.lr px of the approach,
         // before the set sticks: the content rises a little faster than the page and arrives centred
-        const raw = PS.raw(); lifted(S.lift * clamp((raw + S.lr) / S.lr, 0, 1));
+        const raw = PS.raw(); if (!S.liftCss) lifted(S.lift * clamp((raw + S.lr) / S.lr, 0, 1));
         // (21.11, later: «let the carousel start sideways a little before its time, so the turn from vertical to
         // horizontal is less pushy») the sideways travel starts S.ea px before the set sticks, while the page still
         // rises, and ends where it ended
@@ -816,7 +851,7 @@ export class Component extends DCLogic {
     };
     const measure = () => {
       S.on = matchMedia('(min-width: 760px)').matches;
-      lifted(0);
+      liftAnim(false); lifted(0);
       if (!S.on) { wrap.style.height = ''; if (PS) PS.clear(); slots.forEach(el => { el.style.transform = ''; }); return; }
       S.pw = pin.clientWidth; S.w = slots[0].offsetWidth; S.pad = slots[0].offsetLeft; S.h = pin.offsetHeight;
       const wr = pin.querySelector('.scene__head .wrap'), pr = pin.getBoundingClientRect();
@@ -860,7 +895,7 @@ export class Component extends DCLogic {
         });
         if (!isFinite(sTop)) sTop = 0;
         slots.forEach((e, i) => { e.style.transform = keepT[i]; });
-        const vh = window.innerHeight, nav = (document.querySelector('header.nav') || {}).offsetHeight || 0;
+        const vh = vph(), nav = (document.querySelector('header.nav') || {}).offsetHeight || 0;
         // (21.11, later: «now the whole section is centred between the edges of the blue; let the carousel itself stand
         // right in the middle of the blue, the heading just above it as now») the cards — from their top to the lowest
         // caption — are centred, up or down; the heading keeps its place above them
@@ -871,9 +906,10 @@ export class Component extends DCLogic {
         // cards' top goes under the bar (lower still, the bottom is cut, as before)
         else if (cBot + 24 > vh) T = Math.min(0, Math.max(vh - 24 - cBot, nav - sTop));
       }
-      S.lr = Math.max(1, Math.min(window.innerHeight * 0.5, Math.max(200, Math.abs(S.lift) * 6)));
-      S.ea = this.ease ? Math.round(Math.min(240, window.innerHeight * 0.25)) : 0; S.eb = this.ease ? Math.round(Math.min(140, window.innerHeight * 0.15)) : 0;
+      S.lr = Math.max(1, Math.min(vph() * 0.5, Math.max(200, Math.abs(S.lift) * 6)));
+      S.ea = this.ease ? Math.round(Math.min(240, vph() * 0.25)) : 0; S.eb = this.ease ? Math.round(Math.min(140, vph() * 0.15)) : 0;
       if (PS) { wrap.style.height = ''; PS.set(travel, { T }); } else wrap.style.height = (S.h + travel) + 'px';
+      if (PS && PS.on && S.lift) liftAnim(true);
       target(); S.cur = S.tgt; S.vel = 0;
     };
     // (23.11, Alexandr: «when the solutions carousel starts scrolling, give it the natural physics of the start and the
@@ -902,21 +938,10 @@ export class Component extends DCLogic {
     let rt = 0; const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { measure(); kick(); }, 150); };
     this.on(document, 'scroll', kick, { capture:true, passive:true });
     this.on(window, 'resize', onResize, { passive:true });
-    // (23.11, Alexandr: «the line on the cubes shows again») The set was measured once, at load and on a window resize.
-    // Where the web fonts or the logos arrive after that, «О компании» and the clients change height, but through the
-    // stop the three sections are placed from those first measures (fixed tops, the box's pinned height) — the section
-    // above then ended short of the scene and the scene's navy ground showed between them as a line over the cubes.
-    // Now any change in a section's own height measures the set again (switching fixed on and off keeps the sizes, so it
-    // does not trigger this)
-    if (PS && window.ResizeObserver) {
-      const hs = new Map();
-      const ro = new ResizeObserver(es => {
-        let ch = false;
-        es.forEach(e => { const h = Math.round(e.target.getBoundingClientRect().height * 100); if (hs.has(e.target) && hs.get(e.target) !== h) ch = true; hs.set(e.target, h); });
-        if (ch) onResize();
-      });
-      PS.els.forEach(e => ro.observe(e)); this.off.push(() => ro.disconnect());
-    }
+    // (23.11, Alexandr: «the line on the cubes shows again») The prototype measured the whole scene again on any change
+    // of a section's height, which moved the set mid-scroll (the judder of 24.11). Sizes that only move the set's
+    // stop are now kept by pinset() itself (its sticky top, before the next paint); the scene is measured again when
+    // the window changes and once the web fonts are in (they change the cards' widths, so the travel)
     if (PS && document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!this.dead) onResize(); });
     // (30.11, Alexandr: «let the solutions carousel on the home page also answer the sideways scroll gesture») A sideways
     // swipe on a trackpad (or a sideways wheel) over the solutions section turns the row. Mostly vertical gestures are
@@ -1042,153 +1067,105 @@ export class Component extends DCLogic {
     // above and below show») The carousel's section and its two neighbours sit in one flex column, .pinset, ended by a
     // spacer as tall as the carousel's travel. The set stops with the carousel's section in the middle of the window
     // (top T = (window − section) / 2; 0 when the section fills the window) while the spacer goes by, then goes on. The
-    // travel progress is read from the box's own place on the page (the box itself never moves). In the canvas overview
-    // (a frame 3× taller than wide) nothing stops.
-    // (23.11, Alexandr: «let the vertical scroll stop and start not abruptly but with a smooth acceleration») The page's
-    // own scroll cannot be eased, so the set is: what you see follows G(raw), raw being the scroll past the stop point —
-    // the smooth version of clamp(raw, 0, L) (L = the travel): within E px of either end (a quarter of the window, at
-    // most 220 px, at most half the travel) a parabola joins a slope of 1 to a slope of 0 over 2E, so the set slows into
-    // the stop and picks up speed out of it.
-    // (23.11, latest — cancels the sticky set of 20.11–23.11) Alexandr: «the whole section wobbles slightly during the
-    // sideways scroll, most visibly at the top blue edge … there must be a way that works in every browser, with nothing
-    // shaking or flickering». History: sticky let the browser hold the set, but a sticky box's place is the page scroll
-    // plus an offset that cancels it, each rounded on its own; in a scaled view (the canvas Fit, browser zoom, a
-    // fractional pixel ratio) a scroll step is a fraction of a device pixel and the two roundings disagree by a pixel —
-    // the wobble. Switching sticky ↔ fixed in the middle of the stop (21.11) and shifting the whole page (23.11) both
-    // made the nav pill's backdrop blur redraw from rebuilt layers for a frame — the flicker. Now, with no sticky at all:
-    //   • through the still middle of the stop (E ≤ raw ≤ L − E) the three sections are position:fixed at a fixed top:
-    //     their place no longer depends on the scroll at all, so nothing can wobble, in any browser;
-    //   • everywhere else they stay in the flow and are shifted by translate = raw − G(raw) (0 before, L after, the eased
-    //     difference within E of the stop points).
-    // (23.11, later: «almost ideal… the blue part that fills with cubes flashes white for a couple of frames») A script
-    // learns of the scroll a frame after the browser has drawn it, so a shift written from the scroll event lands one
-    // frame late: each scroll step the browser first moved the set with the page, then the script pulled it back — at
-    // the stop's top edge the white of «О компании» showed for that frame. Where the browser can do it (scroll-driven
-    // animations, see SDA) the shift is now an animation the browser computes from the scroll of the very frame it
-    // draws; the script only switches fixed on and off in the flat middle, where both ways agree whatever frame it is.
-    // Older browsers keep the scripted shift (fixed from raw = 0 to L, where the two ways lag alike).
-    //   • the three sections keep their own compositing layer (will-change) the whole time the set is on, so the switch
-    //     only re-parents a layer that is already drawn — no rebuild for the pill's blur to catch; the box keeps its
-    //     height, so nothing around it reflows.
+    // travel progress is read from the box's own place on the page (the box itself never moves).
+    // (production site, TZ-01 §3.2 — the flicker, the shake and the line over the cubes are not carried over) The
+    // prototype held the three sections by script: position:fixed through the stop, a scroll-driven translate (or a
+    // scripted one) around it, switched on the scroll event. That was the common root of the defects Alexandr saw:
+    //   • a script learns of a scroll after the compositor has already drawn it, so every switch (fixed ↔ flow) and
+    //     every scripted shift landed a frame late — the white flash at the stop's edge, the shake around it;
+    //   • each switch re-parented three full-screen layers, and the nav's backdrop blur, built from the layers under
+    //     it, showed that frame — the one-frame glitch of the pill;
+    //   • the three sections were three separately placed layers, each at its own measured top (fixed) or its own
+    //     transform, so their joins were only as tight as those numbers: when a section's height changed after the
+    //     measure (web fonts, logos) or two layers rounded apart, «О компании» stopped short of «Решения» and the
+    //     scene's navy showed through as a line over the cubes; the 23.11 re-measure on resize then moved the set
+    //     mid-scroll — the judder.
+    // Now one mechanism holds the set for the whole scroll and the script never touches it while scrolling: the three
+    // sections are wrapped in one box, .pinset__set, which is position:sticky inside .pinset. The spacer after it is
+    // the travel, so sticky lets go exactly after it. The browser places the set from the scroll of the very frame it
+    // draws (on its compositor in Chrome and Safari), so nothing lags; the set is one layer (will-change, for the
+    // whole time the set is on), so the joins between its sections are drawn inside that layer and cannot open; no
+    // layer is created or dropped while scrolling. The only measured number is the set's sticky top
+    // (T − the focus section's offset in the set); a ResizeObserver keeps it in step, before the next paint, when a
+    // section above or the focus section itself changes height.
+    // The eased stop (E > 0: ease / turn, both switched off since 30.11) cannot be drawn by sticky: E is 0 here, so
+    // the curve G is the plain clamp — exactly the stop the prototype shows with those switches off.
     const box = focus && focus.parentElement;
-    if (!box || !box.hasAttribute('data-pinset')) return null;
-    const sp = box.querySelector(':scope > .pinset__sp');
-    const prev = focus.previousElementSibling, nx = focus.nextElementSibling, next = nx && nx !== sp ? nx : null;
+    if (!box || !(box.hasAttribute('data-pinset') || box.classList.contains('pinset__set'))) return null;
+    // the set: in the markup, or wrapped here once
+    let set = box.classList.contains('pinset__set') ? box : null;
+    const outer = set ? set.parentElement : box;
+    const sp = outer.querySelector(':scope > .pinset__sp');
+    if (!set) {
+      const prev0 = focus.previousElementSibling, nx0 = focus.nextElementSibling, next0 = nx0 && nx0 !== sp ? nx0 : null;
+      set = document.createElement('div'); set.className = 'pinset__set';
+      outer.insertBefore(set, prev0 || focus);
+      [prev0, focus, next0].filter(Boolean).forEach(e => set.appendChild(e));
+    }
+    const prev = focus.previousElementSibling, next = focus.nextElementSibling;
     const els = [prev, focus, next].filter(Boolean);
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const P = { on:false, T:0, off:0, travel:0, mode:null, k:'', els };
-    P.E = () => reduceMotion ? 0 : this.ease ? Math.min(220, window.innerHeight * 0.25, P.travel / 2) : this.turn ? Math.min(150, window.innerHeight * 0.2, P.travel / 4) : 0;
-    const nat = () => box.getBoundingClientRect().top;
-    // G(raw): where the set is, as the scroll it has followed (raw before the stop, raw − L after, eased between)
-    P.G = raw => {
-      const E = P.E(), L = P.travel;
-      if (!E) return Math.min(raw, 0) + Math.max(raw - L, 0);
-      const smin = r => r <= -E ? r : r >= E ? 0 : -(r - E) * (r - E) / (4 * E);
-      const smax = u => u <= -E ? 0 : u >= E ? u : (u + E) * (u + E) / (4 * E);
-      return smin(raw) + smax(raw - L);
+    const P = { on:false, T:0, off:0, travel:0, Tfix:null, els, set, key:'' };
+    P.E = () => 0;
+    const nat = () => outer.getBoundingClientRect().top;
+    // G(raw): where the set is, as the scroll it has followed (raw before the stop, raw − L after)
+    P.G = raw => Math.min(raw, 0) + Math.max(raw - P.travel, 0);
+    // the focus section's top within the set (layout only: both rects carry the same sticky shift)
+    const offIn = () => focus.getBoundingClientRect().top - set.getBoundingClientRect().top;
+    const topT = () => Math.round(P.Tfix != null ? P.Tfix : Math.max(0, (vph() - focus.getBoundingClientRect().height) / 2));
+    const spt = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    // the set's sticky top, and the snap marks that hang off it: written only when they change
+    const place = () => {
+      P.T = topT(); P.off = offIn();
+      const top = Math.round((P.T - P.off) * 100) / 100 + 'px';
+      if (set.style.top !== top) set.style.top = top;
+      if (P.marks) { const s = spt(); P.marks.forEach(m => { const t = Math.round(P.off - P.T + s + m.__r) + 'px'; if (m.style.top !== t) m.style.top = t; }); }
+      if (P.onPlace) P.onPlace();
     };
-    const px = v => Math.round(v * 100) / 100 + 'px';
-    // (23.11, later) Where the browser can drive an animation from the scroll itself (scroll-driven animations: Chrome
-    // 115, Safari 26, Firefox 159 — Baseline since October 2026), the eased stretches are not shifted by this script
-    // at all: see P.set. Otherwise (older browsers) the script does it, as below.
-    const SDA = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: --a') && CSS.supports('view-timeline-name: --a');
-    const fixOn = i => { const st = els[i].style; Object.assign(st, { position:'fixed', left:P.x + 'px', width:P.w + 'px', margin:'0' }); };
-    const fixOff = i => { const st = els[i].style; st.position = st.left = st.width = st.margin = st.top = ''; };
-    P.place = () => {
-      if (!P.on) return;
-      const raw = P.T - (nat() + P.off), L = P.travel;
-      if (P.name) {
-        // the browser moves the set through the eased stretches; the script only holds it — fixed, the animation off —
-        // through the still middle (E ≤ raw ≤ L − E, where the curve is flat), and lets go of it at both ends of that.
-        // Switching there costs nothing: a frame drawn a little ahead of the script still finds the set where the
-        // curve wants it (flat on the one side, the animation computing from that same frame's scroll on the other)
-        const E = P.E(), fixed = L - 2 * E > 0.5 && raw >= E && raw <= L - E;
-        if (P.mode === (fixed ? 'f' : 'a')) return;
-        P.mode = fixed ? 'f' : 'a';
-        els.forEach((e, i) => { const st = e.style;
-          if (fixed) { fixOn(i); st.top = px(P.T + P.o[i]); st.animationName = 'none'; st.translate = '0 0px'; }
-          else { fixOff(i); st.translate = ''; st.animationName = P.name; } });
-        return;
-      }
-      const G = P.G(raw), fixed = raw >= 0 && raw <= L;
-      // only what changed is written: in the middle of the stop nothing is, frame after frame
-      const k = fixed ? 'f' + px(-G) : 't' + px(raw - G);
-      if (k === P.k) return; P.k = k;
-      if (fixed !== (P.mode === 'f')) { P.mode = fixed ? 'f' : 't'; els.forEach((e, i) => fixed ? fixOn(i) : fixOff(i)); }
-      if (fixed) els.forEach((e, i) => { e.style.top = px(P.T + P.o[i] - G); e.style.translate = '0 0px'; });
-      else { const d = px(raw - G); els.forEach(e => { e.style.translate = `0 ${d}`; }); }
-    };
-    this.on(window, 'scroll', () => P.place(), { passive:true });
+    // a section above the focus, or the focus itself, changes height (web fonts, images, a filter): the sticky top is
+    // set again in the observer's callback, which runs after layout and before paint — no frame shows the old value
+    let ro = null;
+    if (window.ResizeObserver) {
+      ro = new ResizeObserver(() => { if (P.on) place(); });
+      this.off.push(() => ro.disconnect());
+    }
     P.clear = () => {
-      els.forEach(e => { const st = e.style; st.position = st.left = st.width = st.margin = st.top = st.translate = st.willChange = '';
-        st.animationName = st.animationTimeline = st.animationDuration = st.animationTimingFunction = st.animationFillMode = ''; });
-      box.style.height = box.style.viewTimelineName = box.style.viewTimelineAxis = box.style.viewTimelineInset = ''; if (sp) sp.style.height = '';
-      if (P.css) { P.css.remove(); P.css = null; } P.name = '';
-      if (P.marks) { P.marks.forEach(m => m.remove()); P.marks = null; } document.documentElement.classList.remove('snap-y'); box.style.position = '';
-      P.on = false; P.travel = 0; P.mode = null; P.k = '';
+      const st = set.style; st.position = st.top = st.willChange = '';
+      if (sp) sp.style.height = '';
+      if (P.marks) { P.marks.forEach(m => m.remove()); P.marks = null; }
+      document.documentElement.classList.remove('snap-y'); outer.style.position = '';
+      if (ro) ro.disconnect();
+      P.on = false; P.travel = 0; P.key = '';
     };
     P.set = (travel, o) => {
+      const Tfix = o && o.T != null ? o.T : null;
+      // the same set again (a re-measure that found nothing new): keep it as it is, marks and all
+      const key = travel + '|' + Tfix + '|' + window.innerWidth + 'x' + vph();
+      if (P.on && key === P.key) { place(); return; }
       P.clear();
-      const vh = window.innerHeight, vw = window.innerWidth;
-      if (!travel || vh > vw * 3) return;
+      if (!travel) return;
+      P.travel = travel; P.Tfix = Tfix; P.key = key;
       if (sp) sp.style.height = travel + 'px';
-      const bt = box.getBoundingClientRect().top, rf = focus.getBoundingClientRect();
-      // T whole pixels, so the set rests on whole pixels; o: each section's top against the focus section's, measured in
-      // the flow (border boxes, so margins need no handling once fixed)
-      P.T = Math.round(o && o.T != null ? o.T : Math.max(0, (vh - rf.height) / 2));
-      P.off = rf.top - bt; P.travel = travel;
-      P.o = els.map(e => e.getBoundingClientRect().top - rf.top);
-      P.x = rf.left; P.w = rf.width;
-      const Hb = box.getBoundingClientRect().height;
-      box.style.height = Hb + 'px';
-      els.forEach(e => { e.style.willChange = 'transform'; e.style.translate = '0 0px'; });
-      if (SDA) {
-        // The set's sections keep the flow and get one animation, driven by the box's own passage through the window (a
-        // view timeline on the box, which itself never moves): translate = raw − G(raw) — 0 before, L after, the eased
-        // difference near the stop points, raw (holding still) in the middle. The browser computes it from the scroll of
-        // the very frame it draws, on its compositor, so the eased stretches neither lag nor shake. The timeline's
-        // progress runs over the box's whole passage — from its top at the window's bottom (raw0) to its bottom at the
-        // window's top, span = window + box — so raw = raw0 + progress · span; the parabolas are laid in as 24 straight
-        // pieces each (off the curve by under 0.1 px)
-        const vp = document.documentElement.clientHeight || vh, span = vp + Hb, raw0 = P.T - P.off - vp, E = P.E(), L = travel;
-        const name = 'ps' + Math.random().toString(36).slice(2, 8), pts = new Map();
-        const add = r => { r = Math.max(raw0, Math.min(raw0 + span, r)); pts.set(((r - raw0) / span * 100).toFixed(4), r - P.G(r)); };
-        add(raw0); add(raw0 + span);
-        const zone = (a, b) => { for (let k = 0; k <= 24; k++) add(a + (b - a) * k / 24); };
-        if (E) { zone(-E, E); zone(L - E, L + E); } else { add(0); add(L); }
-        const kf = [...pts].sort((x, y) => x[0] - y[0]).map(([f, v]) => `${f}%{translate:0 ${v.toFixed(2)}px}`).join('');
-        P.css = document.createElement('style'); P.css.textContent = `@keyframes ${name}{${kf}}`; document.head.appendChild(P.css);
-        box.style.viewTimelineName = '--' + name; box.style.viewTimelineAxis = 'block'; box.style.viewTimelineInset = '0px'; // not the root's scroll-padding (the nav)
-        const dur = CSS.supports('animation-duration: auto') ? 'auto' : '1ms';
-        els.forEach(e => { Object.assign(e.style, { translate:'', animationTimeline:'--' + name, animationDuration:dur, animationTimingFunction:'linear', animationFillMode:'both', animationName:name }); });
-        P.name = name;
-      }
+      Object.assign(set.style, { position:'sticky', willChange:'transform' });
       // (30.11, Alexandr: «each time the scroll is braked it must pause softly, now it stops dead as against a wall»;
-      // «scrolling the carousel back, at the stop the page rises a little and springs back — must not be») Cancels the
-      // scripted detent (onDetent, 30.11): a wheel gesture can only be cancelled at its start, so mid-gesture the
-      // browser's own momentum and the script fought — the wall and the bounce. The two detents — where the stop
-      // begins (raw = 0) and where it ends (raw = L) — are now the browser's own: two invisible marks in the box,
-      // scroll-snap-align start + scroll-snap-stop always, under scroll-snap-type y proximity on the page while the set
-      // is on. The browser brakes its momentum into a mark with its own physics and does not let one gesture carry the
-      // page past it; the next gesture goes on. A mark's top = the page scroll of its detent + the root's scroll-padding
-      // (the nav), measured from the box's top (the box never moves)
-      const spt = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      // «scrolling the carousel back, at the stop the page rises a little and springs back — must not be») The two
+      // detents — where the stop begins (raw = 0) and where it ends (raw = L) — are the browser's own in Safari and
+      // Firefox: two invisible marks in the box, scroll-snap-align start + scroll-snap-stop always, under
+      // scroll-snap-type y proximity on the page while the set is on. A mark's top = the page scroll of its detent +
+      // the root's scroll-padding (the nav), measured from the box's top (the box never moves). Proximity snapping also
+      // pulls a page that comes to rest anywhere near a mark, so between the marks, and a window's height either side
+      // of them, a fine grid of ordinary snap points (every 16 px, snap-stop normal): the page always rests within 8 px
+      // of a snap point and is never pulled far; only the two marks stop it. Chromium does not hold such a mark
+      // against a wheel or a trackpad: there the detents are scripted (see get chromium)
       if (!this.chromium) {
-      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-      // Proximity snapping also pulls a page that comes to rest anywhere near a mark (Chrome: within a third of the
-      // window; WebKit even farther) — the row would jump back to its start after a short scroll. So between the
-      // marks, and a window's height either side of them, a fine grid of ordinary snap points (every 16 px, snap-stop
-      // normal): the page always rests within 8 px of a snap point and is never pulled far; only the two marks stop it
-      const mk = (r, cls) => {
-        const m = document.createElement('div'); m.className = cls; m.setAttribute('aria-hidden', 'true');
-        m.style.top = Math.round(P.off - P.T + spt + r) + 'px'; box.appendChild(m); return m;
-      };
-      P.marks = [mk(0, 'pinset__snap'), mk(travel, 'pinset__snap')];
-      const GS = 16, ext = Math.round(window.innerHeight);
-      for (let r = -ext + GS; r < travel + ext; r += GS) if (r !== 0 && r !== travel) P.marks.push(mk(r, 'pinset__snap pinset__snap--grid'));
-      document.documentElement.classList.add('snap-y');
+        if (getComputedStyle(outer).position === 'static') outer.style.position = 'relative';
+        const mk = (r, cls) => { const m = document.createElement('div'); m.className = cls; m.setAttribute('aria-hidden', 'true'); m.__r = r; outer.appendChild(m); return m; };
+        P.marks = [mk(0, 'pinset__snap'), mk(travel, 'pinset__snap')];
+        const GS = 16, ext = Math.round(vph());
+        for (let r = -ext + GS; r < travel + ext; r += GS) if (r !== 0 && r !== travel) P.marks.push(mk(r, 'pinset__snap pinset__snap--grid'));
+        document.documentElement.classList.add('snap-y');
       }
-      P.on = true; P.place();
+      P.on = true; place();
+      if (ro) { ro.disconnect(); (prev ? [prev, focus] : [focus]).forEach(e => ro.observe(e, { box:'border-box' })); }
     };
     // how far the page has scrolled since the set stopped (0…travel), and the same as a share of the travel
     P.raw = () => P.on ? P.T - (nat() + P.off) : -1e9;
@@ -1210,13 +1187,16 @@ export class Component extends DCLogic {
     let raf = 0;
     const put = () => {
       raf = 0;
-      if (!mq.matches) { side.style.transform = ''; return; }
+      if (!mq.matches) { side.style.transform = side.style.willChange = ''; return; }
       const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 60;
       const top = nav + 40, g = grid.getBoundingClientRect();
       const base = side.getBoundingClientRect().top - (parseFloat(side.dataset.y) || 0);
       const max = Math.max(0, g.bottom - (base + side.offsetHeight));
       const y = Math.max(0, Math.min(max, top - base));
-      side.dataset.y = y; side.style.transform = y ? `translate3d(0,${y.toFixed(1)}px,0)` : '';
+      // (production) one layer for the column from the first frame on: a transform that came and went added and
+      // dropped a layer mid-scroll
+      side.style.willChange = 'transform';
+      side.dataset.y = y; side.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(put); };
     this.on(window, 'scroll', ask, { passive:true });
@@ -1278,12 +1258,24 @@ export class Component extends DCLogic {
       if (!S.run) return;
       S.ma = clamp(S.ma, -S.run, 0); S.mb = clamp(S.mb, 0, S.run);
       // the row's block in the middle of the window; never a stop the page cannot reach (above its top)
-      const vh = window.innerHeight, rs = sec.getBoundingClientRect(), rb = blk.getBoundingClientRect();
+      const vh = vph(), rs = sec.getBoundingClientRect(), rb = blk.getBoundingClientRect();
       // (taller than the window: its top at the window's top, as the played stop had it — Tm, 28.11)
       const T = Math.min(Math.max(0, (vh - rb.height) / 2) - (rb.top - rs.top), rs.top + window.scrollY);
       PS.set(Math.round(S.run * 1.15), { T });
       target();
     };
+    // (production) T hangs on where the row's block stands in its section: anything above it that changes height
+    // after load (the heading block, by about a pixel when the web font arrives) or the block itself moves the stop.
+    // Watch exactly those boxes and measure again before the next paint, so the stop never stands where it stood on
+    // the fallback font (it did so, 2px off, until the next resize)
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => { if (S.on) measure(); });
+      for (let e = blk; e && e !== sec; e = e.parentElement) {
+        ro.observe(e);
+        for (let q = e.previousElementSibling; q; q = q.previousElementSibling) ro.observe(q);
+      }
+      this.off.push(() => ro.disconnect());
+    }
     this.on(window, 'scroll', target, { passive:true });
     const onSwipe = e => {
       if (!S.on || !PS.on || !S.run || e.ctrlKey) return;

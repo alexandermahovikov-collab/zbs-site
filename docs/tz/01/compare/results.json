@@ -1,0 +1,7917 @@
+[
+ {
+  "page": "home",
+  "path": "/",
+  "ref": "Main.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 7821,
+  "heightRef": 7821,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "home_1440_00",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 1.335,
+    "dom": 1.336,
+    "band": [
+     24,
+     841
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 1,
+    "base": "home_1440_01",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 2.156,
+    "dom": 1.72,
+    "band": [
+     24,
+     494
+    ],
+    "canvases": {
+     "site": 11,
+     "ref": 11
+    }
+   },
+   {
+    "i": 2,
+    "base": "home_1440_02",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 918,
+    "label": "Решения: approaching stop",
+    "hot": true,
+    "siteY": 918,
+    "refY": 918,
+    "full": 0.432,
+    "dom": 0.411,
+    "band": [
+     24,
+     191
+    ],
+    "canvases": {
+     "site": 17,
+     "ref": 17
+    }
+   },
+   {
+    "i": 3,
+    "base": "home_1440_03",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 939,
+    "label": "about→solutions seam (cubes line)",
+    "hot": true,
+    "siteY": 939,
+    "refY": 939,
+    "full": 0.463,
+    "dom": 0.41,
+    "band": [
+     24,
+     169
+    ],
+    "canvases": {
+     "site": 17,
+     "ref": 17
+    }
+   },
+   {
+    "i": 4,
+    "base": "home_1440_04",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.335,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 5,
+    "base": "home_1440_05",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 1389,
+    "label": "Решения stop: start",
+    "hot": true,
+    "siteY": 1389,
+    "refY": 1389,
+    "full": 0.339,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 6,
+    "base": "home_1440_06",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.558,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 7,
+    "base": "home_1440_07",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 2175,
+    "label": "Решения stop: 25%",
+    "hot": true,
+    "siteY": 2175,
+    "refY": 2175,
+    "full": 0.913,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 8,
+    "base": "home_1440_08",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 2289,
+    "label": "clients filter",
+    "hot": true,
+    "siteY": 2289,
+    "refY": 2289,
+    "full": 1.194,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 9,
+    "base": "home_1440_09",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 2700,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2700,
+    "refY": 2700,
+    "full": 1.743,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 10,
+    "base": "home_1440_10",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 2961,
+    "label": "Решения stop: 50%",
+    "hot": true,
+    "siteY": 2961,
+    "refY": 2961,
+    "full": 1.554,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 11,
+    "base": "home_1440_11",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 3375,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 3375,
+    "refY": 3375,
+    "full": 1.625,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 12,
+    "base": "home_1440_12",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 3747,
+    "label": "Решения stop: 75%",
+    "hot": true,
+    "siteY": 3747,
+    "refY": 3747,
+    "full": 1.88,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 13,
+    "base": "home_1440_13",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 4050,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 4050,
+    "refY": 4050,
+    "full": 1.262,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 14,
+    "base": "home_1440_14",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 4533,
+    "label": "Решения stop: end",
+    "hot": true,
+    "siteY": 4533,
+    "refY": 4533,
+    "full": 0.65,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 15,
+    "base": "home_1440_15",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 4725,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4725,
+    "refY": 4725,
+    "full": 0.618,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 11,
+     "ref": 11
+    }
+   },
+   {
+    "i": 16,
+    "base": "home_1440_16",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 5005,
+    "label": "Решения: leaving stop",
+    "hot": true,
+    "siteY": 5005,
+    "refY": 5005,
+    "full": 0.3,
+    "dom": 0.09,
+    "band": [
+     24,
+     875
+    ],
+    "canvases": {
+     "site": 11,
+     "ref": 11
+    }
+   },
+   {
+    "i": 17,
+    "base": "home_1440_17",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 5400,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 5400,
+    "refY": 5400,
+    "full": 0.214,
+    "dom": 0.218,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 18,
+    "base": "home_1440_18",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 6075,
+    "label": "6.75 vh",
+    "hot": false,
+    "siteY": 6075,
+    "refY": 6075,
+    "full": 0.086,
+    "dom": 0.089,
+    "band": [
+     24,
+     251
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 19,
+    "base": "home_1440_19",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 6750,
+    "label": "7.50 vh",
+    "hot": false,
+    "siteY": 6750,
+    "refY": 6750,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 20,
+    "base": "home_1440_20",
+    "page": "home",
+    "w": 1440,
+    "h": 900,
+    "y": 6921,
+    "label": "end",
+    "hot": false,
+    "siteY": 6921,
+    "refY": 6921,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 182
+ },
+ {
+  "page": "home",
+  "path": "/",
+  "ref": "Main.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 6831,
+  "heightRef": 6831,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "shots": [
+   {
+    "i": 0,
+    "base": "home_1024_00",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 1,
+    "base": "home_1024_01",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.87,
+    "dom": 0.517,
+    "band": [
+     24,
+     431
+    ],
+    "canvases": {
+     "site": 11,
+     "ref": 11
+    }
+   },
+   {
+    "i": 2,
+    "base": "home_1024_02",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 809,
+    "label": "about→solutions seam (cubes line)",
+    "hot": true,
+    "siteY": 809,
+    "refY": 809,
+    "full": 0.602,
+    "dom": 0.516,
+    "band": [
+     24,
+     146
+    ],
+    "canvases": {
+     "site": 17,
+     "ref": 17
+    }
+   },
+   {
+    "i": 3,
+    "base": "home_1024_03",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 856,
+    "label": "Решения: approaching stop",
+    "hot": true,
+    "siteY": 856,
+    "refY": 856,
+    "full": 0.719,
+    "dom": 0.516,
+    "band": [
+     24,
+     94
+    ],
+    "canvases": {
+     "site": 17,
+     "ref": 17
+    }
+   },
+   {
+    "i": 4,
+    "base": "home_1024_04",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.381,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 5,
+    "base": "home_1024_05",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 1193,
+    "label": "Решения stop: start",
+    "hot": true,
+    "siteY": 1193,
+    "refY": 1193,
+    "full": 0.387,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 6,
+    "base": "home_1024_06",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.821,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 7,
+    "base": "home_1024_07",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 1755,
+    "label": "Решения stop: 25%",
+    "hot": true,
+    "siteY": 1755,
+    "refY": 1755,
+    "full": 1.191,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 8,
+    "base": "home_1024_08",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 1961,
+    "label": "clients filter",
+    "hot": true,
+    "siteY": 1961,
+    "refY": 1961,
+    "full": 1.397,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 9,
+    "base": "home_1024_09",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 2304,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2304,
+    "refY": 2304,
+    "full": 1.693,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 10,
+    "base": "home_1024_10",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 2317,
+    "label": "Решения stop: 50%",
+    "hot": true,
+    "siteY": 2317,
+    "refY": 2317,
+    "full": 1.538,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 11,
+    "base": "home_1024_11",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 2879,
+    "label": "Решения stop: 75%",
+    "hot": true,
+    "siteY": 2879,
+    "refY": 2879,
+    "full": 1.635,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 12,
+    "base": "home_1024_12",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 3441,
+    "label": "Решения stop: end",
+    "hot": true,
+    "siteY": 3441,
+    "refY": 3441,
+    "full": 0.406,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 13,
+    "base": "home_1024_13",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 3456,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 3456,
+    "refY": 3456,
+    "full": 0.349,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 13,
+     "ref": 13
+    }
+   },
+   {
+    "i": 14,
+    "base": "home_1024_14",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 3778,
+    "label": "Решения: leaving stop",
+    "hot": true,
+    "siteY": 3778,
+    "refY": 3778,
+    "full": 0.243,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 11,
+     "ref": 11
+    }
+   },
+   {
+    "i": 15,
+    "base": "home_1024_15",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 4032,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4032,
+    "refY": 4032,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 11,
+     "ref": 11
+    }
+   },
+   {
+    "i": 16,
+    "base": "home_1024_16",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 4608,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 4608,
+    "refY": 4608,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 17,
+    "base": "home_1024_17",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 5184,
+    "label": "6.75 vh",
+    "hot": false,
+    "siteY": 5184,
+    "refY": 5184,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 18,
+    "base": "home_1024_18",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 5760,
+    "label": "7.50 vh",
+    "hot": false,
+    "siteY": 5760,
+    "refY": 5760,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 19,
+    "base": "home_1024_19",
+    "page": "home",
+    "w": 1024,
+    "h": 768,
+    "y": 6063,
+    "label": "end",
+    "hot": false,
+    "siteY": 6063,
+    "refY": 6063,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 150
+ },
+ {
+  "page": "home",
+  "path": "/",
+  "ref": "Main.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 8736,
+  "heightRef": 8736,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "home_390_00",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 1.114,
+    "dom": 1.113,
+    "band": [
+     24,
+     797
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 1,
+    "base": "home_390_01",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 1.13,
+    "dom": 1.133,
+    "band": [
+     24,
+     164
+    ],
+    "canvases": {
+     "site": 9,
+     "ref": 9
+    }
+   },
+   {
+    "i": 2,
+    "base": "home_390_02",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 917,
+    "label": "about→solutions seam (cubes line)",
+    "hot": true,
+    "siteY": 917,
+    "refY": 917,
+    "full": 0.098,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 9,
+     "ref": 9
+    }
+   },
+   {
+    "i": 3,
+    "base": "home_390_03",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.183,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 6,
+     "ref": 6
+    }
+   },
+   {
+    "i": 4,
+    "base": "home_390_04",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 1339,
+    "label": "Решения: approaching stop",
+    "hot": true,
+    "siteY": 1339,
+    "refY": 1339,
+    "full": 0.213,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 6,
+     "ref": 6
+    }
+   },
+   {
+    "i": 5,
+    "base": "home_390_05",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.435,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 6,
+    "base": "home_390_06",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.667,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 7,
+    "base": "home_390_07",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 3165,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 3165,
+    "refY": 3165,
+    "full": 3.804,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 8,
+    "base": "home_390_08",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 3798,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 3798,
+    "refY": 3798,
+    "full": 1.021,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 9,
+    "base": "home_390_09",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 4431,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4431,
+    "refY": 4431,
+    "full": 0.403,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 10,
+    "base": "home_390_10",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 5064,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 5064,
+    "refY": 5064,
+    "full": 0.06,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 3,
+     "ref": 3
+    }
+   },
+   {
+    "i": 11,
+    "base": "home_390_11",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 5437,
+    "label": "clients filter",
+    "hot": true,
+    "siteY": 5437,
+    "refY": 5437,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 12,
+    "base": "home_390_12",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 5697,
+    "label": "6.75 vh",
+    "hot": false,
+    "siteY": 5697,
+    "refY": 5697,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 13,
+    "base": "home_390_13",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 6330,
+    "label": "7.50 vh",
+    "hot": false,
+    "siteY": 6330,
+    "refY": 6330,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 14,
+    "base": "home_390_14",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 6963,
+    "label": "8.25 vh",
+    "hot": false,
+    "siteY": 6963,
+    "refY": 6963,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 15,
+    "base": "home_390_15",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 7596,
+    "label": "9.00 vh",
+    "hot": false,
+    "siteY": 7596,
+    "refY": 7596,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 16,
+    "base": "home_390_16",
+    "page": "home",
+    "w": 390,
+    "h": 844,
+    "y": 7892,
+    "label": "end",
+    "hot": false,
+    "siteY": 7892,
+    "refY": 7892,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 74
+ },
+ {
+  "page": "storage",
+  "path": "/solutions/storage/",
+  "ref": "s1-storage.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 2965,
+  "heightRef": 2965,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "storage_1440_00",
+    "page": "storage",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "storage_1440_01",
+    "page": "storage",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "storage_1440_02",
+    "page": "storage",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "storage_1440_03",
+    "page": "storage",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "storage_1440_04",
+    "page": "storage",
+    "w": 1440,
+    "h": 900,
+    "y": 2065,
+    "label": "end",
+    "hot": false,
+    "siteY": 2065,
+    "refY": 2065,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 40
+ },
+ {
+  "page": "storage",
+  "path": "/solutions/storage/",
+  "ref": "s1-storage.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2656,
+  "heightRef": 2656,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "storage_1024_00",
+    "page": "storage",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.13,
+    "dom": 0.13,
+    "band": [
+     24,
+     409
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "storage_1024_01",
+    "page": "storage",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "storage_1024_02",
+    "page": "storage",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "storage_1024_03",
+    "page": "storage",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "storage_1024_04",
+    "page": "storage",
+    "w": 1024,
+    "h": 768,
+    "y": 1888,
+    "label": "end",
+    "hot": false,
+    "siteY": 1888,
+    "refY": 1888,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 28
+ },
+ {
+  "page": "storage",
+  "path": "/solutions/storage/",
+  "ref": "s1-storage.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3506,
+  "heightRef": 3506,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "storage_390_00",
+    "page": "storage",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.126,
+    "dom": 0.126,
+    "band": [
+     24,
+     407
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "storage_390_01",
+    "page": "storage",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "storage_390_02",
+    "page": "storage",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "storage_390_03",
+    "page": "storage",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "storage_390_04",
+    "page": "storage",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 5,
+    "base": "storage_390_05",
+    "page": "storage",
+    "w": 390,
+    "h": 844,
+    "y": 2662,
+    "label": "end",
+    "hot": false,
+    "siteY": 2662,
+    "refY": 2662,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 25
+ },
+ {
+  "page": "personal-data",
+  "path": "/solutions/personal-data/",
+  "ref": "s2-personal-data.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 2965,
+  "heightRef": 2965,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "personal-data_1440_00",
+    "page": "personal-data",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.035,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "personal-data_1440_01",
+    "page": "personal-data",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "personal-data_1440_02",
+    "page": "personal-data",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "personal-data_1440_03",
+    "page": "personal-data",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "personal-data_1440_04",
+    "page": "personal-data",
+    "w": 1440,
+    "h": 900,
+    "y": 2065,
+    "label": "end",
+    "hot": false,
+    "siteY": 2065,
+    "refY": 2065,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 38
+ },
+ {
+  "page": "personal-data",
+  "path": "/solutions/personal-data/",
+  "ref": "s2-personal-data.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2656,
+  "heightRef": 2656,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "personal-data_1024_00",
+    "page": "personal-data",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.042,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "personal-data_1024_01",
+    "page": "personal-data",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "personal-data_1024_02",
+    "page": "personal-data",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "personal-data_1024_03",
+    "page": "personal-data",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "personal-data_1024_04",
+    "page": "personal-data",
+    "w": 1024,
+    "h": 768,
+    "y": 1888,
+    "label": "end",
+    "hot": false,
+    "siteY": 1888,
+    "refY": 1888,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 34
+ },
+ {
+  "page": "personal-data",
+  "path": "/solutions/personal-data/",
+  "ref": "s2-personal-data.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3494,
+  "heightRef": 3494,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "personal-data_390_00",
+    "page": "personal-data",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.075,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "personal-data_390_01",
+    "page": "personal-data",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "personal-data_390_02",
+    "page": "personal-data",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "personal-data_390_03",
+    "page": "personal-data",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "personal-data_390_04",
+    "page": "personal-data",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 5,
+    "base": "personal-data_390_05",
+    "page": "personal-data",
+    "w": 390,
+    "h": 844,
+    "y": 2650,
+    "label": "end",
+    "hot": false,
+    "siteY": 2650,
+    "refY": 2650,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 27
+ },
+ {
+  "page": "payment-security",
+  "path": "/solutions/payment-security/",
+  "ref": "s3-payment-security.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 2965,
+  "heightRef": 2965,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "payment-security_1440_00",
+    "page": "payment-security",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "payment-security_1440_01",
+    "page": "payment-security",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "payment-security_1440_02",
+    "page": "payment-security",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "payment-security_1440_03",
+    "page": "payment-security",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "payment-security_1440_04",
+    "page": "payment-security",
+    "w": 1440,
+    "h": 900,
+    "y": 2065,
+    "label": "end",
+    "hot": false,
+    "siteY": 2065,
+    "refY": 2065,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 35
+ },
+ {
+  "page": "payment-security",
+  "path": "/solutions/payment-security/",
+  "ref": "s3-payment-security.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2656,
+  "heightRef": 2656,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "payment-security_1024_00",
+    "page": "payment-security",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "payment-security_1024_01",
+    "page": "payment-security",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "payment-security_1024_02",
+    "page": "payment-security",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "payment-security_1024_03",
+    "page": "payment-security",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "payment-security_1024_04",
+    "page": "payment-security",
+    "w": 1024,
+    "h": 768,
+    "y": 1888,
+    "label": "end",
+    "hot": false,
+    "siteY": 1888,
+    "refY": 1888,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 25
+ },
+ {
+  "page": "payment-security",
+  "path": "/solutions/payment-security/",
+  "ref": "s3-payment-security.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3478,
+  "heightRef": 3478,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "payment-security_390_00",
+    "page": "payment-security",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.06,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "payment-security_390_01",
+    "page": "payment-security",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "payment-security_390_02",
+    "page": "payment-security",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "payment-security_390_03",
+    "page": "payment-security",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "payment-security_390_04",
+    "page": "payment-security",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 5,
+    "base": "payment-security_390_05",
+    "page": "payment-security",
+    "w": 390,
+    "h": 844,
+    "y": 2634,
+    "label": "end",
+    "hot": false,
+    "siteY": 2634,
+    "refY": 2634,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 25
+ },
+ {
+  "page": "information-security",
+  "path": "/solutions/information-security/",
+  "ref": "s4-information.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 3002,
+  "heightRef": 3002,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "information-security_1440_00",
+    "page": "information-security",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.164,
+    "dom": 0.067,
+    "band": [
+     24,
+     442
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "information-security_1440_01",
+    "page": "information-security",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "information-security_1440_02",
+    "page": "information-security",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "information-security_1440_03",
+    "page": "information-security",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "information-security_1440_04",
+    "page": "information-security",
+    "w": 1440,
+    "h": 900,
+    "y": 2102,
+    "label": "end",
+    "hot": false,
+    "siteY": 2102,
+    "refY": 2102,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 39
+ },
+ {
+  "page": "information-security",
+  "path": "/solutions/information-security/",
+  "ref": "s4-information.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2696,
+  "heightRef": 2696,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "information-security_1024_00",
+    "page": "information-security",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.89,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "information-security_1024_01",
+    "page": "information-security",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "information-security_1024_02",
+    "page": "information-security",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "information-security_1024_03",
+    "page": "information-security",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "information-security_1024_04",
+    "page": "information-security",
+    "w": 1024,
+    "h": 768,
+    "y": 1928,
+    "label": "end",
+    "hot": false,
+    "siteY": 1928,
+    "refY": 1928,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 32
+ },
+ {
+  "page": "information-security",
+  "path": "/solutions/information-security/",
+  "ref": "s4-information.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3643,
+  "heightRef": 3643,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "information-security_390_00",
+    "page": "information-security",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.06,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "information-security_390_01",
+    "page": "information-security",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.059,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 2,
+    "base": "information-security_390_02",
+    "page": "information-security",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "information-security_390_03",
+    "page": "information-security",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "information-security_390_04",
+    "page": "information-security",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 5,
+    "base": "information-security_390_05",
+    "page": "information-security",
+    "w": 390,
+    "h": 844,
+    "y": 2799,
+    "label": "end",
+    "hot": false,
+    "siteY": 2799,
+    "refY": 2799,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 28
+ },
+ {
+  "page": "servers",
+  "path": "/solutions/servers/",
+  "ref": "s5-servers.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 2871,
+  "heightRef": 2871,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "servers_1440_00",
+    "page": "servers",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 1.736,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "servers_1440_01",
+    "page": "servers",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "servers_1440_02",
+    "page": "servers",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "servers_1440_03",
+    "page": "servers",
+    "w": 1440,
+    "h": 900,
+    "y": 1971,
+    "label": "end",
+    "hot": false,
+    "siteY": 1971,
+    "refY": 1971,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 59
+ },
+ {
+  "page": "servers",
+  "path": "/solutions/servers/",
+  "ref": "s5-servers.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2650,
+  "heightRef": 2650,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "servers_1024_00",
+    "page": "servers",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 3.085,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "servers_1024_01",
+    "page": "servers",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 4,
+     "ref": 4
+    }
+   },
+   {
+    "i": 2,
+    "base": "servers_1024_02",
+    "page": "servers",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "servers_1024_03",
+    "page": "servers",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "servers_1024_04",
+    "page": "servers",
+    "w": 1024,
+    "h": 768,
+    "y": 1882,
+    "label": "end",
+    "hot": false,
+    "siteY": 1882,
+    "refY": 1882,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 60
+ },
+ {
+  "page": "servers",
+  "path": "/solutions/servers/",
+  "ref": "s5-servers.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3493,
+  "heightRef": 3493,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "servers_390_00",
+    "page": "servers",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.969,
+    "dom": 0.158,
+    "band": [
+     24,
+     393
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "servers_390_01",
+    "page": "servers",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "servers_390_02",
+    "page": "servers",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "servers_390_03",
+    "page": "servers",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "servers_390_04",
+    "page": "servers",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 5,
+    "base": "servers_390_05",
+    "page": "servers",
+    "w": 390,
+    "h": 844,
+    "y": 2649,
+    "label": "end",
+    "hot": false,
+    "siteY": 2649,
+    "refY": 2649,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 44
+ },
+ {
+  "page": "telecom",
+  "path": "/solutions/telecom/",
+  "ref": "s6-telecom.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 2935,
+  "heightRef": 2935,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "telecom_1440_00",
+    "page": "telecom",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.03,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "telecom_1440_01",
+    "page": "telecom",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "telecom_1440_02",
+    "page": "telecom",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "telecom_1440_03",
+    "page": "telecom",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "telecom_1440_04",
+    "page": "telecom",
+    "w": 1440,
+    "h": 900,
+    "y": 2035,
+    "label": "end",
+    "hot": false,
+    "siteY": 2035,
+    "refY": 2035,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 45
+ },
+ {
+  "page": "telecom",
+  "path": "/solutions/telecom/",
+  "ref": "s6-telecom.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2640,
+  "heightRef": 2640,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "telecom_1024_00",
+    "page": "telecom",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 4.81,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "telecom_1024_01",
+    "page": "telecom",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "telecom_1024_02",
+    "page": "telecom",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "telecom_1024_03",
+    "page": "telecom",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "telecom_1024_04",
+    "page": "telecom",
+    "w": 1024,
+    "h": 768,
+    "y": 1872,
+    "label": "end",
+    "hot": false,
+    "siteY": 1872,
+    "refY": 1872,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 37
+ },
+ {
+  "page": "telecom",
+  "path": "/solutions/telecom/",
+  "ref": "s6-telecom.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3450,
+  "heightRef": 3450,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "telecom_390_00",
+    "page": "telecom",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.697,
+    "dom": 0.2,
+    "band": [
+     24,
+     411
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "telecom_390_01",
+    "page": "telecom",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "telecom_390_02",
+    "page": "telecom",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "telecom_390_03",
+    "page": "telecom",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "telecom_390_04",
+    "page": "telecom",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 5,
+    "base": "telecom_390_05",
+    "page": "telecom",
+    "w": 390,
+    "h": 844,
+    "y": 2606,
+    "label": "end",
+    "hot": false,
+    "siteY": 2606,
+    "refY": 2606,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 29
+ },
+ {
+  "page": "virtualization",
+  "path": "/solutions/virtualization/",
+  "ref": "s7-virtualization.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 2900,
+  "heightRef": 2900,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "virtualization_1440_00",
+    "page": "virtualization",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.044,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "virtualization_1440_01",
+    "page": "virtualization",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "virtualization_1440_02",
+    "page": "virtualization",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "virtualization_1440_03",
+    "page": "virtualization",
+    "w": 1440,
+    "h": 900,
+    "y": 2000,
+    "label": "end",
+    "hot": false,
+    "siteY": 2000,
+    "refY": 2000,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 35
+ },
+ {
+  "page": "virtualization",
+  "path": "/solutions/virtualization/",
+  "ref": "s7-virtualization.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2609,
+  "heightRef": 2609,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "virtualization_1024_00",
+    "page": "virtualization",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "virtualization_1024_01",
+    "page": "virtualization",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "virtualization_1024_02",
+    "page": "virtualization",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "virtualization_1024_03",
+    "page": "virtualization",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "virtualization_1024_04",
+    "page": "virtualization",
+    "w": 1024,
+    "h": 768,
+    "y": 1841,
+    "label": "end",
+    "hot": false,
+    "siteY": 1841,
+    "refY": 1841,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 29
+ },
+ {
+  "page": "virtualization",
+  "path": "/solutions/virtualization/",
+  "ref": "s7-virtualization.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3464,
+  "heightRef": 3464,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "virtualization_390_00",
+    "page": "virtualization",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.124,
+    "dom": 0.127,
+    "band": [
+     24,
+     365
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "virtualization_390_01",
+    "page": "virtualization",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "virtualization_390_02",
+    "page": "virtualization",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "virtualization_390_03",
+    "page": "virtualization",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "virtualization_390_04",
+    "page": "virtualization",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 5,
+    "base": "virtualization_390_05",
+    "page": "virtualization",
+    "w": 390,
+    "h": 844,
+    "y": 2620,
+    "label": "end",
+    "hot": false,
+    "siteY": 2620,
+    "refY": 2620,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 27
+ },
+ {
+  "page": "datacenter",
+  "path": "/solutions/datacenter/",
+  "ref": "s8-datacenter.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 2900,
+  "heightRef": 2900,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "datacenter_1440_00",
+    "page": "datacenter",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.019,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "datacenter_1440_01",
+    "page": "datacenter",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "datacenter_1440_02",
+    "page": "datacenter",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "datacenter_1440_03",
+    "page": "datacenter",
+    "w": 1440,
+    "h": 900,
+    "y": 2000,
+    "label": "end",
+    "hot": false,
+    "siteY": 2000,
+    "refY": 2000,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 35
+ },
+ {
+  "page": "datacenter",
+  "path": "/solutions/datacenter/",
+  "ref": "s8-datacenter.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2609,
+  "heightRef": 2609,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "datacenter_1024_00",
+    "page": "datacenter",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.127,
+    "dom": 0.11,
+    "band": [
+     24,
+     371
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "datacenter_1024_01",
+    "page": "datacenter",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "datacenter_1024_02",
+    "page": "datacenter",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "datacenter_1024_03",
+    "page": "datacenter",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "datacenter_1024_04",
+    "page": "datacenter",
+    "w": 1024,
+    "h": 768,
+    "y": 1841,
+    "label": "end",
+    "hot": false,
+    "siteY": 1841,
+    "refY": 1841,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 32
+ },
+ {
+  "page": "datacenter",
+  "path": "/solutions/datacenter/",
+  "ref": "s8-datacenter.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3410,
+  "heightRef": 3410,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "datacenter_390_00",
+    "page": "datacenter",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.686,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "datacenter_390_01",
+    "page": "datacenter",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "datacenter_390_02",
+    "page": "datacenter",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "datacenter_390_03",
+    "page": "datacenter",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "datacenter_390_04",
+    "page": "datacenter",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 5,
+    "base": "datacenter_390_05",
+    "page": "datacenter",
+    "w": 390,
+    "h": 844,
+    "y": 2566,
+    "label": "end",
+    "hot": false,
+    "siteY": 2566,
+    "refY": 2566,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 27
+ },
+ {
+  "page": "support",
+  "path": "/solutions/support/",
+  "ref": "s9-support.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 2814,
+  "heightRef": 2814,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "support_1440_00",
+    "page": "support",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.019,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "support_1440_01",
+    "page": "support",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "support_1440_02",
+    "page": "support",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "support_1440_03",
+    "page": "support",
+    "w": 1440,
+    "h": 900,
+    "y": 1914,
+    "label": "end",
+    "hot": false,
+    "siteY": 1914,
+    "refY": 1914,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 36
+ },
+ {
+  "page": "support",
+  "path": "/solutions/support/",
+  "ref": "s9-support.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 2523,
+  "heightRef": 2523,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "support_1024_00",
+    "page": "support",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.039,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "support_1024_01",
+    "page": "support",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "support_1024_02",
+    "page": "support",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "support_1024_03",
+    "page": "support",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "support_1024_04",
+    "page": "support",
+    "w": 1024,
+    "h": 768,
+    "y": 1755,
+    "label": "end",
+    "hot": false,
+    "siteY": 1755,
+    "refY": 1755,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 31
+ },
+ {
+  "page": "support",
+  "path": "/solutions/support/",
+  "ref": "s9-support.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 3382,
+  "heightRef": 3382,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "support_390_00",
+    "page": "support",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.06,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 5,
+     "ref": 5
+    }
+   },
+   {
+    "i": 1,
+    "base": "support_390_01",
+    "page": "support",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "support_390_02",
+    "page": "support",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "support_390_03",
+    "page": "support",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "support_390_04",
+    "page": "support",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 25
+ },
+ {
+  "page": "about",
+  "path": "/about/",
+  "ref": "about.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 102884,
+  "heightRef": 8830,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [
+   "http 404: http://localhost:8815/%7B%7Bs_c0_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c4_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c4_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c5_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c5_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c6_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c6_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c7_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "shots": [
+   {
+    "i": 0,
+    "base": "about_1440_00",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "Наш путь: approaching stop",
+    "hot": true,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 9,
+     "ref": 9
+    }
+   },
+   {
+    "i": 1,
+    "base": "about_1440_01",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 2,
+    "base": "about_1440_02",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 985,
+    "label": "Наш путь stop: 50%",
+    "hot": true,
+    "siteY": 985,
+    "refY": 985,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 3,
+    "base": "about_1440_03",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 1019,
+    "label": "clients filter",
+    "hot": true,
+    "siteY": 1019,
+    "refY": 1019,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 4,
+    "base": "about_1440_04",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 5,
+    "base": "about_1440_05",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 1969,
+    "label": "Наш путь stop: end",
+    "hot": true,
+    "siteY": 1969,
+    "refY": 1969,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 6,
+    "base": "about_1440_06",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.404,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 7,
+    "base": "about_1440_07",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 2264,
+    "label": "Наш путь: leaving stop",
+    "hot": true,
+    "siteY": 2264,
+    "refY": 2264,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 8,
+    "base": "about_1440_08",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 2700,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2700,
+    "refY": 2700,
+    "full": 0.205,
+    "dom": 0.206,
+    "band": [
+     24,
+     839
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 9,
+    "base": "about_1440_09",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 3375,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 3375,
+    "refY": 3375,
+    "full": 0.732,
+    "dom": 0.727,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 10,
+    "base": "about_1440_10",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 4050,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 4050,
+    "refY": 4050,
+    "full": 0.731,
+    "dom": 0.731,
+    "band": [
+     24,
+     870
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 11,
+    "base": "about_1440_11",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 4725,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4725,
+    "refY": 4725,
+    "full": 0.308,
+    "dom": 0.308,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 12,
+    "base": "about_1440_12",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 5400,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 5400,
+    "refY": 5400,
+    "full": 2.492,
+    "dom": 2.477,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 13,
+    "base": "about_1440_13",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 6070,
+    "label": "certificates viewer",
+    "hot": true,
+    "siteY": 6070,
+    "refY": 6070,
+    "full": 8.236,
+    "dom": 8.262,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 14,
+    "base": "about_1440_14",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 6750,
+    "label": "7.50 vh",
+    "hot": false,
+    "siteY": 6750,
+    "refY": 6750,
+    "full": 40.792,
+    "dom": 40.578,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 15,
+    "base": "about_1440_15",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 7425,
+    "label": "8.25 vh",
+    "hot": false,
+    "siteY": 7425,
+    "refY": 7425,
+    "full": 65.698,
+    "dom": 65.702,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   },
+   {
+    "i": 16,
+    "base": "about_1440_16",
+    "page": "about",
+    "w": 1440,
+    "h": 900,
+    "y": 7930,
+    "label": "end",
+    "hot": false,
+    "siteY": 7930,
+    "refY": 7930,
+    "full": 61.922,
+    "dom": 61.924,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 130
+ },
+ {
+  "page": "about",
+  "path": "/about/",
+  "ref": "about.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 103280,
+  "heightRef": 9109,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [
+   "http 404: http://localhost:8815/%7B%7Bs_c0_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c4_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c4_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c6_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c5_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c5_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c6_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c7_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "shots": [
+   {
+    "i": 0,
+    "base": "about_1024_00",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "Наш путь: approaching stop",
+    "hot": true,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 9,
+     "ref": 9
+    }
+   },
+   {
+    "i": 1,
+    "base": "about_1024_01",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 2,
+    "base": "about_1024_02",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 972,
+    "label": "clients filter",
+    "hot": true,
+    "siteY": 972,
+    "refY": 972,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 3,
+    "base": "about_1024_03",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 4,
+    "base": "about_1024_04",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 1224,
+    "label": "Наш путь stop: 50%",
+    "hot": true,
+    "siteY": 1224,
+    "refY": 1224,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 5,
+    "base": "about_1024_05",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 6,
+    "base": "about_1024_06",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 2304,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2304,
+    "refY": 2304,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 7,
+    "base": "about_1024_07",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 2447,
+    "label": "Наш путь stop: end",
+    "hot": true,
+    "siteY": 2447,
+    "refY": 2447,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 8,
+    "base": "about_1024_08",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 2814,
+    "label": "Наш путь: leaving stop",
+    "hot": true,
+    "siteY": 2814,
+    "refY": 2814,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 9,
+    "base": "about_1024_09",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 2880,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 2880,
+    "refY": 2880,
+    "full": 0.174,
+    "dom": 0.181,
+    "band": [
+     24,
+     751
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 10,
+    "base": "about_1024_10",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 3456,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 3456,
+    "refY": 3456,
+    "full": 1.487,
+    "dom": 1.491,
+    "band": [
+     24,
+     724
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 11,
+    "base": "about_1024_11",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 4032,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4032,
+    "refY": 4032,
+    "full": 0.591,
+    "dom": 0.591,
+    "band": [
+     24,
+     492
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 12,
+    "base": "about_1024_12",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 4608,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 4608,
+    "refY": 4608,
+    "full": 0.452,
+    "dom": 0.452,
+    "band": [
+     24,
+     669
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 13,
+    "base": "about_1024_13",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 5184,
+    "label": "6.75 vh",
+    "hot": false,
+    "siteY": 5184,
+    "refY": 5184,
+    "full": 0.193,
+    "dom": 0.193,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 14,
+    "base": "about_1024_14",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 5760,
+    "label": "7.50 vh",
+    "hot": false,
+    "siteY": 5760,
+    "refY": 5760,
+    "full": 0.77,
+    "dom": 0.77,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 15,
+    "base": "about_1024_15",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 6336,
+    "label": "8.25 vh",
+    "hot": false,
+    "siteY": 6336,
+    "refY": 6336,
+    "full": 9.035,
+    "dom": 9.005,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 16,
+    "base": "about_1024_16",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 6424,
+    "label": "certificates viewer",
+    "hot": true,
+    "siteY": 6424,
+    "refY": 6424,
+    "full": 9.615,
+    "dom": 9.577,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 17,
+    "base": "about_1024_17",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 6912,
+    "label": "9.00 vh",
+    "hot": false,
+    "siteY": 6912,
+    "refY": 6912,
+    "full": 34,
+    "dom": 33.736,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 1
+    }
+   },
+   {
+    "i": 18,
+    "base": "about_1024_18",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 7488,
+    "label": "9.75 vh",
+    "hot": false,
+    "siteY": 7488,
+    "refY": 7488,
+    "full": 46.692,
+    "dom": 46.654,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   },
+   {
+    "i": 19,
+    "base": "about_1024_19",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 8064,
+    "label": "10.50 vh",
+    "hot": false,
+    "siteY": 8064,
+    "refY": 8064,
+    "full": 62.04,
+    "dom": 62.048,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 1
+    }
+   },
+   {
+    "i": 20,
+    "base": "about_1024_20",
+    "page": "about",
+    "w": 1024,
+    "h": 768,
+    "y": 8341,
+    "label": "end",
+    "hot": false,
+    "siteY": 8341,
+    "refY": 8341,
+    "full": 46.837,
+    "dom": 46.837,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 123
+ },
+ {
+  "page": "about",
+  "path": "/about/",
+  "ref": "about.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 103641,
+  "heightRef": 7295,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [
+   "http 404: http://localhost:8815/%7B%7Bs_c0_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c0_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c1_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c2_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c3_3%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c4_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c5_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c4_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c5_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c6_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c6_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c7_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c8_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_0%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_1%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+   "http 404: http://localhost:8815/%7B%7Bs_c9_2%7D%7D",
+   "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "shots": [
+   {
+    "i": 0,
+    "base": "about_390_00",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "Наш путь: approaching stop",
+    "hot": true,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 9,
+     "ref": 9
+    }
+   },
+   {
+    "i": 1,
+    "base": "about_390_01",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 10,
+     "ref": 10
+    }
+   },
+   {
+    "i": 2,
+    "base": "about_390_02",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 1022,
+    "label": "clients filter",
+    "hot": true,
+    "siteY": 1022,
+    "refY": 1022,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 3,
+    "base": "about_390_03",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "about_390_04",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.217,
+    "dom": 0.217,
+    "band": [
+     24,
+     841
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 5,
+    "base": "about_390_05",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.392,
+    "dom": 0.392,
+    "band": [
+     24,
+     834
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 6,
+    "base": "about_390_06",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 3165,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 3165,
+    "refY": 3165,
+    "full": 0.356,
+    "dom": 0.356,
+    "band": [
+     24,
+     783
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 7,
+    "base": "about_390_07",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 3798,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 3798,
+    "refY": 3798,
+    "full": 8.525,
+    "dom": 8.525,
+    "band": [
+     24,
+     843
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 8,
+    "base": "about_390_08",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 4176,
+    "label": "certificates viewer",
+    "hot": true,
+    "siteY": 4176,
+    "refY": 4176,
+    "full": 17.513,
+    "dom": 17.52,
+    "band": [
+     24,
+     831
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 9,
+    "base": "about_390_09",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 4431,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4431,
+    "refY": 4431,
+    "full": 16.919,
+    "dom": 16.928,
+    "band": [
+     24,
+     843
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   },
+   {
+    "i": 10,
+    "base": "about_390_10",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 5064,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 5064,
+    "refY": 5064,
+    "full": 42.959,
+    "dom": 42.926,
+    "band": [
+     24,
+     843
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   },
+   {
+    "i": 11,
+    "base": "about_390_11",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 5697,
+    "label": "6.75 vh",
+    "hot": false,
+    "siteY": 5697,
+    "refY": 5697,
+    "full": 50.703,
+    "dom": 50.711,
+    "band": [
+     24,
+     843
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 12,
+    "base": "about_390_12",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 6330,
+    "label": "7.50 vh",
+    "hot": false,
+    "siteY": 6330,
+    "refY": 6330,
+    "full": 11.708,
+    "dom": 11.708,
+    "band": [
+     24,
+     843
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 0
+    }
+   },
+   {
+    "i": 13,
+    "base": "about_390_13",
+    "page": "about",
+    "w": 390,
+    "h": 844,
+    "y": 6451,
+    "label": "end",
+    "hot": false,
+    "siteY": 6451,
+    "refY": 6451,
+    "full": 12.629,
+    "dom": 12.629,
+    "band": [
+     24,
+     843
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 48
+ },
+ {
+  "page": "partners",
+  "path": "/partners/",
+  "ref": "partners.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 3927,
+  "heightRef": 3927,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "partners_1440_00",
+    "page": "partners",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "partners filter",
+    "hot": true,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 1,
+    "base": "partners_1440_01",
+    "page": "partners",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 2,
+    "base": "partners_1440_02",
+    "page": "partners",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 3,
+    "base": "partners_1440_03",
+    "page": "partners",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 4,
+    "base": "partners_1440_04",
+    "page": "partners",
+    "w": 1440,
+    "h": 900,
+    "y": 2700,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2700,
+    "refY": 2700,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 5,
+    "base": "partners_1440_05",
+    "page": "partners",
+    "w": 1440,
+    "h": 900,
+    "y": 3027,
+    "label": "end",
+    "hot": false,
+    "siteY": 3027,
+    "refY": 3027,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 39
+ },
+ {
+  "page": "partners",
+  "path": "/partners/",
+  "ref": "partners.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 4158,
+  "heightRef": 4158,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "partners_1024_00",
+    "page": "partners",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "partners filter",
+    "hot": true,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.34,
+    "dom": 0.338,
+    "band": [
+     24,
+     228
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 1,
+    "base": "partners_1024_01",
+    "page": "partners",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 2,
+    "base": "partners_1024_02",
+    "page": "partners",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 3,
+    "base": "partners_1024_03",
+    "page": "partners",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "partners_1024_04",
+    "page": "partners",
+    "w": 1024,
+    "h": 768,
+    "y": 2304,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2304,
+    "refY": 2304,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 5,
+    "base": "partners_1024_05",
+    "page": "partners",
+    "w": 1024,
+    "h": 768,
+    "y": 2880,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 2880,
+    "refY": 2880,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 6,
+    "base": "partners_1024_06",
+    "page": "partners",
+    "w": 1024,
+    "h": 768,
+    "y": 3390,
+    "label": "end",
+    "hot": false,
+    "siteY": 3390,
+    "refY": 3390,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   }
+  ],
+  "secs": 30
+ },
+ {
+  "page": "partners",
+  "path": "/partners/",
+  "ref": "partners.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 5423,
+  "heightRef": 5423,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "partners_390_00",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "partners filter",
+    "hot": true,
+    "siteY": 0,
+    "refY": 0,
+    "full": 1.337,
+    "dom": 1.322,
+    "band": [
+     24,
+     421
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 1,
+    "base": "partners_390_01",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 2,
+    "base": "partners_390_02",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 3,
+    "base": "partners_390_03",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "partners_390_04",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 5,
+    "base": "partners_390_05",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 3165,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 3165,
+    "refY": 3165,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 6,
+    "base": "partners_390_06",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 3798,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 3798,
+    "refY": 3798,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 7,
+    "base": "partners_390_07",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 4431,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4431,
+    "refY": 4431,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 8,
+    "base": "partners_390_08",
+    "page": "partners",
+    "w": 390,
+    "h": 844,
+    "y": 4579,
+    "label": "end",
+    "hot": false,
+    "siteY": 4579,
+    "refY": 4579,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 31
+ },
+ {
+  "page": "contacts",
+  "path": "/contacts/",
+  "ref": "contacts.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 1452,
+  "heightRef": 1452,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "contacts_1440_00",
+    "page": "contacts",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 60.869,
+    "dom": 60.867,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   },
+   {
+    "i": 1,
+    "base": "contacts_1440_01",
+    "page": "contacts",
+    "w": 1440,
+    "h": 900,
+    "y": 552,
+    "label": "end",
+    "hot": false,
+    "siteY": 552,
+    "refY": 552,
+    "full": 83.002,
+    "dom": 83.007,
+    "band": [
+     24,
+     899
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   }
+  ],
+  "secs": 22
+ },
+ {
+  "page": "contacts",
+  "path": "/contacts/",
+  "ref": "contacts.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 1426,
+  "heightRef": 1426,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "contacts_1024_00",
+    "page": "contacts",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 56.126,
+    "dom": 56.122,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   },
+   {
+    "i": 1,
+    "base": "contacts_1024_01",
+    "page": "contacts",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 84.354,
+    "dom": 84.358,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "contacts_1024_02",
+    "page": "contacts",
+    "w": 1024,
+    "h": 768,
+    "y": 658,
+    "label": "end",
+    "hot": false,
+    "siteY": 658,
+    "refY": 658,
+    "full": 89.653,
+    "dom": 89.657,
+    "band": [
+     24,
+     767
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 2
+    }
+   }
+  ],
+  "secs": 23
+ },
+ {
+  "page": "contacts",
+  "path": "/contacts/",
+  "ref": "contacts.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 2899,
+  "heightRef": 2899,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "contacts_390_00",
+    "page": "contacts",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 1,
+    "base": "contacts_390_01",
+    "page": "contacts",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 2,
+    "base": "contacts_390_02",
+    "page": "contacts",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 3,
+    "base": "contacts_390_03",
+    "page": "contacts",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   },
+   {
+    "i": 4,
+    "base": "contacts_390_04",
+    "page": "contacts",
+    "w": 390,
+    "h": 844,
+    "y": 2055,
+    "label": "end",
+    "hot": false,
+    "siteY": 2055,
+    "refY": 2055,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 22
+ },
+ {
+  "page": "privacy",
+  "path": "/privacy/",
+  "ref": "policy.html",
+  "w": 1440,
+  "h": 900,
+  "heightSite": 7541,
+  "heightRef": 7541,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "privacy_1440_00",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 1,
+    "base": "privacy_1440_01",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 675,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 675,
+    "refY": 675,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 2,
+    "base": "privacy_1440_02",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 1350,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1350,
+    "refY": 1350,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 3,
+    "base": "privacy_1440_03",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 2025,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 2025,
+    "refY": 2025,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "privacy_1440_04",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 2700,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2700,
+    "refY": 2700,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 5,
+    "base": "privacy_1440_05",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 3375,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 3375,
+    "refY": 3375,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 6,
+    "base": "privacy_1440_06",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 4050,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 4050,
+    "refY": 4050,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 7,
+    "base": "privacy_1440_07",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 4725,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4725,
+    "refY": 4725,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 8,
+    "base": "privacy_1440_08",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 5400,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 5400,
+    "refY": 5400,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 9,
+    "base": "privacy_1440_09",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 6075,
+    "label": "6.75 vh",
+    "hot": false,
+    "siteY": 6075,
+    "refY": 6075,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 10,
+    "base": "privacy_1440_10",
+    "page": "privacy",
+    "w": 1440,
+    "h": 900,
+    "y": 6641,
+    "label": "end",
+    "hot": false,
+    "siteY": 6641,
+    "refY": 6641,
+    "full": 0.015,
+    "dom": 0.015,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   }
+  ],
+  "secs": 63
+ },
+ {
+  "page": "privacy",
+  "path": "/privacy/",
+  "ref": "policy.html",
+  "w": 1024,
+  "h": 768,
+  "heightSite": 7444,
+  "heightRef": 7444,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "privacy_1024_00",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 1,
+    "base": "privacy_1024_01",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 576,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 576,
+    "refY": 576,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 2,
+    "base": "privacy_1024_02",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 1152,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1152,
+    "refY": 1152,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 3,
+    "base": "privacy_1024_03",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 1728,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1728,
+    "refY": 1728,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "privacy_1024_04",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 2304,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2304,
+    "refY": 2304,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 5,
+    "base": "privacy_1024_05",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 2880,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 2880,
+    "refY": 2880,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 6,
+    "base": "privacy_1024_06",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 3456,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 3456,
+    "refY": 3456,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 7,
+    "base": "privacy_1024_07",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 4032,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4032,
+    "refY": 4032,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 8,
+    "base": "privacy_1024_08",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 4608,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 4608,
+    "refY": 4608,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 9,
+    "base": "privacy_1024_09",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 5184,
+    "label": "6.75 vh",
+    "hot": false,
+    "siteY": 5184,
+    "refY": 5184,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 10,
+    "base": "privacy_1024_10",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 5760,
+    "label": "7.50 vh",
+    "hot": false,
+    "siteY": 5760,
+    "refY": 5760,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 11,
+    "base": "privacy_1024_11",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 6336,
+    "label": "8.25 vh",
+    "hot": false,
+    "siteY": 6336,
+    "refY": 6336,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 12,
+    "base": "privacy_1024_12",
+    "page": "privacy",
+    "w": 1024,
+    "h": 768,
+    "y": 6676,
+    "label": "end",
+    "hot": false,
+    "siteY": 6676,
+    "refY": 6676,
+    "full": 0.025,
+    "dom": 0.025,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   }
+  ],
+  "secs": 55
+ },
+ {
+  "page": "privacy",
+  "path": "/privacy/",
+  "ref": "policy.html",
+  "w": 390,
+  "h": 844,
+  "heightSite": 11488,
+  "heightRef": 11488,
+  "missingSpots": [],
+  "errorsSite": [],
+  "errorsRef": [],
+  "shots": [
+   {
+    "i": 0,
+    "base": "privacy_390_00",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 0,
+    "label": "top",
+    "hot": false,
+    "siteY": 0,
+    "refY": 0,
+    "full": 0.06,
+    "dom": 0.059,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 1,
+    "base": "privacy_390_01",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 633,
+    "label": "0.75 vh",
+    "hot": false,
+    "siteY": 633,
+    "refY": 633,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 2,
+    "base": "privacy_390_02",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 1266,
+    "label": "1.50 vh",
+    "hot": false,
+    "siteY": 1266,
+    "refY": 1266,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 3,
+    "base": "privacy_390_03",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 1899,
+    "label": "2.25 vh",
+    "hot": false,
+    "siteY": 1899,
+    "refY": 1899,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 4,
+    "base": "privacy_390_04",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 2532,
+    "label": "3.00 vh",
+    "hot": false,
+    "siteY": 2532,
+    "refY": 2532,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 5,
+    "base": "privacy_390_05",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 3165,
+    "label": "3.75 vh",
+    "hot": false,
+    "siteY": 3165,
+    "refY": 3165,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 6,
+    "base": "privacy_390_06",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 3798,
+    "label": "4.50 vh",
+    "hot": false,
+    "siteY": 3798,
+    "refY": 3798,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 7,
+    "base": "privacy_390_07",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 4431,
+    "label": "5.25 vh",
+    "hot": false,
+    "siteY": 4431,
+    "refY": 4431,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 8,
+    "base": "privacy_390_08",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 5064,
+    "label": "6.00 vh",
+    "hot": false,
+    "siteY": 5064,
+    "refY": 5064,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 9,
+    "base": "privacy_390_09",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 5697,
+    "label": "6.75 vh",
+    "hot": false,
+    "siteY": 5697,
+    "refY": 5697,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 10,
+    "base": "privacy_390_10",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 6330,
+    "label": "7.50 vh",
+    "hot": false,
+    "siteY": 6330,
+    "refY": 6330,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 11,
+    "base": "privacy_390_11",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 6963,
+    "label": "8.25 vh",
+    "hot": false,
+    "siteY": 6963,
+    "refY": 6963,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 12,
+    "base": "privacy_390_12",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 7596,
+    "label": "9.00 vh",
+    "hot": false,
+    "siteY": 7596,
+    "refY": 7596,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 13,
+    "base": "privacy_390_13",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 8229,
+    "label": "9.75 vh",
+    "hot": false,
+    "siteY": 8229,
+    "refY": 8229,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 14,
+    "base": "privacy_390_14",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 8862,
+    "label": "10.50 vh",
+    "hot": false,
+    "siteY": 8862,
+    "refY": 8862,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 1,
+     "ref": 1
+    }
+   },
+   {
+    "i": 15,
+    "base": "privacy_390_15",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 9495,
+    "label": "11.25 vh",
+    "hot": false,
+    "siteY": 9495,
+    "refY": 9495,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 16,
+    "base": "privacy_390_16",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 10128,
+    "label": "12.00 vh",
+    "hot": false,
+    "siteY": 10128,
+    "refY": 10128,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 2,
+     "ref": 2
+    }
+   },
+   {
+    "i": 17,
+    "base": "privacy_390_17",
+    "page": "privacy",
+    "w": 390,
+    "h": 844,
+    "y": 10644,
+    "label": "end",
+    "hot": false,
+    "siteY": 10644,
+    "refY": 10644,
+    "full": 0.06,
+    "dom": 0.06,
+    "band": [
+     24,
+     34
+    ],
+    "canvases": {
+     "site": 0,
+     "ref": 0
+    }
+   }
+  ],
+  "secs": 37
+ }
+]

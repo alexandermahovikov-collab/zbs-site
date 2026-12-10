@@ -375,7 +375,7 @@ html.nav-open{overflow:hidden}
    «О компании» (negative bottom margin), and its content keeps its place (bottom padding). The band's dark cubes are
    see-through, so they ARE the hero — its gradient, scrim, grain and effect — while «О компании»'s own ground (paper,
    glow, grain) starts under the band; the band paints the light cells from the light field */
-.hero--home{min-height:calc(100svh + var(--band-h));padding-bottom:var(--band-h);margin-bottom:calc(-1 * var(--band-h))}
+.hero--home{min-height:calc(100vh + var(--band-h));min-height:calc(100svh + var(--band-h));padding-bottom:var(--band-h);margin-bottom:calc(-1 * var(--band-h))}
 /* its scrim keeps its old shape over the screen-tall part (72% of it, .78 at the old edge, .42 at 45% up) and stays at
    .78 over the band's height below */
 .hero--home > .hero__scrim{height:calc((100% - var(--band-h)) * .72 + var(--band-h));background:linear-gradient(to top,rgba(var(--deep),.78) 0,rgba(var(--deep),.78) var(--band-h),rgba(var(--deep),.42) calc(var(--band-h) + (100% - var(--band-h)) * .45),rgba(var(--deep),0) 100%)}
@@ -387,11 +387,9 @@ html.nav-open{overflow:hidden}
 /* (21.11, Alexandr: «the cubes' size must follow the screen's height, not its width») one cube = 3.2% of the small
    viewport height (28.8px on a 900px-tall screen, as the width rule gave at 1440px), a whole number of px, at least 14px;
    fx.js reads it (cubePx) and fills each band's width with as many columns as it needs. The home bands are 4 cubes tall,
-   the others 6. In the canvas overview (a frame 3× taller than wide) the height means nothing: there the width rule */
+   the others 6 */
 :root{--cube:max(14px,3.2vh);--band-h:calc(4 * var(--cube))}
 @supports (height:1svh) and (width:round(1.5px,1px)){:root{--cube:max(14px,round(3.2svh,1px))}}
-@media (max-aspect-ratio:1/3){:root{--cube:max(14px,2vw)}}
-@supports (width:round(1.5px,1px)){@media (max-aspect-ratio:1/3){:root{--cube:max(14px,round(2vw,1px))}}}
 
 /* cards & tiles */
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
@@ -434,9 +432,6 @@ a.tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px -16px rgba(13,33,4
    The logos are whitened by an SVG filter (#vend-white): every pixel darker than near-white becomes white, near-white
    ones drop out, so a logo drawn on its own white box still comes out as a clean white mark */
 .hero--home{flex-direction:column;align-items:stretch;justify-content:flex-end}
-/* the canvas overview shows a page as one very tall frame, where 100svh is the whole frame: there the hero takes a
-   laptop's height. A real screen is never three times taller than it is wide at 700 px and more */
-@media (min-width:700px) and (max-aspect-ratio:1/3){.hero--home{min-height:calc(900px + var(--band-h))}}
 /* above the home text there is only the sphere: the text keeps clear of the bar, not 140 px, so the hero fits a
    small phone (375×667) without running past the screen */
 .hero--home > .wrap{width:100%;padding-top:calc(var(--nav,60px) + 28px);padding-bottom:0}
@@ -644,10 +639,14 @@ a.tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px -16px rgba(13,33,4
    the measured offsets js.py works with hold) */
 .pinset{display:flex;flex-direction:column}
 .pinset > *{flex:0 0 auto}
-/* (23.11) Inside a set the carousel's own pin (.scene__pin) is not sticky: the set holds it (js.py
-   pinset(): position:fixed through the still middle), and a sticky box inside a fixed one is placed against a parent that
-   does not scroll. isolation keeps the stacking context sticky gave it (the grain's soft-light blends only inside the
-   panel, 10.11) */
+/* (production) the three sections of a set sit in one box, .pinset__set (wrapped by site.js pinset() when the markup
+   has none): the box is what sticks (position:sticky, set by the script with its top while the set is on), so the
+   sections move as one piece and their joins cannot open. A flex column too, so the negative margins at the joins
+   (2.5px) work as they did in .pinset */
+.pinset__set{display:flex;flex-direction:column}
+.pinset__set > *{flex:0 0 auto}
+/* (23.11) Inside a set the carousel's own pin (.scene__pin) is not sticky of its own: the set holds it. isolation
+   keeps the stacking context sticky gave it (the grain's soft-light blends only inside the panel, 10.11) */
 .pinset .scene__pin{position:relative;top:auto;isolation:isolate}
 
 /* footer — P9's footer: off-white, its greys and weights; it lies under the page and is uncovered as the page
@@ -1198,8 +1197,6 @@ html.snap-y{scroll-snap-type:y proximity}
 
 .sol-top--cubes,.sec--cubes{--cube:max(12px,2.2vh);--band-h:calc(4 * var(--cube))}
 @supports (height:1svh) and (width:round(1.5px,1px)){.sol-top--cubes,.sec--cubes{--cube:max(12px,round(2.2svh,1px))}}
-@media (max-aspect-ratio:1/3){.sol-top--cubes,.sec--cubes{--cube:max(12px,1.4vw)}}
-@supports (width:round(1.5px,1px)){@media (max-aspect-ratio:1/3){.sol-top--cubes,.sec--cubes{--cube:max(12px,round(1.4vw,1px))}}}
 
 @media (min-width:1024px){
   .ct__grid{grid-template-columns:clamp(392px,38vw,540px) minmax(0,1fr);column-gap:0}

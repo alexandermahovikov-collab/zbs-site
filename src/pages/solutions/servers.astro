@@ -1,21 +1,7 @@
 ---
-import Base from "../../layouts/Base.astro";
-import { u } from "../../lib/url";
-import CtaForm from "../../components/CtaForm.astro";
+// Solution page «servers». Head, vendors, cubes strip and form come from src/data/solutions.ts via the Solution layout.
+// The page body goes between the <Solution> tags below (empty = the prototype's empty light section).
+import Solution from "../../layouts/Solution.astro";
 ---
-<Base title="Серверные решения — ZBS" description="Подбор, поставка, проектирование, внедрение, резервное копирование и сопровождение серверной инфраструктуры Dell Technologies, H3C, HPE, Supermicro и xFusion." path="/solutions/servers/" current="solutions">
-<section class="dark sol-top sol-top--cubes"><canvas class="glow" data-glow="dark" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="hero hero--sol">
-<div class="fx-host" data-fx="racks" data-opts='{"decor": true, "theme": "bp", "bleed": true, "end": true}' data-fx-side="sol-text"><canvas aria-hidden="true"></canvas></div>
-<div class="wrap">
-<div class="hero__text enter">
-<div class="hero__main" id="sol-text">
-<h1 class="hx" id="h1">Серверные решения</h1>
-<p class="hx-lead">Для стабильной и масштабируемой IT-инфраструктуры.</p>
-<div class="actions"><a class="btn btn--primary" href="#cta">Обсудить задачу</a></div>
-</div><div class="hvend"><svg class="vend__defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="vend-white" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -1.7008 -5.7216 -0.5776 0 7.36"></feColorMatrix><feComposite in2="SourceGraphic" operator="in"></feComposite></filter></svg><ul aria-label="Вендоры"><li class="hvend__i" style="--w:170.01px;--h:21.73px"><img src={u("/assets/logos/logo-dell-technologies.svg")} alt="Dell Technologies" style="--iw:170.06px;--ih:21.73px;--il:-0.0px;--it:-0.0px"></li><li class="hvend__i" style="--w:85.39px;--h:21.47px"><img src={u("/assets/logos/logo-h3c.svg")} alt="H3C" style="--iw:85.39px;--ih:21.47px;--il:-0.0px;--it:-0.0px"></li><li class="hvend__i" style="--w:103.1px;--h:43.05px"><img src={u("/assets/logos/logo-hpe.svg")} alt="HPE" style="--iw:103.1px;--ih:43.05px;--il:-0.0px;--it:-0.0px"></li><li class="hvend__i" style="--w:85.43px;--h:43.38px"><img src={u("/assets/logos/logo-supermicro.webp")} alt="Supermicro" style="--iw:85.88px;--ih:43.82px;--il:-0.22px;--it:-0.22px"></li><li class="hvend__i" style="--w:126.66px;--h:16.14px"><img src={u("/assets/logos/logo-xfusion.svg")} alt="xFusion" class="mono-ink" style="--iw:126.66px;--ih:16.14px;--il:-0.0px;--it:-0.0px"></li><li class="hvend__i" style="--w:106.11px;--h:19.12px"><img src={u("/assets/logos/logo-veeam.png")} alt="Veeam" style="--iw:106.11px;--ih:19.12px;--il:-0.0px;--it:-0.0px"></li><li class="hvend__i" style="--w:141.09px;--h:23.2px"><img src={u("/assets/logos/logo-commvault.png")} alt="Commvault" style="--iw:141.09px;--ih:23.2px;--il:-0.0px;--it:-0.0px"></li></ul></div>
-</div>
-</div>
-</div></section><section class="sec--cubes sec light sol-empty" aria-hidden="true"><canvas class="glow" data-glow="light" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
-<div class="band band--ground band--in band--dark" data-fx="pixels" data-opts='{"decor": true, "theme": "seam", "hole": true, "invert": true, "see": "above", "rows": 4, "top": 2.5, "sp": [[0.95, 2.6], [0.27, 0.275]], "spMax": 0.92}'><canvas aria-hidden="true"></canvas><canvas class="glow" data-glow="light" aria-hidden="true"></canvas></div></section>
-<CtaForm id="s5servers" />
-</Base>
+<Solution slug="servers">
+</Solution>

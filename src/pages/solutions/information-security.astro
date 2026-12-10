@@ -1,21 +1,7 @@
 ---
-import Base from "../../layouts/Base.astro";
-import { u } from "../../lib/url";
-import CtaForm from "../../components/CtaForm.astro";
+// Solution page «information-security». Head, vendors, cubes strip and form come from src/data/solutions.ts via the Solution layout.
+// The page body goes between the <Solution> tags below (empty = the prototype's empty light section).
+import Solution from "../../layouts/Solution.astro";
 ---
-<Base title="Информационная безопасность — ZBS" description="Защита сети, веб-приложений, данных и защита от DDoS для банков, госсектора и крупных предприятий Казахстана." path="/solutions/information-security/" current="solutions">
-<section class="dark sol-top sol-top--cubes"><canvas class="glow" data-glow="dark" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="hero hero--sol">
-<div class="fx-host" data-fx="mesh" data-opts='{"decor": true, "theme": "bp", "bleed": true, "end": true}' data-fx-side="sol-text"><canvas aria-hidden="true"></canvas></div>
-<div class="wrap">
-<div class="hero__text enter">
-<div class="hero__main" id="sol-text">
-<h1 class="hx" id="h1">Информационная безопасность</h1>
-<p class="hx-lead">Комплексная защита бизнеса от современных киберугроз.</p>
-<div class="actions"><a class="btn btn--primary" href="#cta">Обсудить задачу</a></div>
-</div><div class="hvend"><svg class="vend__defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="vend-white" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -1.7008 -5.7216 -0.5776 0 7.36"></feColorMatrix><feComposite in2="SourceGraphic" operator="in"></feComposite></filter></svg><ul aria-label="Вендоры"><li class="hvend__i" style="--w:138.95px;--h:16.48px"><img src={u("/assets/logos/logo-thales.svg")} alt="Thales" style="--iw:138.95px;--ih:16.48px;--il:-0.0px;--it:-0.0px"></li><li class="hvend__i" style="--w:104.11px;--h:19.85px"><img src={u("/assets/logos/logo-aqua-security.webp")} alt="Aqua Security" style="--iw:104.45px;--ih:20.15px;--il:-0.15px;--it:-0.15px"></li><li class="hvend__i" style="--w:91.74px;--h:21.29px"><img src={u("/assets/logos/logo-delinea.webp")} alt="Delinea" style="--iw:92.18px;--ih:21.73px;--il:-0.22px;--it:-0.22px"></li><li class="hvend__i" style="--w:126.58px;--h:14.54px"><img src={u("/assets/logos/logo-fortinet.svg")} alt="Fortinet" style="--iw:127.42px;--ih:15.43px;--il:-0.42px;--it:-0.46px"></li><li class="hvend__i" style="--w:108.51px;--h:28.65px"><img src={u("/assets/logos/logo-fudo-security.webp")} alt="Fudo Security" style="--iw:108.79px;--ih:28.93px;--il:-0.14px;--it:-0.14px"></li><li class="hvend__i" style="--w:131.48px;--h:22.65px"><img src={u("/assets/logos/logo-ibm-qradar.webp")} alt="IBM QRadar" style="--iw:131.96px;--ih:23.11px;--il:-0.24px;--it:-0.23px"></li><li class="hvend__i" style="--w:98.75px;--h:26.46px"><img src={u("/assets/logos/logo-imperva.png")} alt="Imperva" class="mono-ink" style="--iw:98.75px;--ih:26.46px;--il:-0.0px;--it:-0.0px"></li><li class="hvend__i" style="--w:130.07px;--h:26.21px"><img src={u("/assets/logos/logo-jumpserver.webp")} alt="JumpServer" style="--iw:130.4px;--ih:26.48px;--il:-0.13px;--it:-0.13px"></li><li class="hvend__i" style="--w:111.64px;--h:20.47px"><img src={u("/assets/logos/logo-palo-alto-networks.png")} alt="Palo Alto Networks" style="--iw:112.05px;--ih:20.47px;--il:-0.1px;--it:-0.0px"></li><li class="hvend__i" style="--w:131.04px;--h:22.77px"><img src={u("/assets/logos/logo-sonatype.webp")} alt="Sonatype" style="--iw:131.28px;--ih:23.0px;--il:-0.12px;--it:-0.12px"></li><li class="hvend__i" style="--w:105.73px;--h:29.32px"><img src={u("/assets/logos/logo-splunk.webp")} alt="Splunk" style="--iw:106.1px;--ih:29.62px;--il:-0.15px;--it:-0.15px"></li></ul></div>
-</div>
-</div>
-</div></section><section class="sec--cubes sec light sol-empty" aria-hidden="true"><canvas class="glow" data-glow="light" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
-<div class="band band--ground band--in band--dark" data-fx="pixels" data-opts='{"decor": true, "theme": "seam", "hole": true, "invert": true, "see": "above", "rows": 4, "top": 2.5, "sp": [[0.95, 2.6], [0.27, 0.275]], "spMax": 0.92}'><canvas aria-hidden="true"></canvas><canvas class="glow" data-glow="light" aria-hidden="true"></canvas></div></section>
-<CtaForm id="s4information" />
-</Base>
+<Solution slug="information-security">
+</Solution>
