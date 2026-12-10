@@ -1118,13 +1118,34 @@ export class Component extends DCLogic {
       P.T = topT(); P.off = offIn();
       const top = Math.round((P.T - P.off) * 100) / 100 + 'px';
       if (set.style.top !== top) set.style.top = top;
-      if (P.marks) { const s = spt(); P.marks.forEach(m => { const t = Math.round(P.off - P.T + s + m.__r) + 'px'; if (m.style.top !== t) m.style.top = t; }); }
+      if (P.marks) { grid(); const s = spt(); P.marks.forEach(m => { const t = Math.round(P.off - P.T + s + m.__r) + 'px'; if (m.style.top !== t) m.style.top = t; }); }
       if (P.onPlace) P.onPlace();
     };
     // a section above the focus, or the focus itself, changes height (web fonts, images, a filter): the sticky top is
     // set again in the observer's callback, which runs after layout and before paint — no frame shows the old value
-    let ro = null;
+    // (production, 10.12) the fine grid of ordinary snap points covers the page's whole scroll range, from the top to
+    // the bottom. A grid that ended a window's height past the stop trapped a slow scroll in WebKit: proximity snapping
+    // pulled a page that came to rest just past the last grid point back onto it, step after step, so a slow wheel
+    // never reached the form and the footer (and, upwards, the top of the page). The range follows the page's height
+    const mkm = (r, cls) => { const m = document.createElement('div'); m.className = cls; m.setAttribute('aria-hidden', 'true'); m.__r = r; outer.appendChild(m); return m; };
+    const grid = () => {
+      if (!P.marks) return;
+      const se = document.scrollingElement || document.documentElement;
+      const y0 = (window.scrollY + nat()) + P.off - P.T;                       // the page scroll where the stop begins
+      const lo = Math.round(-y0), hi = Math.round(Math.max(0, se.scrollHeight - window.innerHeight) - y0);
+      const k = lo + '|' + hi;
+      if (P.gridKey === k) return;
+      P.gridKey = k;
+      P.marks.slice(2).forEach(m => m.remove()); P.marks.length = 2;
+      const GS = 16, rs = [];
+      for (let r = Math.ceil(lo / GS) * GS; r <= hi; r += GS) rs.push(r);
+      if (lo < 0) rs.push(lo); if (hi > P.travel) rs.push(hi);               // the very top and the very bottom of the page
+      rs.forEach(r => { if (r !== 0 && r !== P.travel && r >= lo && r <= hi) P.marks.push(mkm(r, 'pinset__snap pinset__snap--grid')); });
+    };
+    let ro = null, roPage = null;
     if (window.ResizeObserver) {
+      roPage = new ResizeObserver(() => { if (P.on && P.marks) place(); });
+      this.off.push(() => roPage.disconnect());
       ro = new ResizeObserver(() => { if (P.on) place(); });
       this.off.push(() => ro.disconnect());
     }
@@ -1132,8 +1153,10 @@ export class Component extends DCLogic {
       const st = set.style; st.position = st.top = st.willChange = '';
       if (sp) sp.style.height = '';
       if (P.marks) { P.marks.forEach(m => m.remove()); P.marks = null; }
+      P.gridKey = '';
       document.documentElement.classList.remove('snap-y'); outer.style.position = '';
       if (ro) ro.disconnect();
+      if (roPage) roPage.disconnect();
       P.on = false; P.travel = 0; P.key = '';
     };
     P.set = (travel, o) => {
@@ -1152,20 +1175,18 @@ export class Component extends DCLogic {
       // Firefox: two invisible marks in the box, scroll-snap-align start + scroll-snap-stop always, under
       // scroll-snap-type y proximity on the page while the set is on. A mark's top = the page scroll of its detent +
       // the root's scroll-padding (the nav), measured from the box's top (the box never moves). Proximity snapping also
-      // pulls a page that comes to rest anywhere near a mark, so between the marks, and a window's height either side
-      // of them, a fine grid of ordinary snap points (every 16 px, snap-stop normal): the page always rests within 8 px
+      // pulls a page that comes to rest anywhere near a mark, so over the page's whole scroll range a fine grid of
+      // ordinary snap points (every 16 px, snap-stop normal; see grid): the page always rests within 8 px
       // of a snap point and is never pulled far; only the two marks stop it. Chromium does not hold such a mark
       // against a wheel or a trackpad: there the detents are scripted (see get chromium)
       if (!this.chromium) {
         if (getComputedStyle(outer).position === 'static') outer.style.position = 'relative';
-        const mk = (r, cls) => { const m = document.createElement('div'); m.className = cls; m.setAttribute('aria-hidden', 'true'); m.__r = r; outer.appendChild(m); return m; };
-        P.marks = [mk(0, 'pinset__snap'), mk(travel, 'pinset__snap')];
-        const GS = 16, ext = Math.round(vph());
-        for (let r = -ext + GS; r < travel + ext; r += GS) if (r !== 0 && r !== travel) P.marks.push(mk(r, 'pinset__snap pinset__snap--grid'));
+        P.marks = [mkm(0, 'pinset__snap'), mkm(travel, 'pinset__snap')];
         document.documentElement.classList.add('snap-y');
       }
       P.on = true; place();
       if (ro) { ro.disconnect(); (prev ? [prev, focus] : [focus]).forEach(e => ro.observe(e, { box:'border-box' })); }
+      if (roPage && P.marks) { roPage.disconnect(); roPage.observe(document.body); }
     };
     // how far the page has scrolled since the set stopped (0…travel), and the same as a share of the travel
     P.raw = () => P.on ? P.T - (nat() + P.off) : -1e9;
