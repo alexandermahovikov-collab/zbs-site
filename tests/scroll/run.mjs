@@ -2,7 +2,7 @@
 //
 //   node tests/scroll/run.mjs <baseURL> [referenceBase]
 //   e.g. node tests/scroll/run.mjs http://localhost:8811/zbs-site http://localhost:8801
-//   ONLY=<regexp> runs some groups only: hero join joinpx noscript frames nav text ref
+//   ONLY=<regexp> runs some groups only: hero join joinpx noscript frames nav text trap ref
 //
 // The defects of the prototype these checks guard against (see the comment on pinset() in src/scripts/site.js):
 //   (a) a line over the cubes at the join «О компании» → «Решения»;
@@ -309,6 +309,39 @@ async function mechanicsAbout(w, h) {
   report(`mechanics = reference, «Наш путь» ${w}x${h}`, A[0].sp === B[0].sp && Math.abs(endA - endB) <= 0.6, `stop length ${A[0].sp} / ${B[0].sp}px, row's end ${endA} / ${endB}px`);
 }
 
+// (10.12, found in WebKit on the live site) The snap path of Safari and Firefox — a grid of proximity snap points
+// around the pinned set — must not trap a slow wheel: 40px steps with a pause after each reach the very bottom (the
+// form and the footer) and come back to the very top. Run in Chromium with a Safari user agent, which takes the same
+// snap path (Chromium snaps a wheel scroll that comes to rest just as WebKit does).
+const SAFARI_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
+async function slowWheelFree(url, w, h, name) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, userAgent: SAFARI_UA });
+  await ctx.addInitScript(() => Object.defineProperty(navigator, 'userAgentData', { get: () => undefined }));
+  const page = await ctx.newPage();
+  try {
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts && document.fonts.ready);
+    await page.waitForTimeout(1200);
+    await page.mouse.move(w / 2, h / 2);
+    const max = await page.evaluate(() => document.scrollingElement.scrollHeight - innerHeight);
+    const snap = await page.evaluate(() => document.documentElement.classList.contains('snap-y'));
+    const go = async dir => {
+      let last = dir > 0 ? -1 : 1e9, still = 0;
+      for (let i = 0; i < 600; i++) {
+        await page.mouse.wheel(0, 40 * dir); await page.waitForTimeout(220);
+        const y = await page.evaluate(() => scrollY);
+        if (dir > 0 ? y >= max - 1 : y <= 0) return { ok: true, y };
+        if (dir > 0 ? y <= last : y >= last) { if (++still > 4) return { ok: false, y }; } else still = 0;
+        last = y;
+      }
+      return { ok: false, y: last };
+    };
+    const down = await go(1), up = await go(-1);
+    report(`slow wheel is never trapped by the snap grid, ${name} ${w}x${h}`, snap && down.ok && up.ok,
+      `snap path ${snap ? 'on' : 'OFF'}; down ${down.ok ? 'reached ' + max : 'stuck at ' + down.y}; up ${up.ok ? 'reached 0' : 'stuck at ' + up.y}`);
+  } finally { await ctx.close(); }
+}
+
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 const run = async (id, fn) => { if (only && !only.test(id)) return; try { await fn(); } catch (e) { report(id, false, 'error: ' + (e && e.message || e)); } };
 
@@ -326,6 +359,7 @@ await run('noscript', async () => {
 await run('frames', async () => { await framesFollowScroll(1440, 1300, 'wheel'); await framesFollowScroll(1440, 1300, 'keys'); });
 await run('nav', async () => { await navStable(1440, 900); await navStable(1920, 1080); });
 await run('text', async () => { await aboutTextStill(1160, 1350); });
+await run('trap', async () => { await slowWheelFree(HOME, 1440, 900, 'home'); await slowWheelFree(HOME, 1024, 768, 'home'); await slowWheelFree(ABOUT, 1440, 900, 'about'); });
 
 if (REF) await run('ref', async () => {
   await mechanics(1440, 900, [0, 600, 1200, 1389, 1500, 2500, 3500, 4533, 4700, 5200]);
