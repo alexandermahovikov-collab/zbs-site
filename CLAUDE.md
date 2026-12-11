@@ -3,6 +3,7 @@
 Static Astro site, RU only in v0.1. Built from the Claude Design canvas «zbskz2 ver0-1»
 (slug 8e7665af-bead-49e4-8af6-d746e726b0d4); the canvas is the design source of truth.
 Project decisions live in the Cowork project «zbs.kz-2» info file, not here.
+Design sync (porting canvas changes): `docs/design-sync.md` — baseline version and procedure.
 
 ## Commands
 - `npm ci` · `npx astro dev` · `npx astro build` (output `dist/`, base from `BASE`, default `/zbs-site`)
