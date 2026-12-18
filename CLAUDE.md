@@ -20,7 +20,7 @@ Design sync (porting canvas changes): `docs/design-sync.md` — baseline version
 
 ## Invariants
 - Mechanics and animations match the prototype; no scroll jitter (pinset is `position: sticky`).
-- WebGL only for heavy hero effects, 2D canvas otherwise, ≤ ~12 contexts, no resolution downscale.
+- WebGL only for heavy hero effects, 2D canvas otherwise; at most 12 WebGL contexts per page (`GLMAX` in `src/scripts/fx.js`); no resolution downscale.
 - Font: Alegreya Sans (OFL). Gill Sans Nova must never be used.
 - github.io build is `noindex`; canonical / sitemap / OG point to https://zbs.kz (`PUBLIC_NOINDEX=0` lifts noindex).
 - KZ/EN switcher buttons visible but inactive. The contact form sends nowhere in v0.1.
